@@ -84,13 +84,7 @@ describe("API", () => {
     expect(res.status).toBe(200);
     expect(res.body.perfils).toHaveLength(5);
     expect(res.body.indicadors).toHaveLength(6);
-    expect(res.body.situacions.map((s: { id: string }) => s.id).sort()).toEqual([
-      "situacio-1",
-      "situacio-16",
-      "situacio-2",
-      "situacio-21",
-      "situacio-6",
-    ]);
+    expect(res.body.situacions).toEqual(content.situacions);
     expect(JSON.stringify(res.body)).not.toMatch(/impactesBase|regles|diferits/);
   });
 

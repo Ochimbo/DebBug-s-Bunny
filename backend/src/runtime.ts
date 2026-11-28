@@ -5,6 +5,7 @@ import { buildSystemPrompt } from "./ai/prompt.js";
 import { createProvider } from "./ai/providers.js";
 import { createReactionsService } from "./ai/reactions.js";
 import { loadConfig, type Config } from "./config.js";
+import type { Arbre } from "./content/arbre.js";
 import { loadGame, loadIntroPrompt, loadReactionsPrompt } from "./content/loadContent.js";
 import type { GameContent } from "./content/schemas.js";
 import { createDecider, type Decide } from "./decision.js";
@@ -31,6 +32,7 @@ export interface AiStatus {
 export interface Runtime {
   config: Config;
   content: GameContent;
+  arbre: Arbre;
   ai: AiStatus;
   /** Partida amb l'arbre de decisions (l'API del joc). */
   partida: PartidaService;
@@ -40,7 +42,10 @@ export interface Runtime {
 }
 
 /** Munta el joc a partir de la configuració: contingut, prompt, proveïdor d'IA i nucli. */
-export async function createRuntime(env: Record<string, string | undefined>): Promise<Runtime> {
+export async function createRuntime(
+  env: Record<string, string | undefined>,
+  primeraSituacio?: number,
+): Promise<Runtime> {
   const config = loadConfig(env);
   const contentDir = config.contentDir
     ? path.resolve(BACKEND_DIR, config.contentDir)
@@ -51,6 +56,21 @@ export async function createRuntime(env: Record<string, string | undefined>): Pr
     loadIntroPrompt(contentDir),
   ]);
 
+  // El terminal pot fixar el primer torn per comparar opcions des del mateix estat.
+  if (primeraSituacio !== undefined && !arbre.situacions.some((s) => s.situacio === primeraSituacio)) {
+    throw new Error(`La situació ${primeraSituacio} no és a l'arbre.`);
+  }
+  const arbrePartida: Arbre =
+    primeraSituacio === undefined
+      ? arbre
+      : {
+          ...arbre,
+          mandat: {
+            ...arbre.mandat,
+            aleatori: false,
+            situacions: [primeraSituacio, ...arbre.mandat.situacions.filter((id) => id !== primeraSituacio)],
+          },
+        };
   const provider = createProvider(config.ai);
   const reactions = createReactionsService({
     provider,
@@ -66,11 +86,12 @@ export async function createRuntime(env: Record<string, string | undefined>): Pr
     systemPrompt: introPrompt,
     timeoutMs: config.ai.timeoutMs,
   });
-  const base: Base = { arbre, perfils: content.perfils, indicadors: content.indicadors };
+  const base: Base = { arbre: arbrePartida, perfils: content.perfils, indicadors: content.indicadors };
 
   return {
     config,
     content,
+    arbre: arbrePartida,
     ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
     partida: createPartidaService({ content, base, reactions, intro }),
     torns: arbre.mandat.torns,
