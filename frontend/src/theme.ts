@@ -43,6 +43,9 @@ export interface ColorsTema {
   ink: string;
   /** Text sobre un fons de color `ink`. */
   surInk: string;
+  /** Fons i text dels botons d'opció de cada situació. */
+  opcio: string;
+  opcioText: string;
   /** Icona d'un indicador per sota del llindar d'alerta. */
   alerta: string;
   /** Vel fosc sobre la pantalla quan s'obre un panell. */
@@ -50,48 +53,55 @@ export interface ColorsTema {
 }
 
 export const temaClar: ColorsTema = {
-  background: paleta.pedra,
-  card: paleta.pedraClara,
-  text: paleta.tinta,
-  textMuted: paleta.tintaSuau,
+  // Suavitzat: un crema una mica més fosc que el blanc i marró fosc en lloc de negre.
+  background: "#EBE0CA",
+  card: "#F2E9D8",
+  text: "#3A302A",
+  textMuted: "#665850",
   accent: paleta.teulaFosca,
   accentSoft: "#F3DCCB",
-  accentText: paleta.pedraClara,
-  border: "#D9C7A4",
+  accentText: "#F2E9D8",
+  border: "#CDBB98",
   error: paleta.alerta,
-  positive: paleta.verd,
+  positive: "#24643A",
   negative: paleta.alerta,
-  neutral: paleta.tintaSuau,
+  neutral: "#665850",
   warningBackground: "#F6E3B5",
   warningText: "#6B4410",
-  track: paleta.pedraFosca,
-  ink: paleta.tinta,
-  surInk: paleta.pedraClara,
+  track: "#DED0B3",
+  ink: "#3A302A",
+  surInk: "#F2E9D8",
+  opcio: "#3A302A",
+  opcioText: "#F2E9D8",
   alerta: paleta.alerta,
-  velo: "rgba(43, 36, 32, 0.5)",
+  velo: "rgba(58, 48, 42, 0.5)",
 };
 
 /** Mode fosc: una nit a Lleida. Fons de tinta càlida i text de pedra; els colors vius, més clars per contrastar. */
 export const temaFosc: ColorsTema = {
-  background: "#1C1815",
-  card: "#28221E",
-  text: paleta.pedra,
-  textMuted: "#C4B6A2",
+  // Suavitzat: un marró una mica més clar que el negre i crema apagat en lloc de blanc.
+  background: "#342E28",
+  card: "#3F3832",
+  text: "#E9DFCC",
+  textMuted: "#BFB09C",
   accent: "#E3967A",
-  accentSoft: "#4A2E26",
-  accentText: "#1C1815",
-  border: "#4A4038",
+  accentSoft: "#4F362D",
+  accentText: "#342E28",
+  border: "#635749",
   error: "#F0907A",
   positive: "#7CCB93",
   negative: "#F0907A",
-  neutral: "#C4B6A2",
-  warningBackground: "#4A3A1C",
+  neutral: "#BFB09C",
+  warningBackground: "#4F3F22",
   warningText: "#F6D58C",
-  track: "#352D27",
-  ink: paleta.pedra,
-  surInk: "#1C1815",
+  track: "#4A423A",
+  ink: "#E5D6B8",
+  surInk: "#342E28",
+  // Els botons d'opció són foscos amb vora clara, no blocs clars.
+  opcio: "#3F3832",
+  opcioText: "#E9DFCC",
   alerta: "#F0907A",
-  velo: "rgba(0, 0, 0, 0.6)",
+  velo: "rgba(0, 0, 0, 0.55)",
 };
 
 /** Famílies carregades a App.tsx amb expo-font. Amb una família personalitzada no es fa servir fontWeight. */

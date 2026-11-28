@@ -25,13 +25,13 @@ const INDICADORS_EXEMPLE: { id: IndicatorId; valor: number }[] = [
   { id: "convivencia", valor: 60 },
 ];
 
-const INDICADORS_INTRO: { id: IndicatorId; nom: string; simbol: string }[] = [
-  { id: "descans", nom: "Descans", simbol: "Lluna: el descans nocturn del veïnat." },
-  { id: "accessibilitat", nom: "Accessibilitat", simbol: "Roda: moure's pels espais públics sense obstacles." },
-  { id: "economia", nom: "Economia", simbol: "Euro: la vida dels comerços i l'activitat del barri." },
-  { id: "vidaSocial", nom: "Vida social", simbol: "Dues persones: trobar-se i compartir els espais comuns." },
-  { id: "espaiCuidat", nom: "Espai cuidat", simbol: "Pi: uns espais nets, verds i ben cuidats." },
-  { id: "convivencia", nom: "Convivència", simbol: "Rosetó: l'equilibri entre tothom." },
+const INDICADORS_INTRO: { id: IndicatorId; nom: string; descripcio: string }[] = [
+  { id: "descans", nom: "Descans", descripcio: "El descans nocturn del veïnat." },
+  { id: "accessibilitat", nom: "Accessibilitat", descripcio: "Moure's pels espais públics sense obstacles." },
+  { id: "economia", nom: "Economia", descripcio: "La vida dels comerços i del barri." },
+  { id: "vidaSocial", nom: "Vida social", descripcio: "Trobar-se i compartir els espais comuns." },
+  { id: "espaiCuidat", nom: "Espai cuidat", descripcio: "Espais nets, verds i ben cuidats." },
+  { id: "convivencia", nom: "Convivència", descripcio: "L'equilibri entre tothom." },
 ];
 
 interface Pagina {
@@ -87,14 +87,14 @@ const PAGINES: Pagina[] = [
     titol: "Els indicadors",
     text: "Cada icona s'omple segons com van les coses. Si baixa de 25, es posa vermella: alerta!",
     visual: (estils) => (
-      <View style={estils.indicadors}>
+      <View style={estils.graella}>
         {INDICADORS_INTRO.map((i) => (
-          <View key={i.id} style={estils.indicadorFila} accessible accessibilityLabel={`${i.nom}. ${i.simbol}`}>
-            <View style={estils.indicadorText}>
+          <View key={i.id} style={estils.cela}>
+            <View style={estils.targetaIndicador} accessible accessibilityLabel={`${i.nom}: ${i.descripcio}`}>
+              <IconaIndicador id={i.id} valor={100} mida={44} />
               <Text style={estils.indicadorNom}>{i.nom}</Text>
-              <Text style={estils.indicadorSimbol}>{i.simbol}</Text>
+              <Text style={estils.indicadorDescripcio}>{i.descripcio}</Text>
             </View>
-            <IconaIndicador id={i.id} valor={100} mida={40} />
           </View>
         ))}
       </View>
@@ -309,18 +309,21 @@ const useEstils = creaEstils((colors) => ({
   botoEnrere: { flex: 1 },
   botoEndavant: { flex: 2 },
   introCos: { flexGrow: 1, justifyContent: "center", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.sm },
-  indicadors: { alignSelf: "stretch", borderTopWidth: 2, borderTopColor: colors.ink },
-  indicadorFila: {
-    flexDirection: "row",
+  graella: { alignSelf: "stretch", flexDirection: "row", flexWrap: "wrap", marginHorizontal: -spacing.xs },
+  cela: { width: "50%", padding: spacing.xs },
+  targetaIndicador: {
+    flex: 1,
     alignItems: "center",
-    gap: spacing.md,
-    paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    gap: spacing.xs,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.ink,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
   },
-  indicadorText: { flex: 1, gap: 2 },
-  indicadorNom: { ...tipus.titol3, color: colors.text },
-  indicadorSimbol: { ...tipus.petit, color: colors.textMuted },
+  indicadorNom: { ...tipus.etiquetaForta, color: colors.text, textAlign: "center" },
+  indicadorDescripcio: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
   visual: { alignItems: "center", marginBottom: spacing.md },
   introTitol: { ...tipus.titol1, color: colors.text, textAlign: "center" },
   introText: { ...tipus.cosGran, color: colors.text, textAlign: "center" },
