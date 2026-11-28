@@ -205,7 +205,7 @@ const useStyles = creaEstils((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.opcio,
     borderRadius: radius.md,
     borderWidth: 2,
     borderColor: colors.ink,
@@ -225,7 +225,7 @@ const useStyles = creaEstils((colors) => ({
   lletraTriada: { backgroundColor: colors.ink },
   lletraText: { ...tipus.titol3, color: paleta.tinta },
   lletraTextTriada: { color: colors.surInk },
-  opcioText: { flex: 1, ...tipus.cos, color: colors.surInk },
+  opcioText: { flex: 1, ...tipus.cos, color: colors.opcioText },
   opcioTextTriada: { ...tipus.cosNegreta, color: paleta.tinta },
   error: { ...tipus.cos, color: colors.error },
 }));
