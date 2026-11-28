@@ -131,41 +131,54 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
           convivencia={resultat.convivencia.despres.valor}
           abans={{ valors: resultat.indicadors.abans, convivencia: resultat.convivencia.abans.valor }}
         />
-        {/* Primera vista: la plaça, els indicadors i com afecta cada persona. Els detalls, baixant. */}
-        <ResumPerfils reaccions={resultat.reaccions} />
-
-        {/* A l'ordinador, dues columnes: el fet i el perquè a l'esquerra, què en diuen a la dreta. */}
-        <View style={esAmple ? styles.columnes : styles.columna}>
-          <View style={[styles.columna, esAmple && styles.columnaFet]}>
-            <Text style={styles.progres}>{situacio.titol}</Text>
-            <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
-
-            <AvisReserva resultat={resultat} />
-            <AvisNoValida resultat={resultat} />
-
-            <Text style={styles.seccio} accessibilityRole="header">
-              Què passa a la plaça
-            </Text>
-            <View style={styles.consequencia}>
-              <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
-            </View>
-            <AvisProposta resultat={resultat} />
-            <PerQue resultat={resultat} />
-          </View>
-
-          <View style={[styles.columna, esAmple && styles.columnaReaccions]}>
+        {esAmple ? (
+          // A l'ordinador: directament què en diuen, en targetes grans (3 i després 2) i igual d'altes.
+          <View style={styles.columna}>
             <Text style={styles.seccio} accessibilityRole="header">
               Què en diuen
             </Text>
-            <View style={esAmple ? styles.graella : styles.llista}>
+            <View style={styles.graella}>
               {resultat.reaccions.map((r) => (
-                <View key={r.perfil} style={esAmple && styles.cela}>
-                  <ReactionCard reaccio={r} perfil={perfils.get(r.perfil)} />
+                <View key={r.perfil} style={styles.cela}>
+                  <ReactionCard reaccio={r} perfil={perfils.get(r.perfil)} omple gran />
                 </View>
               ))}
             </View>
           </View>
+        ) : (
+          // Al mòbil, primera vista: com afecta cada persona. Els detalls, baixant.
+          <ResumPerfils reaccions={resultat.reaccions} />
+        )}
+
+        <View style={styles.columna}>
+          <Text style={styles.progres}>{situacio.titol}</Text>
+          <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
+
+          <AvisReserva resultat={resultat} />
+          <AvisNoValida resultat={resultat} />
+
+          <Text style={styles.seccio} accessibilityRole="header">
+            Què passa a la plaça
+          </Text>
+          <View style={styles.consequencia}>
+            <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
+          </View>
+          <AvisProposta resultat={resultat} />
+          <PerQue resultat={resultat} />
         </View>
+
+        {!esAmple && (
+          <View style={styles.columna}>
+            <Text style={styles.seccio} accessibilityRole="header">
+              Què en diuen
+            </Text>
+            <View style={styles.llista}>
+              {resultat.reaccions.map((r) => (
+                <ReactionCard key={r.perfil} reaccio={r} perfil={perfils.get(r.perfil)} />
+              ))}
+            </View>
+          </View>
+        )}
 
         <View style={esAmple && styles.botoAmple}>
           <Boto label={esUltima ? "Veure el camí de la partida" : "Situació següent"} onPress={onSeguent} />
@@ -187,11 +200,9 @@ const useStyles = creaEstils((colors) => ({
   },
   contingutAmple: { maxWidth: MAX_AMPLADA_ORDINADOR, padding: spacing.lg },
   columna: { gap: spacing.md },
-  columnes: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
-  columnaFet: { flex: 1 },
-  columnaReaccions: { flex: 1.4 },
-  graella: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -spacing.xs },
-  cela: { width: "50%", padding: spacing.xs },
+  // Graella de 3 columnes: les 5 reaccions queden 3 i després 2, centrades.
+  graella: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", marginHorizontal: -spacing.xs },
+  cela: { width: "33.33%", padding: spacing.xs },
   botoAmple: { alignSelf: "center", width: 420, maxWidth: "100%" },
   capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },

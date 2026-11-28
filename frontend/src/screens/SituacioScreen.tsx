@@ -87,12 +87,12 @@ export function SituacioScreen({
             </View>
           </View>
 
-          {/* A l'ordinador, dues columnes: la situació a l'esquerra i què hi fas a la dreta. */}
+          {/* A l'ordinador: la situació a l'esquerra i les opcions a la dreta, a la mateixa alçada. */}
           <View style={esAmple ? styles.columnes : styles.columna}>
             <View style={[styles.columna, esAmple && styles.columnaAmple]}>
               <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
 
-              <View style={styles.carta}>
+              <View style={[styles.carta, esAmple && styles.cartaAmple]}>
                 <Text style={styles.categoria}>{situacio.categoria}</Text>
                 <Text style={styles.titol} accessibilityRole="header">
                   {situacio.titol}
@@ -135,28 +135,31 @@ export function SituacioScreen({
                   );
                 })}
               </View>
-
-              <PropostaLliure
-                disponible={propostes?.disponible ?? false}
-                motiuNoDisponible={propostes?.motiu}
-                bloquejada={propostaBloquejada}
-                enviant={enviant}
-                onProposar={(freeText) => onDecidir({ freeText })}
-              />
-
-              {error && (
-                <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
-                  {error}
-                </Text>
-              )}
-
-              <Boto
-                label="Decideix"
-                onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
-                disabled={!opcio}
-                accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
-              />
             </View>
+          </View>
+
+          {/* A sota, a tot l'ample: la proposta lliure i, centrat, «Decideix». */}
+          <PropostaLliure
+            disponible={propostes?.disponible ?? false}
+            motiuNoDisponible={propostes?.motiu}
+            bloquejada={propostaBloquejada}
+            enviant={enviant}
+            onProposar={(freeText) => onDecidir({ freeText })}
+          />
+
+          {error && (
+            <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
+              {error}
+            </Text>
+          )}
+
+          <View style={esAmple && styles.botoAmple}>
+            <Boto
+              label="Decideix"
+              onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
+              disabled={!opcio}
+              accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
+            />
           </View>
         </View>
         <Horitzo />
@@ -185,8 +188,11 @@ const useStyles = creaEstils((colors) => ({
   },
   contingutAmple: { maxWidth: MAX_AMPLADA_ORDINADOR, padding: spacing.lg },
   columna: { gap: spacing.md },
-  columnes: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
+  // Les dues columnes s'estiren fins a la mateixa alçada; la carta omple la de l'esquerra.
+  columnes: { flexDirection: "row", alignItems: "stretch", gap: spacing.lg },
   columnaAmple: { flex: 1 },
+  cartaAmple: { flex: 1 },
+  botoAmple: { alignSelf: "center", width: 420, maxWidth: "100%" },
   capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   marca: { ...tipus.titol2, color: colors.text },

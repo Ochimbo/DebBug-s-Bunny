@@ -61,6 +61,7 @@ const FRASES_BALANC = [
 function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
   const styles = useStyles();
   const { colors } = useTema();
+  const { esAmple } = useDisseny();
   const conv = resum.real.convivencia;
   return (
     <View style={styles.final}>
@@ -81,11 +82,11 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
           return (
             <View
               key={p.id}
-              style={styles.perfilFinal}
+              style={[styles.perfilFinal, esAmple && styles.perfilFinalAmple]}
               accessible
               accessibilityLabel={`${p.nom}, ${p.rol}: acaba amb una satisfacció de ${valor} de 100`}
             >
-              <Retrat perfilId={p.id} emoji={p.emoji} mida={104} />
+              <Retrat perfilId={p.id} emoji={p.emoji} mida={esAmple ? 160 : 104} />
               <Text style={styles.perfilFinalNom}>{p.nom}</Text>
               <Text style={styles.perfilFinalRol} numberOfLines={2}>
                 {p.rol}
@@ -293,6 +294,8 @@ const useStyles = creaEstils((colors) => ({
   convivenciaEtiqueta: { ...tipus.etiqueta, color: colors.textMuted },
   convivenciaValor: { ...tipus.display, color: colors.text, fontVariant: ["tabular-nums"] },
   perfils: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", rowGap: spacing.md },
+  // A l'ordinador, retrats grans de 2 en 2 (2, 2 i 1, centrat).
+  perfilFinalAmple: { width: "50%" },
   perfilFinal: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
   perfilFinalNom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
   perfilFinalRol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },

@@ -3,6 +3,7 @@ import { AccessibilityInfo, Animated, Easing, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
+import { useDisseny } from "../disseny";
 import { Horitzo } from "./Horitzo";
 import { IconaIndicador } from "./IconaIndicador";
 import { Retrat } from "./Retrat";
@@ -49,7 +50,7 @@ function Roseto({ senseMoviment }: { senseMoviment: boolean }) {
 }
 
 /** Un personatge que entra des de baix i es queda respirant suaument. */
-function Personatge({ perfilId, ordre, senseMoviment }: { perfilId: string; ordre: number; senseMoviment: boolean }) {
+function Personatge({ perfilId, ordre, senseMoviment, mida }: { perfilId: string; ordre: number; senseMoviment: boolean; mida: number }) {
   const entrada = useRef(new Animated.Value(senseMoviment ? 1 : 0)).current;
   const respira = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -82,7 +83,7 @@ function Personatge({ perfilId, ordre, senseMoviment }: { perfilId: string; ordr
   );
   return (
     <Animated.View style={{ opacity: entrada, transform: [{ translateY }] }}>
-      <Retrat perfilId={perfilId} mida={60} />
+      <Retrat perfilId={perfilId} mida={mida} />
     </Animated.View>
   );
 }
@@ -99,6 +100,12 @@ interface Props {
 export function PantallaCarrega({ titol, frases, personatges }: Props) {
   const estils = useEstils();
   const senseMoviment = useSenseMoviment();
+  const { esAmple, amplada } = useDisseny();
+  // Al mòbil, retrats petits; a l'ordinador, grans i repartits per tot l'ample (fins a 220 cadascun).
+  const midaRetrat =
+    esAmple && personatges?.length
+      ? Math.min(220, Math.floor((amplada - spacing.lg * 2 - spacing.lg * (personatges.length - 1)) / personatges.length))
+      : 60;
   const [index, setIndex] = useState(0);
   const opacitat = useRef(new Animated.Value(1)).current;
 
@@ -128,9 +135,9 @@ export function PantallaCarrega({ titol, frases, personatges }: Props) {
       </View>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {personatges && (
-          <View style={estils.personatges}>
+          <View style={[estils.personatges, esAmple && estils.personatgesAmple]}>
             {personatges.map((id, i) => (
-              <Personatge key={id} perfilId={id} ordre={i} senseMoviment={senseMoviment} />
+              <Personatge key={id} perfilId={id} ordre={i} senseMoviment={senseMoviment} mida={midaRetrat} />
             ))}
           </View>
         )}
@@ -146,4 +153,5 @@ const useEstils = creaEstils((colors) => ({
   titol: { ...tipus.titol1, color: colors.text, textAlign: "center", marginTop: spacing.sm },
   frase: { ...tipus.cosCursiva, color: colors.textMuted, textAlign: "center", minHeight: 52 },
   personatges: { flexDirection: "row", justifyContent: "center", gap: spacing.sm, marginBottom: -spacing.sm },
+  personatgesAmple: { gap: spacing.lg, paddingHorizontal: spacing.lg },
 }));

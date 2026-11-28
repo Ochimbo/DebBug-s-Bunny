@@ -51,7 +51,7 @@ export function PerfilsScreen({ perfils, onComencar }: Props) {
         keyExtractor={(p) => p.id}
         renderItem={({ item }) => (
           <View style={columnes > 1 ? styles.cela : undefined}>
-            <ProfileCard profile={item} />
+            <ProfileCard profile={item} omple={columnes > 1} gran={esAmple} />
           </View>
         )}
         ListHeaderComponent={Capcalera}
