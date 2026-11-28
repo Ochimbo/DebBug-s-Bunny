@@ -19,6 +19,7 @@ import {
   PENALTY_PER_UNHAPPY,
   POINTS_PER_AJUST,
   POINTS_PER_IMPACT,
+  SATISFACTION_RETENTION,
   UNHAPPY_THRESHOLD,
 } from "./constants.js";
 
@@ -53,6 +54,8 @@ export interface ProfileOutcome extends SatisfactionDelta {
   despres: number;
   /** Canvi real aplicat (pot ser menor que `total` si topa amb 0 o 100). */
   canvi: number;
+  /** Part de l'oblit: punts que la satisfacció retorna cap a l'inici abans de la decisió. */
+  oblit: number;
 }
 
 export interface Convivencia {
@@ -122,6 +125,12 @@ export function applySatisfaction(current: number, delta: number): number {
   return clamp(current + delta, MIN_VALUE, MAX_VALUE);
 }
 
+/** Oblit: la satisfacció es retorna una part cap a l'inici (50). Una decisió no vàlida no oblida res. */
+export function forgetSatisfaction(current: number): number {
+  const retained = INITIAL_SATISFACTION + (current - INITIAL_SATISFACTION) * SATISFACTION_RETENTION;
+  return clamp(round(retained), MIN_VALUE, MAX_VALUE);
+}
+
 /** Convivència = mitjana − ½ desviació típica − 10 per cada perfil per sota de 25. */
 export function computeConvivencia(satisfactions: readonly number[]): Convivencia {
   const mitjana = mean(satisfactions);
@@ -167,11 +176,19 @@ export function resolveTurn(
 
   const satisfaccio = profiles.map((profile): ProfileOutcome => {
     const abans = state.satisfaccio[profile.id] ?? INITIAL_SATISFACTION;
-    // Una resposta no vàlida no mou cap número, tampoc a través de l'ajust.
+    // Una resposta no vàlida no mou cap número: ni l'ajust ni l'oblit.
     const ajust = input.valida ? (input.ajustos[profile.id] ?? 0) : 0;
+    const base = input.valida ? forgetSatisfaction(abans) : abans;
     const delta = satisfactionDelta(profile.pesos, impactes, ajust);
-    const despres = applySatisfaction(abans, delta.total);
-    return { perfil: profile.id, abans, despres, canvi: despres - abans, ...delta };
+    const despres = applySatisfaction(base, delta.total);
+    return {
+      perfil: profile.id,
+      abans,
+      despres,
+      canvi: despres - abans,
+      oblit: base - abans,
+      ...delta,
+    };
   });
 
   return {
