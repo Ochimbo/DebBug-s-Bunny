@@ -4,12 +4,17 @@ HackEPS 2026 · Repte de La Paeria: *Convivència en joc*.
 Requisits mínims de la demo (del PDF del repte): 2 situacions, 3+ perfils, decisions de l'usuari,
 conseqüències diferenciades per perfil o indicador, ús real d'IA.
 
+> ⚠️ **Aquest pla és anterior a algunes decisions de l'equip.** On no coincideixin, mana
+> [`DECISIONS.md`](DECISIONS.md): **no hi ha proposta lliure** (només opcions predefinides), les situacions
+> surten de la biblioteca `content/hackeps_50_situacions.json` (50 situacions en 10 categories), hi ha
+> 5 indicadors més la convivència, i s'afegirà un pressupost amb cost per opció.
+
 ## 1. Què fem
 
-- **Bucle de joc**: situació → l'usuari tria una de 3 opcions o escriu la seva proposta → els 5 perfils
+- **Bucle de joc**: situació → l'usuari tria una de les 3 opcions → els 5 perfils
   reaccionen amb la seva veu → canvien els indicadors → situació següent → el mediador IA analitza la partida.
-- **Situacions**: (1) `soroll-placa`: terrasses i soroll a la nit; (2) `terrassa-vorera`: patinets i
-  terrasses que ocupen la vorera.
+- **Situacions**: biblioteca `content/hackeps_50_situacions.json` (50 situacions, 10 categories);
+  `content/partida.json` diu quines es juguen.
 - **Perfils (5)**: veïna, jove, comerciant, persona gran, persona amb mobilitat reduïda.
 - **Indicadors (0–100, inici 50)**: descans, accessibilitat, economia, convivència.
 - **App**: Expo (React Native + TypeScript) a `frontend/`, provada amb Expo Go al mòbil i amb Expo web a
@@ -24,7 +29,7 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
 
 | Què | Qui ho decideix |
 | --- | --- |
-| Impactes sobre descans, accessibilitat, economia | IA, valor discret −2…+2 per indicador. En opcions predefinides, limitat a ±1 de l'impacte de referència del JSON. En proposta lliure, lliure dins −2…+2. |
+| Impactes sobre descans, accessibilitat, economia | IA, valor discret −2…+2 per indicador. En opcions predefinides, limitat a ±1 de l'impacte de referència del JSON. |
 | Punts a l'indicador | Codi: impacte × 5, indicador limitat a 0–100. |
 | **Satisfacció base** de cada perfil | **Codi**: Σ (pes de sensibilitat del perfil × impacte), arrodonit i limitat a −3…+3. |
 | Satisfacció final | Base + **ajust de la IA de −1, 0 o +1**, amb justificació obligatòria; limitada a −3…+3. |
@@ -64,7 +69,6 @@ més descans nocturn implica menys vida a la plaça).
 ### 2.5 Seguretat
 
 - La clau només a `backend/.env` (ignorat per git); `backend/.env.example` sense valors.
-- Proposta lliure ≤ 280 caràcters, delimitada dins del prompt i tractada com a dades.
 - Sortida de la IA sempre validada; impactes i ajustos sempre limitats pel codi.
 - Límit de peticions a `/api/*`; CORS només per als orígens configurats (Expo web).
 
@@ -74,7 +78,7 @@ més descans nocturn implica menys vida a la plaça).
 | --- | --- | --- | --- |
 | GET | `/api/health` | — | `ok`, mode IA |
 | GET | `/api/game` | — | perfils, indicadors, situacions |
-| POST | `/api/decision` | `scenarioId`, `optionId` o `freeText`, estat, historial | reaccions, impactes, indicadors nous, `source` |
+| POST | `/api/decision` | `situacioId`, `opcioId`, estat, historial | reaccions, impactes, indicadors nous, `source` |
 | POST | `/api/summary` | historial i estat final | anàlisi del mediador, `source` |
 
 ## 3. Fases
@@ -100,7 +104,7 @@ més descans nocturn implica menys vida a la plaça).
    reserva.
 4. `content/calibration/exemples.json` (primers exemples) + `npm run eval`.
 5. `POST /api/decision`.
-6. Pantalles: Situació (targetes d'opció + text lliure), Reaccions (targeta per perfil, indicadors amb
+6. Pantalles: Situació (targetes d'opció), Reaccions (targeta per perfil, indicadors amb
    número i fletxa, insígnia «Resposta de reserva», estat de càrrega).
 
 **Demo**: triar una opció o escriure'n una → 5 reaccions reals en català → indicadors que canvien;
@@ -134,7 +138,6 @@ sense clau → resposta de reserva identificada.
 5. `npm run eval` → revisió manual dels exemples (el fitxer d'exemples es manté per al prompt).
 6. Reintent quan el JSON és invàlid → directament reserva.
 7. Historial entre situacions.
-8. Proposta lliure (desaconsellat: és el que fa que la IA no sigui decorativa).
 
 **No es retalla**: 2 situacions, 5 perfils, decisió, conseqüències per perfil, IA real, resposta de reserva.
 

@@ -15,92 +15,92 @@ L'objectiu és **reflexionar, aprendre i conscienciar** sobre convivència i civ
 
 ## 🕹️ Com funciona
 
-1. **Situació**: es presenta un conflicte real de l'espai públic (p. ex. soroll nocturn a una plaça, una terrassa que ocupa la vorera).
-2. **Decisió**: la persona usuària tria com actuar entre diverses opcions.
-3. **Conseqüències**: cada perfil de ciutadania reacciona i els seus indicadors (benestar, accessibilitat, activitat econòmica, seguretat...) pugen o baixen.
-4. **Resum final**: la IA analitza el conjunt de decisions preses i n'ofereix una reflexió sobre l'equilibri aconseguit.
+1. **Situació**: es presenta un conflicte real de l'espai públic (p. ex. música a la plaça a la nit, una terrassa que ocupa la vorera).
+2. **Decisió**: la persona usuària tria una de les 3 opcions de la situació.
+3. **Conseqüències**: la IA interpreta la decisió, diu què passa a la plaça i com afecta els indicadors (descans, accessibilitat, economia, vida social, espai cuidat), i cada perfil hi reacciona amb la seva veu.
+4. **Convivència**: el codi calcula la satisfacció de cada perfil i la convivència, que baixa si algú queda molt enrere.
 
 ## ✅ Requisits de la demo
 
 | Requisit | Com el cobrim |
 | --- | --- |
-| Mínim 2 situacions | `soroll-placa` i `terrassa-vorera` (a [`content/scenarios/`](content/scenarios/)) |
-| Mínim 3 perfils | 5 perfils: veí, jove, comerciant, gent gran, mobilitat reduïda ([`content/profiles.json`](content/profiles.json)) |
-| Decisions de l'usuari | Targetes de decisió a cada situació |
-| Conseqüències diferenciades | Motor que aplica l'impacte de cada decisió per perfil ([`backend/app/engine/`](backend/app/engine/)) |
-| Ús real de la IA | Veu de cada perfil, adaptació d'escenaris i anàlisi final (veure a sota) |
+| Mínim 2 situacions | Biblioteca de 50 situacions en 10 categories ([`content/hackeps_50_situacions.json`](content/hackeps_50_situacions.json)) |
+| Mínim 3 perfils | 5 perfils: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda ([`content/profiles.json`](content/profiles.json)) |
+| Decisions de l'usuari | 3 opcions per situació |
+| Conseqüències diferenciades | Satisfacció per perfil i 5 indicadors, calculats pel motor ([`backend/src/engine/`](backend/src/engine/)) |
+| Ús real de la IA | Interpreta cada decisió, en decideix els impactes i dona veu als perfils (vegeu a sota) |
 
 ## 🤖 Ús de la intel·ligència artificial
 
 La IA no és decorativa: forma part del bucle de joc.
 
-- **Simulació de perfils**: cada perfil ciutadà "respon" a la decisió amb la seva pròpia veu i arguments, generats per un LLM a partir de la seva descripció.
-- **Adaptació d'escenaris**: les situacions es poden variar (barri, hora, context) perquè cada partida sigui diferent.
-- **Anàlisi de decisions**: al final, la IA resumeix qui ha guanyat i qui ha perdut amb les decisions preses i proposa una reflexió.
+- **Interpreta la decisió**: llegeix l'opció triada en el seu context i decideix com afecta cada indicador (−2…+2) i cada perfil (ajust −1, 0 o +1).
+- **Simula els perfils**: cada personatge "respon" amb la seva veu i els seus arguments, a partir de la seva fitxa.
+- **El codi mana sobre els números**: la sortida de la IA es valida i es limita, i les fórmules de satisfacció i convivència són fixes. Així els números són coherents encara que la IA s'equivoqui.
 
-Els prompts són fitxers `.md` versionats a [`content/prompts/`](content/prompts/). Hi ha un **fallback** sense IA (respostes predefinides) perquè la demo funcioni encara que falli la connexió amb el model.
+El prompt és a [`content/prompts/reaccions.md`](content/prompts/reaccions.md). Si la IA falla o triga més de 12 s, el joc fa servir una **resposta de reserva** i ho indica a la pantalla, perquè la demo funcioni sense connexió.
 
 ## 🏗️ Arquitectura
 
 ```text
-frontend (React + Vite)  ──►  backend (FastAPI)  ──►  LLM
+app Expo (mòbil i web)  ──►  backend Node + Express  ──►  IA (Anthropic o API compatible amb OpenAI)
                                    │
-                                   └──►  content/ (perfils, escenaris, prompts en JSON/MD)
+                                   └──►  content/ (perfils, indicadors, situacions i prompts en JSON/MD)
 ```
 
-- **Frontend**: pantalles d'inici, situació i resultats; targetes de decisió i barres d'indicadors.
-- **Backend**: rutes `/scenario`, `/decision` i `/summary`; motor d'indicadors; client de l'LLM amb fallback.
-- **Contingut**: editable sense tocar codi, perquè qualsevol membre de l'equip pugui afegir situacions o perfils.
+- **App** ([`frontend/`](frontend/)): Expo (React Native + TypeScript). Es prova amb Expo Go al mòbil o amb Expo web a l'ordinador. Pantalles de perfils, situació i reaccions.
+- **Backend** ([`backend/`](backend/)): Node + Express + TypeScript, sense base de dades. Rutes `GET /api/health`, `GET /api/game` i `POST /api/decision`; motor d'indicadors i capa d'IA amb reserva.
+- **Contingut** ([`content/`](content/)): editable sense tocar codi i validat pel backend en arrencar.
 
 ## 📁 Estructura del repositori
 
 ```text
-├── frontend/          # client web
+├── frontend/                 # app Expo
 │   └── src/
-│       ├── components/  # targetes de decisió, barres d'indicadors...
-│       ├── screens/     # inici, situació, resultats
-│       ├── game/        # estat de la partida al client
-│       └── api/         # crides al backend
+│       ├── screens/          # perfils, situació, reaccions
+│       ├── components/       # targetes, indicadors, botons
+│       ├── game/             # estat de la partida
+│       └── api/              # crides al backend
 ├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── routes/      # /scenario, /decision, /summary
-│   │   ├── engine/      # decisió → canvi d'indicadors per perfil
-│   │   └── ai/          # client de l'LLM + fallback
-│   └── requirements.txt
+│   └── src/
+│       ├── engine/           # impactes → indicadors, satisfacció i convivència
+│       ├── ai/               # proveïdor d'IA, prompt, validació i reserva
+│       ├── content/          # lectura i validació de content/
+│       └── app.ts            # rutes de l'API
 ├── content/
-│   ├── profiles.json
-│   ├── scenarios/
-│   └── prompts/
-└── docs/              # pitch, diagrama d'arquitectura, captures
+│   ├── profiles.json         # els 5 perfils
+│   ├── indicators.json       # els indicadors
+│   ├── hackeps_50_situacions.json  # biblioteca de situacions
+│   └── prompts/              # prompts de la IA
+└── docs/                     # pla, decisions, estat de l'equip i el PDF del repte
 ```
 
 ## 🚀 Com arrencar-ho
 
-**Requisits**: Python 3.10+ i Node.js 18+.
+**Requisits**: Node.js 20.12+ i l'app **Expo Go** al mòbil (a la mateixa wifi que l'ordinador).
 
 ```bash
-# 1. Variables d'entorn
-cp .env.example .env      # i omple API_KEY (el .env no es puja mai)
-
-# 2. Backend
+# 1. Backend (terminal 1)
 cd backend
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload      # http://localhost:8000/health
+npm install
+cp .env.example .env     # configura la IA aquí; sense clau, el joc funciona amb respostes de reserva
+npm run dev              # port 3001
 
-# 3. Frontend
+# 2. App (terminal 2)
 cd frontend
 npm install
-npm run dev                         # http://localhost:5173
+npx expo start           # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
+
+Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
 
 ## ✍️ Afegir contingut
 
-- **Nou perfil**: afegeix una entrada a `content/profiles.json`.
-- **Nova situació**: crea un fitxer `content/scenarios/<nom>.json` amb les decisions i l'impacte de cadascuna per perfil.
-- **Canviar el comportament de la IA**: edita el prompt corresponent a `content/prompts/`.
+- **Nova situació**: afegeix-la a `content/hackeps_50_situacions.json`, amb la categoria, el context, 3 opcions i l'impacte de cada opció per perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`).
+- **Canviar un perfil**: edita'l a `content/profiles.json`.
+- **Canviar el comportament de la IA**: edita `content/prompts/reaccions.md`.
+
+Abans de programar, llegiu [`docs/DECISIONS.md`](docs/DECISIONS.md) (què s'ha decidit) i [`docs/equip/`](docs/equip/) (què està fent cadascú).
 
 ## 👥 Equip — DebBug's Bunny
 

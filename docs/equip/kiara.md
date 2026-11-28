@@ -10,6 +10,7 @@
 - `README.md` del proyecto, en catalán.
 - Carpeta `docs/equip/` para coordinar al equipo, y `AGENTS.md` / `CLAUDE.md` para que las IAs la lean antes de programar.
 - [`docs/DECISIONS.md`](../DECISIONS.md): decisiones del equipo sobre el juego (rondas, papel de la IA, fórmulas, costes) y qué cambia respecto a `PLAN.md`. `AGENTS.md` pide leerlo antes de implementar.
+- Puesta al día de la documentación con el código actual: `DECISIONS.md` (sin texto libre, biblioteca de situaciones, identificadores de perfil, fórmulas de Eudald), `README.md` (stack Expo + Express) y un aviso en `PLAN.md`. Identificadores de perfil de `hackeps_50_situacions.json` cambiados a los de `profiles.json` (`gran`, `mobilitatReduida`).
 
 ## Archivos y carpetas que toco
 
