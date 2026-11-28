@@ -11,7 +11,7 @@
     "id": "accessibilitat",
     "nom": "Accessibilitat",
     "emoji": "♿",
-    "descripcio": "Si tothom pot moure's per la plaça i les voreres sense obstacles, amb cadira de rodes, cotxet o caminador.",
+    "descripcio": "Si tothom pot arribar als espais públics i fer-ne ús amb autonomia, amb itineraris i informació accessibles.",
     "valorInicial": 50,
     "origen": "impactes"
   },
@@ -35,7 +35,7 @@
     "id": "espaiCuidat",
     "nom": "Espai cuidat",
     "emoji": "🧹",
-    "descripcio": "Si la plaça està neta, endreçada, ben conservada i fa de bon estar.",
+    "descripcio": "Si la plaça està neta, endreçada i ben conservada, i s'hi pot estar amb seguretat.",
     "valorInicial": 50,
     "origen": "impactes"
   },

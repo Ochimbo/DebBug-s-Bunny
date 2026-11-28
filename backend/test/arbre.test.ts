@@ -293,6 +293,35 @@ describe("proposta del jugador (opció «P»)", () => {
 });
 
 describe("arbre real (content/arbre.json)", () => {
+  it.each([
+    { situacio: 2, opcio: "A", canvis: [0, 0, 0, 0, 0] },
+    { situacio: 3, opcio: "B", canvis: [-15, 10, 10, -5, 0] },
+    { situacio: 4, opcio: "B", canvis: [-20, 0, 10, -5, 10] },
+    { situacio: 18, opcio: "A", canvis: [5, 5, -5, 15, 25] },
+    { situacio: 30, opcio: "A", canvis: [10, -10, 5, 0, -5] },
+    { situacio: 40, opcio: "A", canvis: [0, 0, 0, 0, 0] },
+  ])("aplica la satisfacció calibrada a l'inici del mandat ($situacio$opcio)", async ({ situacio, opcio, canvis }) => {
+    const { content, arbre } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
+    const fix = { ...arbre, mandat: { torns: 1, aleatori: false, situacions: [situacio] } };
+    const b: Base = { arbre: fix, perfils: content.perfils, indicadors: content.indicadors };
+
+    const sim = reprodueix(b, { llavor: 1, historial: [jugada(situacio, opcio)] });
+
+    expect(sim.torns[0]?.resultat.satisfaccio.map((p) => p.canvi)).toEqual(canvis);
+  });
+
+  it("ampliar l'horari de terrassa només compensa l'accés si s'ha alliberat la vorera", async () => {
+    const { arbre } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
+    const opcio = arbre.situacions.find((s) => s.situacio === 2)!.opcions.B!;
+    const ctx = context({ indicadors: { ...context().indicadors, accessibilitat: 65, descans: 35 } });
+    const senseVoreraLliure = impactesOpcio(opcio, ctx);
+    const ambVoreraLliure = impactesOpcio(opcio, { ...ctx, etiquetes: new Set(["vorera-lliure"]) });
+
+    expect(senseVoreraLliure).toMatchObject({ impactes: { accessibilitat: -1, descans: -2 }, regles: [] });
+    expect(ambVoreraLliure.impactes).toMatchObject({ accessibilitat: 0, descans: -2 });
+    expect(ambVoreraLliure.regles).toHaveLength(1);
+  });
+
   it("«Terrasses fins tard» B posa a la cua «Música nocturna» dos torns després", async () => {
     const { content, arbre } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
     const fix = { ...arbre, mandat: { ...arbre.mandat, aleatori: false, situacions: [2, 16, 6, 21] } };
