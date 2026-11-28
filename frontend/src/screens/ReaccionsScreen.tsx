@@ -4,8 +4,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { DecisionResult, GameContent, Scenario } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
-import { IndicatorList } from "../components/IndicatorList";
 import { ReactionCard } from "../components/ReactionCard";
+import { ResumPerfils } from "../components/ResumPerfils";
 import { FALLBACK_REASONS } from "../game/format";
 import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
 
@@ -17,10 +17,14 @@ interface Props {
   onSeguent: () => void;
 }
 
-/** Plegable amb les regles de l'arbre que s'han activat i, si n'hi ha, la decisió antiga que ho ha portat. */
+/**
+ * Plegable amb les regles de l'arbre que s'han activat i, si n'hi ha, la decisió antiga que ho ha portat.
+ * Només surt si alguna cosa ha condicionat el resultat, i surt obert (es pot plegar).
+ */
 function PerQue({ resultat }: { resultat: DecisionResult }) {
-  const [obert, setObert] = useState(false);
+  const [obert, setObert] = useState(true);
   const { regles, diferit } = resultat;
+  if (regles.length === 0 && !diferit) return null;
   return (
     <View style={styles.perQue}>
       <Pressable
@@ -46,11 +50,6 @@ function PerQue({ resultat }: { resultat: DecisionResult }) {
               • {regla}
             </Text>
           ))}
-          {regles.length === 0 && (
-            <Text style={styles.perQueText}>
-              Cap decisió anterior ni l'estat del barri no han canviat l'efecte d'aquesta opció.
-            </Text>
-          )}
         </View>
       )}
     </View>
@@ -98,6 +97,9 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
           convivencia={resultat.convivencia.despres.valor}
           abans={{ valors: resultat.indicadors.abans, convivencia: resultat.convivencia.abans.valor }}
         />
+        {/* Primera vista: la plaça, els indicadors i com afecta cada persona. Els detalls, baixant. */}
+        <ResumPerfils reaccions={resultat.reaccions} />
+
         <Text style={styles.progres}>{situacio.titol}</Text>
         <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
 
@@ -120,16 +122,6 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
             <ReactionCard key={r.perfil} reaccio={r} perfil={perfils.get(r.perfil)} />
           ))}
         </View>
-
-        <Text style={styles.seccio} accessibilityRole="header">
-          Com queda la plaça
-        </Text>
-        <IndicatorList
-          indicadors={content.indicadors}
-          abans={resultat.indicadors.abans}
-          despres={resultat.indicadors.despres}
-          convivencia={resultat.convivencia}
-        />
 
         <Boto label={esUltima ? "Veure el camí de la partida" : "Situació següent"} onPress={onSeguent} />
       </ScrollView>

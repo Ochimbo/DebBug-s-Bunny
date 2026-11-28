@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { AccessibilityInfo, StyleSheet, Text, View } from "react-native";
 import type { ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
 import { colors, fonts, LLINDAR_ALERTA, radius, spacing } from "../theme";
-import { DURADA_ANIMACIO, IconaIndicador } from "./IconaIndicador";
+import { IconaIndicador } from "./IconaIndicador";
 
 /** Noms curts perquè càpiguen sota la icona. */
 const NOM_CURT: Partial<Record<string, string>> = {
@@ -11,7 +11,7 @@ const NOM_CURT: Partial<Record<string, string>> = {
 };
 
 /** Retard entre un indicador i el següent, perquè s'omplin un darrere l'altre. */
-const ESGLAO = 120;
+const ESGLAO = 150;
 
 interface Props {
   indicadors: Indicator[];
@@ -46,28 +46,12 @@ function etiqueta(nom: string, valor: number, abans?: number): string {
   return `${nom}: ${diferencia > 0 ? "puja" : "baixa"} de ${abans} a ${valor}${alerta}`;
 }
 
-/** «▲ +10», «▼ −5» o «= 0», amb color i fletxa perquè no depengui només del color. */
-function Tendencia({ abans, valor, retard, senseMoviment }: { abans: number; valor: number; retard: number; senseMoviment: boolean }) {
-  const opacitat = useRef(new Animated.Value(senseMoviment ? 1 : 0)).current;
-  useEffect(() => {
-    if (senseMoviment) {
-      opacitat.setValue(1);
-      return;
-    }
-    const animacio = Animated.timing(opacitat, {
-      toValue: 1,
-      duration: 250,
-      delay: retard + DURADA_ANIMACIO * 0.6,
-      useNativeDriver: true,
-    });
-    animacio.start();
-    return () => animacio.stop();
-  }, [opacitat, retard, senseMoviment]);
-
+/** «▲ +10», «▼ −5» o «= 0», amb color i fletxa perquè no depengui només del color. Surt de seguida. */
+function Tendencia({ abans, valor }: { abans: number; valor: number }) {
   const diferencia = valor - abans;
   const text = diferencia > 0 ? `▲ +${diferencia}` : diferencia < 0 ? `▼ −${-diferencia}` : "= 0";
   const color = diferencia > 0 ? colors.positive : diferencia < 0 ? colors.negative : colors.textMuted;
-  return <Animated.Text style={[styles.tendencia, { color, opacity: opacitat }]}>{text}</Animated.Text>;
+  return <Text style={[styles.tendencia, { color }]}>{text}</Text>;
 }
 
 function Item({ id, nom, valor, abans, retard, senseMoviment }: {
@@ -84,7 +68,8 @@ function Item({ id, nom, valor, abans, retard, senseMoviment }: {
       <Text style={styles.nom} numberOfLines={2}>
         {NOM_CURT[id] ?? nom}
       </Text>
-      {abans !== undefined && <Tendencia abans={abans} valor={valor} retard={retard} senseMoviment={senseMoviment} />}
+      <Text style={styles.percentatge}>{Math.round(valor)}%</Text>
+      {abans !== undefined && <Tendencia abans={abans} valor={valor} />}
     </View>
   );
 }
@@ -141,6 +126,7 @@ const styles = StyleSheet.create({
   },
   item: { flex: 1, alignItems: "center", gap: 2 },
   nom: { fontFamily: fonts.text, fontSize: 12, lineHeight: 14, color: colors.text, textAlign: "center" },
+  percentatge: { fontFamily: fonts.textNegreta, fontSize: 13, lineHeight: 15, color: colors.text, fontVariant: ["tabular-nums"] },
   tendencia: { fontFamily: fonts.textNegreta, fontSize: 13, fontVariant: ["tabular-nums"] },
   separador: { width: 1, alignSelf: "stretch", backgroundColor: colors.border, marginHorizontal: 2 },
 });

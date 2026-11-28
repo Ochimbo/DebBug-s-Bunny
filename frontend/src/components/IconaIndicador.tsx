@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef } from "react";
-import { Animated, Easing } from "react-native";
-import Svg, { ClipPath, Defs, Path, Rect } from "react-native-svg";
+import { useEffect, useRef } from "react";
+import { Animated, Easing, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 import type { IndicatorId } from "../api/types";
 import { colors, LLINDAR_ALERTA } from "../theme";
 
@@ -31,10 +31,12 @@ export const ICONES: Record<IndicatorId, string> = {
     "M29.75 9.54 A4.5 4.5 0 1 0 29.76 9.54 Z M24 20 A4 4 0 1 0 24.01 20 Z M24 22 A2 2 0 1 1 23.99 22 Z",
 };
 
-const AnimatedRect = Animated.createAnimatedComponent(Rect);
+/** La forma ocupa de y=4 a y=44 del viewBox (48): el farciment puja dins d'aquest tram. */
+const DALT = 4;
+const BAIX = 44;
 
-/** Durada de l'animació d'un indicador quan canvia. */
-export const DURADA_ANIMACIO = 900;
+/** Durada de l'animació d'un indicador quan canvia, perquè es vegi com s'adapta la plaça. */
+export const DURADA_ANIMACIO = 1500;
 
 interface Props {
   id: IndicatorId;
@@ -63,13 +65,11 @@ export function colorFarciment(valor: number, valorAbans?: number): string {
 }
 
 /**
- * Icona que s'omple de baix a dalt segons el valor (la forma ocupa de y=4 a y=44 del viewBox).
- * És decorativa: qui la fa servir posa el valor en una etiqueta d'accessibilitat.
+ * Anima un valor de 0 a 100 des de `valorAbans` fins a `valor`. Sense `valorAbans` o sense moviment,
+ * salta directament al valor final.
  */
-export function IconaIndicador({ id, valor, valorAbans, retard = 0, senseMoviment = false, mida = 38 }: Props) {
-  const clipId = `c${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+export function useNivellAnimat(valor: number, valorAbans: number | undefined, retard: number, senseMoviment: boolean) {
   const nivell = useRef(new Animated.Value(limita(valorAbans ?? valor))).current;
-
   useEffect(() => {
     if (senseMoviment || valorAbans === undefined) {
       nivell.setValue(limita(valor));
@@ -80,34 +80,41 @@ export function IconaIndicador({ id, valor, valorAbans, retard = 0, senseMovimen
       toValue: limita(valor),
       duration: DURADA_ANIMACIO,
       delay: retard,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.inOut(Easing.cubic),
       useNativeDriver: false,
     });
     animacio.start();
     return () => animacio.stop();
   }, [nivell, valor, valorAbans, retard, senseMoviment]);
+  return nivell;
+}
 
+/**
+ * Icona que s'omple de baix a dalt segons el valor.
+ * La icona clara fa de fons; la plena és la mateixa figura dins d'una capa que creix d'alçada des de baix
+ * (amb overflow ocult), així s'omple uniforme encara que la icona estigui feta de diverses peces.
+ * És decorativa: qui la fa servir posa el valor en una etiqueta d'accessibilitat.
+ */
+export function IconaIndicador({ id, valor, valorAbans, retard = 0, senseMoviment = false, mida = 38 }: Props) {
+  const nivell = useNivellAnimat(valor, valorAbans, retard, senseMoviment);
+  const escala = mida / 48;
   // A 0 no es veu res; a partir de 0,5 ja es veu el fons de la forma.
-  const y = nivell.interpolate({ inputRange: [0, 0.5, 100], outputRange: [48, 43.8, 4] });
-  const alcada = nivell.interpolate({ inputRange: [0, 0.5, 100], outputRange: [0, 4.2, 44] });
+  const alcada = nivell.interpolate({
+    inputRange: [0, 0.5, 100],
+    outputRange: [0, (48 - BAIX + 0.2) * escala, (48 - DALT) * escala],
+  });
   const d = ICONES[id];
 
   return (
-    <Svg width={mida} height={mida} viewBox="0 0 48 48" accessible={false}>
-      <Defs>
-        <ClipPath id={clipId}>
-          <Path d={d} />
-        </ClipPath>
-      </Defs>
-      <Path d={d} fill={colors.ink} opacity={0.18} />
-      <AnimatedRect
-        x={0}
-        y={y}
-        width={48}
-        height={alcada}
-        fill={colorFarciment(valor, valorAbans)}
-        clipPath={`url(#${clipId})`}
-      />
-    </Svg>
+    <View style={{ width: mida, height: mida }} accessible={false}>
+      <Svg width={mida} height={mida} viewBox="0 0 48 48" style={{ position: "absolute", left: 0, top: 0 }}>
+        <Path d={d} fill={colors.ink} opacity={0.18} />
+      </Svg>
+      <Animated.View style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: alcada, overflow: "hidden" }}>
+        <Svg width={mida} height={mida} viewBox="0 0 48 48" style={{ position: "absolute", left: 0, bottom: 0 }}>
+          <Path d={d} fill={colorFarciment(valor, valorAbans)} />
+        </Svg>
+      </Animated.View>
+    </View>
   );
 }
