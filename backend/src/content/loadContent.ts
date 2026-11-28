@@ -66,3 +66,21 @@ export async function loadContent(contentDir: string): Promise<GameContent> {
   ]);
   return { perfils, indicadors, situacions };
 }
+
+/** Lloc del prompt on van les fitxes dels perfils (les omple `buildSystemPrompt`). */
+export const PROFILES_PLACEHOLDER = "{{PERFILS}}";
+
+/** Llegeix `prompts/reaccions.md` i comprova que té el lloc per a les fitxes dels perfils. */
+export async function loadReactionsPrompt(contentDir: string): Promise<string> {
+  const file = path.join(contentDir, "prompts", "reaccions.md");
+  let template: string;
+  try {
+    template = await readFile(file, "utf8");
+  } catch (error) {
+    throw new ContentError(file, `no s'ha pogut llegir (${(error as Error).message})`);
+  }
+  if (template.split(PROFILES_PLACEHOLDER).length !== 2) {
+    throw new ContentError(file, `ha de contenir ${PROFILES_PLACEHOLDER} exactament una vegada`);
+  }
+  return template;
+}

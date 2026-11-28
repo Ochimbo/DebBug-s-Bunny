@@ -1,0 +1,224 @@
+import { describe, expect, it } from "vitest";
+import {
+  applyImpacts,
+  applySatisfaction,
+  computeConvivencia,
+  effectiveImpacts,
+  initialState,
+  resolveTurn,
+  satisfactionDelta,
+  zeroImpacts,
+  type GameState,
+  type IndicatorValues,
+} from "../src/engine/index.js";
+import {
+  EXAMPLE_AJUSTOS,
+  EXAMPLE_IMPACTS,
+  INDICATORS,
+  PESOS,
+  PROFILE_IDS,
+  PROFILES,
+} from "./fixtures.js";
+
+const AT_50: IndicatorValues = {
+  descans: 50,
+  accessibilitat: 50,
+  economia: 50,
+  vidaSocial: 50,
+  espaiCuidat: 50,
+};
+
+describe("effectiveImpacts", () => {
+  it("posa tots els impactes a 0 si la resposta no és vàlida", () => {
+    expect(effectiveImpacts(EXAMPLE_IMPACTS, false)).toEqual(zeroImpacts());
+  });
+
+  it("arrodoneix i limita els impactes a −2…+2", () => {
+    const impacts = { descans: 3, accessibilitat: -5, economia: 1.4, vidaSocial: -0.4, espaiCuidat: -1 };
+
+    expect(effectiveImpacts(impacts, true)).toEqual({
+      descans: 2,
+      accessibilitat: -2,
+      economia: 1,
+      vidaSocial: 0,
+      espaiCuidat: -1,
+    });
+  });
+
+  it("tracta com a 0 un impacte que no és un número finit", () => {
+    const impacts = { ...EXAMPLE_IMPACTS, descans: Number.NaN, economia: Number.POSITIVE_INFINITY };
+
+    expect(effectiveImpacts(impacts, true)).toMatchObject({ descans: 0, economia: 0 });
+  });
+});
+
+describe("applyImpacts", () => {
+  it("mou cada indicador 5 punts per punt d'impacte", () => {
+    expect(applyImpacts(AT_50, EXAMPLE_IMPACTS)).toEqual({
+      descans: 60,
+      accessibilitat: 55,
+      economia: 40,
+      vidaSocial: 40,
+      espaiCuidat: 55,
+    });
+  });
+
+  it("manté els indicadors entre 0 i 100", () => {
+    const values = { ...AT_50, descans: 98, economia: 3 };
+
+    const result = applyImpacts(values, { ...zeroImpacts(), descans: 2, economia: -2 });
+
+    expect(result.descans).toBe(100);
+    expect(result.economia).toBe(0);
+  });
+
+  it("no modifica els valors d'entrada", () => {
+    const values = { ...AT_50 };
+
+    applyImpacts(values, EXAMPLE_IMPACTS);
+
+    expect(values).toEqual(AT_50);
+  });
+});
+
+describe("satisfactionDelta", () => {
+  it("suma els impactes ponderats pels pesos del perfil, ×5 punts", () => {
+    // veïna: 3·2 + 1·1 + 1·(−2) + 1·(−2) + 2·1 = 5 → 25 punts
+    expect(satisfactionDelta(PESOS.veina, EXAMPLE_IMPACTS, 0)).toEqual({
+      perPesos: 25,
+      perAjust: 0,
+      total: 25,
+    });
+    // jove: 1·2 + 1·1 + 1·(−2) + 3·(−2) + 1·1 = −4 → −20 punts
+    expect(satisfactionDelta(PESOS.jove, EXAMPLE_IMPACTS, 0).total).toBe(-20);
+  });
+
+  it("afegeix l'ajust de la IA ×5 punts", () => {
+    expect(satisfactionDelta(PESOS.veina, EXAMPLE_IMPACTS, 1)).toEqual({
+      perPesos: 25,
+      perAjust: 5,
+      total: 30,
+    });
+    expect(satisfactionDelta(PESOS.comerciant, EXAMPLE_IMPACTS, -1).total).toBe(-30);
+  });
+
+  it("limita l'ajust a −1…+1", () => {
+    expect(satisfactionDelta(PESOS.veina, zeroImpacts(), 7).perAjust).toBe(5);
+    expect(satisfactionDelta(PESOS.veina, zeroImpacts(), -3).perAjust).toBe(-5);
+  });
+});
+
+describe("applySatisfaction", () => {
+  it("aplica el canvi i manté la satisfacció entre 0 i 100", () => {
+    expect(applySatisfaction(50, -5)).toBe(45);
+    expect(applySatisfaction(90, 25)).toBe(100);
+    expect(applySatisfaction(10, -30)).toBe(0);
+  });
+});
+
+describe("computeConvivencia", () => {
+  it("és la mitjana si tothom està igual i ningú per sota de 25", () => {
+    expect(computeConvivencia([50, 50, 50, 50, 50])).toEqual({
+      valor: 50,
+      mitjana: 50,
+      desviacio: 0,
+      penalitzacioDesviacio: 0,
+      perfilsDescontents: 0,
+      penalitzacioDescontents: 0,
+    });
+  });
+
+  it("resta la meitat de la desviació típica i 10 punts per perfil per sota de 25", () => {
+    // mitjana 59; desviació 28,9 → −14,4; la comerciant (20) és per sota de 25 → −10
+    expect(computeConvivencia([75, 30, 20, 95, 75])).toEqual({
+      valor: 35,
+      mitjana: 59,
+      desviacio: 28.9,
+      penalitzacioDesviacio: 14.4,
+      perfilsDescontents: 1,
+      penalitzacioDescontents: 10,
+    });
+  });
+
+  it("no baixa mai de 0", () => {
+    expect(computeConvivencia([0, 0, 0, 100, 100]).valor).toBe(0);
+  });
+
+  it("dona menys convivència a una plaça desigual que a una d'equilibrada amb la mateixa mitjana", () => {
+    const equilibrada = computeConvivencia([60, 60, 60, 60, 60]);
+    const desigual = computeConvivencia([90, 90, 60, 30, 30]);
+
+    expect(desigual.valor).toBeLessThan(equilibrada.valor);
+  });
+});
+
+describe("initialState", () => {
+  it("parteix dels valors inicials dels indicadors i d'una satisfacció de 50 per perfil", () => {
+    expect(initialState(INDICATORS, PROFILES)).toEqual({
+      indicadors: AT_50,
+      satisfaccio: { veina: 50, jove: 50, comerciant: 50, gran: 50, mobilitatReduida: 50 },
+    });
+  });
+});
+
+describe("resolveTurn", () => {
+  const start = (): GameState => initialState(INDICATORS, PROFILES);
+  const exampleTurn = { valida: true, impactes: EXAMPLE_IMPACTS, ajustos: EXAMPLE_AJUSTOS };
+
+  it("calcula indicadors, satisfacció per perfil i convivència de l'exemple 1", () => {
+    const result = resolveTurn(start(), exampleTurn, PROFILES);
+
+    expect(result.indicadors.abans).toEqual(AT_50);
+    expect(result.indicadors.despres).toEqual({
+      descans: 60,
+      accessibilitat: 55,
+      economia: 40,
+      vidaSocial: 40,
+      espaiCuidat: 55,
+    });
+    expect(result.satisfaccio.map((s) => [s.perfil, s.abans, s.despres, s.canvi])).toEqual([
+      ["veina", 50, 75, 25],
+      ["jove", 50, 30, -20],
+      ["comerciant", 50, 20, -30],
+      ["gran", 50, 95, 45],
+      ["mobilitatReduida", 50, 75, 25],
+    ]);
+    expect(result.satisfaccio[2]).toMatchObject({ perPesos: -25, perAjust: -5 });
+    expect(result.convivencia.abans.valor).toBe(50);
+    expect(result.convivencia.despres.valor).toBe(35);
+  });
+
+  it("retorna el nou estat per encadenar decisions", () => {
+    const first = resolveTurn(start(), exampleTurn, PROFILES);
+    const second = resolveTurn(first.estat, exampleTurn, PROFILES);
+
+    expect(second.indicadors.abans).toEqual(first.indicadors.despres);
+    expect(second.estat.indicadors.descans).toBe(70);
+    expect(second.estat.satisfaccio.gran).toBe(100);
+    expect(second.estat.satisfaccio.comerciant).toBe(0);
+  });
+
+  it("si la resposta no és vàlida, no canvia cap número encara que la IA n'hagi posat", () => {
+    const result = resolveTurn(start(), { ...exampleTurn, valida: false }, PROFILES);
+
+    expect(result.impactes).toEqual(zeroImpacts());
+    expect(result.indicadors.despres).toEqual(AT_50);
+    expect(result.satisfaccio.every((s) => s.canvi === 0 && s.perAjust === 0)).toBe(true);
+    expect(result.convivencia.despres.valor).toBe(50);
+  });
+
+  it("no modifica l'estat d'entrada", () => {
+    const state = start();
+    const snapshot = structuredClone(state);
+
+    resolveTurn(state, exampleTurn, PROFILES);
+
+    expect(state).toEqual(snapshot);
+  });
+
+  it("dona a cada perfil un resultat, en l'ordre dels perfils", () => {
+    const result = resolveTurn(start(), exampleTurn, PROFILES);
+
+    expect(result.satisfaccio.map((s) => s.perfil)).toEqual(PROFILE_IDS);
+  });
+});

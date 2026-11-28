@@ -1,14 +1,74 @@
 import cors from "cors";
-import express, { type ErrorRequestHandler } from "express";
-import type { AiMode } from "./config.js";
-import type { GameContent } from "./content/schemas.js";
+import express, { type ErrorRequestHandler, type RequestHandler } from "express";
+import { z } from "zod";
+import { IMPACT_INDICATOR_IDS, type GameContent } from "./content/schemas.js";
+import {
+  describeScenario,
+  InvalidDecisionError,
+  MAX_RESPOSTA_LENGTH,
+  type Decide,
+} from "./decision.js";
+import { MAX_VALUE, MIN_VALUE } from "./engine/constants.js";
+import type { AiStatus } from "./runtime.js";
 
 const JSON_BODY_LIMIT = "16kb";
+const MAX_ID_LENGTH = 100;
 
 export interface AppDeps {
   content: GameContent;
   corsOrigins: string[];
-  aiMode: AiMode;
+  ai: AiStatus;
+  decide: Decide;
+}
+
+const value = z.number().min(MIN_VALUE).max(MAX_VALUE);
+/** Objecte amb un valor 0–100 obligatori per a cada id. */
+function keysOf<K extends string>(ids: readonly K[]) {
+  return z.object(Object.fromEntries(ids.map((id) => [id, value])) as Record<K, typeof value>);
+}
+
+/** Cos de `POST /api/decision`. L'estat és opcional: si no hi és, es parteix de l'inicial. */
+function decisionBodySchema(content: GameContent) {
+  return z.object({
+    situacioId: z.string().min(1).max(MAX_ID_LENGTH),
+    resposta: z
+      .string()
+      .trim()
+      .min(1, "Escriu una resposta.")
+      .max(MAX_RESPOSTA_LENGTH, `La resposta pot tenir com a màxim ${MAX_RESPOSTA_LENGTH} caràcters.`),
+    estat: z
+      .object({
+        indicadors: keysOf(IMPACT_INDICATOR_IDS),
+        satisfaccio: keysOf(content.perfils.map((p) => p.id)),
+      })
+      .optional(),
+  });
+}
+
+function decisionHandler(content: GameContent, decide: Decide): RequestHandler {
+  const bodySchema = decisionBodySchema(content);
+  return async (req, res) => {
+    const body = bodySchema.safeParse(req.body);
+    if (!body.success) {
+      res.status(400).json({ error: z.prettifyError(body.error) });
+      return;
+    }
+    const { situacioId, resposta, estat } = body.data;
+    const scenario = content.situacions.find((s) => s.id === situacioId);
+    if (!scenario) {
+      res.status(404).json({ error: `No existeix la situació «${situacioId}».` });
+      return;
+    }
+    try {
+      res.json(await decide({ situacio: describeScenario(scenario), resposta, estat }));
+    } catch (error) {
+      if (error instanceof InvalidDecisionError) {
+        res.status(400).json({ error: error.message });
+        return;
+      }
+      throw error;
+    }
+  };
 }
 
 const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
@@ -16,7 +76,7 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ error: "Error intern del servidor" });
 };
 
-export function createApp({ content, corsOrigins, aiMode }: AppDeps): express.Express {
+export function createApp({ content, corsOrigins, ai, decide }: AppDeps): express.Express {
   const app = express();
   app.disable("x-powered-by");
   // Expo Go (natiu) no envia Origin; la llista només afecta Expo web al navegador.
@@ -24,12 +84,14 @@ export function createApp({ content, corsOrigins, aiMode }: AppDeps): express.Ex
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
   app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, aiMode });
+    res.json({ ok: true, aiMode: ai.mode, aiProvider: ai.provider, aiModel: ai.model });
   });
 
   app.get("/api/game", (_req, res) => {
     res.json(content);
   });
+
+  app.post("/api/decision", decisionHandler(content, decide));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "No s'ha trobat la ruta" });

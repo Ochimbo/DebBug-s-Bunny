@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ContentError, loadContent } from "../src/content/loadContent.js";
+import { ContentError, loadContent, loadReactionsPrompt } from "../src/content/loadContent.js";
 
 const REAL_CONTENT_DIR = path.resolve(import.meta.dirname, "../../content");
 
@@ -33,27 +33,55 @@ describe("loadContent amb el contingut real", () => {
       "veina",
       "jove",
       "comerciant",
-      "persona-gran",
-      "mobilitat-reduida",
+      "gran",
+      "mobilitatReduida",
     ]);
     for (const perfil of content.perfils) {
       expect(perfil.necessitats.length).toBeGreaterThan(0);
       expect(perfil.molesties.length).toBeGreaterThan(0);
       expect(perfil.horaris).not.toBe("");
-      expect(Object.keys(perfil.pesos).sort()).toEqual(["accessibilitat", "descans", "economia"]);
+      expect(perfil.edat).toBeGreaterThan(0);
+      expect(perfil.reaccioReserva).not.toBe("");
     }
   });
 
-  it("carrega els 4 indicadors i marca la convivència com a calculada", async () => {
+  it("té els pesos de 0 a 3 de l'especificació", async () => {
+    const content = await loadContent(REAL_CONTENT_DIR);
+    const pesos = Object.fromEntries(
+      content.perfils.map((p) => [
+        p.id,
+        [p.pesos.descans, p.pesos.accessibilitat, p.pesos.economia, p.pesos.vidaSocial, p.pesos.espaiCuidat],
+      ]),
+    );
+
+    expect(pesos).toEqual({
+      veina: [3, 1, 1, 1, 2],
+      jove: [1, 1, 1, 3, 1],
+      comerciant: [1, 1, 3, 2, 2],
+      gran: [3, 2, 0, 1, 2],
+      mobilitatReduida: [1, 3, 0, 1, 2],
+    });
+  });
+
+  it("carrega els 6 indicadors i marca la convivència com a calculada", async () => {
     const content = await loadContent(REAL_CONTENT_DIR);
 
     expect(content.indicadors.map((i) => i.id)).toEqual([
       "descans",
       "accessibilitat",
       "economia",
+      "vidaSocial",
+      "espaiCuidat",
       "convivencia",
     ]);
     expect(content.indicadors.find((i) => i.id === "convivencia")?.origen).toBe("calculat");
+  });
+
+  it("carrega el prompt de reaccions amb el lloc per a les fitxes", async () => {
+    const prompt = await loadReactionsPrompt(REAL_CONTENT_DIR);
+
+    expect(prompt).toContain("{{PERFILS}}");
+    expect(prompt).toContain("<resposta_usuari>");
   });
 
   it("carrega les 2 situacions ordenades per id", async () => {
@@ -74,10 +102,12 @@ describe("loadContent amb contingut invàlid", () => {
     await rm(dir, { recursive: true, force: true });
   });
 
-  it("rebutja un pes fora del rang −2…+2 i diu quin fitxer falla", async () => {
+  it("rebutja un pes fora del rang 0…3 i diu quin fitxer falla", async () => {
     const profiles = (await readRealJson("profiles.json")) as Array<Record<string, unknown>>;
     const broken = profiles.map((p, i) =>
-      i === 0 ? { ...p, pesos: { descans: 5, accessibilitat: 0, economia: 0 } } : p,
+      i === 0
+        ? { ...p, pesos: { descans: 4, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0 } }
+        : p,
     );
     await writeFixture(dir, { profiles: broken });
 
@@ -98,6 +128,13 @@ describe("loadContent amb contingut invàlid", () => {
     await writeFixture(dir, { indicators: indicators.filter((i) => i.id !== "economia") });
 
     await expect(loadContent(dir)).rejects.toThrow(/economia/);
+  });
+
+  it("rebutja un prompt de reaccions sense el lloc per a les fitxes", async () => {
+    await mkdir(path.join(dir, "prompts"), { recursive: true });
+    await writeFile(path.join(dir, "prompts", "reaccions.md"), "Prompt sense fitxes");
+
+    await expect(loadReactionsPrompt(dir)).rejects.toThrow(/\{\{PERFILS\}\}/);
   });
 
   it("rebutja un JSON mal format", async () => {

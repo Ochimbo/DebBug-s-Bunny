@@ -3,7 +3,7 @@
     "id": "descans",
     "nom": "Descans",
     "emoji": "🌙",
-    "descripcio": "Fins a quin punt el veïnat pot descansar i gaudir de tranquil·litat.",
+    "descripcio": "Fins a quin punt el veïnat pot descansar i gaudir de tranquil·litat, sobretot de nit.",
     "valorInicial": 50,
     "origen": "impactes"
   },
@@ -11,7 +11,7 @@
     "id": "accessibilitat",
     "nom": "Accessibilitat",
     "emoji": "♿",
-    "descripcio": "Si tothom pot moure's per la plaça i les voreres sense obstacles.",
+    "descripcio": "Si tothom pot moure's per la plaça i les voreres sense obstacles, amb cadira de rodes, cotxet o caminador.",
     "valorInicial": 50,
     "origen": "impactes"
   },
@@ -19,7 +19,23 @@
     "id": "economia",
     "nom": "Economia",
     "emoji": "🛍️",
-    "descripcio": "La vitalitat dels comerços i de l'activitat del barri.",
+    "descripcio": "Els ingressos dels comerços, els bars i les terrasses del barri.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "vidaSocial",
+    "nom": "Vida social",
+    "emoji": "👥",
+    "descripcio": "Si la plaça és un lloc viu on la gent es troba, juga i fa barri.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "espaiCuidat",
+    "nom": "Espai cuidat",
+    "emoji": "🧹",
+    "descripcio": "Si la plaça està neta, endreçada, ben conservada i fa de bon estar.",
     "valorInicial": 50,
     "origen": "impactes"
   },
@@ -27,7 +43,7 @@
     "id": "convivencia",
     "nom": "Convivència",
     "emoji": "🤝",
-    "descripcio": "L'equilibri entre perfils: puja quan la majoria hi guanya i baixa quan algú queda molt perjudicat.",
+    "descripcio": "L'equilibri entre perfils: puja amb la satisfacció mitjana i baixa si hi ha molta desigualtat o algú queda molt descontent.",
     "valorInicial": 50,
     "origen": "calculat"
   }
