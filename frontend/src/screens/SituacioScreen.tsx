@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Indicator, IndicatorValues, Introduccio, Scenario, SeguentApi } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { Horitzo } from "../components/Horitzo";
+import { PantallaCarrega } from "../components/PantallaCarrega";
 import type { Decisio } from "../game/useJoc";
-import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing } from "../theme";
+import { colors, fonts, MAX_CONTENT_WIDTH, paleta, radius, spacing } from "../theme";
 
 /** Com està la plaça abans de decidir (el darrer resultat, o els valors inicials). */
 export interface EstatPlaca {
@@ -28,12 +29,24 @@ interface Props {
 
 const LLETRES = ["A", "B", "C", "D", "E"];
 
+/** Mentre la IA i el motor calculen la decisió. */
+const FRASES_DECISIO = [
+  "Els veïns en parlen al banc de la plaça.",
+  "La Carme ho comenta darrere la barra.",
+  "La Rosa s'ho mira des del balcó.",
+  "L'Arnau ho explica al grup.",
+  "En Jordi comprova si encara hi pot passar.",
+  "La Núria hi pensa abans d'anar a dormir.",
+];
+
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
 export function SituacioScreen({ situacio, seguent, indicadors, estat, introduccio, enviant, error, onDecidir }: Props) {
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
   const textDiferit = introduccio?.situacioId === situacio.id ? introduccio.text : diferit?.per;
+
+  if (enviant) return <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
@@ -96,19 +109,12 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
             </Text>
           )}
 
-          {enviant ? (
-            <View style={styles.esperant} accessibilityLiveRegion="polite">
-              <ActivityIndicator color={colors.accent} />
-              <Text style={styles.esperantText}>La plaça s'ho està pensant…</Text>
-            </View>
-          ) : (
-            <Boto
-              label="Decideix"
-              onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
-              disabled={!opcio}
-              accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
-            />
-          )}
+          <Boto
+            label="Decideix"
+            onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
+            disabled={!opcio}
+            accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
+          />
         </View>
         <Horitzo />
       </ScrollView>
@@ -178,12 +184,4 @@ const styles = StyleSheet.create({
   opcioText: { flex: 1, fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: paleta.pedraClara },
   opcioTextTriada: { fontFamily: fonts.textNegreta, color: colors.ink },
   error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.error },
-  esperant: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.sm,
-    minHeight: MIN_TOUCH_TARGET,
-  },
-  esperantText: { fontFamily: fonts.text, fontSize: 17, color: colors.textMuted },
 });
