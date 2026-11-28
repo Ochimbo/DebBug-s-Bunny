@@ -148,3 +148,14 @@ La IA recibe la situación, las 3 opciones con sus impactos como **referencia de
 Para probarlo: `npm run provar -- --lliure 2 "<proposta>"` imprime la opción generada en JSON (o la invalidación) y el resultado (opiniones, indicadores antes y después, convivencia). **Probado con la IA real** (`gemini-flash-lite-latest`) con 6 textos en «Terrasses fins tard».
 
 Pendiente: probar el pop-up y la 4.ª tarjeta en el móvil; ajustar el prompt si la IA invalida propuestas legítimas o deja pasar ofensivas.
+
+## 8. Català correcto en las opiniones
+
+- **Prompt** (`content/prompts/reaccions.md`): regla de «català correcte i natural, registre col·loquial però sense errors ortogràfics ni paraules inventades», y un 3.er ejemplo con impactos ya decididos y expresiones como «m'alegro», «em sap greu», «ja era hora» y «no hi ha dret».
+- **Temperatura 0,5** en las opiniones (`TEMPERATURA_OPINIONS` en `backend/src/ai/reactions.ts`). Solo se envía a los proveedores compatibles con OpenAI (Gemini): los modelos actuales de Claude rechazan el parámetro.
+- **Verificación ortográfica** (`backend/src/ai/ortografia.ts`): Hunspell con el diccionario de `dictionary-ca` revisa la consecuencia, la interpretación y las opiniones. Si hay palabras desconocidas, **un** reintento con «Corregeix aquestes paraules: …»; si sigue mal, se queda la respuesta con menos palabras dudosas y se escriben en el registro (`[ortografia] … per revisar: …`). Nunca bloquea la partida ni pasa a la reserva por esto.
+  - Usamos `hunspell-asm` (Hunspell en WASM) y no `nspell`: con el diccionario catalán, `nspell` tarda más de 3 minutos y ~1 GB en cargarlo; `hunspell-asm`, 0,15 s y 83 MB.
+  - Excepciones: los nombres de los personajes (de `profiles.json`), lugares y coloquialismos correctos que el diccionario no tiene (`EXCEPCIONS`). Los números, las siglas y las letras sueltas no se revisan.
+- Se probó con la IA real (20 decisiones) y no se dejó el script en el repo: gasta la cuota gratuita de Gemini. Los tests (`backend/test/ortografia.test.ts`) usan un proveedor falso y no llaman a la IA.
+- Con `gemini-flash-lite-latest` salen palabras inventadas de vez en cuando («mandriran», «muntoin», «convertkun», «Ojalà»). Si se quiere menos reintentos, un modelo mayor (`gemini-flash-latest`) debería equivocarse menos.
+

@@ -5,6 +5,7 @@ import { createMediadorService } from "./ai/mediador.js";
 import { buildPropostaSystemPrompt, createPropostaService } from "./ai/proposta.js";
 import { buildSystemPrompt } from "./ai/prompt.js";
 import { createProvider } from "./ai/providers.js";
+import { createOrtografia } from "./ai/ortografia.js";
 import { createReactionsService } from "./ai/reactions.js";
 import { loadConfig, type Config } from "./config.js";
 import type { Arbre } from "./content/arbre.js";
@@ -89,6 +90,7 @@ export async function createRuntime(
     profiles: content.perfils,
     systemPrompt: buildSystemPrompt(reactionsPrompt, content.perfils),
     timeoutMs: config.ai.timeoutMs,
+    ortografia: createOrtografia({ excepcions: content.perfils.map((p) => p.nom) }),
   });
 
   const intro = createIntroService({

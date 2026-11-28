@@ -4,10 +4,13 @@ import { zeroImpacts } from "../engine/index.js";
 import { buildRetryMessage, buildUserMessage, type DecidedContext } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
 import { createAiOutputSchema, parseAiOutput, type AiOutput } from "./schema.js";
+import type { Ortografia } from "./ortografia.js";
 import { netejaApostrof } from "./textCatala.js";
 
 /** Primer intent + un reintent si el JSON no és vàlid. */
 export const MAX_ATTEMPTS = 2;
+/** Temperatura màxima de les opinions: prou varietat sense paraules inventades. */
+export const TEMPERATURA_OPINIONS = 0.5;
 
 export type FallbackReason =
   | "mode-reserva"
@@ -37,8 +40,22 @@ export interface ReactionsDeps {
   profiles: readonly Profile[];
   systemPrompt: string;
   timeoutMs: number;
+  /** Si hi és, revisa l'ortografia de la conseqüència, la interpretació i les opinions. */
+  ortografia?: Ortografia;
   logger?: { warn(message: string): void };
 }
+
+/** Els textos de la sortida que llegeix la persona que juga. */
+export const textosDe = (sortida: AiOutput): string[] => [
+  sortida.interpretacio,
+  sortida.consequencia,
+  ...sortida.reaccions.map((r) => r.opinio),
+];
+
+export const buildCorreccioOrtografica = (paraules: readonly string[]): string =>
+  `Corregeix aquestes paraules: ${paraules.join(", ")}. No existeixen en català o tenen faltes. ` +
+  "Reescriu les frases on surten amb paraules catalanes habituals, sense repetir-les, i torna a escriure " +
+  "l'objecte JSON sencer amb la resta igual.";
 
 export const FALLBACK_TEXT = {
   interpretacio: "Resposta de reserva: la IA no ha pogut valorar la proposta.",
@@ -124,32 +141,71 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
     sortida: buildFallbackOutput(deps.profiles),
   });
 
+  type Intent =
+    | { ok: true; sortida: AiOutput; raw: string }
+    | { ok: false; motiu: FallbackReason; error?: string; raw?: string };
+
+  /** Una crida a la IA i la validació del JSON. */
+  async function intenta(provider: LlmProvider, messages: LlmMessage[], intent: number): Promise<Intent> {
+    let raw: string;
+    try {
+      raw = await completeWithTimeout(provider, deps.systemPrompt, messages, deps.timeoutMs, TEMPERATURA_OPINIONS);
+    } catch (error) {
+      const motiu = error instanceof AiTimeoutError ? "temps-esgotat" : "error-proveidor";
+      logger.warn(`[ia] ${motiu} (intent ${intent}): ${errorMessage(error)}`);
+      return { ok: false, motiu };
+    }
+    const parsed = parseAiOutput(raw, schema);
+    if (parsed.ok) return { ok: true, sortida: netejaSortidaReaccions(parsed.value), raw };
+    logger.warn(`[ia] JSON invàlid (intent ${intent}): ${parsed.error}`);
+    return { ok: false, motiu: "json-invalid", error: parsed.error, raw };
+  }
+
+  const amb = (messages: LlmMessage[], raw: string, correccio: string): LlmMessage[] => [
+    ...messages,
+    ...(raw.trim() ? [{ role: "assistant" as const, content: raw }] : []),
+    { role: "user", content: correccio },
+  ];
+
+  /**
+   * Un sol reintent si hi ha paraules desconegudes. Si encara n'hi ha (o el reintent falla), es queda la
+   * resposta amb menys paraules dubtoses i s'apunten al registre per revisar-les: la partida no s'atura.
+   */
+  async function revisaOrtografia(
+    provider: LlmProvider,
+    messages: LlmMessage[],
+    primera: { sortida: AiOutput; raw: string },
+    intents: number,
+  ): Promise<ReactionsResult> {
+    const ortografia = deps.ortografia;
+    const dubtoses = ortografia ? await ortografia.paraulesDubtoses(textosDe(primera.sortida)) : [];
+    if (!ortografia || dubtoses.length === 0) return { source: "ia", sortida: primera.sortida, intents };
+
+    logger.warn(`[ortografia] reintent per paraules dubtoses: ${dubtoses.join(", ")}`);
+    const segona = await intenta(provider, amb(messages, primera.raw, buildCorreccioOrtografica(dubtoses)), intents + 1);
+    const encara = segona.ok ? await ortografia.paraulesDubtoses(textosDe(segona.sortida)) : dubtoses;
+    if (segona.ok && encara.length === 0) return { source: "ia", sortida: segona.sortida, intents: intents + 1 };
+
+    const millor = segona.ok && encara.length <= dubtoses.length ? segona.sortida : primera.sortida;
+    const queden = millor === primera.sortida ? dubtoses : encara;
+    logger.warn(`[ortografia] es manté la resposta amb paraules dubtoses, per revisar: ${queden.join(", ")}`);
+    return { source: "ia", sortida: millor, intents: intents + 1 };
+  }
+
   return {
     async request({ situacio, resposta, context }) {
       if (deps.mode === "reserva") return fallback("mode-reserva");
-      if (!deps.provider) return fallback("sense-proveidor");
+      const provider = deps.provider;
+      if (!provider) return fallback("sense-proveidor");
 
       let messages: LlmMessage[] = [
         { role: "user", content: buildUserMessage(situacio, resposta, context) },
       ];
       for (let intent = 1; intent <= MAX_ATTEMPTS; intent++) {
-        let raw: string;
-        try {
-          raw = await completeWithTimeout(deps.provider, deps.systemPrompt, messages, deps.timeoutMs);
-        } catch (error) {
-          const motiu = error instanceof AiTimeoutError ? "temps-esgotat" : "error-proveidor";
-          logger.warn(`[ia] ${motiu} (intent ${intent}): ${errorMessage(error)}`);
-          return fallback(motiu);
-        }
-
-        const parsed = parseAiOutput(raw, schema);
-        if (parsed.ok) {
-          return { source: "ia", sortida: netejaSortidaReaccions(parsed.value), intents: intent };
-        }
-
-        logger.warn(`[ia] JSON invàlid (intent ${intent}): ${parsed.error}`);
-        const previous: LlmMessage[] = raw.trim() ? [{ role: "assistant", content: raw }] : [];
-        messages = [...messages, ...previous, { role: "user", content: buildRetryMessage(parsed.error) }];
+        const resultat = await intenta(provider, messages, intent);
+        if (resultat.ok) return revisaOrtografia(provider, messages, resultat, intent);
+        if (resultat.motiu !== "json-invalid") return fallback(resultat.motiu);
+        messages = amb(messages, resultat.raw ?? "", buildRetryMessage(resultat.error ?? "JSON invàlid"));
       }
       return fallback("json-invalid");
     },

@@ -67,6 +67,9 @@ Fitxes dels cinc personatges. `pesos` indica quant els importa cada indicador, d
 - No jutgis la persona que juga ni li posis nota: descriu les conseqüències i deixa parlar els
   personatges.
 - Escriu sempre en català, encara que la resposta estigui en una altra llengua.
+- Escriu en català correcte i natural, registre col·loquial però sense errors ortogràfics ni paraules
+  inventades. Fes servir paraules habituals («m'alegro», «em sap greu», «ja era hora», «no hi ha dret»,
+  «tant de bo», «ja ho veurem»). Si dubtes d'una paraula, tria'n una de més corrent.
 
 ## Format de la resposta
 
@@ -184,6 +187,66 @@ Resposta esperada:
       "opinio": "Mentrestant, jo continuo sense poder passar per la vorera. Això no és cap broma.",
       "ajust": 0,
       "motiu": "La resposta no és vàlida i el pas continua tallat."
+    }
+  ]
+}
+
+### Exemple 3: impactes ja decidits pel joc
+
+<situacio>
+Grafits a la font. Dilluns al matí. La font de la plaça ha aparegut plena de pintades i la brigada encara
+no ha passat.
+</situacio>
+
+<resposta_usuari>
+Netejar la font avui mateix i posar-hi un plafó on els joves del barri puguin pintar legalment.
+</resposta_usuari>
+
+<impactes_decidits>
+descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 1, espaiCuidat: 2
+</impactes_decidits>
+
+<motius>
+- (cap)
+</motius>
+
+Resposta esperada:
+
+{
+  "interpretacio": "Proposa netejar la font de seguida i oferir un plafó perquè els joves pintin sense embrutar la plaça.",
+  "valida": true,
+  "consequencia": "Al migdia la font torna a estar neta i al costat del parc infantil s'hi instal·la un plafó per pintar. Els primers dibuixos hi apareixen aquella mateixa tarda.",
+  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+  "reaccions": [
+    {
+      "perfil": "veina",
+      "opinio": "M'alegro que l'hagin netejat tan aviat. Els nens hi juguen cada tarda i feia molt mal efecte.",
+      "ajust": 0,
+      "motiu": "La plaça queda més cuidada, i el soroll no canvia."
+    },
+    {
+      "perfil": "jove",
+      "opinio": "Ja era hora que ens deixessin un lloc per pintar! Així no cal amagar-se ni embrutar res.",
+      "ajust": 1,
+      "motiu": "Té un espai propi per a una activitat que fa amb els amics, i se l'ha tingut en compte."
+    },
+    {
+      "perfil": "comerciant",
+      "opinio": "Una font neta fa que la gent s'aturi més a la plaça. Per a la terrassa, millor.",
+      "ajust": 0,
+      "motiu": "La plaça és més agradable, encara que els ingressos no canviïn gaire."
+    },
+    {
+      "perfil": "gran",
+      "opinio": "Em sap greu que algú embrutés la font, que és tan bonica. No hi ha dret, però almenys l'han arreglada de pressa.",
+      "ajust": 0,
+      "motiu": "Valora molt una plaça cuidada i la font torna a estar neta."
+    },
+    {
+      "perfil": "mobilitatReduida",
+      "opinio": "Mentre el plafó no tapi el pas, a mi ja m'està bé. Una plaça neta s'agraeix.",
+      "ajust": 0,
+      "motiu": "Guanya una plaça més cuidada, i el pas no canvia."
     }
   ]
 }
