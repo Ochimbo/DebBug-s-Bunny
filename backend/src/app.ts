@@ -45,12 +45,19 @@ function decisionBodySchema(content: GameContent) {
   });
 }
 
+/** Missatge per mostrar a l'app: només els textos dels errors, sense format de consola. */
+function userMessage(error: z.ZodError): string {
+  return error.issues
+    .map((issue) => (issue.path.length > 0 ? `${issue.path.join(".")}: ${issue.message}` : issue.message))
+    .join(" ");
+}
+
 function decisionHandler(content: GameContent, decide: Decide): RequestHandler {
   const bodySchema = decisionBodySchema(content);
   return async (req, res) => {
     const body = bodySchema.safeParse(req.body);
     if (!body.success) {
-      res.status(400).json({ error: z.prettifyError(body.error) });
+      res.status(400).json({ error: userMessage(body.error) });
       return;
     }
     const { situacioId, resposta, estat } = body.data;
@@ -71,7 +78,15 @@ function decisionHandler(content: GameContent, decide: Decide): RequestHandler {
   };
 }
 
+/** Error d'express.json quan el cos no és JSON vàlid. */
+const isMalformedJson = (error: unknown): boolean =>
+  typeof error === "object" && error !== null && (error as { type?: unknown }).type === "entity.parse.failed";
+
 const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (isMalformedJson(error)) {
+    res.status(400).json({ error: "El cos de la petició no és JSON vàlid." });
+    return;
+  }
   console.error("[api] error no controlat:", error);
   res.status(500).json({ error: "Error intern del servidor" });
 };

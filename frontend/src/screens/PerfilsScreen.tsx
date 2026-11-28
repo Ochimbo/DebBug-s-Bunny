@@ -1,8 +1,14 @@
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import type { Profile } from "../api/types";
+import { Boto } from "../components/Boto";
 import { ProfileCard } from "../components/ProfileCard";
-import { useGameContent } from "../game/useGameContent";
-import { colors, radius, spacing } from "../theme";
+import { colors, MAX_CONTENT_WIDTH, spacing } from "../theme";
+
+interface Props {
+  perfils: Profile[];
+  onComencar: () => void;
+}
 
 function Capcalera() {
   return (
@@ -19,56 +25,29 @@ function Separador() {
   return <View style={styles.separador} />;
 }
 
-export function PerfilsScreen() {
-  const { state, reload } = useGameContent();
-
-  if (state.status === "loading") {
-    return (
-      <SafeAreaView style={[styles.screen, styles.center]}>
-        <ActivityIndicator size="large" color={colors.accent} />
-        <Text style={styles.subtitol}>Obrint la plaça…</Text>
-      </SafeAreaView>
-    );
-  }
-
-  if (state.status === "error") {
-    return (
-      <SafeAreaView style={[styles.screen, styles.center]}>
-        <Text style={styles.errorTitol}>No s'ha pogut carregar el joc</Text>
-        <Text style={styles.errorText} accessibilityLiveRegion="polite">
-          {state.message}
-        </Text>
-        <Pressable
-          onPress={reload}
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.boto, pressed && styles.botoPremut]}
-        >
-          <Text style={styles.botoText}>Torna-ho a provar</Text>
-        </Pressable>
-      </SafeAreaView>
-    );
-  }
-
+/** Presentació dels perfils abans de començar a decidir. */
+export function PerfilsScreen({ perfils, onComencar }: Props) {
   return (
-    <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
+    <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <FlatList
-        data={state.content.perfils}
+        data={perfils}
         keyExtractor={(p) => p.id}
         renderItem={({ item }) => <ProfileCard profile={item} />}
         ListHeaderComponent={Capcalera}
         ItemSeparatorComponent={Separador}
+        ListFooterComponent={
+          <View style={styles.peu}>
+            <Boto label="Comença a decidir" onPress={onComencar} />
+          </View>
+        }
         contentContainerStyle={styles.llista}
       />
     </SafeAreaView>
   );
 }
 
-const MAX_CONTENT_WIDTH = 640;
-const MIN_TOUCH_TARGET = 48;
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  center: { alignItems: "center", justifyContent: "center", padding: spacing.lg, gap: spacing.md },
   llista: {
     padding: spacing.md,
     paddingBottom: spacing.lg,
@@ -80,15 +59,5 @@ const styles = StyleSheet.create({
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },
   titol: { fontSize: 32, fontWeight: "800", color: colors.text },
   subtitol: { fontSize: 16, lineHeight: 22, color: colors.textMuted },
-  errorTitol: { fontSize: 20, fontWeight: "700", color: colors.error, textAlign: "center" },
-  errorText: { fontSize: 15, lineHeight: 21, color: colors.text, textAlign: "center" },
-  boto: {
-    backgroundColor: colors.accent,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.lg,
-    minHeight: MIN_TOUCH_TARGET,
-    justifyContent: "center",
-  },
-  botoPremut: { opacity: 0.8 },
-  botoText: { color: colors.accentText, fontSize: 16, fontWeight: "700" },
+  peu: { marginTop: spacing.lg },
 });

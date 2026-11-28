@@ -124,6 +124,23 @@ describe("API", () => {
       expect(typeof res.body.error).toBe("string");
     });
 
+    it("respon 400 amb un missatge net si falta la resposta", async () => {
+      const res = await request(app()).post("/api/decision").send({ situacioId: "soroll-placa", resposta: " " });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe("resposta: Escriu una resposta.");
+    });
+
+    it("respon 400, no 500, si el cos no és JSON vàlid", async () => {
+      const res = await request(app())
+        .post("/api/decision")
+        .set("content-type", "application/json")
+        .send('{"situacioId":"soroll-placa","estat":}');
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toMatch(/JSON/);
+    });
+
     it("respon 404 si la situació no existeix", async () => {
       const res = await request(app())
         .post("/api/decision")

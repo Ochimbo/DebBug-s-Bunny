@@ -2,7 +2,8 @@
 
 ## En curso
 
-*Nada ahora mismo.*
+- **Usar la biblioteca de situaciones** (`content/hackeps_50_situacions.json`, que no modifico): el backend la lee con un conversor, `content/partida.json` (nuevo) dice qué situaciones se juegan, `POST /api/decision` acepta `opcioId` y la app muestra las opciones en lugar del texto libre.
+  - Archivos: `backend/src/content/`, `backend/src/app.ts`, `backend/test/`, `content/partida.json`, `content/scenarios/` (se retira), `frontend/src/` (`api/`, `game/`, `screens/SituacioScreen.tsx`).
 
 ## Hecho
 
@@ -22,7 +23,13 @@
     - Si la respuesta no es válida, no cambia ningún número.
   - `backend/src/ai/`: esquema zod de la salida de la IA, proveedor configurable en `backend/.env` (`anthropic` con el SDK oficial o cualquier API compatible con OpenAI), 12 s de tiempo límite, un reintento si el JSON no es válido y respuesta de reserva con `source: "reserva"`.
   - `backend/src/decision.ts`: el núcleo que usan `npm run provar -- "<situació>" "<resposta>"` y `POST /api/decision` (`situacioId`, `resposta` y, opcionalmente, `estat`).
-  - 87 tests con vitest (`npm test` en `backend/`).
+  - Tests con vitest (`npm test` en `backend/`).
+- **Pantallas de situación y de reacciones** en la app, conectadas a `POST /api/decision` (`frontend/src/screens/`, `components/`, `game/`).
+  - Flujo: perfiles → situación → reacciones → situación siguiente → volver a empezar. El estado que devuelve el backend se envía con la decisión siguiente.
+  - Situación: opciones (si la situación las tiene) o propuesta libre de 280 caracteres como máximo. Se puede apagar con `PERMET_TEXT_LLIURE` en `game/config.ts`.
+  - Reacciones: qué pasa en la plaza, una tarjeta por personaje con la opinión y el cambio de satisfacción, los indicadores y la convivencia antes y después, y avisos de «Resposta de reserva» y de propuesta no válida. Los cambios llevan signo y flecha, no solo color.
+  - El flujo es un reducer puro (`game/flow.ts`) con tests; `postDecision` espera hasta 35 s para que quepan la IA y el reintento.
+  - Backend: un JSON mal formado ahora da 400 (antes 500) y los errores de validación llegan como texto limpio.
 
 ## Archivos y carpetas que toco
 
