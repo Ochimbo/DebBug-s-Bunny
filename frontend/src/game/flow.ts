@@ -1,48 +1,57 @@
-import type { DecisionResult, GameState } from "../api/types";
+import type { DecisionResult, EstatPartida, PartidaApi, ResumApi, SeguentApi } from "../api/types";
 
-/** Flux de la partida: perfils → situació → reaccions → situació següent… */
-
-export interface Jugada {
-  situacioId: string;
-  resposta: string;
-  resultat: DecisionResult;
-}
+/**
+ * Flux de la partida: perfils → (inici) → situació → reaccions → situació següent… → final.
+ * Quina situació toca ho decideix el backend (mandat a l'atzar i diferits).
+ */
 
 export type Pantalla =
   | { nom: "perfils" }
-  | { nom: "situacio"; index: number; enviant: boolean; error?: string }
-  | { nom: "reaccions"; index: number; resposta: string; resultat: DecisionResult };
+  | { nom: "inici"; error?: string }
+  | { nom: "situacio"; seguent: SeguentApi; enviant: boolean; error?: string }
+  | { nom: "reaccions"; seguent: SeguentApi; resposta: string; resultat: DecisionResult }
+  | { nom: "final"; resum?: ResumApi; error?: string };
 
 export interface FlowState {
   pantalla: Pantalla;
-  /** Estat que torna el backend; s'envia amb la decisió següent. */
-  estat?: GameState;
-  jugades: Jugada[];
+  /** `{ llavor, historial }` que retorna el backend: s'envia amb cada petició. */
+  partida?: PartidaApi;
 }
 
 export type FlowAction =
   | { type: "comencar" }
+  | { type: "iniciada"; estat: EstatPartida }
+  | { type: "errorInici"; message: string }
   | { type: "enviar" }
-  | { type: "resposta"; situacioId: string; resposta: string; resultat: DecisionResult }
+  | { type: "resposta"; resposta: string; resultat: DecisionResult }
   | { type: "error"; message: string }
-  | { type: "seguent"; totalSituacions: number }
+  | { type: "seguent" }
+  | { type: "resum"; resum: ResumApi }
+  | { type: "errorResum"; message: string }
   | { type: "reiniciar" };
 
-export const initialFlow: FlowState = { pantalla: { nom: "perfils" }, jugades: [] };
+export const initialFlow: FlowState = { pantalla: { nom: "perfils" } };
 
-const situacio = (index: number): Pantalla => ({ nom: "situacio", index, enviant: false });
+const situacio = (seguent: SeguentApi): Pantalla => ({ nom: "situacio", seguent, enviant: false });
+const continua = (seguent: SeguentApi | null): Pantalla => (seguent ? situacio(seguent) : { nom: "final" });
 
 /** Les accions que no toquen en la pantalla actual s'ignoren (p. ex. una resposta que arriba tard). */
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   const { pantalla } = state;
   switch (action.type) {
     case "comencar":
-      return { ...initialFlow, pantalla: situacio(0) };
+      return { pantalla: { nom: "inici" } };
     case "reiniciar":
       return initialFlow;
+    case "iniciada":
+      if (pantalla.nom !== "inici") return state;
+      return { pantalla: continua(action.estat.seguent), partida: action.estat.partida };
+    case "errorInici":
+      if (pantalla.nom !== "inici") return state;
+      return { ...state, pantalla: { nom: "inici", error: action.message } };
     case "enviar":
       if (pantalla.nom !== "situacio" || pantalla.enviant) return state;
-      return { ...state, pantalla: { nom: "situacio", index: pantalla.index, enviant: true } };
+      return { ...state, pantalla: { nom: "situacio", seguent: pantalla.seguent, enviant: true } };
     case "error":
       if (pantalla.nom !== "situacio" || !pantalla.enviant) return state;
       return { ...state, pantalla: { ...pantalla, enviant: false, error: action.message } };
@@ -51,20 +60,20 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         pantalla: {
           nom: "reaccions",
-          index: pantalla.index,
+          seguent: pantalla.seguent,
           resposta: action.resposta,
           resultat: action.resultat,
         },
-        estat: action.resultat.estat,
-        jugades: [
-          ...state.jugades,
-          { situacioId: action.situacioId, resposta: action.resposta, resultat: action.resultat },
-        ],
+        partida: action.resultat.partida,
       };
     case "seguent":
       if (pantalla.nom !== "reaccions") return state;
-      return pantalla.index + 1 < action.totalSituacions
-        ? { ...state, pantalla: situacio(pantalla.index + 1) }
-        : initialFlow;
+      return { ...state, pantalla: continua(pantalla.resultat.seguent) };
+    case "resum":
+      if (pantalla.nom !== "final") return state;
+      return { ...state, pantalla: { nom: "final", resum: action.resum } };
+    case "errorResum":
+      if (pantalla.nom !== "final") return state;
+      return { ...state, pantalla: { nom: "final", error: action.message } };
   }
 }

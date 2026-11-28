@@ -1,12 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { createIntroService } from "./ai/introduccio.js";
 import { buildSystemPrompt } from "./ai/prompt.js";
 import { createProvider } from "./ai/providers.js";
 import { createReactionsService } from "./ai/reactions.js";
 import { loadConfig, type Config } from "./config.js";
-import { loadContent, loadReactionsPrompt } from "./content/loadContent.js";
+import { loadGame, loadIntroPrompt, loadReactionsPrompt } from "./content/loadContent.js";
 import type { GameContent } from "./content/schemas.js";
 import { createDecider, type Decide } from "./decision.js";
+import type { Base } from "./engine/arbre.js";
+import { createPartidaService, type PartidaService } from "./partida.js";
 
 const BACKEND_DIR = path.resolve(import.meta.dirname, "..");
 const ENV_FILE = path.join(BACKEND_DIR, ".env");
@@ -29,6 +32,10 @@ export interface Runtime {
   config: Config;
   content: GameContent;
   ai: AiStatus;
+  /** Partida amb l'arbre de decisions (l'API del joc). */
+  partida: PartidaService;
+  torns: number;
+  /** Decisió aïllada, sense arbre: només per a `npm run provar`. */
   decide: Decide;
 }
 
@@ -38,9 +45,10 @@ export async function createRuntime(env: Record<string, string | undefined>): Pr
   const contentDir = config.contentDir
     ? path.resolve(BACKEND_DIR, config.contentDir)
     : DEFAULT_CONTENT_DIR;
-  const [content, reactionsPrompt] = await Promise.all([
-    loadContent(contentDir),
+  const [{ content, arbre }, reactionsPrompt, introPrompt] = await Promise.all([
+    loadGame(contentDir),
     loadReactionsPrompt(contentDir),
+    loadIntroPrompt(contentDir),
   ]);
 
   const provider = createProvider(config.ai);
@@ -52,10 +60,20 @@ export async function createRuntime(env: Record<string, string | undefined>): Pr
     timeoutMs: config.ai.timeoutMs,
   });
 
+  const intro = createIntroService({
+    provider,
+    mode: config.ai.mode,
+    systemPrompt: introPrompt,
+    timeoutMs: config.ai.timeoutMs,
+  });
+  const base: Base = { arbre, perfils: content.perfils, indicadors: content.indicadors };
+
   return {
     config,
     content,
     ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
+    partida: createPartidaService({ content, base, reactions, intro }),
+    torns: arbre.mandat.torns,
     decide: createDecider({ content, reactions }),
   };
 }

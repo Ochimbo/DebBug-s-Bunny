@@ -1,42 +1,42 @@
 import cors from "cors";
 import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import { z } from "zod";
-import { IMPACT_INDICATOR_IDS, type GameContent } from "./content/schemas.js";
-import { describeScenario, InvalidDecisionError, type Decide } from "./decision.js";
-import { MAX_VALUE, MIN_VALUE } from "./engine/constants.js";
+import type { GameContent } from "./content/schemas.js";
+import { PartidaError, type PartidaService } from "./partida.js";
 import type { AiStatus } from "./runtime.js";
 
 const JSON_BODY_LIMIT = "16kb";
 const MAX_ID_LENGTH = 100;
+const MAX_LLAVOR = 2 ** 32;
 
 export interface AppDeps {
   content: GameContent;
   corsOrigins: string[];
   ai: AiStatus;
-  decide: Decide;
+  partida: PartidaService;
+  /** Torns del mandat, per limitar la llargada de l'historial. */
+  torns: number;
 }
 
-const value = z.number().min(MIN_VALUE).max(MAX_VALUE);
-/** Objecte amb un valor 0–100 obligatori per a cada id. */
-function keysOf<K extends string>(ids: readonly K[]) {
-  return z.object(Object.fromEntries(ids.map((id) => [id, value])) as Record<K, typeof value>);
-}
-
-/**
- * Cos de `POST /api/decision`: la situació i l'opció triada. No hi ha text lliure
- * (DECISIONS.md). L'estat és opcional: si no hi és, es parteix de l'inicial.
- */
-function decisionBodySchema(content: GameContent) {
+/** Esquema de la partida que l'app envia a cada petició: `{ llavor, historial }`. */
+function partidaSchema(content: GameContent, torns: number) {
+  const profileIds = new Set(content.perfils.map((p) => p.id));
+  const ajustos = z
+    .record(z.string(), z.number().int().min(-1).max(1))
+    .refine((value) => Object.keys(value).every((id) => profileIds.has(id)), {
+      message: "hi ha un perfil desconegut",
+    });
   return z.object({
-    situacioId: z.string({ error: "Falta la situació." }).min(1).max(MAX_ID_LENGTH),
-    opcioId: z.string({ error: "Tria una opció." }).min(1).max(MAX_ID_LENGTH),
-    resposta: z.never({ error: "No hi ha text lliure: tria una de les opcions." }).optional(),
-    estat: z
-      .object({
-        indicadors: keysOf(IMPACT_INDICATOR_IDS),
-        satisfaccio: keysOf(content.perfils.map((p) => p.id)),
-      })
-      .optional(),
+    llavor: z.number().int().min(0).max(MAX_LLAVOR),
+    historial: z
+      .array(
+        z.object({
+          situacioId: z.string().min(1).max(MAX_ID_LENGTH),
+          opcioId: z.string().min(1).max(MAX_ID_LENGTH),
+          ajustos: ajustos.default({}),
+        }),
+      )
+      .max(torns),
   });
 }
 
@@ -47,30 +47,19 @@ function userMessage(error: z.ZodError): string {
     .join(" ");
 }
 
-function decisionHandler(content: GameContent, decide: Decide): RequestHandler {
-  const bodySchema = decisionBodySchema(content);
+/** Valida el cos, crida el servei i converteix els errors de partida en el codi HTTP que toca. */
+function handler<T>(schema: z.ZodType<T>, run: (body: T) => unknown): RequestHandler {
   return async (req, res) => {
-    const body = bodySchema.safeParse(req.body);
+    const body = schema.safeParse(req.body ?? {});
     if (!body.success) {
       res.status(400).json({ error: userMessage(body.error) });
       return;
     }
-    const { situacioId, opcioId, estat } = body.data;
-    const scenario = content.situacions.find((s) => s.id === situacioId);
-    if (!scenario) {
-      res.status(404).json({ error: `No existeix la situació «${situacioId}».` });
-      return;
-    }
-    const option = scenario.opcions.find((o) => o.id === opcioId);
-    if (!option) {
-      res.status(404).json({ error: `La situació «${situacioId}» no té l'opció «${opcioId}».` });
-      return;
-    }
     try {
-      res.json(await decide({ situacio: describeScenario(scenario), resposta: option.text, estat }));
+      res.json(await run(body.data));
     } catch (error) {
-      if (error instanceof InvalidDecisionError) {
-        res.status(400).json({ error: error.message });
+      if (error instanceof PartidaError) {
+        res.status(error.status).json({ error: error.message });
         return;
       }
       throw error;
@@ -91,12 +80,15 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ error: "Error intern del servidor" });
 };
 
-export function createApp({ content, corsOrigins, ai, decide }: AppDeps): express.Express {
+export function createApp({ content, corsOrigins, ai, partida, torns }: AppDeps): express.Express {
   const app = express();
   app.disable("x-powered-by");
   // Expo Go (natiu) no envia Origin; la llista només afecta Expo web al navegador.
   app.use(cors({ origin: corsOrigins }));
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
+
+  const partidaBody = partidaSchema(content, torns);
+  const ambPartida = z.object({ partida: partidaBody });
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, aiMode: ai.mode, aiProvider: ai.provider, aiModel: ai.model });
@@ -106,7 +98,31 @@ export function createApp({ content, corsOrigins, ai, decide }: AppDeps): expres
     res.json(content);
   });
 
-  app.post("/api/decision", decisionHandler(content, decide));
+  /** Comença una partida (sense `partida`) o diu quina situació toca ara. */
+  app.post(
+    "/api/partida",
+    handler(z.object({ partida: partidaBody.optional() }), (b) => partida.estat(b.partida)),
+  );
+
+  /** Decideix la situació que toca. No hi ha text lliure (DECISIONS.md). */
+  app.post(
+    "/api/decision",
+    handler(
+      z.object({
+        partida: partidaBody,
+        situacioId: z.string({ error: "Falta la situació." }).min(1).max(MAX_ID_LENGTH),
+        opcioId: z.string({ error: "Tria una opció." }).min(1).max(MAX_ID_LENGTH),
+        resposta: z.never({ error: "No hi ha text lliure: tria una de les opcions." }).optional(),
+      }),
+      (b) => partida.decidir(b.partida, b.situacioId, b.opcioId),
+    ),
+  );
+
+  /** Introducció de la situació que toca, si arriba per una decisió antiga. */
+  app.post("/api/introduccio", handler(ambPartida, (b) => partida.introduccio(b.partida)));
+
+  /** Camí de la partida acabada i què hauria passat amb les altres opcions. */
+  app.post("/api/resum", handler(ambPartida, (b) => partida.resum(b.partida)));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "No s'ha trobat la ruta" });

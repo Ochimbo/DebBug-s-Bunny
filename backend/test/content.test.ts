@@ -15,7 +15,7 @@ const FIXTURE_FILES = {
   profiles: "profiles.json",
   indicators: "indicators.json",
   library: "hackeps_50_situacions.json",
-  partida: "partida.json",
+  arbre: "arbre.json",
 } as const;
 
 /** Copia el contingut real a una carpeta temporal, aplicant-hi canvis per fitxer. */
@@ -88,12 +88,15 @@ describe("loadContent amb el contingut real", () => {
     expect(prompt).toContain("<resposta_usuari>");
   });
 
-  it("carrega de la biblioteca les situacions de partida.json, en ordre i amb les 3 opcions", async () => {
+  it("carrega les situacions que tenen fitxa a l'arbre, amb les 3 opcions de la biblioteca", async () => {
     const content = await loadContent(REAL_CONTENT_DIR);
 
     expect(content.situacions.map((s) => [s.id, s.categoria, s.titol])).toEqual([
       ["situacio-2", "Soroll i descans", "Terrasses fins tard"],
       ["situacio-16", "Accessibilitat", "Terrasses que ocupen voreres"],
+      ["situacio-1", "Soroll i descans", "Música nocturna a la plaça"],
+      ["situacio-6", "Neteja i medi ambient", "Residus després d'un pícnic"],
+      ["situacio-21", "Seguretat i perspectiva de gènere", "Camí fosc de tornada a casa"],
     ]);
     expect(content.situacions[0]?.opcions.map((o) => o.id)).toEqual(["a", "b", "c"]);
     expect(content.situacions[0]?.opcions[0]?.text).toBe("Mantenir l'horari actual");
@@ -146,10 +149,33 @@ describe("loadContent amb contingut invàlid", () => {
     await expect(loadReactionsPrompt(dir)).rejects.toThrow(/\{\{PERFILS\}\}/);
   });
 
-  it("rebutja una partida amb una situació que no és a la biblioteca", async () => {
-    await writeFixture(dir, { partida: { situacions: [2, 999] } });
+  /** L'arbre real amb un canvi a la primera regla de «Terrasses fins tard», opció A. */
+  async function arbreAmbRegla(si: unknown): Promise<unknown> {
+    const arbre = (await readRealJson(FIXTURE_FILES.arbre)) as {
+      situacions: Array<{ opcions: Record<string, { regles: Array<{ si: unknown }> }> }>;
+    };
+    arbre.situacions[0]!.opcions.A!.regles[0]!.si = si;
+    return arbre;
+  }
 
-    await expect(loadContent(dir)).rejects.toThrow(/partida\.json[\s\S]*999/);
+  it("rebutja un arbre amb una situació que no és a la biblioteca", async () => {
+    const arbre = (await readRealJson(FIXTURE_FILES.arbre)) as { mandat: { situacions: number[] } };
+    arbre.mandat.situacions = [...arbre.mandat.situacions, 999];
+    await writeFixture(dir, { arbre });
+
+    await expect(loadContent(dir)).rejects.toThrow(/arbre\.json[\s\S]*999/);
+  });
+
+  it("rebutja una condició amb una etiqueta que no té cap opció", async () => {
+    await writeFixture(dir, { arbre: await arbreAmbRegla({ historialInclou: "etiqueta-inventada" }) });
+
+    await expect(loadContent(dir)).rejects.toThrow(/etiqueta «etiqueta-inventada»/);
+  });
+
+  it("rebutja una condició escrita com a text: només s'accepta JSON estructurat", async () => {
+    await writeFixture(dir, { arbre: await arbreAmbRegla("descans < 40") });
+
+    await expect(loadContent(dir)).rejects.toThrow(/arbre\.json/);
   });
 
   it("rebutja una biblioteca que parla d'un perfil que no existeix", async () => {

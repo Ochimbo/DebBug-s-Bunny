@@ -13,10 +13,10 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
   plaça i com hi reacciona cada perfil → indicadors i convivència → situació següent.
 - **Situacions**: biblioteca de l'Eloi, [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json)
   (50 situacions, 10 categories, 3 opcions cadascuna).
-- **Mandat i arbre de decisions** ([`content/arbre.json`](../content/arbre.json), en curs): cada partida són 4 torns
+- **Mandat i arbre de decisions** ([`content/arbre.json`](../content/arbre.json)): cada partida són 4 torns
   amb situacions a l'atzar d'entre les que tenen fitxa a l'arbre. L'arbre decideix els impactes segons el context,
   pot portar situacions més endavant (diferits) i al final mostra què hauria passat amb altres decisions
-  (contrafactuals). Substitueix `content/partida.json`.
+  (contrafactuals).
 - **No hi ha text lliure**: només les opcions de la biblioteca.
 - **Perfils (5)**: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda
   ([`content/profiles.json`](../content/profiles.json)).
@@ -55,17 +55,13 @@ Totes les constants són a [`backend/src/engine/constants.ts`](../backend/src/en
 | --- | --- | --- | --- |
 | GET | `/api/health` | — | `ok`, mode de la IA, proveïdor i model |
 | GET | `/api/game` | — | perfils, indicadors i les situacions de la partida (només el text de cada opció) |
-| POST | `/api/decision` | `situacioId`, `opcioId` i, opcionalment, `estat` | interpretació, conseqüència, reaccions, indicadors i convivència abans i després, nou `estat`, `source` |
-
-**En curs (arbre de decisions):** la partida passa a ser `{ llavor, historial }` i el backend la reconstrueix a cada
-petició.
-
-| Mètode | Ruta | Entrada | Sortida |
-| --- | --- | --- | --- |
-| POST | `/api/partida` | `partida` (opcional: si no hi és, en comença una) | la situació que toca (i si ve d'un diferit) |
-| POST | `/api/decision` | `partida`, `situacioId`, `opcioId` | com abans + regles activades, partida nova i situació següent |
+| POST | `/api/partida` | `partida` (opcional: si no hi és, en comença una amb una llavor nova) | `partida` i la situació que toca (i si ve d'un diferit) |
+| POST | `/api/decision` | `partida`, `situacioId`, `opcioId` | interpretació, conseqüència, reaccions, indicadors i convivència abans i després, regles activades, partida nova, situació següent, `source` |
 | POST | `/api/introduccio` | `partida` | introducció de la situació diferida que toca (IA o frase `per`) |
 | POST | `/api/resum` | `partida` acabada | camí de la partida i contrafactuals de cada opció no triada |
+
+La partida és `{ llavor, historial }`: l'app la guarda i l'envia a cada petició, i el backend la reconstrueix (sense
+estat al servidor).
 
 `POST /api/decision` respon 400 si li arriba una `resposta` escrita (no hi ha text lliure).
 
@@ -92,9 +88,9 @@ perfils i troba sola el backend.
   - resposta de reserva.
 - `POST /api/decision` i `npm run provar`.
 - Pantalles de situació (opcions) i de reaccions, amb el flux entre situacions.
-- Biblioteca de situacions amb convertidor (`backend/src/content/library.ts`) i `content/partida.json`.
+- Biblioteca de situacions amb convertidor (`backend/src/content/library.ts`).
 
-### Fase 2 — Arbre de decisions (en curs)
+### ✅ Fase 2 — Arbre de decisions
 
 1. `content/arbre.json`: impactes base, regles de context, etiquetes i diferits per opció; mandat a l'atzar.
 2. `backend/src/engine/arbre.ts`: condicions, regles, cua de diferits, reconstrucció de la partida i contrafactuals.

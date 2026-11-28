@@ -1,6 +1,5 @@
 /**
- * Biblioteca de situacions (`content/hackeps_50_situacions.json`) i selecció de la partida
- * (`content/partida.json`).
+ * Biblioteca de situacions (`content/hackeps_50_situacions.json`).
  *
  * La biblioteca té un format propi; aquí es valida tal com és i es converteix al format de
  * `Scenario` que fa servir el joc, sense haver de modificar el fitxer.
@@ -9,7 +8,6 @@ import { z } from "zod";
 import type { Scenario } from "./schemas.js";
 
 export const LIBRARY_FILE = "hackeps_50_situacions.json";
-export const GAME_FILE = "partida.json";
 
 const text = z.string().trim().min(1);
 
@@ -34,15 +32,13 @@ const librarySituationSchema = z.object({
 export const librarySchema = z.array(librarySituationSchema).min(1);
 export type LibrarySituation = z.infer<typeof librarySituationSchema>;
 
-export const gameSelectionSchema = z
-  .object({
-    /** Ids de la biblioteca, en l'ordre en què es juguen. */
-    situacions: z.array(z.number().int().positive()).min(1),
-  })
-  .strict();
-export type GameSelection = z.infer<typeof gameSelectionSchema>;
-
 export const scenarioIdFor = (libraryId: number): string => `situacio-${libraryId}`;
+
+/** Id de la biblioteca a partir de l'id de situació del joc («situacio-2» → 2). */
+export function libraryIdFor(scenarioId: string): number | undefined {
+  const match = /^situacio-(\d+)$/.exec(scenarioId);
+  return match ? Number(match[1]) : undefined;
+}
 
 /** Problemes de coherència entre la biblioteca i els perfils (ids de `profiles.json`, sense repetits). */
 export function libraryProblems(
@@ -81,20 +77,4 @@ export function toScenario(situation: LibrarySituation): Scenario {
     context: situation.situacio,
     opcions: situation.opcions.map((o) => ({ id: o.id.toLowerCase(), text: o.accio })),
   };
-}
-
-/** Situacions de la partida, en l'ordre de `partida.json`. Falla si en falta o se'n repeteix alguna. */
-export function selectScenarios(
-  library: readonly LibrarySituation[],
-  selection: GameSelection,
-): Scenario[] {
-  const byId = new Map(library.map((s) => [s.id, s]));
-  const missing = selection.situacions.filter((id) => !byId.has(id));
-  if (missing.length > 0) {
-    throw new Error(`no existeixen a la biblioteca: ${missing.join(", ")}`);
-  }
-  if (new Set(selection.situacions).size !== selection.situacions.length) {
-    throw new Error("hi ha situacions repetides");
-  }
-  return selection.situacions.map((id) => toScenario(byId.get(id)!));
 }

@@ -4,7 +4,8 @@
  * `npm run provar` i `POST /api/decision`.
  */
 import type { FallbackReason, ReactionsService } from "./ai/reactions.js";
-import type { GameContent, Scenario } from "./content/schemas.js";
+import type { AiOutput } from "./ai/schema.js";
+import type { GameContent, Profile, Scenario } from "./content/schemas.js";
 import { POINTS_PER_AJUST } from "./engine/constants.js";
 import {
   initialState,
@@ -13,6 +14,7 @@ import {
   type GameState,
   type Impacts,
   type IndicatorValues,
+  type ProfileOutcome,
 } from "./engine/index.js";
 
 export const MAX_RESPOSTA_LENGTH = 280;
@@ -75,10 +77,32 @@ function validText(value: string, field: string, maxLength: number): string {
   return trimmed;
 }
 
+/** Reacció de cada perfil: el text de la IA i el canvi de satisfacció que ha calculat el motor. */
+export function buildReactions(
+  perfils: readonly Profile[],
+  satisfaccio: readonly ProfileOutcome[],
+  sortida: AiOutput,
+): DecisionReaction[] {
+  const profilesById = new Map(perfils.map((p) => [p.id, p]));
+  const aiReactions = new Map(sortida.reaccions.map((r) => [r.perfil, r]));
+  return satisfaccio.map(({ perfil, abans, despres, canvi, perPesos, perAjust }) => {
+    const profile = profilesById.get(perfil);
+    const reaction = aiReactions.get(perfil);
+    return {
+      perfil,
+      rol: profile?.rol ?? perfil,
+      nom: profile?.nom ?? perfil,
+      opinio: reaction?.opinio ?? "",
+      motiu: reaction?.motiu ?? "",
+      ajust: perAjust / POINTS_PER_AJUST + 0,
+      satisfaccio: { abans, despres, canvi, perPesos, perAjust },
+    };
+  });
+}
+
 export function createDecider(deps: { content: GameContent; reactions: ReactionsService }): Decide {
   const { perfils, indicadors } = deps.content;
   const start = initialState(indicadors, perfils);
-  const profilesById = new Map(perfils.map((p) => [p.id, p]));
 
   return async ({ situacio, resposta, estat = start }) => {
     const ai = await deps.reactions.request({
@@ -95,21 +119,7 @@ export function createDecider(deps: { content: GameContent; reactions: Reactions
       },
       perfils,
     );
-    const aiReactions = new Map(sortida.reaccions.map((r) => [r.perfil, r]));
-
-    const reaccions = turn.satisfaccio.map(({ perfil, abans, despres, canvi, perPesos, perAjust }) => {
-      const profile = profilesById.get(perfil);
-      const reaction = aiReactions.get(perfil);
-      return {
-        perfil,
-        rol: profile?.rol ?? perfil,
-        nom: profile?.nom ?? perfil,
-        opinio: reaction?.opinio ?? "",
-        motiu: reaction?.motiu ?? "",
-        ajust: perAjust / POINTS_PER_AJUST + 0,
-        satisfaccio: { abans, despres, canvi, perPesos, perAjust },
-      };
-    });
+    const reaccions = buildReactions(perfils, turn.satisfaccio, sortida);
 
     return {
       source: ai.source,

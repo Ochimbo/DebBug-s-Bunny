@@ -44,7 +44,7 @@ Cada punto lleva su estado:
 
 ## 3. Árbol de decisiones
 
-*En curso (Eudald):* [`content/arbre.json`](../content/arbre.json) y `backend/src/engine/arbre.ts`.
+*Hecho:* [`content/arbre.json`](../content/arbre.json) (fichas de 5 situaciones) y [`backend/src/engine/arbre.ts`](../backend/src/engine/arbre.ts).
 
 - ✅ **El árbol decide el impacto sobre los indicadores.** Cada opción tiene `impactesBase` (−2…+2 por indicador) y `regles`. Una regla tiene `si` (condición), `aplica` (ajustes por indicador) y `per` (frase en catalán que lo explica). El resultado se limita a −2…+2.
 - ✅ **Condiciones estructuradas en JSON, nunca texto que se evalúe como código** (`eval` está prohibido):

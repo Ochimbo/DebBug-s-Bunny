@@ -4,9 +4,9 @@ import { createRuntime, loadDotEnv } from "./runtime.js";
 
 async function main(): Promise<void> {
   loadDotEnv();
-  const { config, content, ai, decide } = await createRuntime(process.env);
+  const { config, content, ai, partida, torns } = await createRuntime(process.env);
 
-  const app = createApp({ content, corsOrigins: config.corsOrigins, ai, decide });
+  const app = createApp({ content, corsOrigins: config.corsOrigins, ai, partida, torns });
   app.listen(config.port, config.host, () => {
     const iaLabel = ai.provider ? `${ai.provider} · ${ai.model}` : `reserva (${ai.mode === "reserva" ? "AI_MODE=reserva" : "sense AI_PROVIDER"})`;
     console.log(

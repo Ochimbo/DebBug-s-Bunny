@@ -2,12 +2,7 @@
 
 ## En curso
 
-- **Árbol de decisiones** (decidido con Eudald: el árbol decide los impactos sobre los indicadores; la IA, el texto y los ajustes):
-  - `content/arbre.json` (nuevo): por cada opción, impactos base, reglas según el contexto, etiquetas y consecuencias diferidas; y el mandato (4 turnos, orden fijo por ahora, con un interruptor para el azar).
-  - `backend/src/engine/arbre.ts` (nuevo): condiciones, reglas, cola de diferidos, reconstrucción de la partida y contrafactuales.
-  - API de partida (`/api/partida`, `/api/decision`, `/api/introduccio`, `/api/resum`), prompt de introducción y pantallas: «Per què ha passat això» y pantalla final con el árbol.
-  - Archivos: `content/` (`arbre.json`, `prompts/`; se retira `partida.json`), `backend/src/` (`engine/`, `content/`, `ai/`, `app.ts`, `partida.ts`, `runtime.ts`), `backend/test/`, `frontend/src/`, `docs/DECISIONS.md`, `docs/IA.md`, `docs/PLAN.md`.
-  - **Kiara**: toca la capa de IA (prompt de reacciones y uno nuevo de introducción). Avísame antes de cambiar `backend/src/ai/` para no pisarnos.
+*Nada ahora mismo.*
 
 ## Hecho
 
@@ -35,7 +30,7 @@
   - El flujo es un reducer puro (`game/flow.ts`) con tests; `postDecision` espera hasta 35 s para que quepan la IA y el reintento.
   - Backend: un JSON mal formado ahora da 400 (antes 500) y los errores de validación llegan como texto limpio.
 - **Biblioteca de situaciones en el juego**: el backend lee `content/hackeps_50_situacions.json` (de Eloi) tal como está, sin modificarlo, con un conversor en `backend/src/content/library.ts`. Si la biblioteca nombra un perfil que no existe, el backend no arranca y dice dónde está el error.
-  - `content/partida.json` dice qué situaciones se juegan y en qué orden. Ahora: la 2 («Terrasses fins tard») y la 16 («Terrasses que ocupen voreres»), las equivalentes a las dos que teníamos. Se retira `content/scenarios/`.
+  - `content/partida.json` dice qué situaciones se juegan y en qué orden. Ahora: la 2 («Terrasses fins tard») y la 16 («Terrasses que ocupen voreres»), las equivalentes a las dos que teníamos. Se retira `content/scenarios/`. *(Ahora lo sustituye `content/arbre.json`.)*
   - Sin texto libre, como dice `DECISIONS.md`: `POST /api/decision` solo acepta `opcioId` (el servidor pone el texto de la opción) y responde 400 a una `resposta` escrita. La app muestra la categoría y las 3 opciones, sin campo de texto. `npm run provar` sigue aceptando texto porque es una herramienta de desarrollo.
   - `/api/game` solo envía el texto de cada opción: los impactos y las consecuencias de la biblioteca no llegan a la app.
 - **Documentación al día con el código**, para que Kiara siga con la IA:
@@ -45,12 +40,17 @@
   - En el prompt, el jugador «tria una de les mesures» en lugar de «respon amb una mesura».
 - **Expo SDK 57** en la app (antes 58), para que funcione con el Expo Go del móvil. `expo-doctor` pasa los 21 controles.
 - **`npm run setup`** (`scripts/setup.mjs`): instala de una vez las dependencias exactas del backend y de la app (`npm ci`) y crea `backend/.env` si no existe.
+- **Árbol de decisiones** (detalles en `docs/DECISIONS.md`, punto 3):
+  - `content/arbre.json`: fichas de 5 situaciones (impactos base, reglas de contexto, etiquetas y diferidos) y mandato de 4 turnos al azar. Sustituye a `content/partida.json`.
+  - `backend/src/engine/arbre.ts`: condiciones en JSON (sin `eval`), reglas, cola de diferidos, reconstrucción de la partida a partir de `{ llavor, historial }` y contrafactuales deterministas.
+  - API: `POST /api/partida`, `/api/decision` (con la partida), `/api/introduccio` y `/api/resum`. La IA recibe los impactos decididos y escribe la introducción de los diferidos (prompt `content/prompts/introduccio.md`).
+  - App: el backend dice qué situación toca; «Per què ha passat això» en las reacciones; pantalla final con el camino como un árbol y «Si haguessis triat X…».
 
 ## Archivos y carpetas que toco
 
 - `backend/`
 - `frontend/`
-- `content/profiles.json`, `content/indicators.json`, `content/partida.json`, `content/prompts/`
+- `content/profiles.json`, `content/indicators.json`, `content/arbre.json`, `content/prompts/`
 - `.gitignore`, `package.json` de la raíz, `scripts/`
 - `docs/PLAN.md`, `docs/IA.md`
 
@@ -60,4 +60,4 @@
 - **Eloi**: en `hackeps_50_situacions.json`, de 750 impactos por perfil, 498 son positivos y solo 61 negativos. ¿Los equilibramos para que cada decisión tenga ganadores y perdedores? Por ahora el juego no usa esos impactos ni las consecuencias (está ⏳ en `DECISIONS.md`).
 - **Todo el equipo**:
   - ¿Qué proveedor de IA usamos y quién tiene la clave? Hasta entonces, el juego responde con la reserva.
-  - ¿Cuántas situaciones tiene una partida y cómo se eligen (⏳ en `DECISIONS.md`)? Ahora son 2, en `content/partida.json`.
+  - Para que salga cualquiera de las 50 situaciones, cada una necesita su ficha en `content/arbre.json`. Ahora hay 5. ¿Las repartimos?

@@ -1,34 +1,47 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Scenario } from "../api/types";
+import type { Introduccio, Scenario, SeguentApi } from "../api/types";
 import { Boto } from "../components/Boto";
 import type { Decisio } from "../game/useJoc";
 import { colors, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
 
 interface Props {
   situacio: Scenario;
-  numero: number;
-  total: number;
+  seguent: SeguentApi;
+  /** Introducció de la IA si la situació arriba per una decisió antiga (si no, es mostra la frase de reserva). */
+  introduccio: Introduccio | null;
   enviant: boolean;
   error?: string;
   onDecidir: (decisio: Decisio) => void;
 }
 
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
-export function SituacioScreen({ situacio, numero, total, enviant, error, onDecidir }: Props) {
+export function SituacioScreen({ situacio, seguent, introduccio, enviant, error, onDecidir }: Props) {
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
+  const { diferit } = seguent;
+  const textDiferit = introduccio?.situacioId === situacio.id ? introduccio.text : diferit?.per;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <ScrollView contentContainerStyle={styles.contingut}>
         <Text style={styles.progres}>
-          Situació {numero} de {total} · {situacio.categoria}
+          Situació {seguent.torn} de {seguent.torns} · {situacio.categoria}
         </Text>
         <Text style={styles.titol} accessibilityRole="header">
           {situacio.titol}
         </Text>
+        {diferit && (
+          <View style={styles.diferit}>
+            <Text style={styles.diferitTitol}>
+              Per la teva decisió a «{diferit.origen.titol}»: {diferit.origen.opcio}
+            </Text>
+            <Text style={styles.diferitText} accessibilityLiveRegion="polite">
+              {textDiferit}
+            </Text>
+          </View>
+        )}
         <View style={styles.context}>
           <Text style={styles.contextText}>{situacio.context}</Text>
         </View>
@@ -89,6 +102,16 @@ const styles = StyleSheet.create({
   },
   progres: { fontSize: 13, fontWeight: "700", color: colors.accent, textTransform: "uppercase" },
   titol: { fontSize: 26, fontWeight: "800", color: colors.text },
+  diferit: {
+    backgroundColor: colors.accentSoft,
+    borderRadius: radius.md,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.accent,
+    padding: spacing.md,
+    gap: spacing.xs,
+  },
+  diferitTitol: { fontSize: 13, fontWeight: "700", color: colors.accent },
+  diferitText: { fontSize: 16, lineHeight: 23, color: colors.text, fontStyle: "italic" },
   context: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,

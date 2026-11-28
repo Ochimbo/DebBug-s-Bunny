@@ -12,6 +12,7 @@ export type ImpactIndicatorId = (typeof IMPACT_INDICATOR_IDS)[number];
 
 /** Tots els indicadors; la convivència la calcula el codi. */
 export const INDICATOR_IDS = [...IMPACT_INDICATOR_IDS, "convivencia"] as const;
+export type IndicatorId = (typeof INDICATOR_IDS)[number];
 
 export const MIN_WEIGHT = 0;
 export const MAX_WEIGHT = 3;

@@ -1,7 +1,7 @@
 import type { AiMode } from "../config.js";
 import type { Profile } from "../content/schemas.js";
 import { zeroImpacts } from "../engine/index.js";
-import { buildRetryMessage, buildUserMessage } from "./prompt.js";
+import { buildRetryMessage, buildUserMessage, type DecidedContext } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
 import { createAiOutputSchema, parseAiOutput, type AiOutput } from "./schema.js";
 
@@ -22,6 +22,8 @@ export type ReactionsResult =
 export interface ReactionsRequest {
   situacio: string;
   resposta: string;
+  /** Impactes i motius que ja ha decidit l'arbre (si n'hi ha). */
+  context?: DecidedContext;
 }
 
 export interface ReactionsService {
@@ -59,7 +61,7 @@ export function buildFallbackOutput(profiles: readonly Profile[]): AiOutput {
   };
 }
 
-class AiTimeoutError extends Error {
+export class AiTimeoutError extends Error {
   constructor(timeoutMs: number) {
     super(`La IA ha trigat més de ${timeoutMs} ms`);
     this.name = "AiTimeoutError";
@@ -67,7 +69,7 @@ class AiTimeoutError extends Error {
 }
 
 /** Crida el proveïdor amb temps límit: si s'esgota, avorta la petició i falla. */
-async function completeWithTimeout(
+export async function completeWithTimeout(
   provider: LlmProvider,
   system: string,
   messages: LlmMessage[],
@@ -90,7 +92,7 @@ async function completeWithTimeout(
   }
 }
 
-const errorMessage = (error: unknown): string =>
+export const errorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
 export function createReactionsService(deps: ReactionsDeps): ReactionsService {
@@ -103,11 +105,13 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
   });
 
   return {
-    async request({ situacio, resposta }) {
+    async request({ situacio, resposta, context }) {
       if (deps.mode === "reserva") return fallback("mode-reserva");
       if (!deps.provider) return fallback("sense-proveidor");
 
-      let messages: LlmMessage[] = [{ role: "user", content: buildUserMessage(situacio, resposta) }];
+      let messages: LlmMessage[] = [
+        { role: "user", content: buildUserMessage(situacio, resposta, context) },
+      ];
       for (let intent = 1; intent <= MAX_ATTEMPTS; intent++) {
         let raw: string;
         try {

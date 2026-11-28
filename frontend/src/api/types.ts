@@ -1,6 +1,6 @@
 // Tipus de les respostes del backend.
-// Còpia manual de backend/src/content/schemas.ts, backend/src/engine/index.ts i
-// backend/src/decision.ts: si canvien allà, canvien aquí.
+// Còpia manual de backend/src/content/schemas.ts, backend/src/engine/index.ts,
+// backend/src/decision.ts i backend/src/partida.ts: si canvien allà, canvien aquí.
 
 export type ImpactIndicatorId =
   | "descans"
@@ -63,11 +63,71 @@ export interface GameState {
   satisfaccio: Record<string, number>;
 }
 
-/** La situació i l'opció triada. No hi ha text lliure (DECISIONS.md). */
-export interface DecisionRequest {
+// --- Partida amb l'arbre de decisions ---
+
+export interface JugadaApi {
   situacioId: string;
   opcioId: string;
-  estat?: GameState;
+  ajustos: Record<string, number>;
+}
+
+/** El que l'app guarda de la partida i envia a cada petició. */
+export interface PartidaApi {
+  llavor: number;
+  historial: JugadaApi[];
+}
+
+export interface DiferitApi {
+  /** Per què arriba aquesta situació. */
+  per: string;
+  origen: { torn: number; situacioId: string; titol: string; opcio: string };
+}
+
+/** La situació que toca ara. */
+export interface SeguentApi {
+  torn: number;
+  torns: number;
+  situacioId: string;
+  diferit?: DiferitApi;
+}
+
+export interface EstatPartida {
+  partida: PartidaApi;
+  seguent: SeguentApi | null;
+}
+
+/** La situació i l'opció triada. No hi ha text lliure (DECISIONS.md). */
+export interface DecisionRequest {
+  partida: PartidaApi;
+  situacioId: string;
+  opcioId: string;
+}
+
+export interface Introduccio {
+  situacioId: string;
+  text: string;
+  source: "ia" | "reserva";
+}
+
+export interface OpcioCami {
+  opcioId: string;
+  text: string;
+  triada: boolean;
+  branca?: { convivencia: number; satisfaccio: Record<string, number>; aproximacions: string[] };
+}
+
+export interface TornCami {
+  torn: number;
+  situacioId: string;
+  titol: string;
+  categoria: string;
+  diferit?: DiferitApi;
+  opcions: OpcioCami[];
+}
+
+export interface ResumApi {
+  real: { convivencia: number; satisfaccio: Record<string, number> };
+  cami: TornCami[];
 }
 
 export interface Convivencia {
@@ -107,4 +167,11 @@ export interface DecisionResult {
   indicadors: { abans: IndicatorValues; despres: IndicatorValues };
   convivencia: { abans: Convivencia; despres: Convivencia };
   estat: GameState;
+  /** Frases de les regles de context que s'han activat («Per què ha passat això»). */
+  regles: string[];
+  /** Si aquesta situació havia arribat per una decisió antiga. */
+  diferit?: DiferitApi;
+  partida: PartidaApi;
+  /** La situació següent, o `null` si el mandat s'ha acabat. */
+  seguent: SeguentApi | null;
 }

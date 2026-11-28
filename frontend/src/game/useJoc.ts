@@ -1,6 +1,6 @@
-import { useCallback, useReducer } from "react";
-import { postDecision } from "../api/client";
-import type { GameContent } from "../api/types";
+import { useCallback, useEffect, useReducer, useState } from "react";
+import { postDecision, postIntroduccio, postPartida, postResum } from "../api/client";
+import type { Introduccio } from "../api/types";
 import { flowReducer, initialFlow } from "./flow";
 
 /** L'opció que tria la persona que juga. */
@@ -10,35 +10,83 @@ export interface Decisio {
   resposta: string;
 }
 
-/** Porta la partida: envia les decisions al backend i passa d'una pantalla a l'altra. */
-export function useJoc(content: GameContent) {
+const missatge = (error: unknown): string => (error instanceof Error ? error.message : "Error desconegut.");
+
+/** Porta la partida: demana al backend quina situació toca, hi envia les decisions i en demana el resum. */
+export function useJoc() {
   const [state, dispatch] = useReducer(flowReducer, initialFlow);
-  const { pantalla, estat } = state;
+  const [introduccio, setIntroduccio] = useState<Introduccio | null>(null);
+  const { pantalla, partida } = state;
+
+  // Començar la partida: el backend en tria la llavor i la primera situació.
+  const esperantInici = pantalla.nom === "inici" && !pantalla.error;
+  useEffect(() => {
+    if (!esperantInici) return;
+    let cancelled = false;
+    postPartida()
+      .then((estat) => {
+        if (!cancelled) dispatch({ type: "iniciada", estat });
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) dispatch({ type: "errorInici", message: missatge(error) });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [esperantInici]);
+
+  // Introducció de la situació, si arriba per una decisió antiga.
+  const diferitPendent =
+    pantalla.nom === "situacio" && pantalla.seguent.diferit ? pantalla.seguent.situacioId : null;
+  useEffect(() => {
+    setIntroduccio(null);
+    if (!diferitPendent || !partida) return;
+    let cancelled = false;
+    postIntroduccio(partida)
+      .then((intro) => {
+        if (!cancelled) setIntroduccio(intro);
+      })
+      // Si falla, la pantalla ja mostra la frase de reserva del diferit.
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [diferitPendent, partida]);
+
+  // Resum final: camí de la partida i contrafactuals.
+  const esperantResum = pantalla.nom === "final" && !pantalla.resum && !pantalla.error;
+  useEffect(() => {
+    if (!esperantResum || !partida) return;
+    let cancelled = false;
+    postResum(partida)
+      .then((resum) => {
+        if (!cancelled) dispatch({ type: "resum", resum });
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) dispatch({ type: "errorResum", message: missatge(error) });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [esperantResum, partida]);
 
   const decidir = useCallback(
     async ({ resposta, opcioId }: Decisio) => {
-      if (pantalla.nom !== "situacio" || pantalla.enviant) return;
-      const situacio = content.situacions[pantalla.index];
-      if (!situacio) return;
-
+      if (pantalla.nom !== "situacio" || pantalla.enviant || !partida) return;
       dispatch({ type: "enviar" });
       try {
-        const resultat = await postDecision({ situacioId: situacio.id, opcioId, estat });
-        dispatch({ type: "resposta", situacioId: situacio.id, resposta, resultat });
+        const resultat = await postDecision({ partida, situacioId: pantalla.seguent.situacioId, opcioId });
+        dispatch({ type: "resposta", resposta, resultat });
       } catch (error) {
-        const message = error instanceof Error ? error.message : "Error desconegut.";
-        dispatch({ type: "error", message });
+        dispatch({ type: "error", message: missatge(error) });
       }
     },
-    [content.situacions, pantalla, estat],
+    [pantalla, partida],
   );
 
   const comencar = useCallback(() => dispatch({ type: "comencar" }), []);
   const reiniciar = useCallback(() => dispatch({ type: "reiniciar" }), []);
-  const seguent = useCallback(
-    () => dispatch({ type: "seguent", totalSituacions: content.situacions.length }),
-    [content.situacions.length],
-  );
+  const seguent = useCallback(() => dispatch({ type: "seguent" }), []);
 
-  return { state, comencar, decidir, seguent, reiniciar };
+  return { state, introduccio, comencar, decidir, seguent, reiniciar };
 }

@@ -1,14 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import {
-  GAME_FILE,
-  gameSelectionSchema,
-  LIBRARY_FILE,
-  libraryProblems,
-  librarySchema,
-  selectScenarios,
-} from "./library.js";
+import { ARBRE_FILE, arbreProblems, arbreSchema, type Arbre } from "./arbre.js";
+import { LIBRARY_FILE, libraryProblems, librarySchema, toScenario } from "./library.js";
 import { indicatorsSchema, profilesSchema, type GameContent, type Scenario } from "./schemas.js";
 
 /** Error de contingut: indica sempre quin fitxer falla i per què. */
@@ -44,52 +38,75 @@ async function parseFile<T>(file: string, schema: z.ZodType<T>): Promise<T> {
   return result.data;
 }
 
-/** Situacions de la partida: les de `partida.json`, agafades de la biblioteca. */
-async function loadScenarios(contentDir: string, profileIds: readonly string[]): Promise<Scenario[]> {
+/** Situacions que es poden jugar (les que tenen fitxa a l'arbre) i l'arbre, validats contra la biblioteca. */
+async function loadScenarios(
+  contentDir: string,
+  profileIds: readonly string[],
+): Promise<{ situacions: Scenario[]; arbre: Arbre }> {
   const libraryFile = path.join(contentDir, LIBRARY_FILE);
-  const gameFile = path.join(contentDir, GAME_FILE);
-  const [library, selection] = await Promise.all([
+  const arbreFile = path.join(contentDir, ARBRE_FILE);
+  const [library, arbre] = await Promise.all([
     parseFile(libraryFile, librarySchema),
-    parseFile(gameFile, gameSelectionSchema),
+    parseFile(arbreFile, arbreSchema),
   ]);
-  const problems = libraryProblems(library, profileIds);
-  if (problems.length > 0) {
-    throw new ContentError(libraryFile, problems.join("\n"));
-  }
-  try {
-    return selectScenarios(library, selection);
-  } catch (error) {
-    throw new ContentError(gameFile, (error as Error).message);
-  }
+  const libraryErrors = libraryProblems(library, profileIds);
+  if (libraryErrors.length > 0) throw new ContentError(libraryFile, libraryErrors.join("\n"));
+  const arbreErrors = arbreProblems(arbre, library);
+  if (arbreErrors.length > 0) throw new ContentError(arbreFile, arbreErrors.join("\n"));
+
+  const byId = new Map(library.map((s) => [s.id, s]));
+  return { situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)), arbre };
+}
+
+export interface LoadedGame {
+  /** El que es pot enviar a l'app (`/api/game`). */
+  content: GameContent;
+  /** Impactes, regles i diferits: només per al backend, perquè el jugador no vegi l'efecte abans de triar. */
+  arbre: Arbre;
 }
 
 /** Llegeix i valida tot el contingut del joc. Falla de seguida si alguna cosa no quadra. */
-export async function loadContent(contentDir: string): Promise<GameContent> {
+export async function loadGame(contentDir: string): Promise<LoadedGame> {
   const [perfils, indicadors] = await Promise.all([
     parseFile(path.join(contentDir, "profiles.json"), profilesSchema),
     parseFile(path.join(contentDir, "indicators.json"), indicatorsSchema),
   ]);
-  const situacions = await loadScenarios(
+  const { situacions, arbre } = await loadScenarios(
     contentDir,
     perfils.map((p) => p.id),
   );
-  return { perfils, indicadors, situacions };
+  return { content: { perfils, indicadors, situacions }, arbre };
+}
+
+/** Només el contingut públic. */
+export async function loadContent(contentDir: string): Promise<GameContent> {
+  return (await loadGame(contentDir)).content;
 }
 
 /** Lloc del prompt on van les fitxes dels perfils (les omple `buildSystemPrompt`). */
 export const PROFILES_PLACEHOLDER = "{{PERFILS}}";
 
-/** Llegeix `prompts/reaccions.md` i comprova que té el lloc per a les fitxes dels perfils. */
-export async function loadReactionsPrompt(contentDir: string): Promise<string> {
-  const file = path.join(contentDir, "prompts", "reaccions.md");
-  let template: string;
+async function readPrompt(contentDir: string, name: string): Promise<{ file: string; text: string }> {
+  const file = path.join(contentDir, "prompts", name);
   try {
-    template = await readFile(file, "utf8");
+    return { file, text: await readFile(file, "utf8") };
   } catch (error) {
     throw new ContentError(file, `no s'ha pogut llegir (${(error as Error).message})`);
   }
-  if (template.split(PROFILES_PLACEHOLDER).length !== 2) {
+}
+
+/** Llegeix `prompts/reaccions.md` i comprova que té el lloc per a les fitxes dels perfils. */
+export async function loadReactionsPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "reaccions.md");
+  if (text.split(PROFILES_PLACEHOLDER).length !== 2) {
     throw new ContentError(file, `ha de contenir ${PROFILES_PLACEHOLDER} exactament una vegada`);
   }
-  return template;
+  return text;
+}
+
+/** Llegeix `prompts/introduccio.md` (introducció de les conseqüències diferides). */
+export async function loadIntroPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "introduccio.md");
+  if (!text.trim()) throw new ContentError(file, "és buit");
+  return text;
 }

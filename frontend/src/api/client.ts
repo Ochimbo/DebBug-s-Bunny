@@ -1,11 +1,21 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 import { resolveApiUrl } from "./resolveApiUrl";
-import type { DecisionRequest, DecisionResult, GameContent } from "./types";
+import type {
+  DecisionRequest,
+  DecisionResult,
+  EstatPartida,
+  GameContent,
+  Introduccio,
+  PartidaApi,
+  ResumApi,
+} from "./types";
 
 const GAME_TIMEOUT_MS = 8000;
 /** La IA té 12 s per crida i pot reintentar una vegada: cal marge per a totes dues. */
 const DECISION_TIMEOUT_MS = 35_000;
+/** Una sola crida a la IA (12 s) més marge. */
+const INTRO_TIMEOUT_MS = 15_000;
 
 const API_URL = resolveApiUrl({
   // Expo només injecta la variable si s'hi accedeix exactament així.
@@ -81,10 +91,47 @@ function isDecisionResult(data: unknown): data is DecisionResult {
     (data.source === "ia" || data.source === "reserva") &&
     typeof data.consequencia === "string" &&
     Array.isArray(data.reaccions) &&
+    Array.isArray(data.regles) &&
     isObject(data.indicadors) &&
     isObject(data.convivencia) &&
-    isObject(data.estat)
+    isObject(data.partida) &&
+    (data.seguent === null || isObject(data.seguent))
   );
+}
+
+const isEstatPartida = (data: unknown): data is EstatPartida =>
+  isObject(data) && isObject(data.partida) && (data.seguent === null || isObject(data.seguent));
+
+const isIntroduccio = (data: unknown): data is Introduccio =>
+  isObject(data) && typeof data.text === "string" && typeof data.situacioId === "string";
+
+const isResum = (data: unknown): data is ResumApi =>
+  isObject(data) && isObject(data.real) && Array.isArray(data.cami);
+
+function postJson(path: string, body: unknown, timeoutMs: number): Promise<unknown> {
+  return requestJson(path, timeoutMs, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+function checked<T>(data: unknown, guard: (d: unknown) => d is T): T {
+  if (!guard(data)) throw new ApiError("La resposta del servidor no té el format esperat.");
+  return data;
+}
+
+/** Comença una partida (sense `partida`) o diu quina situació toca. */
+export async function postPartida(partida?: PartidaApi): Promise<EstatPartida> {
+  return checked(await postJson("/api/partida", partida ? { partida } : {}, GAME_TIMEOUT_MS), isEstatPartida);
+}
+
+export async function postIntroduccio(partida: PartidaApi): Promise<Introduccio> {
+  return checked(await postJson("/api/introduccio", { partida }, INTRO_TIMEOUT_MS), isIntroduccio);
+}
+
+export async function postResum(partida: PartidaApi): Promise<ResumApi> {
+  return checked(await postJson("/api/resum", { partida }, GAME_TIMEOUT_MS), isResum);
 }
 
 export async function fetchGame(): Promise<GameContent> {
@@ -96,13 +143,5 @@ export async function fetchGame(): Promise<GameContent> {
 }
 
 export async function postDecision(request: DecisionRequest): Promise<DecisionResult> {
-  const data = await requestJson("/api/decision", DECISION_TIMEOUT_MS, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(request),
-  });
-  if (!isDecisionResult(data)) {
-    throw new ApiError("La resposta del servidor no té el format esperat.");
-  }
-  return data;
+  return checked(await postJson("/api/decision", request, DECISION_TIMEOUT_MS), isDecisionResult);
 }
