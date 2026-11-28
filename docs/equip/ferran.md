@@ -1,16 +1,23 @@
 # Ferran
 
-## En curso
-
-*Nada todavía.*
-
 ## Hecho
 
-*Nada todavía.*
+- Triggers de situacions: definicions a `content/situacions_triggers.json`, validació i càrrega al backend, activació de la situació següent amb l’estat posterior a cada decisió, i proves de no-repetició i dades invàlides. L’exemple planteja finançar una novetat quan baixa l’indicador d’economia, sense definir costos municipals.
+- Situació 52, «Una festa per celebrar la convivència»: s’activa quan la convivència supera 60 i ofereix tres formats amb efectes diferents sobre la convivència resultant, l’economia local i l’espai cuidat.
+- Correcció del trigger de la festa: ara les situacions activades que queden pendents al quart torn poden allargar el mandat, i l’API accepta l’historial ampliat incloent-hi les situacions ajornades possibles. Afegida una prova d’API que reprodueix l’activació real amb convivència superior a 60.
 
 ## Archivos y carpetas que toco
 
-*Nada todavía.*
+- `backend/src/content/`
+- `backend/src/engine/arbre.ts`
+- `backend/src/partida.ts`
+- `backend/src/runtime.ts`
+- `backend/test/app.test.ts`
+- `backend/test/arbre.test.ts`
+- `backend/test/content.test.ts`
+- `content/arbre.json`
+- `content/situacions_triggers.json`
+- `docs/DECISIONS.md`
 
 ## Necesito de otros
 

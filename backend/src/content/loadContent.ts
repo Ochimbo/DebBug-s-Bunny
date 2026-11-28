@@ -13,6 +13,7 @@ import {
 } from "./arbre.js";
 import { LIBRARY_FILE, libraryProblems, librarySchema, toScenario } from "./library.js";
 import { indicatorsSchema, profilesSchema, type GameContent, type Scenario } from "./schemas.js";
+import { triggerFileSchema, triggerProblems, TRIGGERS_FILE, type Trigger } from "./triggers.js";
 
 /** Error de contingut: indica sempre quin fitxer falla i per què. */
 export class ContentError extends Error {
@@ -51,26 +52,41 @@ async function parseFile<T>(file: string, schema: z.ZodType<T>): Promise<T> {
 async function loadScenarios(
   contentDir: string,
   profileIds: readonly string[],
-): Promise<{ situacions: Scenario[]; arbre: Arbre; actuacions: Actuacio[] }> {
+): Promise<{ situacions: Scenario[]; arbre: Arbre; actuacions: Actuacio[]; triggers: Trigger[] }> {
   const libraryFile = path.join(contentDir, LIBRARY_FILE);
   const arbreFile = path.join(contentDir, ARBRE_FILE);
   const actuacionsFile = path.join(contentDir, ACTUACIONS_FILE);
-  const [library, arbre, { actuacions }] = await Promise.all([
+  const triggersFile = path.join(contentDir, TRIGGERS_FILE);
+  const [library, arbre, { actuacions }, { triggers }] = await Promise.all([
     parseFile(libraryFile, librarySchema),
     parseFile(arbreFile, arbreSchema),
     parseFile(actuacionsFile, actuacionsSchema),
+    parseFile(triggersFile, triggerFileSchema),
   ]);
+  const triggerSituations = triggers.map((trigger) => trigger.situacio);
+  const allSituations = [...library, ...triggerSituations];
   const libraryErrors = libraryProblems(library, profileIds);
   if (libraryErrors.length > 0) throw new ContentError(libraryFile, libraryErrors.join("\n"));
-  const arbreErrors = arbreProblems(arbre, library);
+  const triggerLibraryErrors = libraryProblems(triggerSituations, profileIds);
+  if (triggerLibraryErrors.length > 0) {
+    throw new ContentError(triggersFile, triggerLibraryErrors.join("\n"));
+  }
+  const triggerErrors = triggerProblems(triggers, library, arbre);
+  if (triggerErrors.length > 0) throw new ContentError(triggersFile, triggerErrors.join("\n"));
+  const arbreErrors = arbreProblems(arbre, allSituations);
   if (arbreErrors.length > 0) throw new ContentError(arbreFile, arbreErrors.join("\n"));
   const senseActuacio = etiquetesSenseActuacio(arbre, actuacions);
   if (senseActuacio.length > 0) {
     throw new ContentError(actuacionsFile, `hi falten etiquetes de l'arbre: ${senseActuacio.join(", ")}`);
   }
 
-  const byId = new Map(library.map((s) => [s.id, s]));
-  return { situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)), arbre, actuacions };
+  const byId = new Map(allSituations.map((s) => [s.id, s]));
+  return {
+    situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)),
+    arbre,
+    actuacions,
+    triggers,
+  };
 }
 
 export interface LoadedGame {
@@ -80,6 +96,8 @@ export interface LoadedGame {
   arbre: Arbre;
   /** Etiquetes que pot posar la IA a una proposta del jugador. */
   actuacions: Actuacio[];
+  /** Situacions opcionals que s'activen amb condicions de l'estat de la partida. */
+  triggers: Trigger[];
 }
 
 /** Llegeix i valida tot el contingut del joc. Falla de seguida si alguna cosa no quadra. */
@@ -88,11 +106,11 @@ export async function loadGame(contentDir: string): Promise<LoadedGame> {
     parseFile(path.join(contentDir, "profiles.json"), profilesSchema),
     parseFile(path.join(contentDir, "indicators.json"), indicatorsSchema),
   ]);
-  const { situacions, arbre, actuacions } = await loadScenarios(
+  const { situacions, arbre, actuacions, triggers } = await loadScenarios(
     contentDir,
     perfils.map((p) => p.id),
   );
-  return { content: { perfils, indicadors, situacions }, arbre, actuacions };
+  return { content: { perfils, indicadors, situacions }, arbre, actuacions, triggers };
 }
 
 /** Només el contingut públic. */

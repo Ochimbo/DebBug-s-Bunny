@@ -20,7 +20,7 @@ const libraryOptionSchema = z.object({
   consequencia: text,
 });
 
-const librarySituationSchema = z.object({
+export const librarySituationSchema = z.object({
   id: z.number().int().positive(),
   categoria: text,
   titol: text,

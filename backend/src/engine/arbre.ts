@@ -6,6 +6,7 @@
  * passat amb una altra decisió.
  */
 import type { Arbre, Condicio, OpcioArbre, Regla, SituacioArbre } from "../content/arbre.js";
+import type { TriggerRule } from "../content/triggers.js";
 import {
   IMPACT_INDICATOR_IDS,
   type ImpactIndicatorId,
@@ -66,6 +67,8 @@ export interface ArribadaDiferida {
 export interface Pendent extends ArribadaDiferida {
   torn: number;
   situacio: number;
+  /** Els triggers poden allargar el mandat si s'activen a l'últim torn ordinari. */
+  trigger?: boolean;
   si?: Condicio;
 }
 
@@ -113,6 +116,7 @@ export interface Base {
   arbre: Arbre;
   perfils: readonly Profile[];
   indicadors: readonly Indicator[];
+  triggers?: readonly TriggerRule[];
 }
 
 // --- Condicions i regles ---------------------------------------------------------------
@@ -264,11 +268,34 @@ function juga(
     origen: { torn: seguent.torn, situacio: seguent.situacio, opcio: opcioId ?? "" },
   }));
 
+  const etiquetes = new Set([...cursa.etiquetes, ...(opcio?.etiquetes ?? [])]);
+  const jugades = [...cursa.jugades, seguent.situacio];
+  const contextDespres = contextDe({
+    ...cursa,
+    estat: resultat.estat,
+    etiquetes,
+    jugades,
+  });
+  const nousTriggers: Pendent[] = (base.triggers ?? [])
+    .filter(
+      (trigger) =>
+        !jugades.includes(trigger.situacio) &&
+        !cursa.pendents.some((pendent) => pendent.situacio === trigger.situacio) &&
+        compleix(trigger.si, contextDespres),
+    )
+    .map((trigger) => ({
+      torn: seguent.torn + 1,
+      situacio: trigger.situacio,
+      per: trigger.per,
+      trigger: true,
+      origen: { torn: seguent.torn, situacio: seguent.situacio, opcio: opcioId ?? "" },
+    }));
+
   return {
     estat: resultat.estat,
-    etiquetes: new Set([...cursa.etiquetes, ...(opcio?.etiquetes ?? [])]),
-    jugades: [...cursa.jugades, seguent.situacio],
-    pendents: [...cursa.pendents, ...nousPendents],
+    etiquetes,
+    jugades,
+    pendents: [...cursa.pendents, ...nousPendents, ...nousTriggers],
     torns: [...cursa.torns, tornJugat],
   };
 }
@@ -291,7 +318,11 @@ export function simula(
   };
   let seguent: Seguent | null = null;
 
-  for (let torn = 1; torn <= base.arbre.mandat.torns; torn++) {
+  for (
+    let torn = 1;
+    torn <= base.arbre.mandat.torns || cursa.pendents.some((pendent) => pendent.trigger);
+    torn++
+  ) {
     const triada = triaSituacio(base, llavor, cursa, torn);
     if (!triada.seguent) break;
     const eleccio = tria(triada.seguent.situacio, torn);

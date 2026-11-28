@@ -57,6 +57,7 @@ Cada punto lleva su estado:
   - `{ "historialInclou": "etiqueta" }`: alguna decisión anterior tiene esa etiqueta (cada opción lleva `etiquetes`);
   - `{ "situacioPrevia": 16 }`: la situación 16 ya se ha jugado antes, en cualquier turno;
   - `{ "totes": [ … ] }` y `{ "alguna": [ … ] }` para combinarlas, también anidadas.
+- ✅ **Situaciones activadas por triggers:** se definen en [`content/situacions_triggers.json`](../content/situacions_triggers.json), aparte de la biblioteca. Sus condiciones estructuradas se evalúan después de cada decisión; si se cumplen, la situación entra en la cola de diferidos y no puede volver a salir una vez jugada. Si sigue pendiente al final del mandato ordinario, este se alarga hasta poder jugarla. Hay ejemplos para economía baja y para organizar una fiesta de barrio cuando la convivencia supera 60.
 - ✅ **Consecuencias diferidas:** una opción puede tener `diferits: [{ despres, situacio, si?, per }]`.
   - La situación entra en una cola para el turno actual + `despres`. Cuando toca, se evalúa `si` con el estado de ese momento: si se cumple, sustituye a la del azar; si no, se descarta.
   - Si dos tocan el mismo turno, el segundo pasa al siguiente. Se descartan si caen fuera del mandato o llevan a una situación ya jugada. Una situación que está en la cola no sale antes al azar.
