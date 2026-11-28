@@ -11,6 +11,7 @@ import { Retrat } from "../components/Retrat";
 import { comparaBranca, fraseBranca } from "../game/format";
 import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
+import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 
 interface Props {
   content: GameContent;
@@ -189,6 +190,7 @@ function Fila({
 /** Pantalla final: el camí de la partida com un arbre, lectura del mediador i contrafactuals. */
 export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   const styles = useStyles();
+  const { esAmple } = useDisseny();
   const [seleccio, setSeleccio] = useState<{ torn: number; opcioId: string } | undefined>();
   const decisionsPerTorn = new Map(
     (resum?.mediador.sortida.decisions ?? []).map((d) => [d.torn, d]),
@@ -206,7 +208,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView contentContainerStyle={styles.contingut}>
+      <ScrollView contentContainerStyle={[styles.contingut, esAmple && styles.contingutAmple]}>
         <View style={styles.filaTitol}>
           <Text style={styles.titol} accessibilityRole="header">
             El camí de la teva partida
@@ -220,30 +222,37 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
         )}
 
         {resum && (
-          <>
-            <Final content={content} resum={resum} />
-            <MediadorCard resum={resum} />
-            <Text style={styles.seccio} accessibilityRole="header">
-              El camí de les decisions
-            </Text>
-            <Text style={styles.subtitol}>Toca una opció en gris per veure què hauria passat.</Text>
-            <View style={styles.arbre}>
-              {resum.cami.map((torn) => (
-                <Fila
-                  key={torn.torn}
-                  content={content}
-                  resum={resum}
-                  torn={torn}
-                  analisiMediador={decisionsPerTorn.get(torn.torn)}
-                  seleccionada={seleccio?.torn === torn.torn ? seleccio.opcioId : undefined}
-                  onSelecciona={(opcioId) => setSeleccio(opcioId ? { torn: torn.torn, opcioId } : undefined)}
-                />
-              ))}
+          // A l'ordinador, dues columnes: el balanç a l'esquerra i el camí de decisions a la dreta.
+          <View style={esAmple ? styles.columnes : styles.columna}>
+            <View style={[styles.columna, esAmple && styles.columnaBalanc]}>
+              <Final content={content} resum={resum} />
+              <MediadorCard resum={resum} />
             </View>
-          </>
+            <View style={[styles.columna, esAmple && styles.columnaCami]}>
+              <Text style={styles.seccio} accessibilityRole="header">
+                El camí de les decisions
+              </Text>
+              <Text style={styles.subtitol}>Toca una opció en gris per veure què hauria passat.</Text>
+              <View style={styles.arbre}>
+                {resum.cami.map((torn) => (
+                  <Fila
+                    key={torn.torn}
+                    content={content}
+                    resum={resum}
+                    torn={torn}
+                    analisiMediador={decisionsPerTorn.get(torn.torn)}
+                    seleccionada={seleccio?.torn === torn.torn ? seleccio.opcioId : undefined}
+                    onSelecciona={(opcioId) => setSeleccio(opcioId ? { torn: torn.torn, opcioId } : undefined)}
+                  />
+                ))}
+              </View>
+            </View>
+          </View>
         )}
 
-        <Boto label="Torna a començar" onPress={onReiniciar} />
+        <View style={esAmple && styles.botoAmple}>
+          <Boto label="Torna a començar" onPress={onReiniciar} />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -259,6 +268,12 @@ const useStyles = creaEstils((colors) => ({
     width: "100%",
     alignSelf: "center",
   },
+  contingutAmple: { maxWidth: MAX_AMPLADA_ORDINADOR, padding: spacing.lg },
+  columna: { gap: spacing.md },
+  columnes: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
+  columnaBalanc: { flex: 1 },
+  columnaCami: { flex: 1.2 },
+  botoAmple: { alignSelf: "center", width: 420, maxWidth: "100%" },
   filaTitol: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   titol: { ...tipus.titol1, color: colors.text, flex: 1 },
   subtitol: { ...tipus.cos, color: colors.textMuted },

@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, FlatList, Pressable, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, FlatList, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { IndicatorId } from "../api/types";
 import { Boto } from "../components/Boto";
@@ -9,6 +9,7 @@ import { LogoDebBug } from "../components/LogoDebBug";
 import { Retrat } from "../components/Retrat";
 import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
+import { useDisseny } from "../disseny";
 
 /** Quant es queda cada pantalla abans de passar sola a la següent. */
 const DURADA_PORTADA = 2200;
@@ -38,7 +39,7 @@ interface Pagina {
   titol: string;
   text: string;
   /** Es crida en pintar la pàgina, amb els estils del tema actiu. */
-  visual: (estils: ReturnType<typeof useEstils>) => ReactNode;
+  visual: (estils: ReturnType<typeof useEstils>, esAmple: boolean) => ReactNode;
 }
 
 const PAGINES: Pagina[] = [
@@ -86,10 +87,10 @@ const PAGINES: Pagina[] = [
   {
     titol: "Els indicadors",
     text: "Cada icona s'omple segons com van les coses. Si baixa de 25, es posa vermella: alerta!",
-    visual: (estils) => (
+    visual: (estils, esAmple) => (
       <View style={estils.graella}>
         {INDICADORS_INTRO.map((i) => (
-          <View key={i.id} style={estils.cela}>
+          <View key={i.id} style={[estils.cela, esAmple && estils.celaAmple]}>
             <View style={estils.targetaIndicador} accessible accessibilityLabel={`${i.nom}: ${i.descripcio}`}>
               <IconaIndicador id={i.id} valor={100} mida={44} />
               <Text style={estils.indicadorNom}>{i.nom}</Text>
@@ -106,6 +107,9 @@ const PAGINES: Pagina[] = [
 function useLectorPantalla(): boolean {
   const [actiu, setActiu] = useState(false);
   useEffect(() => {
+    // A la web, React Native respon sempre que hi ha lector de pantalla (no ho pot saber): no en fem cas,
+    // o la portada no passaria mai sola. Allà sempre es pot tocar o fer clic per avançar.
+    if (Platform.OS === "web") return;
     let viu = true;
     AccessibilityInfo.isScreenReaderEnabled()
       .then((valor) => viu && setActiu(valor))
@@ -189,6 +193,7 @@ function Credits({ onSeguent }: { onSeguent: () => void }) {
  */
 export function Intro({ onAcabar }: { onAcabar: () => void }) {
   const estils = useEstils();
+  const { esAmple } = useDisseny();
   const [index, setIndex] = useState(0);
   const [ample, setAmple] = useState(0);
   const carrusel = useRef<FlatList<Pagina>>(null);
@@ -201,7 +206,7 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
   };
 
   return (
-    <View style={estils.intro}>
+    <View style={[estils.intro, esAmple && estils.introAmple]}>
       <View style={estils.introCap}>
         <Text style={estils.introPas}>
           {index + 1} de {PAGINES.length}
@@ -238,7 +243,7 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
                 showsVerticalScrollIndicator={false}
                 nestedScrollEnabled
               >
-                <View style={estils.visual}>{item.visual(estils)}</View>
+                <View style={estils.visual}>{item.visual(estils, esAmple)}</View>
                 <Text style={estils.introTitol} accessibilityRole="header">
                   {item.titol}
                 </Text>
@@ -300,6 +305,8 @@ const useEstils = creaEstils((colors) => ({
     width: "100%",
     alignSelf: "center",
   },
+  // A l'ordinador, la intro és més ampla i amb més aire.
+  introAmple: { maxWidth: 920, padding: spacing.lg },
   introCap: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   introPas: { ...tipus.petit, color: colors.textMuted },
   ometre: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: spacing.sm },
@@ -311,6 +318,7 @@ const useEstils = creaEstils((colors) => ({
   introCos: { flexGrow: 1, justifyContent: "center", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.sm },
   graella: { alignSelf: "stretch", flexDirection: "row", flexWrap: "wrap", marginHorizontal: -spacing.xs },
   cela: { width: "50%", padding: spacing.xs },
+  celaAmple: { width: "33.33%" },
   targetaIndicador: {
     flex: 1,
     alignItems: "center",

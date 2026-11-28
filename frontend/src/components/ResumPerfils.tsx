@@ -3,6 +3,7 @@ import type { DecisionReaction } from "../api/types";
 import { canviLabel, tendencia } from "../game/format";
 import { spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
+import { useDisseny } from "../disseny";
 import { Retrat } from "./Retrat";
 
 /** «+25», «−10» o «0»: el signe diu si puja o baixa, a més del color. */
@@ -12,12 +13,13 @@ const diferencia = (d: number) => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0");
 function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
   const styles = useStyles();
   const { colors } = useTema();
+  const { esAmple } = useDisseny();
   const COLOR = { puja: colors.positive, baixa: colors.negative, igual: colors.neutral } as const;
   const { abans, despres } = reaccio.satisfaccio;
   const t = tendencia(despres - abans);
   return (
     <View
-      style={styles.perfil}
+      style={[styles.perfil, esAmple && styles.perfilAmple]}
       accessible
       accessibilityLabel={`${reaccio.nom}, ${reaccio.rol}. ${canviLabel("Satisfacció", abans, despres)}`}
     >
@@ -55,6 +57,8 @@ const useStyles = creaEstils((colors) => ({
   },
   // Un terç de l'amplada: 3 a la primera fila i els 2 restants centrats a la segona.
   perfil: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
+  // A l'ordinador, els 5 en una sola fila.
+  perfilAmple: { width: "20%" },
   nom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
   rol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
   canvi: { ...tipus.xifra, fontVariant: ["tabular-nums"], textAlign: "center", marginTop: 2 },

@@ -10,6 +10,7 @@ import { ResumPerfils } from "../components/ResumPerfils";
 import { FALLBACK_REASONS } from "../game/format";
 import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
+import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 
 interface Props {
   content: GameContent;
@@ -110,11 +111,12 @@ function AvisNoValida({ resultat }: { resultat: DecisionResult }) {
 /** Què passa a la plaça després de la decisió: conseqüència, reaccions i indicadors. */
 export function ReaccionsScreen({ content, situacio, resposta, resultat, onSeguent }: Props) {
   const styles = useStyles();
+  const { esAmple } = useDisseny();
   const esUltima = resultat.seguent === null;
   const perfils = new Map(content.perfils.map((p) => [p.id, p]));
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView contentContainerStyle={styles.contingut}>
+      <ScrollView contentContainerStyle={[styles.contingut, esAmple && styles.contingutAmple]}>
         <View style={styles.capcalera}>
           <Text style={styles.marca}>La Plaça</Text>
           <View style={styles.capcaleraDreta}>
@@ -132,31 +134,42 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
         {/* Primera vista: la plaça, els indicadors i com afecta cada persona. Els detalls, baixant. */}
         <ResumPerfils reaccions={resultat.reaccions} />
 
-        <Text style={styles.progres}>{situacio.titol}</Text>
-        <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
+        {/* A l'ordinador, dues columnes: el fet i el perquè a l'esquerra, què en diuen a la dreta. */}
+        <View style={esAmple ? styles.columnes : styles.columna}>
+          <View style={[styles.columna, esAmple && styles.columnaFet]}>
+            <Text style={styles.progres}>{situacio.titol}</Text>
+            <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
 
-        <AvisReserva resultat={resultat} />
-        <AvisNoValida resultat={resultat} />
+            <AvisReserva resultat={resultat} />
+            <AvisNoValida resultat={resultat} />
 
-        <Text style={styles.seccio} accessibilityRole="header">
-          Què passa a la plaça
-        </Text>
-        <View style={styles.consequencia}>
-          <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
+            <Text style={styles.seccio} accessibilityRole="header">
+              Què passa a la plaça
+            </Text>
+            <View style={styles.consequencia}>
+              <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
+            </View>
+            <AvisProposta resultat={resultat} />
+            <PerQue resultat={resultat} />
+          </View>
+
+          <View style={[styles.columna, esAmple && styles.columnaReaccions]}>
+            <Text style={styles.seccio} accessibilityRole="header">
+              Què en diuen
+            </Text>
+            <View style={esAmple ? styles.graella : styles.llista}>
+              {resultat.reaccions.map((r) => (
+                <View key={r.perfil} style={esAmple && styles.cela}>
+                  <ReactionCard reaccio={r} perfil={perfils.get(r.perfil)} />
+                </View>
+              ))}
+            </View>
+          </View>
         </View>
-        <AvisProposta resultat={resultat} />
-        <PerQue resultat={resultat} />
 
-        <Text style={styles.seccio} accessibilityRole="header">
-          Què en diuen
-        </Text>
-        <View style={styles.llista}>
-          {resultat.reaccions.map((r) => (
-            <ReactionCard key={r.perfil} reaccio={r} perfil={perfils.get(r.perfil)} />
-          ))}
+        <View style={esAmple && styles.botoAmple}>
+          <Boto label={esUltima ? "Veure el camí de la partida" : "Situació següent"} onPress={onSeguent} />
         </View>
-
-        <Boto label={esUltima ? "Veure el camí de la partida" : "Situació següent"} onPress={onSeguent} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -172,6 +185,14 @@ const useStyles = creaEstils((colors) => ({
     width: "100%",
     alignSelf: "center",
   },
+  contingutAmple: { maxWidth: MAX_AMPLADA_ORDINADOR, padding: spacing.lg },
+  columna: { gap: spacing.md },
+  columnes: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
+  columnaFet: { flex: 1 },
+  columnaReaccions: { flex: 1.4 },
+  graella: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -spacing.xs },
+  cela: { width: "50%", padding: spacing.xs },
+  botoAmple: { alignSelf: "center", width: 420, maxWidth: "100%" },
   capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   marca: { ...tipus.titol2, color: colors.text },
