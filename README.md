@@ -84,7 +84,7 @@ app Expo (mòbil i web)  ──►  backend Node + Express  ──►  IA (Anthr
 
 ## 🚀 Com arrencar-ho
 
-**Requisits**: Node.js 20.12+ i l'app **Expo Go** al mòbil (a la mateixa wifi que l'ordinador). L'app fa servir l'**SDK 57 d'Expo**: l'Expo Go del mòbil ha de ser compatible amb aquesta versió.
+**Requisits**: Node.js 20.12+ i l'app **Expo Go** al mòbil (a la mateixa wifi que l'ordinador). L'app fa servir l'**SDK 58 d'Expo**: l'Expo Go del mòbil ha de ser compatible amb aquesta versió.
 
 ```bash
 # 0. Una sola vegada (i quan algú canviï dependències): instal·la-ho tot

@@ -151,7 +151,7 @@ esgotat), la càrrega i validació del contingut i de la biblioteca, l'API i el 
 
 ## 7. Arrencar en local
 
-Requisits: Node 20.12+ i l'app **Expo Go** al mòbil, a la mateixa wifi que el portàtil. L'app fa servir l'SDK 57 d'Expo.
+Requisits: Node 20.12+ i l'app **Expo Go** al mòbil, a la mateixa wifi que el portàtil. L'app fa servir l'SDK 58 d'Expo.
 
 ```bash
 npm run setup                 # una vegada: instal·la backend i app (npm ci) i crea backend/.env si no hi és

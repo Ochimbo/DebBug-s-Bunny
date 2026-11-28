@@ -38,7 +38,7 @@
   - [`docs/PLAN.md`](../PLAN.md) reescrito con el estado real y las fases hechas.
   - Datos actualizados en `README.md` y `docs/DECISIONS.md` (lo que ya está hecho y dónde mirar), sin cambiar ninguna decisión.
   - En el prompt, el jugador «tria una de les mesures» en lugar de «respon amb una mesura».
-- **Expo SDK 57** en la app (antes 58), para que funcione con el Expo Go del móvil. `expo-doctor` pasa los 21 controles.
+- **Expo SDK 58** en la app (antes 57), probat amb l'Expo Go del mòbil: carrega i funciona sense errors. `expo-doctor` passa els 20 controls.
 - **`npm run setup`** (`scripts/setup.mjs`): instala de una vez las dependencias exactas del backend y de la app (`npm ci`) y crea `backend/.env` si no existe.
 - **Árbol de decisiones** (detalles en `docs/DECISIONS.md`, punto 3):
   - `content/arbre.json`: fichas de 5 situaciones (impactos base, reglas de contexto, etiquetas y diferidos) y mandato de 4 turnos al azar. Sustituye a `content/partida.json`.
