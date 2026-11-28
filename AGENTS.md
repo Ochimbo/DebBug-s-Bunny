@@ -6,7 +6,8 @@ Este repositorio es de un equipo de cuatro personas (Ferran, Eloi, Eudald y Kiar
 
 1. Haz `git pull`.
 2. Lee todos los archivos de [`docs/equip/`](docs/equip/). Ahí cada persona apunta lo que tiene en curso y lo que ya está hecho.
-3. Si lo que te piden ya está hecho o en curso por otra persona, **no lo dupliques**: avisa a quien te lo pidió y propón reutilizarlo o coordinarse.
+3. Lee [`docs/DECISIONS.md`](docs/DECISIONS.md): son las decisiones del equipo sobre el juego. Si contradicen [`docs/PLAN.md`](docs/PLAN.md), manda `DECISIONS.md`. No implementes nada marcado como ⏳ pendiente sin preguntar.
+4. Si lo que te piden ya está hecho o en curso por otra persona, **no lo dupliques**: avisa a quien te lo pidió y propón reutilizarlo o coordinarse.
 
 ## Mientras implementas
 
