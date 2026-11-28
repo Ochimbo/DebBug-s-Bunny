@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { AccessibilityInfo, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Text, View } from "react-native";
 import type { ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
-import { LLINDAR_ALERTA, colors, radius, spacing, tipus } from "../theme";
+import { LLINDAR_ALERTA, radius, spacing, tipus } from "../theme";
+import { creaEstils, useTema } from "../tema";
 import { IconaIndicador } from "./IconaIndicador";
 
 /** Noms curts perquè càpiguen sota la icona. */
@@ -48,22 +49,27 @@ function etiqueta(nom: string, valor: number, abans?: number): string {
 
 /** «▲ +10», «▼ −5» o «= 0», amb color i fletxa perquè no depengui només del color. Surt de seguida. */
 function Tendencia({ abans, valor }: { abans: number; valor: number }) {
+  const styles = useStyles();
+  const { colors } = useTema();
   const diferencia = valor - abans;
   const text = diferencia > 0 ? `▲ +${diferencia}` : diferencia < 0 ? `▼ −${-diferencia}` : "= 0";
   const color = diferencia > 0 ? colors.positive : diferencia < 0 ? colors.negative : colors.textMuted;
   return <Text style={[styles.tendencia, { color }]}>{text}</Text>;
 }
 
-function Item({ id, nom, valor, abans, retard, senseMoviment }: {
+function Item({ id, nom, valor, abans, retard, senseMoviment, ample = 1 }: {
   id: Indicator["id"];
   nom: string;
   valor: number;
   abans?: number;
   retard: number;
   senseMoviment: boolean;
+  /** Proporció d'amplada respecte de les altres icones (la convivència en necessita més per al nom). */
+  ample?: number;
 }) {
+  const styles = useStyles();
   return (
-    <View style={styles.item} accessible accessibilityLabel={etiqueta(nom, valor, abans)}>
+    <View style={[styles.item, { flex: ample }]} accessible accessibilityLabel={etiqueta(nom, valor, abans)}>
       <IconaIndicador id={id} valor={valor} valorAbans={abans} retard={retard} senseMoviment={senseMoviment} />
       <Text style={styles.nom} numberOfLines={2}>
         {NOM_CURT[id] ?? nom}
@@ -79,6 +85,7 @@ function Item({ id, nom, valor, abans, retard, senseMoviment }: {
  * Amb `abans`, anima el canvi de la decisió: verd si puja, color d'alerta si baixa.
  */
 export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Props) {
+  const styles = useStyles();
   const senseMoviment = useSenseMoviment();
   const impactes = indicadors.filter((i) => i.origen === "impactes");
   const conv = indicadors.find((i) => i.id === "convivencia");
@@ -107,6 +114,7 @@ export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Prop
             valor={convivencia}
             abans={abans?.convivencia}
             retard={impactes.length * ESGLAO}
+            ample={1.4}
             senseMoviment={senseMoviment}
           />
         </>
@@ -115,7 +123,7 @@ export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Prop
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   barra: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -129,4 +137,4 @@ const styles = StyleSheet.create({
   percentatge: { ...tipus.minimNegreta, color: colors.text, fontVariant: ["tabular-nums"] },
   tendencia: { ...tipus.minimNegreta, fontVariant: ["tabular-nums"] },
   separador: { width: 1, alignSelf: "stretch", backgroundColor: colors.border, marginHorizontal: 2 },
-});
+}));

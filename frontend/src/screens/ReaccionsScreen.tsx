@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { DecisionResult, GameContent, Scenario } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
+import { BotoMenu } from "../components/Menu";
 import { ReactionCard } from "../components/ReactionCard";
 import { ResumPerfils } from "../components/ResumPerfils";
 import { FALLBACK_REASONS } from "../game/format";
-import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, colors, radius, spacing, tipus } from "../theme";
+import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 
 interface Props {
   content: GameContent;
@@ -22,6 +24,7 @@ interface Props {
  * Només surt si alguna cosa ha condicionat el resultat, i surt obert (es pot plegar).
  */
 function PerQue({ resultat }: { resultat: DecisionResult }) {
+  const styles = useStyles();
   const [obert, setObert] = useState(true);
   const { regles, diferit } = resultat;
   if (regles.length === 0 && !diferit) return null;
@@ -57,6 +60,7 @@ function PerQue({ resultat }: { resultat: DecisionResult }) {
 }
 
 function AvisReserva({ resultat }: { resultat: DecisionResult }) {
+  const styles = useStyles();
   if (resultat.source !== "reserva") return null;
   const motiu = resultat.motiuReserva ? FALLBACK_REASONS[resultat.motiuReserva] : "";
   return (
@@ -70,6 +74,7 @@ function AvisReserva({ resultat }: { resultat: DecisionResult }) {
 }
 
 function AvisNoValida({ resultat }: { resultat: DecisionResult }) {
+  const styles = useStyles();
   if (resultat.valida) return null;
   return (
     <View style={styles.avis} accessibilityRole="alert">
@@ -81,6 +86,7 @@ function AvisNoValida({ resultat }: { resultat: DecisionResult }) {
 
 /** Què passa a la plaça després de la decisió: conseqüència, reaccions i indicadors. */
 export function ReaccionsScreen({ content, situacio, resposta, resultat, onSeguent }: Props) {
+  const styles = useStyles();
   const esUltima = resultat.seguent === null;
   const perfils = new Map(content.perfils.map((p) => [p.id, p]));
   return (
@@ -88,7 +94,10 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
       <ScrollView contentContainerStyle={styles.contingut}>
         <View style={styles.capcalera}>
           <Text style={styles.marca}>La Plaça</Text>
-          <Text style={styles.capcaleraText}>Què ha canviat</Text>
+          <View style={styles.capcaleraDreta}>
+            <Text style={styles.capcaleraText}>Què ha canviat</Text>
+            <BotoMenu />
+          </View>
         </View>
         {/* Mateixa barra i mateix lloc que a la situació: ara anima el canvi de la decisió. */}
         <BarraIndicadors
@@ -129,7 +138,7 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   contingut: {
     padding: spacing.md,
@@ -139,7 +148,8 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   marca: { ...tipus.titol2, color: colors.text },
   capcaleraText: { ...tipus.petit, color: colors.textMuted },
   progres: { ...tipus.etiqueta, letterSpacing: 0.6, color: colors.accent },
@@ -167,4 +177,4 @@ const styles = StyleSheet.create({
   },
   avisTitol: { ...tipus.cosNegreta, color: colors.warningText },
   avisText: { ...tipus.petit, color: colors.warningText },
-});
+}));

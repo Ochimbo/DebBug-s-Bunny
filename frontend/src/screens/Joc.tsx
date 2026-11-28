@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type { GameContent, ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
+import { ProveidorMenu } from "../components/Menu";
 import { Carregant, ErrorView } from "../components/StatusView";
 import { useJoc } from "../game/useJoc";
 import { CamiScreen } from "./CamiScreen";
@@ -37,23 +38,30 @@ export function Joc({ content }: { content: GameContent }) {
     }
   }, [pantalla, inicial]);
 
+  // Totes les pantalles del joc tenen el menú (torna a començar, personatges, com es juga, mode fosc…).
+  const ambMenu = (pantallaJoc: ReactNode) => (
+    <ProveidorMenu perfils={content.perfils} onReiniciar={reiniciar}>
+      {pantallaJoc}
+    </ProveidorMenu>
+  );
+
   if (pantalla.nom === "perfils") {
-    return <PerfilsScreen perfils={content.perfils} onComencar={comencar} />;
+    return ambMenu(<PerfilsScreen perfils={content.perfils} onComencar={comencar} />);
   }
   if (pantalla.nom === "inici") {
-    return pantalla.error ? (
+    return ambMenu(pantalla.error ? (
       <ErrorView titol="No s'ha pogut començar la partida" missatge={pantalla.error} onRetry={comencar} />
     ) : (
       <Carregant missatge="Preparant el mandat…" />
-    );
+    ));
   }
   if (pantalla.nom === "final") {
-    return <CamiScreen content={content} resum={pantalla.resum} error={pantalla.error} onReiniciar={reiniciar} />;
+    return ambMenu(<CamiScreen content={content} resum={pantalla.resum} error={pantalla.error} onReiniciar={reiniciar} />);
   }
 
   const situacio = content.situacions.find((s) => s.id === pantalla.seguent.situacioId);
   if (!situacio) {
-    return (
+    return ambMenu(
       <ErrorView
         titol="Aquesta situació no és al joc"
         missatge={`El servidor ha demanat «${pantalla.seguent.situacioId}». Torna a començar.`}
@@ -63,7 +71,7 @@ export function Joc({ content }: { content: GameContent }) {
   }
 
   if (pantalla.nom === "situacio") {
-    return (
+    return ambMenu(
       <SituacioScreen
         // La clau esborra el que s'havia triat quan canvia la situació.
         key={situacio.id}
@@ -79,7 +87,7 @@ export function Joc({ content }: { content: GameContent }) {
     );
   }
 
-  return (
+  return ambMenu(
     <ReaccionsScreen
       content={content}
       situacio={situacio}

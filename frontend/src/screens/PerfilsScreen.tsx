@@ -1,10 +1,12 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Profile } from "../api/types";
 import { Boto } from "../components/Boto";
+import { BotoMenu } from "../components/Menu";
 import { Horitzo } from "../components/Horitzo";
 import { ProfileCard } from "../components/ProfileCard";
-import { MAX_CONTENT_WIDTH, colors, spacing, tipus } from "../theme";
+import { MAX_CONTENT_WIDTH, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 
 interface Props {
   perfils: Profile[];
@@ -12,22 +14,28 @@ interface Props {
 }
 
 function Capcalera() {
+  const styles = useStyles();
   return (
     <View style={styles.capcalera}>
-      <Text style={styles.titol} accessibilityRole="header">
-        La Plaça
-      </Text>
+      <View style={styles.filaTitol}>
+        <Text style={styles.titol} accessibilityRole="header">
+          La Plaça
+        </Text>
+        <BotoMenu />
+      </View>
       <Text style={styles.subtitol}>Qui comparteix la plaça? Cada decisió els afecta diferent.</Text>
     </View>
   );
 }
 
 function Separador() {
+  const styles = useStyles();
   return <View style={styles.separador} />;
 }
 
 /** Presentació dels perfils abans de començar a decidir. */
 export function PerfilsScreen({ perfils, onComencar }: Props) {
+  const styles = useStyles();
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <FlatList
@@ -48,7 +56,7 @@ export function PerfilsScreen({ perfils, onComencar }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   llista: {
     padding: spacing.md,
@@ -58,8 +66,9 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   separador: { height: spacing.md },
+  filaTitol: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },
   titol: { ...tipus.display, color: colors.text },
   subtitol: { ...tipus.cosGran, color: colors.textMuted },
   peu: { marginTop: spacing.lg, gap: spacing.md },
-});
+}));

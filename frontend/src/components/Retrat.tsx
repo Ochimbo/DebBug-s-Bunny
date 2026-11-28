@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
-import { colorPerfil, colors, ilustracio, paleta } from "../theme";
+import { colorPerfil, ilustracio, paleta } from "../theme";
+import { creaEstils, useTema } from "../tema";
 
 /**
  * Retrats plans dels 5 perfils dins d'un arc romànic (viewBox 160×190).
@@ -202,6 +203,8 @@ interface Props {
 
 /** Retrat del perfil dins d'un arc. És decoratiu si al costat ja hi ha el nom. */
 export function Retrat({ perfilId, mida = 120, emoji = "🙂" }: Props) {
+  const styles = useStyles();
+  const { colors } = useTema();
   const alcada = Math.round((mida * 190) / 160);
   const retrat = RETRATS[perfilId];
   const vora = mida >= 80 ? 2 : 1.5;
@@ -227,7 +230,7 @@ export function Retrat({ perfilId, mida = 120, emoji = "🙂" }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   arc: {
     overflow: "hidden",
     borderColor: colors.ink,
@@ -236,4 +239,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-});
+}));

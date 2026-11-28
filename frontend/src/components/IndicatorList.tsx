@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { Convivencia, ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
-import { colors, radius, spacing, tipus } from "../theme";
+import { radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Canvi } from "./Canvi";
 import { IconaIndicador } from "./IconaIndicador";
 
@@ -17,6 +18,7 @@ function Fila({ indicador, abans, despres, destacat = false }: {
   despres: number;
   destacat?: boolean;
 }) {
+  const styles = useStyles();
   return (
     <View style={[styles.fila, destacat && styles.destacat]}>
       {/* La icona és decorativa: el valor ja es llegeix al text del canvi. */}
@@ -33,6 +35,7 @@ function Fila({ indicador, abans, despres, destacat = false }: {
 
 /** Indicadors de la plaça abans i després de la decisió, amb la convivència destacada al final. */
 export function IndicatorList({ indicadors, abans, despres, convivencia }: Props) {
+  const styles = useStyles();
   const impactes = indicadors.filter((i) => i.origen === "impactes");
   const indicadorConvivencia = indicadors.find((i) => i.id === "convivencia");
   return (
@@ -53,7 +56,7 @@ export function IndicatorList({ indicadors, abans, despres, convivencia }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   llista: { gap: spacing.sm },
   fila: {
     flexDirection: "row",
@@ -69,4 +72,4 @@ const styles = StyleSheet.create({
   destacat: { backgroundColor: colors.track, borderColor: colors.ink, borderWidth: 2 },
   cos: { flex: 1, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
   nom: { ...tipus.etiqueta, color: colors.text },
-});
+}));

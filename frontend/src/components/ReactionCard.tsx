@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
-import { colors, radius, spacing, tipus } from "../theme";
+import { radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Canvi } from "./Canvi";
 import { Retrat } from "./Retrat";
 
@@ -11,6 +12,7 @@ interface Props {
 
 /** Què en diu cada personatge i com li canvia la satisfacció. */
 export function ReactionCard({ reaccio, perfil }: Props) {
+  const styles = useStyles();
   const { abans, despres } = reaccio.satisfaccio;
   return (
     <View style={styles.card}>
@@ -36,7 +38,7 @@ export function ReactionCard({ reaccio, perfil }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -53,4 +55,4 @@ const styles = StyleSheet.create({
   satisfaccio: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
   etiqueta: { ...tipus.etiquetaForta, color: colors.accent },
   motiu: { ...tipus.petit, color: colors.textMuted },
-});
+}));

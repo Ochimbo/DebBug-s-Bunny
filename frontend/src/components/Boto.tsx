@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text } from "react-native";
-import { MIN_TOUCH_TARGET, colors, radius, spacing, tipus } from "../theme";
+import { Pressable, Text } from "react-native";
+import { MIN_TOUCH_TARGET, radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 
 interface Props {
   label: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function Boto({ label, onPress, disabled = false, variant = "primari", accessibilityHint }: Props) {
+  const styles = useStyles();
   const secundari = variant === "secundari";
   return (
     <Pressable
@@ -30,7 +32,7 @@ export function Boto({ label, onPress, disabled = false, variant = "primari", ac
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   boto: {
     backgroundColor: colors.accent,
     borderRadius: radius.md,
@@ -44,4 +46,4 @@ const styles = StyleSheet.create({
   premut: { opacity: 0.8 },
   text: { color: colors.accentText, ...tipus.cosNegreta, textAlign: "center" },
   textSecundari: { color: colors.ink },
-});
+}));

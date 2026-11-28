@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, Easing, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing, tipus } from "../theme";
+import { spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Horitzo } from "./Horitzo";
 import { IconaIndicador } from "./IconaIndicador";
 import { Retrat } from "./Retrat";
@@ -96,6 +97,7 @@ interface Props {
 
 /** Pantalla d'espera amb el rosetó girant, frases que canvien i, opcionalment, els personatges entrant. */
 export function PantallaCarrega({ titol, frases, personatges }: Props) {
+  const estils = useEstils();
   const senseMoviment = useSenseMoviment();
   const [index, setIndex] = useState(0);
   const opacitat = useRef(new Animated.Value(1)).current;
@@ -138,10 +140,10 @@ export function PantallaCarrega({ titol, frases, personatges }: Props) {
   );
 }
 
-const estils = StyleSheet.create({
+const useEstils = creaEstils((colors) => ({
   pantalla: { flex: 1, backgroundColor: colors.background, justifyContent: "space-between" },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg },
   titol: { ...tipus.titol1, color: colors.text, textAlign: "center", marginTop: spacing.sm },
   frase: { ...tipus.cosCursiva, color: colors.textMuted, textAlign: "center", minHeight: 52 },
   personatges: { flexDirection: "row", justifyContent: "center", gap: spacing.sm, marginBottom: -spacing.sm },
-});
+}));

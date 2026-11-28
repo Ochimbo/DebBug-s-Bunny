@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { GameContent, MediadorDecisio, OpcioCami, ResumApi, TornCami } from "../api/types";
 import { Boto } from "../components/Boto";
 import { Canvi } from "../components/Canvi";
+import { BotoMenu } from "../components/Menu";
 import { IconaIndicador } from "../components/IconaIndicador";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import { Retrat } from "../components/Retrat";
 import { comparaBranca, fraseBranca } from "../game/format";
-import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, colors, paleta, radius, spacing, tipus } from "../theme";
+import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
+import { creaEstils, useTema } from "../tema";
 
 interface Props {
   content: GameContent;
@@ -19,6 +21,7 @@ interface Props {
 
 /** Què hauria passat amb una opció no triada: convivència i com hauria acabat cada perfil. */
 function Branca({ content, resum, opcio }: { content: GameContent; resum: ResumApi; opcio: OpcioCami }) {
+  const styles = useStyles();
   const branca = opcio.branca;
   if (!branca) return null;
   return (
@@ -55,6 +58,8 @@ const FRASES_BALANC = [
 
 /** Com acaba la plaça d'un cop d'ull: el rosetó de la convivència i la satisfacció final de cada perfil. */
 function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
+  const styles = useStyles();
+  const { colors } = useTema();
   const conv = resum.real.convivencia;
   return (
     <View style={styles.final}>
@@ -95,6 +100,7 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
 
 /** Lectura neutra del mediador final sobre la partida, els perfils i els contrafactuals. */
 function MediadorCard({ resum }: { resum: ResumApi }) {
+  const styles = useStyles();
   const { source, sortida } = resum.mediador;
   return (
     <View style={styles.mediadorCard}>
@@ -132,6 +138,7 @@ function Fila({
   seleccionada: string | undefined;
   onSelecciona: (opcioId: string | undefined) => void;
 }) {
+  const styles = useStyles();
   const opcioSeleccionada = torn.opcions.find((o) => o.opcioId === seleccionada);
   return (
     <View style={styles.fila}>
@@ -181,6 +188,7 @@ function Fila({
 
 /** Pantalla final: el camí de la partida com un arbre, lectura del mediador i contrafactuals. */
 export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
+  const styles = useStyles();
   const [seleccio, setSeleccio] = useState<{ torn: number; opcioId: string } | undefined>();
   const decisionsPerTorn = new Map(
     (resum?.mediador.sortida.decisions ?? []).map((d) => [d.torn, d]),
@@ -199,9 +207,12 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <ScrollView contentContainerStyle={styles.contingut}>
-        <Text style={styles.titol} accessibilityRole="header">
-          El camí de la teva partida
-        </Text>
+        <View style={styles.filaTitol}>
+          <Text style={styles.titol} accessibilityRole="header">
+            El camí de la teva partida
+          </Text>
+          <BotoMenu />
+        </View>
         {error && (
           <Text style={styles.error} accessibilityRole="alert">
             {error}
@@ -238,7 +249,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   contingut: {
     padding: spacing.md,
@@ -248,7 +259,8 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  titol: { ...tipus.titol1, color: colors.text },
+  filaTitol: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  titol: { ...tipus.titol1, color: colors.text, flex: 1 },
   subtitol: { ...tipus.cos, color: colors.textMuted },
   seccio: { ...tipus.titol2, color: colors.text, marginTop: spacing.sm },
   error: { ...tipus.cos, color: colors.error },
@@ -287,7 +299,7 @@ const styles = StyleSheet.create({
   mediadorTitol: { ...tipus.titol2, color: colors.text },
   fontEtiqueta: {
     ...tipus.minimNegreta,
-    color: paleta.pedraClara,
+    color: colors.surInk,
     backgroundColor: colors.ink,
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
@@ -325,8 +337,8 @@ const styles = StyleSheet.create({
   opcions: { gap: spacing.xs, marginTop: spacing.xs },
   opcio: { borderRadius: radius.md, padding: spacing.sm, minHeight: MIN_TOUCH_TARGET, justifyContent: "center" },
   opcioTriada: { backgroundColor: paleta.ocre, borderWidth: 2, borderColor: colors.ink },
-  opcioTriadaText: { ...tipus.cosNegreta, color: colors.ink },
-  triadaEtiqueta: { ...tipus.minimNegreta, color: colors.ink },
+  opcioTriadaText: { ...tipus.cosNegreta, color: paleta.tinta },
+  triadaEtiqueta: { ...tipus.minimNegreta, color: paleta.tinta },
   opcioGris: { backgroundColor: colors.track, borderWidth: 1, borderColor: colors.border },
   opcioOberta: { borderColor: colors.ink, borderWidth: 2 },
   opcioGrisText: { ...tipus.cos, color: colors.textMuted },
@@ -343,4 +355,4 @@ const styles = StyleSheet.create({
   perfil: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   perfilNom: { ...tipus.cos, color: colors.text },
   aproximacio: { ...tipus.minim, color: colors.textMuted, marginTop: spacing.xs },
-});
+}));

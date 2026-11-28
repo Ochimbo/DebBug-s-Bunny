@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Indicator, IndicatorValues, Introduccio, Scenario, SeguentApi } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
+import { BotoMenu } from "../components/Menu";
 import { Horitzo } from "../components/Horitzo";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import type { Decisio } from "../game/useJoc";
-import { MAX_CONTENT_WIDTH, colors, paleta, radius, spacing, tipus } from "../theme";
+import { MAX_CONTENT_WIDTH, paleta, radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 
 /** Com està la plaça abans de decidir (el darrer resultat, o els valors inicials). */
 export interface EstatPlaca {
@@ -41,6 +43,7 @@ const FRASES_DECISIO = [
 
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
 export function SituacioScreen({ situacio, seguent, indicadors, estat, introduccio, enviant, error, onDecidir }: Props) {
+  const styles = useStyles();
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
@@ -54,9 +57,12 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
         <View style={styles.contingut}>
           <View style={styles.capcalera}>
             <Text style={styles.marca}>La Plaça</Text>
-            <Text style={styles.progres}>
-              Torn {seguent.torn} de {seguent.torns}
-            </Text>
+            <View style={styles.capcaleraDreta}>
+              <Text style={styles.progres}>
+                Torn {seguent.torn} de {seguent.torns}
+              </Text>
+              <BotoMenu />
+            </View>
           </View>
 
           <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
@@ -122,7 +128,7 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1, justifyContent: "space-between" },
   contingut: {
@@ -132,7 +138,8 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   marca: { ...tipus.titol2, color: colors.text },
   progres: { ...tipus.petit, color: colors.textMuted },
   carta: {
@@ -179,9 +186,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   lletraTriada: { backgroundColor: colors.ink },
-  lletraText: { ...tipus.titol3, color: colors.ink },
-  lletraTextTriada: { color: paleta.pedraClara },
-  opcioText: { flex: 1, ...tipus.cos, color: paleta.pedraClara },
-  opcioTextTriada: { ...tipus.cosNegreta, color: colors.ink },
+  lletraText: { ...tipus.titol3, color: paleta.tinta },
+  lletraTextTriada: { color: colors.surInk },
+  opcioText: { flex: 1, ...tipus.cos, color: colors.surInk },
+  opcioTextTriada: { ...tipus.cosNegreta, color: paleta.tinta },
   error: { ...tipus.cos, color: colors.error },
-});
+}));

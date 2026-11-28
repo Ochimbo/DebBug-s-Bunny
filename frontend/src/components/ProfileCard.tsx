@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { Profile } from "../api/types";
-import { colors, radius, spacing, tipus } from "../theme";
+import { radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Retrat } from "./Retrat";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 function Llista({ titol, items }: { titol: string; items: string[] }) {
+  const styles = useStyles();
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{titol}</Text>
@@ -21,6 +23,7 @@ function Llista({ titol, items }: { titol: string; items: string[] }) {
 }
 
 export function ProfileCard({ profile }: Props) {
+  const styles = useStyles();
   return (
     <View style={styles.card}>
       <View style={styles.header}>
@@ -40,7 +43,7 @@ export function ProfileCard({ profile }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -58,4 +61,4 @@ const styles = StyleSheet.create({
   sectionTitle: { ...tipus.etiquetaForta, color: colors.accent },
   item: { ...tipus.petit, color: colors.textMuted },
   horaris: { ...tipus.petitCursiva, color: colors.textMuted },
-});
+}));

@@ -20,7 +20,36 @@ export const paleta = {
   alerta: "#A8432F",
 } as const;
 
-export const colors = {
+/** Colors de la interfície per funció. Hi ha un joc per al mode clar i un per al fosc. */
+export interface ColorsTema {
+  background: string;
+  card: string;
+  text: string;
+  textMuted: string;
+  accent: string;
+  accentSoft: string;
+  /** Text sobre un fons de color `accent`. */
+  accentText: string;
+  border: string;
+  error: string;
+  /** Canvis a l'alça i a la baixa. Sempre van amb signe i fletxa, no només amb color. */
+  positive: string;
+  negative: string;
+  neutral: string;
+  warningBackground: string;
+  warningText: string;
+  track: string;
+  /** Color de contrast fort: vores, icones plenes i fons dels botons d'opció. */
+  ink: string;
+  /** Text sobre un fons de color `ink`. */
+  surInk: string;
+  /** Icona d'un indicador per sota del llindar d'alerta. */
+  alerta: string;
+  /** Vel fosc sobre la pantalla quan s'obre un panell. */
+  velo: string;
+}
+
+export const temaClar: ColorsTema = {
   background: paleta.pedra,
   card: paleta.pedraClara,
   text: paleta.tinta,
@@ -30,18 +59,40 @@ export const colors = {
   accentText: paleta.pedraClara,
   border: "#D9C7A4",
   error: paleta.alerta,
-  /** Canvis a l'alça i a la baixa. Sempre van amb signe i fletxa, no només amb color. */
   positive: paleta.verd,
   negative: paleta.alerta,
   neutral: paleta.tintaSuau,
   warningBackground: "#F6E3B5",
   warningText: "#6B4410",
   track: paleta.pedraFosca,
-  /** Fons dels botons d'opció i icones plenes. */
   ink: paleta.tinta,
-  /** Icona d'un indicador per sota del llindar d'alerta. */
+  surInk: paleta.pedraClara,
   alerta: paleta.alerta,
-} as const;
+  velo: "rgba(43, 36, 32, 0.5)",
+};
+
+/** Mode fosc: una nit a Lleida. Fons de tinta càlida i text de pedra; els colors vius, més clars per contrastar. */
+export const temaFosc: ColorsTema = {
+  background: "#1C1815",
+  card: "#28221E",
+  text: paleta.pedra,
+  textMuted: "#C4B6A2",
+  accent: "#E3967A",
+  accentSoft: "#4A2E26",
+  accentText: "#1C1815",
+  border: "#4A4038",
+  error: "#F0907A",
+  positive: "#7CCB93",
+  negative: "#F0907A",
+  neutral: "#C4B6A2",
+  warningBackground: "#4A3A1C",
+  warningText: "#F6D58C",
+  track: "#352D27",
+  ink: paleta.pedra,
+  surInk: "#1C1815",
+  alerta: "#F0907A",
+  velo: "rgba(0, 0, 0, 0.6)",
+};
 
 /** Famílies carregades a App.tsx amb expo-font. Amb una família personalitzada no es fa servir fontWeight. */
 export const fonts = {
