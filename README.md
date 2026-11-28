@@ -97,6 +97,15 @@ npm run dev:backend      # port 3001; la IA es configura a backend/.env (sense c
 npm run dev:app          # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
 
+### Jugar des de qualsevol xarxa (demo)
+
+Si el mòbil no és a la mateixa wifi, `npm run demo` obre dos túnels gratuïts de Cloudflare (backend i app) i ho engega tot. Mostra un enllaç `https://….trycloudflare.com` per jugar des del navegador de qualsevol mòbil i el QR per a Expo Go.
+
+- Cal tenir instal·lat [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). Si no hi és, l'script diu com instal·lar-lo.
+- L'app va en mode producció perquè carregui més de pressa. `npm run demo -- --dev` la deixa en mode desenvolupament.
+- L'ordinador ha d'estar encès i connectat tota l'estona, i les adreces canvien cada vegada.
+- Mentre funciona, qualsevol persona amb l'enllaç pot jugar i gastar la quota de la IA. Atura-ho amb Ctrl+C quan acabis.
+
 Les dependències són als `package.json` de `backend/` i `frontend/`, amb les versions exactes als `package-lock.json` (l'equivalent del `requirements.txt` de Python). `npm run setup` les instal·la totes amb `npm ci`.
 
 Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Per provar la IA sense l'app: `npm run provar -- situacio-2 "Mantenir l'horari actual"`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
