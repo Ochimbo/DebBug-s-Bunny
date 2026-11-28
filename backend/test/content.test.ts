@@ -61,11 +61,11 @@ describe("loadContent amb el contingut real", () => {
     );
 
     expect(pesos).toEqual({
-      veina: [3, 1, 1, 1, 2],
-      jove: [1, 1, 1, 3, 1],
+      veina: [3, 1, 2, 1, 2],
+      jove: [1, 1, 3, 3, 1],
       comerciant: [1, 1, 3, 2, 2],
-      gran: [3, 2, 0, 1, 2],
-      mobilitatReduida: [1, 3, 0, 1, 2],
+      gran: [2, 2, 1, 2, 2],
+      mobilitatReduida: [1, 3, 1, 2, 2],
     });
   });
 
