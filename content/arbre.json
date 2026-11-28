@@ -2,7 +2,13 @@
   "mandat": {
     "torns": 4,
     "aleatori": true,
-    "situacions": [1, 2, 6, 16, 21]
+    "situacions": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+      11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+      31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+      41, 42, 43, 44, 45, 46, 47, 48, 49, 50
+    ]
   },
   "situacions": [
     {
@@ -203,6 +209,1926 @@
               "si": { "indicador": "convivencia", "menorQue": 45 },
               "aplica": { "vidaSocial": -1 },
               "per": "Amb el barri tens, la presència constant de personal fa que alguns joves evitin la zona."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 3,
+      "opcions": {
+        "A": {
+          "etiquetes": ["concert-fins-mitjanit"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "musica-pactada" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El pacte d'horaris de la plaça serveix per avançar l'inici del concert i conservar bona part del programa."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["concert-de-matinada"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "descans": -1 },
+              "per": "El concert s'afegeix a les nits de terrassa llarga i l'avís previ no compensa la falta de descans."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 10,
+              "si": { "indicador": "espaiCuidat", "menorQue": 50 },
+              "per": "Després del concert de matinada, l'equip de neteja troba la plaça plena de gots. Cal decidir com servir les begudes a la pròxima festa."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["concert-amb-transport"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -2, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "alguna": [{ "historialInclou": "carril-bus-fix" }, { "historialInclou": "bus-amb-prioritat-semaforica" }] },
+              "aplica": { "accessibilitat": 1 },
+              "per": "La prioritat del bus també facilita els trajectes de tornada des del recinte."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 4,
+      "opcions": {
+        "A": {
+          "etiquetes": ["obra-inici-endarrerit"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "economia", "menorQue": 45 },
+              "aplica": { "economia": -1 },
+              "per": "Els comerços ja venien de setmanes fluixes i els dies addicionals de treball els fan perdre més vendes."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["obra-matinera-avisada"],
+          "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els avisos amb pictogrames indiquen quines entrades continuen obertes durant l'obra."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["obra-per-franges"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "repartiment-hora-tranquil-la" },
+              "aplica": { "economia": 1 },
+              "per": "Les franges de treball es coordinen amb les de repartiment i els comerços poden rebre gènere sense interrupcions."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 5,
+      "opcions": {
+        "A": {
+          "etiquetes": ["skate-diurn"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "espai-juvenil" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Qui només pot quedar al vespre es pot trobar a l'espai juvenil."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["pista-de-skate"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els itineraris accessibles donen continuïtat al recorregut fins a la pista nova."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 28,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "La pista de patinatge ha portat més gent al recinte esportiu i a la pista compartida del costat ja hi ha grups que esperen per jugar."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["skate-amb-senyals"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "indicador": "descans", "menorQue": 45 },
+              "aplica": { "descans": -1 },
+              "per": "En un veïnat que ja dorm poc, els cops de les taules al vespre fan encara més difícil descansar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 7,
+      "opcions": {
+        "A": {
+          "etiquetes": ["bosses-per-a-gossos"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "mes-recollida" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La recollida reforçada evita que les papereres dels dispensadors es desbordin."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["sancions-per-excrements"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "zona-canina-tancada" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "La zona canina continua donant als propietaris un lloc on trobar-se mentre s'intensifiquen els controls als carrers."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["area-canina-amb-controls"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "espaiCuidat", "menorQue": 45 },
+              "aplica": { "espaiCuidat": -1 },
+              "per": "La brigada ja porta feina endarrerida i l'àrea nova triga més a tenir una neteja regular."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 27,
+              "per": "L'àrea nova concentra l'activitat canina i obre el debat sobre on poden córrer els gossos a la resta del parc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 8,
+      "opcions": {
+        "A": {
+          "etiquetes": ["recollida-de-voluminosos"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Amb instruccions clares per demanar la recollida, menys mobles acaben fora dels punts acordats."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["controls-de-voluminosos"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Mentre es tramiten els avisos, els mobles que encara són al carrer ocupen els pocs passos amples que queden."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["punts-de-voluminosos"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carrega-i-bici" },
+              "aplica": { "economia": 1 },
+              "per": "Amb zones de càrrega reservades, els punts de recollida es poden situar on no s'hagi d'interrompre el repartiment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 9,
+      "opcions": {
+        "A": {
+          "etiquetes": ["informacio-sobre-coloms"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "campanya-civisme" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La xarxa de la campanya de civisme fa arribar els avisos sobre l'alimentació dels coloms a més gent."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["neteja-reforcada-de-coloms"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "espaiCuidat": -1 },
+              "per": "Amb les terrasses obertes fins tard cada dia, hi continuen quedant engrunes que atreuen coloms entre una neteja i la següent."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["gestio-no-lesiva-de-coloms"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "espaiCuidat", "menorQue": 50 },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Als punts on s'acumulava més brutícia, retirar les fonts d'aliment fa que es noti més el canvi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 10,
+      "opcions": {
+        "A": {
+          "etiquetes": ["gots-amb-diposit"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "festa-cultural-conjunta" },
+              "aplica": { "economia": 1 },
+              "per": "Les entitats comparteixen gots i punts de retorn, cosa que redueix les despeses dels paradistes."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["recollida-de-gots-dun-sol-us"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "mes-recollida" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Hi ha equips de recollida disponibles per buidar els contenidors selectius abans que vessin."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 6,
+              "si": { "indicador": "espaiCuidat", "menorQue": 55 },
+              "per": "La recollida selectiva no ha evitat que quedin gots al parc. Les famílies hi tornen a fer pícnic i demanen una solució més duradora."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["recarrega-i-got-propi"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "vidaSocial", "majorQue": 55 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb molta gent a la festa, les cues dels punts de recàrrega envaeixen els passos més estrets."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 45,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "Els punts de recàrrega han fet augmentar l'ús de la font del costat, on ara coincideix gent que vol beure i gent que omple ampolles."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 11,
+      "opcions": {
+        "A": {
+          "etiquetes": ["patinets-fora-de-zona-de-vianants"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "itineraris-amb-bici-protegida" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El carril protegit dona als usuaris de patinet una alternativa directa per arribar a les trobades del centre."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["itinerari-separat-per-a-patinets"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "vorera-lliure" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Amb les voreres alliberades de taules, el traçat separat deixa un pas continu als vianants."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["patinets-per-ruta-alternativa"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carrega-i-bici" },
+              "aplica": { "economia": 1 },
+              "per": "Les zones de càrrega senyalitzades eviten que els aparcaments de patinets interfereixin amb els lliuraments."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 12,
+      "opcions": {
+        "A": {
+          "etiquetes": ["itineraris-amb-bici-protegida"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "repartiment-amb-carros" },
+              "aplica": { "economia": 1 },
+              "per": "El repartiment amb carros segueix funcionant quan desapareixen les places on abans s'aturaven algunes furgonetes."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["bici-desviada"],
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "El desviament envia les bicis per carrers on els passos compartits ja eren incòmodes."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 11,
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "per": "Amb la ruta ciclista desviada, alguns patinets escurcen el trajecte pel carrer de vianants i coincideixen amb les hores de més afluència."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["carrega-i-bici"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "repartiment-hora-tranquil-la" },
+              "aplica": { "economia": 1 },
+              "per": "Quan el repartiment es reparteix en hores tranquil·les, els espais reservats tenen prou rotació per als comerços."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 13,
+      "opcions": {
+        "A": {
+          "etiquetes": ["escola-sense-transit-en-hora-punta"],
+          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "repartiment-hora-tranquil-la" },
+              "aplica": { "economia": 1 },
+              "per": "Els comerços del tram poden rebre les comandes fora de les hores de tancament."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["escola-parada-allunyada"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "semafor-vianants-mes-llarg" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El temps addicional per travessar facilita el recorregut entre la parada i l'escola."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["escola-passos-amb-suport"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb els accessos del barri saturats, els vehicles que s'esperen encara bloquegen alguns guals."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 17,
+              "si": { "indicador": "accessibilitat", "menorQue": 55 },
+              "per": "El personal de l'entrada de l'escola observa que el semàfor de l'avinguda canvia massa aviat per a qui camina a poc a poc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 14,
+      "opcions": {
+        "A": {
+          "etiquetes": ["repartiment-hora-tranquil-la"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carrega-i-bici" },
+              "aplica": { "economia": 1 },
+              "per": "Els espais de càrrega reservats faciliten concentrar els lliuraments en una franja curta."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["repartiment-amb-carros"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "vorera-lliure" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els carros poden fer el trajecte sense baixar a la calçada perquè els passos entre terrasses ja són lliures."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["repartiment-amb-acces-controlat"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "En un carrer amb passos estrets, fins i tot els lliuraments autoritzats poden tallar temporalment el recorregut."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 16,
+              "si": { "indicador": "accessibilitat", "menorQue": 55 },
+              "per": "Les noves rutes de lliurament fan visible un altre coll d'ampolla del carrer: les taules deixen poc espai a la vorera."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 15,
+      "opcions": {
+        "A": {
+          "etiquetes": ["carril-bus-fix"],
+          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carrega-i-bici" },
+              "aplica": { "economia": 1 },
+              "per": "Les zones de càrrega mantenen els lliuraments dels comerços quan el bus guanya espai a la calçada."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["carril-bus-en-hora-punta"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els pictogrames d'horari fan més fàcil deixar lliure el carril quan el bus el necessita."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["bus-amb-prioritat-semaforica"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "semafor-vianants-mes-llarg" },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb les fases de vianants ja allargades, el bus té menys marge per recuperar temps als encreuaments."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 24,
+              "per": "El bus ja té prioritat als encreuaments i arriba amb més regularitat. Encara hi ha persones que eviten una de les parades de nit perquè queda aïllada."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 17,
+      "opcions": {
+        "A": {
+          "etiquetes": ["semafor-vianants-mes-llarg"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carril-bus-fix" },
+              "aplica": { "economia": 1 },
+              "per": "El carril reservat en manté la freqüència i els comerços continuen rebent la clientela que hi arriba en bus."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["semafor-amb-detectors"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els guals nous donen accés als detectors i més persones poden aprofitar el temps de pas addicional."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["semafor-amb-refugi-central"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "obra-per-franges" },
+              "aplica": { "economia": 1 },
+              "per": "Organitzar l'obra per franges manté els accessos als negocis oberts durant la construcció del refugi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 18,
+      "opcions": {
+        "A": {
+          "etiquetes": ["mercat-amb-menys-parades"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-culturals-rotatius" },
+              "aplica": { "economia": 1 },
+              "per": "El sistema rotatiu de les festes s'adapta al mercat perquè els venedors puguin alternar les places disponibles."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["mercat-per-itinerari-ample"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El traçat més ample s'uneix als guals arreglats i permet recórrer el mercat de punta a punta."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 49,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "El mercat recupera públic al recorregut nou i les parades tornen a rebre preguntes constants sobre on hi ha un lavabo accessible."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["mercat-amb-parades-per-torns"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
+              "aplica": { "economia": 1 },
+              "per": "El calendari de torns es pot consultar en cartells i en línia, i la clientela troba més fàcilment les seves parades habituals."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 19,
+      "opcions": {
+        "A": {
+          "etiquetes": ["ascensor-a-la-biblioteca"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "obra-per-franges" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Organitzar les obres per franges permet mantenir activitats a la biblioteca mentre s'instal·la l'ascensor."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["biblioteca-amb-activitats-a-baix"],
+          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "sales-de-silenci-i-conversa" },
+              "aplica": { "descans": 1 },
+              "per": "La separació d'espais ajuda a fer activitats a la planta baixa sense interrompre qui llegeix."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["biblioteca-amb-seu-provisional"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-amb-suport-presencial" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El punt presencial d'ajuda facilita inscriure's a les activitats mentre es fan a l'altra seu."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 20,
+      "opcions": {
+        "A": {
+          "etiquetes": ["parc-de-disseny-inclusiu"],
+          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "zones-de-joc-i-descans" },
+              "aplica": { "descans": 1 },
+              "per": "Les zones de descans separades absorbeixen part de les molèsties quan s'omple l'àrea de joc."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["parc-amb-adaptacio-gradual"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Mentre només hi ha uns quants jocs adaptats, algunes famílies continuen quedant fora de les trobades."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["parc-amb-segon-espai-inclusiu"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El camí accessible connecta els dos espais i permet a les famílies moure's entre ells."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 35,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "Les famílies estrenen els jocs amb una festa. Durant els preparatius, demanen que els infants sensibles al soroll i als llums també hi puguin participar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 22,
+      "opcions": {
+        "A": {
+          "etiquetes": ["punt-datencio-a-la-festa"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "La senyalització clara fa visible el punt d'atenció i més persones se senten capaces de demanar-hi suport."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["seguretat-formada-contra-lassetjament"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -2 },
+              "per": "Si ja hi ha poca confiança, algunes persones encara dubten a acostar-se al personal de seguretat per explicar què ha passat."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["equip-itinerant-de-suport"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "festa-cultural-en-diversos-espais" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "L'equip pot recórrer els diferents espais de la celebració i atendre qui queda lluny d'un punt fix."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 23,
+      "opcions": {
+        "A": {
+          "etiquetes": ["cameres-amb-garanties"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Amb la confiança ja baixa, més persones canvien el lloc de trobada mentre s'aclareix com es faran servir les imatges."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["placa-mes-visible"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "enllumenat-en-punts-foscos" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Els fanals dels carrers del voltant fan que ara es pugui arribar a la plaça per un recorregut ben il·luminat."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["patrulles-amb-mediacio"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "limits-de-joc-acordats" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "La mediació pot partir d'uns límits de joc que famílies i comerços ja han acordat."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 24,
+      "opcions": {
+        "A": {
+          "etiquetes": ["parada-mes-visible"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cami-il-luminat" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "La parada guanya llum i el recorregut des del riu fins al bus queda més ben il·luminat."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["parada-al-carrer-actiu"],
+          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cap-de-setmana" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "L'horari de cap de setmana fa que més gent coincideixi amb establiments oberts quan espera el bus."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 21,
+              "si": { "indicador": "accessibilitat", "menorQue": 60 },
+              "per": "La parada és més cèntrica, però una part del trajecte a casa encara passa pel camí fosc del riu."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["baixada-a-demanda"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els punts de baixada queden units a voreres i guals accessibles."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 25,
+      "opcions": {
+        "A": {
+          "etiquetes": ["reforma-del-tunel"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "repartiment-hora-tranquil-la" },
+              "aplica": { "economia": 1 },
+              "per": "Les entregues es poden fer abans que l'obra del pas afecti les entrades dels comerços."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["pas-segur-en-superficie"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carril-bus-fix" },
+              "aplica": { "economia": -1 },
+              "per": "La nova fase de pas i el carril reservat escurcen l'espai disponible per acostar-se amb vehicle als comerços."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["neteja-i-llum-al-tunel"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "La llum ajuda a veure-hi, però els obstacles pendents fan que molta gent encara eviti el túnel."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 50,
+              "si": { "indicador": "accessibilitat", "menorQue": 55 },
+              "per": "La neteja i la llum han millorat el túnel. Queda pendent decidir si el pròxim projecte del barri prioritzarà eliminar barreres."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 26,
+      "opcions": {
+        "A": {
+          "etiquetes": ["zones-de-joc-i-descans"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "bancs-en-zones-diferenciades" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els bancs reordenats alliberen un recorregut entre l'àrea de joc i la de descans."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["futbol-per-franges"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-a-la-pista" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Qui vol jugar fora de les franges de la plaça encara pot accedir a la pista per torns."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["futbol-traslladat-a-la-pista"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-i-franges-lliures" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Amb franges lliures a la pista, els infants poden anar-hi sense fer una reserva."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 28,
+              "per": "Els jocs de pilota es traslladen a la pista, on coincideixen amb grups que ja hi passaven tota la tarda."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 27,
+      "opcions": {
+        "A": {
+          "etiquetes": ["zona-canina-tancada"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "bosses-per-a-gossos" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els dispensadors propers ajuden a mantenir net un espai on ara es concentren molts gossos."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["gossos-lligats-al-parc"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els senyals també recorden on llençar les bosses i hi ha menys residus a les zones compartides."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["zona-canina-amb-franges"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "parc-amb-segon-espai-inclusiu" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Les franges supervisades ajuden a mantenir el pas lliure al camí que connecta els dos espais de joc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 28,
+      "opcions": {
+        "A": {
+          "etiquetes": ["torns-a-la-pista"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "limits-de-joc-acordats" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Els grups traslladen a la pista el costum de pactar com comparteixen l'espai."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["reserva-i-franges-lliures"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-telefonica" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El canal telefònic permet reservar a qui no té l'aplicació i deixa les franges lliures per a grups espontanis."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["pista-amb-joc-compartit"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "La tensió entre grups continua i costa formar equips mixtos sense que algú dinamitzi les primeres sessions."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 29,
+      "opcions": {
+        "A": {
+          "etiquetes": ["bancs-accessibles-nous"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "bancs-al-sol-i-a-lombra" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La distribució de sol i ombra dona criteris per col·locar els bancs nous sense carregar els mateixos racons."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 38,
+              "per": "Un cop afegits els bancs, els veïns demanen que la reforma del passeig reparteixi millor els seients entre sol i ombra."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["mediacio-per-compartir-bancs"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb poc marge per arribar a un acord, encara hi ha persones que no troben seient quan els cal."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["bancs-en-zones-diferenciades"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "zones-de-joc-i-descans" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Les zones existents deixen lloc per conversar prop dels jocs i per reposar més lluny del soroll."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 30,
+      "opcions": {
+        "A": {
+          "etiquetes": ["hort-amb-acces-regulat"],
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-amb-suport-presencial" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El punt d'ajuda permet apuntar-se a l'hort sense haver de fer un tràmit digital."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 47,
+              "per": "Amb l'hort en marxa, les restriccions de sequera obliguen a revisar com es reparteix l'aigua entre els nous cultius del solar i el parc."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["solar-com-a-parc-obert"],
+          "impactesBase": { "descans": -1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "ombra-per-als-bancs" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "El nou parc recupera el criteri de plantar ombra allà on la gent s'atura."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["solar-amb-hort-i-parc"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "vegetacio-adaptada" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La vegetació adaptada permet mantenir la zona oberta amb menys reg i reservar les feines de l'hort als seus usuaris."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 31,
+      "opcions": {
+        "A": {
+          "etiquetes": ["torns-culturals-rotatius"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El calendari en text planer i amb traduccions ajuda a trobar les activitats de cada entitat."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["festa-cultural-conjunta"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 2, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "punt-datencio-a-la-festa" },
+              "aplica": { "accessibilitat": 1, "espaiCuidat": 1 },
+              "per": "L'experiència del punt d'atenció ajuda les entitats a organitzar una recepció comuna i mantenir lliures els accessos."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 10,
+              "si": { "indicador": "espaiCuidat", "menorQue": 50 },
+              "per": "La festa compartida ha reunit més públic i en acabar queden molts gots d'un sol ús. Les entitats es plantegen com reduir-los la pròxima vegada."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["festa-cultural-en-diversos-espais"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cami-il-luminat" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El recorregut il·luminat facilita que la gent es mogui entre les celebracions quan es fa fosc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 32,
+      "opcions": {
+        "A": {
+          "etiquetes": ["informacio-amb-pictogrames"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "zones-de-joc-i-descans" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Els dibuixos assenyalen on es pot jugar i on es pot descansar, i fan més fàcil que els grups comparteixin el parc."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["instruccions-traduides"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "festa-cultural-conjunta" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Les entitats revisen les traduccions amb el veïnat, que pot entendre més bé on es llencen els residus i com es fan servir els equipaments."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["cartells-planers-amb-suport-digital"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-amb-suport-presencial" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El punt d'ajuda permet consultar les traduccions digitals a qui no té mòbil i facilita que s'apunti a les activitats."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 33,
+      "opcions": {
+        "A": {
+          "etiquetes": ["reserva-telefonica"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "instruccions-traduides" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Les instruccions traduïdes fan més fàcil preparar la trucada i saber quina franja es vol demanar."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["reserva-amb-suport-presencial"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "El punt d'ajuda resol el tràmit, però els itineraris amb barreres encara dificulten arribar-hi."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["reserva-digital-i-acces-lliure"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-a-la-pista" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els grups que arriben sense reserva organitzen els torns i les esperes deixen de bloquejar l'entrada."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 28,
+              "si": { "indicador": "vidaSocial", "majorQue": 55 },
+              "per": "Les franges lliures han atret més grups a la pista. Quan coincideixen, cal decidir com repartir el temps de joc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 34,
+      "opcions": {
+        "A": {
+          "etiquetes": ["allotjament-voluntari-amb-suport"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "lavabos-publics-permanents" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "L'acompanyament es pot fer amb serveis d'higiene a prop mentre cada persona valora una opció d'allotjament."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["lavabos-i-atencio-de-proximitat"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "lavabos-temporals-en-punta" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els lavabos de reforç absorbeixen l'afluència de les festes i els serveis fixos es poden mantenir oberts durant tot el dia."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["mediacio-i-serveis-socials"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "limits-de-joc-acordats" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "La plaça ja té una via per parlar dels usos amb calma, i és més fàcil sumar-hi persones que hi passen la nit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 35,
+      "opcions": {
+        "A": {
+          "etiquetes": ["festa-amb-franja-tranquil-la"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Anunciar la franja amb text planer i pictogrames permet preparar la visita abans d'arribar."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["festa-sense-estimuls-intensos"],
+          "impactesBase": { "descans": 2, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "sessions-intergeneracionals" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Les entitats que ja organitzen activitats entre edats proposen jocs que conserven l'ambient amb menys soroll."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["festa-amb-zona-tranquil-la"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "parc-amb-segon-espai-inclusiu" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "L'espai de joc nou permet habilitar un racó tranquil al qual també es pot arribar sense barreres."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 36,
+      "opcions": {
+        "A": {
+          "etiquetes": ["local-compartit-per-horaris"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-telefonica" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Reservar per telèfon facilita canviar de franja quan els dos grups coincideixen."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["local-per-a-joves-amb-alternativa"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
+              "aplica": { "accessibilitat": -1, "vidaSocial": -1 },
+              "per": "L'altre local és accessible per dins, però els obstacles del carrer fan que part del grup hi vagi menys."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 19,
+              "si": { "indicador": "accessibilitat", "menorQue": 55 },
+              "per": "La cerca d'espais accessibles per a les activitats ha fet visible que la biblioteca encara té programació al pis de dalt sense ascensor."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["sessions-intergeneracionals"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Amb la confiança baixa, els grups necessiten més temps per posar-se d'acord sobre quines activitats volen compartir."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 37,
+      "opcions": {
+        "A": {
+          "etiquetes": ["zona-de-cal-listenia"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "zones-de-joc-i-descans" },
+              "aplica": { "descans": 1 },
+              "per": "La instal·lació es concentra a la zona activa i les persones que volen reposar mantenen un espai més tranquil."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["pistes-de-petanca"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "bancs-accessibles-nous" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els seients accessibles permeten fer pauses a prop de les pistes i reprendre el joc."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["parc-esportiu-mixt"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-a-la-pista" },
+              "aplica": { "espaiCuidat": 1, "vidaSocial": 1 },
+              "per": "Repartir els torns evita que els grups s'acumulin en les dues zones petites i facilita compartir-les."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 28,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "Les dues zones esportives petites s'omplen. Alguns grups comencen a anar a la pista municipal i cal repartir l'espai de joc."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 38,
+      "opcions": {
+        "A": {
+          "etiquetes": ["ombra-per-als-bancs"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reg-prioritari-per-a-arbres" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Amb l'aigua disponible reservada als arbres, l'ombra dels bancs es pot mantenir durant la sequera."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["bancs-al-sol-i-a-lombra"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "bancs-accessibles-nous" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Hi ha prou seients accessibles per oferir-ne tant al sol com a l'ombra."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["ombra-estacional-regulable"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "espaiCuidat", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb el manteniment endarrerit, algunes estructures d'ombra queden tancades quan més falta fan."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 39,
+      "opcions": {
+        "A": {
+          "etiquetes": ["sales-de-silenci-i-conversa"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "biblioteca-amb-activitats-a-baix" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Poder alternar lectura i activitats en espais diferents permet que hi convisquin més grups."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["mobils-amb-auriculars"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "descans": 1 },
+              "per": "Els senyals mostren clarament on es poden fer trucades i hi ha menys interrupcions a les sales."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["sales-amb-franges-digitals"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-telefonica" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "La gent pot confirmar els horaris per telèfon i evitar el desplaçament en va."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 40,
+      "opcions": {
+        "A": {
+          "etiquetes": ["esport-al-mati"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "ombra-per-als-bancs" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Veure que es pot seure a l'ombra entre exercicis anima més gent a venir al matí."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["esport-a-la-tarda"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cami-il-luminat" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El camí il·luminat facilita tornar a casa quan la classe acaba després de fer-se fosc."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["esport-amb-horari-altern"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El calendari accessible permet saber quin torn toca sense haver de desplaçar-se al parc per comprovar-ho."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 41,
+      "opcions": {
+        "A": {
+          "etiquetes": ["limits-de-joc-acordats"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "futbol-per-franges" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Les famílies i els restauradors tenen unes franges de referència i poden pactar quan es juga sense perdre la plaça com a punt de trobada."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["joc-separat-de-terrasses"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrassa-a-la-calcada" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "La terrassa reubicada deixa prou espai per separar el joc sense tallar el pas."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 26,
+              "per": "La zona de pilota ja no toca a les taules. Ara cal decidir com compartir la resta de la plaça entre qui juga i qui hi vol reposar."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["supervisio-del-joc"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Si la discussió continua oberta, algunes famílies eviten la zona mentre hi ha supervisió."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 42,
+      "opcions": {
+        "A": {
+          "etiquetes": ["torn-daparcament-acordat"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Si no s'accepta el torn, el desacord continua malgrat el pas recuperat."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["servei-de-proximitat-avisat"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "patrulles-amb-mediacio" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El servei de proximitat coneix el carrer i recupera el pas mentre atén les persones implicades."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["pas-alliberat-en-conflicte"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carrega-i-bici" },
+              "aplica": { "economia": 1 },
+              "per": "Quan el carrer torna a ser transitable, es poden reprendre els lliuraments a les zones de càrrega."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 43,
+      "opcions": {
+        "A": {
+          "etiquetes": ["mur-legal-per-a-grafits"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "espai-juvenil" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El grup de l'espai juvenil pot coordinar els torns del mur i convidar-hi més gent."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["mural-participatiu"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1, "espaiCuidat": -1 },
+              "per": "Amb poca confiança entre els grups, costa acordar un dibuix comú i el mur triga a recuperar-se."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["mur-net-i-protegit"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "local-per-a-joves-amb-alternativa" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El local juvenil deixa un lloc per seguir fent tallers artístics quan el mur ja no es pot utilitzar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 44,
+      "opcions": {
+        "A": {
+          "etiquetes": ["assaig-i-estudi-per-franges"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reserva-digital-i-acces-lliure" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Amb franges lliures a l'equipament, es poden reubicar més assajos i es cancel·len menys activitats."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["sala-dassaig-insonoritzada"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "obra-matinera-avisada" },
+              "aplica": { "descans": -1 },
+              "per": "Si el veïnat ja pateix treballs matiners, el soroll de les obres d'insonorització endarrereix el guany de tranquil·litat."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["assajos-en-un-altre-equipament"],
+          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "rutes-sense-barreres" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els itineraris arreglats permeten arribar a l'altra sala amb instruments o amb cadira de rodes."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 36,
+              "si": { "indicador": "vidaSocial", "majorQue": 50 },
+              "per": "El nou horari d'assajos ocupa part d'un equipament comunitari. Altres grups del barri demanen acordar com es repartiran els locals que queden disponibles."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 45,
+      "opcions": {
+        "A": {
+          "etiquetes": ["prioritat-per-beure"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Si no es respecta la prioritat, la gent que només vol beure continua esperant a la mateixa cua."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["segona-sortida-daigua"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "recarrega-i-got-propi" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La nova sortida permet tornar a omplir els gots i deixa menys envasos al voltant de la font."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["torns-alterns-a-la-font"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "informacio-amb-pictogrames" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Els pictogrames aclareixen quan toca passar i hi ha menys discussions a la cua."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 46,
+              "si": { "indicador": "accessibilitat", "menorQue": 60 },
+              "per": "Els torns de la font han ordenat la cua, però l'onada de calor continua i hi ha gent que necessita un lloc fresc on seure."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 46,
+      "opcions": {
+        "A": {
+          "etiquetes": ["refugi-obert-mes-hores"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "lavabos-publics-permanents" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Tenir lavabos accessibles a prop facilita estades llargues al refugi."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["refugi-en-hores-de-calor"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "reg-prioritari-per-a-arbres" },
+              "aplica": { "descans": 1 },
+              "per": "L'ombra dels arbres es manté i permet reposar a fora quan el centre encara és tancat."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 38,
+              "si": { "indicador": "accessibilitat", "menorQue": 60 },
+              "per": "Fora de l'horari del refugi, la gent busca lloc on seure al passeig. Els bancs que queden a l'ombra s'omplen de seguida."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["xarxa-de-refugis-climatics"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Els horaris es complementen, però arribar a un altre refugi quan un centre tanca encara és difícil pels obstacles del carrer."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 47,
+      "opcions": {
+        "A": {
+          "etiquetes": ["reg-prioritari-per-a-arbres"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "ombra-per-als-bancs" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Mantenir els arbres vius conserva els punts d'ombra on la gent fa una pausa quan camina pel parc."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["vegetacio-adaptada"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "indicador": "espaiCuidat", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "En un parc ja deteriorat, el tancament temporal d'algunes zones durant la substitució redueix les trobades."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["reg-minim-amb-proteccio"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "solar-com-a-parc-obert" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "El nou parc obert ofereix un lloc on trobar-se mentre es recuperen les zones verdes tancades."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 46,
+              "si": { "indicador": "espaiCuidat", "menorQue": 50 },
+              "per": "Amb algunes zones verdes tancades per protegir-les durant la sequera, cal trobar més llocs on refugiar-se de la calor."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 48,
+      "opcions": {
+        "A": {
+          "etiquetes": ["fira-amb-sol-protegit"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "gots-amb-diposit" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els punts de retorn dels gots redueixen els residus que queden entre les parades i la gespa."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["fira-en-superficie-pavimentada"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "carril-bus-fix" },
+              "aplica": { "economia": 1 },
+              "per": "Una línia de bus regular apropa públic a l'emplaçament pavimentat i ajuda els paradistes a recuperar vendes."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["fira-mes-breu-i-petita"],
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "economia", "menorQue": 45 },
+              "aplica": { "economia": -1 },
+              "per": "Amb les vendes ja fluixes, escurçar la fira deixa menys oportunitats per als comerços que hi comptaven."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 1,
+              "situacio": 49,
+              "si": { "indicador": "vidaSocial", "majorQue": 45 },
+              "per": "Concentrar la fira en menys dies concentra també les visites. Entre les parades es fan cues davant dels pocs lavabos accessibles."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 49,
+      "opcions": {
+        "A": {
+          "etiquetes": ["lavabos-publics-permanents"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "mes-recollida" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "La ronda reforçada de recollida pot incloure l'entorn dels lavabos i evitar que s'hi acumulin residus."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["lavabos-accessibles-als-bars"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Els establiments que ja obren fins tard mantenen disponible el lavabo més hores."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 16,
+              "si": { "indicador": "accessibilitat", "menorQue": 60 },
+              "per": "El servei acordat amb els bars dona accés a més lavabos, però els usuaris assenyalen que algunes terrasses encara dificulten arribar-hi."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["lavabos-temporals-en-punta"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-culturals-rotatius" },
+              "aplica": { "accessibilitat": 1 },
+              "per": "El calendari de festes permet col·locar els lavabos temporals al lloc adequat abans de cada pic d'afluència."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 50,
+      "opcions": {
+        "A": {
+          "etiquetes": ["enllumenat-en-punts-foscos"],
+          "impactesBase": { "descans": -1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "placa-mes-visible" },
+              "aplica": { "descans": 1 },
+              "per": "L'experiència amb la llum de la plaça ajuda a orientar els fanals nous sense enlluernar els habitatges."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["pista-amb-disseny-inclusiu"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 2, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "torns-a-la-pista" },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "Els torns mantenen el passadís de la pista lliure i eviten que les esperes bloquegin l'entrada."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["rutes-sense-barreres"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "mercat-per-itinerari-ample" },
+              "aplica": { "economia": 1 },
+              "per": "Els guals arreglats uneixen el mercat i els comerços amb un recorregut que pot fer més clientela."
             }
           ]
         }

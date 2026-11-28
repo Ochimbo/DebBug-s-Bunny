@@ -2,7 +2,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ContentError, loadContent, loadReactionsPrompt } from "../src/content/loadContent.js";
+import { librarySchema } from "../src/content/library.js";
+import { ContentError, loadContent, loadGame, loadReactionsPrompt } from "../src/content/loadContent.js";
 
 const REAL_CONTENT_DIR = path.resolve(import.meta.dirname, "../../content");
 
@@ -88,18 +89,21 @@ describe("loadContent amb el contingut real", () => {
     expect(prompt).toContain("<resposta_usuari>");
   });
 
-  it("carrega les situacions que tenen fitxa a l'arbre, amb les 3 opcions de la biblioteca", async () => {
-    const content = await loadContent(REAL_CONTENT_DIR);
+  it("inclou tota la biblioteca al mandat i carrega el text de cada situació i opció", async () => {
+    const library = librarySchema.parse(await readRealJson(FIXTURE_FILES.library));
+    const { content, arbre } = await loadGame(REAL_CONTENT_DIR);
 
-    expect(content.situacions.map((s) => [s.id, s.categoria, s.titol])).toEqual([
-      ["situacio-2", "Soroll i descans", "Terrasses fins tard"],
-      ["situacio-16", "Accessibilitat", "Terrasses que ocupen voreres"],
-      ["situacio-1", "Soroll i descans", "Música nocturna a la plaça"],
-      ["situacio-6", "Neteja i medi ambient", "Residus després d'un pícnic"],
-      ["situacio-21", "Seguretat i perspectiva de gènere", "Camí fosc de tornada a casa"],
-    ]);
-    expect(content.situacions[0]?.opcions.map((o) => o.id)).toEqual(["a", "b", "c"]);
-    expect(content.situacions[0]?.opcions[0]?.text).toBe("Mantenir l'horari actual");
+    expect(new Set(arbre.mandat.situacions)).toEqual(new Set(library.map((s) => s.id)));
+    expect(content.situacions).toHaveLength(library.length);
+    const byId = new Map(content.situacions.map((s) => [s.id, s]));
+    for (const s of library) {
+      expect(byId.get(`situacio-${s.id}`)).toMatchObject({
+        categoria: s.categoria,
+        titol: s.titol,
+        context: s.situacio,
+        opcions: s.opcions.map((o) => ({ id: o.id.toLowerCase(), text: o.accio })),
+      });
+    }
   });
 });
 
