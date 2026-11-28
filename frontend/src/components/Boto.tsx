@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from "react-native";
-import { colors, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
+import { colors, fonts, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
 
 interface Props {
   label: string;
@@ -39,9 +39,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  secundari: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent },
+  secundari: { backgroundColor: colors.card, borderWidth: 2, borderColor: colors.ink },
   desactivat: { opacity: 0.45 },
   premut: { opacity: 0.8 },
-  text: { color: colors.accentText, fontSize: 16, fontWeight: "700", textAlign: "center" },
-  textSecundari: { color: colors.accent },
+  text: { color: colors.accentText, fontFamily: fonts.textNegreta, fontSize: 17, textAlign: "center" },
+  textSecundari: { color: colors.ink },
 });

@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from "react-native";
 import { canviLabel, canviText, tendencia } from "../game/format";
-import { colors } from "../theme";
+import { colors, fonts } from "../theme";
 
 const FLETXA = { puja: "▲", baixa: "▼", igual: "■" } as const;
 const COLOR = { puja: colors.positive, baixa: colors.negative, igual: colors.neutral } as const;
@@ -16,5 +16,5 @@ export function Canvi({ nom, abans, despres }: { nom: string; abans: number; des
 }
 
 const styles = StyleSheet.create({
-  canvi: { fontSize: 15, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  canvi: { fontFamily: fonts.textNegreta, fontSize: 15, fontVariant: ["tabular-nums"] },
 });
