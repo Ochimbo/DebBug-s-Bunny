@@ -125,9 +125,11 @@ las voces y los números tienen sentido.
 
    Ojo: de 750 impactos, 498 son positivos y 61 negativos. Si se usan tal cual, casi todas las opciones
    gustarán a todo el mundo.
-3. **Mediador final** (un prompt `mediador.md`): un texto que explique a quién ha beneficiado y a quién
-   ha perjudicado cada decisión, sin juzgar (`DECISIONS.md`, punto 1). Los números ya los da
-   `POST /api/resum` (camino y contrafactuales); el mediador los puede usar.
+3. ✅ **Mediador final** (hecho): `backend/src/ai/mediador.ts` y el prompt `content/prompts/mediador.md`.
+   `POST /api/resum` llama al mediador después de calcular el camino y los contrafactuals, y la
+   pantalla final lo muestra como «Lectura del mediador». Si la IA falla, tarda o no hay proveedor,
+   devuelve una síntesis neutra de reserva (`source: "reserva"`). Pendiente: revisar la salida con una
+   IA real, igual que el resto de prompts (punto 1).
 4. **Calibración**: ejemplos con las reacciones y satisfacciones esperadas, y un `npm run eval` que los
    pase por la IA y muestre las diferencias. Todavía no existe.
 5. ⏳ **Proveedor y modelo de la demo, y quién pone la clave.**

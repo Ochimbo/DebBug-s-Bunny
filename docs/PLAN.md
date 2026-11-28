@@ -103,7 +103,7 @@ Detall a [`IA.md`](IA.md), secció 6.
 
 1. Provar-ho amb una IA real i ajustar el prompt.
 2. ⏳ Decidir si es fan servir els impactes per perfil i les conseqüències de la biblioteca (per exemple, a la reserva).
-3. Mediador final: `POST /api/summary`, prompt `mediador.md` i pantalla de resum.
+3. ✅ Mediador final: `POST /api/resum`, prompt `mediador.md` i pantalla de resum (`CamiScreen`).
 4. Calibratge: exemples esperats i `npm run eval`.
 
 ### Fase 4 — Preparar la demo
