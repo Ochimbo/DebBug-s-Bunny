@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Convivencia, ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
-import { colors, radius, spacing } from "../theme";
+import { colors, fonts, radius, spacing } from "../theme";
 import { Canvi } from "./Canvi";
+import { IconaIndicador } from "./IconaIndicador";
 
 interface Props {
   indicadors: Indicator[];
@@ -18,18 +19,13 @@ function Fila({ indicador, abans, despres, destacat = false }: {
 }) {
   return (
     <View style={[styles.fila, destacat && styles.destacat]}>
-      <View style={styles.capFila}>
-        <Text style={styles.nom}>
-          <Text accessibilityElementsHidden importantForAccessibility="no">
-            {indicador.emoji}{" "}
-          </Text>
-          {indicador.nom}
-        </Text>
-        <Canvi nom={indicador.nom} abans={abans} despres={despres} />
+      {/* La icona és decorativa: el valor ja es llegeix al text del canvi. */}
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <IconaIndicador id={indicador.id} valor={despres} mida={36} />
       </View>
-      {/* La barra és decorativa: el valor ja es llegeix al text. */}
-      <View style={styles.pista} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <View style={[styles.barra, { width: `${Math.max(0, Math.min(100, despres))}%` }]} />
+      <View style={styles.cos}>
+        <Text style={styles.nom}>{indicador.nom}</Text>
+        <Canvi nom={indicador.nom} abans={abans} despres={despres} />
       </View>
     </View>
   );
@@ -60,16 +56,17 @@ export function IndicatorList({ indicadors, abans, despres, convivencia }: Props
 const styles = StyleSheet.create({
   llista: { gap: spacing.sm },
   fila: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
     backgroundColor: colors.card,
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.sm,
-    gap: spacing.xs,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
-  destacat: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
-  capFila: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
-  nom: { fontSize: 15, fontWeight: "600", color: colors.text },
-  pista: { height: 8, borderRadius: 4, backgroundColor: colors.track, overflow: "hidden" },
-  barra: { height: 8, borderRadius: 4, backgroundColor: colors.accent },
+  destacat: { backgroundColor: colors.track, borderColor: colors.ink, borderWidth: 2 },
+  cos: { flex: 1, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
+  nom: { fontFamily: fonts.titolMitja, fontSize: 17, color: colors.text },
 });

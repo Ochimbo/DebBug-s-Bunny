@@ -1,14 +1,24 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Introduccio, Scenario, SeguentApi } from "../api/types";
+import type { Indicator, IndicatorValues, Introduccio, Scenario, SeguentApi } from "../api/types";
+import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
+import { Horitzo } from "../components/Horitzo";
 import type { Decisio } from "../game/useJoc";
-import { colors, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
+import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing } from "../theme";
+
+/** Com està la plaça abans de decidir (el darrer resultat, o els valors inicials). */
+export interface EstatPlaca {
+  indicadors: IndicatorValues;
+  convivencia: number;
+}
 
 interface Props {
   situacio: Scenario;
   seguent: SeguentApi;
+  indicadors: Indicator[];
+  estat: EstatPlaca;
   /** Introducció de la IA si la situació arriba per una decisió antiga (si no, es mostra la frase de reserva). */
   introduccio: Introduccio | null;
   enviant: boolean;
@@ -16,8 +26,10 @@ interface Props {
   onDecidir: (decisio: Decisio) => void;
 }
 
+const LLETRES = ["A", "B", "C", "D", "E"];
+
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
-export function SituacioScreen({ situacio, seguent, introduccio, enviant, error, onDecidir }: Props) {
+export function SituacioScreen({ situacio, seguent, indicadors, estat, introduccio, enviant, error, onDecidir }: Props) {
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
@@ -25,66 +37,80 @@ export function SituacioScreen({ situacio, seguent, introduccio, enviant, error,
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView contentContainerStyle={styles.contingut}>
-        <Text style={styles.progres}>
-          Situació {seguent.torn} de {seguent.torns} · {situacio.categoria}
-        </Text>
-        <Text style={styles.titol} accessibilityRole="header">
-          {situacio.titol}
-        </Text>
-        {diferit && (
-          <View style={styles.diferit}>
-            <Text style={styles.diferitTitol}>
-              Per la teva decisió a «{diferit.origen.titol}»: {diferit.origen.opcio}
-            </Text>
-            <Text style={styles.diferitText} accessibilityLiveRegion="polite">
-              {textDiferit}
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.contingut}>
+          <View style={styles.capcalera}>
+            <Text style={styles.marca}>La Plaça</Text>
+            <Text style={styles.progres}>
+              Torn {seguent.torn} de {seguent.torns}
             </Text>
           </View>
-        )}
-        <View style={styles.context}>
-          <Text style={styles.contextText}>{situacio.context}</Text>
-        </View>
 
-        <Text style={styles.pregunta}>Què hi fas?</Text>
+          <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
 
-        <View style={styles.opcions} accessibilityRole="radiogroup">
-          {situacio.opcions.map((o) => {
-            const triada = o.id === opcioId;
-            return (
-              <Pressable
-                key={o.id}
-                onPress={() => setOpcioId(o.id)}
-                disabled={enviant}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: triada, disabled: enviant }}
-                style={[styles.opcio, triada && styles.opcioTriada]}
-              >
-                <Text style={[styles.opcioText, triada && styles.opcioTextTriada]}>{o.text}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {error && (
-          <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
-            {error}
-          </Text>
-        )}
-
-        {enviant ? (
-          <View style={styles.esperant} accessibilityLiveRegion="polite">
-            <ActivityIndicator color={colors.accent} />
-            <Text style={styles.esperantText}>La plaça s'ho està pensant…</Text>
+          <View style={styles.carta}>
+            <Text style={styles.categoria}>{situacio.categoria}</Text>
+            <Text style={styles.titol} accessibilityRole="header">
+              {situacio.titol}
+            </Text>
+            {diferit && (
+              <View style={styles.diferit}>
+                <Text style={styles.diferitTitol}>
+                  Per la teva decisió a «{diferit.origen.titol}»: {diferit.origen.opcio}
+                </Text>
+                <Text style={styles.diferitText} accessibilityLiveRegion="polite">
+                  {textDiferit}
+                </Text>
+              </View>
+            )}
+            <Text style={styles.contextText}>{situacio.context}</Text>
           </View>
-        ) : (
-          <Boto
-            label="Decideix"
-            onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
-            disabled={!opcio}
-            accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
-          />
-        )}
+
+          <Text style={styles.pregunta}>Què hi fas?</Text>
+
+          <View style={styles.opcions} accessibilityRole="radiogroup">
+            {situacio.opcions.map((o, i) => {
+              const triada = o.id === opcioId;
+              return (
+                <Pressable
+                  key={o.id}
+                  onPress={() => setOpcioId(o.id)}
+                  disabled={enviant}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: triada, disabled: enviant }}
+                  accessibilityLabel={`Opció ${LLETRES[i] ?? i + 1}: ${o.text}`}
+                  style={({ pressed }) => [styles.opcio, triada && styles.opcioTriada, pressed && styles.premut]}
+                >
+                  <View style={[styles.lletra, triada && styles.lletraTriada]}>
+                    <Text style={[styles.lletraText, triada && styles.lletraTextTriada]}>{LLETRES[i] ?? i + 1}</Text>
+                  </View>
+                  <Text style={[styles.opcioText, triada && styles.opcioTextTriada]}>{o.text}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          {error && (
+            <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
+              {error}
+            </Text>
+          )}
+
+          {enviant ? (
+            <View style={styles.esperant} accessibilityLiveRegion="polite">
+              <ActivityIndicator color={colors.accent} />
+              <Text style={styles.esperantText}>La plaça s'ho està pensant…</Text>
+            </View>
+          ) : (
+            <Boto
+              label="Decideix"
+              onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
+              disabled={!opcio}
+              accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
+            />
+          )}
+        </View>
+        <Horitzo />
       </ScrollView>
     </SafeAreaView>
   );
@@ -92,49 +118,66 @@ export function SituacioScreen({ situacio, seguent, introduccio, enviant, error,
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  scroll: { flexGrow: 1, justifyContent: "space-between" },
   contingut: {
     padding: spacing.md,
-    paddingBottom: spacing.lg,
     gap: spacing.md,
     maxWidth: MAX_CONTENT_WIDTH,
     width: "100%",
     alignSelf: "center",
   },
-  progres: { fontSize: 13, fontWeight: "700", color: colors.accent, textTransform: "uppercase" },
-  titol: { fontSize: 26, fontWeight: "800", color: colors.text },
+  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  marca: { fontFamily: fonts.titol, fontSize: 26, color: colors.text },
+  progres: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  carta: {
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    borderWidth: 2,
+    borderColor: colors.ink,
+    padding: spacing.md,
+    gap: spacing.sm,
+  },
+  categoria: { fontFamily: fonts.titolMitja, fontSize: 14, letterSpacing: 0.6, color: colors.accent },
+  titol: { fontFamily: fonts.titol, fontSize: 28, lineHeight: 31, color: colors.text },
   diferit: {
-    backgroundColor: colors.accentSoft,
+    backgroundColor: colors.track,
     borderRadius: radius.md,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.accent,
     padding: spacing.md,
     gap: spacing.xs,
   },
-  diferitTitol: { fontSize: 13, fontWeight: "700", color: colors.accent },
-  diferitText: { fontSize: 16, lineHeight: 23, color: colors.text, fontStyle: "italic" },
-  context: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-  },
-  contextText: { fontSize: 17, lineHeight: 25, color: colors.text },
-  pregunta: { fontSize: 18, fontWeight: "700", color: colors.text },
+  diferitTitol: { fontFamily: fonts.textNegreta, fontSize: 14, color: colors.accent },
+  diferitText: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 23, color: colors.text },
+  contextText: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25, color: colors.text },
+  pregunta: { fontFamily: fonts.titol, fontSize: 20, color: colors.text },
   opcions: { gap: spacing.sm },
   opcio: {
-    minHeight: MIN_TOUCH_TARGET,
-    justifyContent: "center",
-    backgroundColor: colors.card,
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    backgroundColor: colors.ink,
     borderRadius: radius.md,
     borderWidth: 2,
-    borderColor: colors.border,
-    padding: spacing.md,
+    borderColor: colors.ink,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
-  opcioTriada: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
-  opcioText: { fontSize: 16, lineHeight: 22, color: colors.text },
-  opcioTextTriada: { fontWeight: "700" },
-  error: { fontSize: 15, lineHeight: 21, color: colors.error },
+  opcioTriada: { backgroundColor: paleta.ocre },
+  premut: { opacity: 0.85 },
+  lletra: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: paleta.ocre,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  lletraTriada: { backgroundColor: colors.ink },
+  lletraText: { fontFamily: fonts.titol, fontSize: 17, color: colors.ink },
+  lletraTextTriada: { color: paleta.pedraClara },
+  opcioText: { flex: 1, fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: paleta.pedraClara },
+  opcioTextTriada: { fontFamily: fonts.textNegreta, color: colors.ink },
+  error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.error },
   esperant: {
     flexDirection: "row",
     alignItems: "center",
@@ -142,5 +185,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     minHeight: MIN_TOUCH_TARGET,
   },
-  esperantText: { fontSize: 16, color: colors.textMuted },
+  esperantText: { fontFamily: fonts.text, fontSize: 17, color: colors.textMuted },
 });

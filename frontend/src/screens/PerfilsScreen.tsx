@@ -2,8 +2,9 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Profile } from "../api/types";
 import { Boto } from "../components/Boto";
+import { Horitzo } from "../components/Horitzo";
 import { ProfileCard } from "../components/ProfileCard";
-import { colors, MAX_CONTENT_WIDTH, spacing } from "../theme";
+import { colors, fonts, MAX_CONTENT_WIDTH, spacing } from "../theme";
 
 interface Props {
   perfils: Profile[];
@@ -38,6 +39,7 @@ export function PerfilsScreen({ perfils, onComencar }: Props) {
         ListFooterComponent={
           <View style={styles.peu}>
             <Boto label="Comença a decidir" onPress={onComencar} />
+            <Horitzo />
           </View>
         }
         contentContainerStyle={styles.llista}
@@ -57,7 +59,7 @@ const styles = StyleSheet.create({
   },
   separador: { height: spacing.md },
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },
-  titol: { fontSize: 32, fontWeight: "800", color: colors.text },
-  subtitol: { fontSize: 16, lineHeight: 22, color: colors.textMuted },
-  peu: { marginTop: spacing.lg },
+  titol: { fontFamily: fonts.titol, fontSize: 38, color: colors.text },
+  subtitol: { fontFamily: fonts.text, fontSize: 18, lineHeight: 24, color: colors.textMuted },
+  peu: { marginTop: spacing.lg, gap: spacing.md },
 });

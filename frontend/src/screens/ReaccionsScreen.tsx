@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { DecisionResult, GameContent, Scenario } from "../api/types";
+import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { IndicatorList } from "../components/IndicatorList";
 import { ReactionCard } from "../components/ReactionCard";
 import { FALLBACK_REASONS } from "../game/format";
-import { colors, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
+import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
 
 interface Props {
   content: GameContent;
@@ -86,6 +87,17 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <ScrollView contentContainerStyle={styles.contingut}>
+        <View style={styles.capcalera}>
+          <Text style={styles.marca}>La Plaça</Text>
+          <Text style={styles.capcaleraText}>Què ha canviat</Text>
+        </View>
+        {/* Mateixa barra i mateix lloc que a la situació: ara anima el canvi de la decisió. */}
+        <BarraIndicadors
+          indicadors={content.indicadors}
+          valors={resultat.indicadors.despres}
+          convivencia={resultat.convivencia.despres.valor}
+          abans={{ valors: resultat.indicadors.abans, convivencia: resultat.convivencia.abans.valor }}
+        />
         <Text style={styles.progres}>{situacio.titol}</Text>
         <Text style={styles.decisio}>Has decidit: «{resposta}»</Text>
 
@@ -135,29 +147,32 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  progres: { fontSize: 13, fontWeight: "700", color: colors.accent, textTransform: "uppercase" },
-  decisio: { fontSize: 16, lineHeight: 22, color: colors.textMuted, fontStyle: "italic" },
-  seccio: { fontSize: 20, fontWeight: "800", color: colors.text, marginTop: spacing.sm },
+  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  marca: { fontFamily: fonts.titol, fontSize: 26, color: colors.text },
+  capcaleraText: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  progres: { fontFamily: fonts.titolMitja, fontSize: 15, letterSpacing: 0.6, color: colors.accent },
+  decisio: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 23, color: colors.textMuted },
+  seccio: { fontFamily: fonts.titol, fontSize: 23, color: colors.text, marginTop: spacing.sm },
   consequencia: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.accent,
+    borderWidth: 2,
+    borderColor: colors.ink,
     padding: spacing.md,
   },
-  consequenciaText: { fontSize: 17, lineHeight: 25, color: colors.text },
+  consequenciaText: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25, color: colors.text },
   llista: { gap: spacing.md },
   perQue: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card },
   perQueBoto: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: spacing.md },
-  perQueTitol: { fontSize: 15, fontWeight: "700", color: colors.accent },
+  perQueTitol: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.accent },
   perQueCos: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.xs },
-  perQueText: { fontSize: 14, lineHeight: 20, color: colors.text },
+  perQueText: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.text },
   avis: {
     backgroundColor: colors.warningBackground,
     borderRadius: radius.md,
     padding: spacing.md,
     gap: spacing.xs,
   },
-  avisTitol: { fontSize: 15, fontWeight: "800", color: colors.warningText },
-  avisText: { fontSize: 14, lineHeight: 20, color: colors.warningText },
+  avisTitol: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.warningText },
+  avisText: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.warningText },
 });

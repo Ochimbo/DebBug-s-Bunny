@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
-import { colors, radius, spacing } from "../theme";
+import { colors, fonts, radius, spacing } from "../theme";
 import { Canvi } from "./Canvi";
+import { Retrat } from "./Retrat";
 
 interface Props {
   reaccio: DecisionReaction;
@@ -14,9 +15,10 @@ export function ReactionCard({ reaccio, perfil }: Props) {
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.emoji} accessibilityElementsHidden importantForAccessibility="no">
-          {perfil?.emoji ?? "🙂"}
-        </Text>
+        {/* El retrat és decoratiu: el nom ja és al costat. */}
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Retrat perfilId={reaccio.perfil} emoji={perfil?.emoji} mida={56} />
+        </View>
         <View style={styles.qui}>
           <Text style={styles.nom} accessibilityRole="header">
             {reaccio.nom}
@@ -38,18 +40,17 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderWidth: 2,
+    borderColor: colors.ink,
     padding: spacing.md,
     gap: spacing.sm,
   },
-  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  emoji: { fontSize: 30 },
-  qui: { flexShrink: 1 },
-  nom: { fontSize: 18, fontWeight: "700", color: colors.text },
-  rol: { fontSize: 13, color: colors.textMuted },
-  opinio: { fontSize: 16, lineHeight: 23, color: colors.text, fontStyle: "italic" },
+  header: { flexDirection: "row", alignItems: "flex-end", gap: spacing.md },
+  qui: { flexShrink: 1, paddingBottom: 2 },
+  nom: { fontFamily: fonts.titol, fontSize: 21, color: colors.text },
+  rol: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  opinio: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 24, color: colors.text },
   satisfaccio: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
-  etiqueta: { fontSize: 13, fontWeight: "700", color: colors.accent, textTransform: "uppercase" },
-  motiu: { fontSize: 14, lineHeight: 20, color: colors.textMuted },
+  etiqueta: { fontFamily: fonts.titol, fontSize: 15, color: colors.accent },
+  motiu: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.textMuted },
 });

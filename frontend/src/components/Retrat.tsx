@@ -1,0 +1,244 @@
+import { StyleSheet, Text, View } from "react-native";
+import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
+import { colorPerfil, colors, paleta } from "../theme";
+
+/**
+ * Retrats plans dels 5 perfils dins d'un arc romànic (viewBox 160×190).
+ * Mateix dibuix que el prototip «La Plaça — estil visual».
+ */
+
+type Forma =
+  | { t: "r"; x: number; y: number; w: number; h: number; f: string; rx?: number; o?: number }
+  | { t: "p"; d: string; f: string; o?: number }
+  | { t: "e"; cx: number; cy: number; rx: number; ry: number; f: string; o?: number }
+  | { t: "c"; cx: number; cy: number; r: number; f: string; o?: number };
+
+const r = (x: number, y: number, w: number, h: number, f: string, rx?: number, o?: number): Forma => ({ t: "r", x, y, w, h, f, rx, o });
+const p = (d: string, f: string, o?: number): Forma => ({ t: "p", d, f, o });
+const e = (cx: number, cy: number, rx: number, ry: number, f: string, o?: number): Forma => ({ t: "e", cx, cy, rx, ry, f, o });
+const c = (cx: number, cy: number, radi: number, f: string, o?: number): Forma => ({ t: "c", cx, cy, r: radi, f, o });
+
+const TINTA = paleta.tinta;
+const PEDRA = paleta.pedra;
+const ESPATLLES = "M20 190 C20 154 46 136 80 136 C114 136 140 154 140 190 Z";
+const cap = (pell: string) => e(80, 86, 25, 31, pell);
+const coll = (pell: string) => r(70, 106, 20, 34, pell);
+const ulls = [c(70, 90, 3, TINTA), c(90, 90, 3, TINTA)];
+
+const PELL = {
+  veina: "#E2B48F",
+  jove: "#C98E63",
+  comerciant: "#EBC3A0",
+  gran: "#F0CFB2",
+  mobilitatReduida: "#A8734F",
+};
+
+const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
+  veina: {
+    descripcio: "La Núria, infermera, amb els seus dos fills petits al costat",
+    formes: [
+      p("M132 18 A12 12 0 1 0 142 36 A11 11 0 0 1 132 18 Z", PEDRA, 0.8),
+      coll(PELL.veina),
+      p(ESPATLLES, "#8DB7AE"),
+      p("M66 134 L80 154 L94 134 Z", PELL.veina),
+      r(104, 156, 16, 10, PEDRA, 2),
+      cap(PELL.veina),
+      c(80, 46, 13, "#3B2A22"),
+      p("M52 88 C50 62 64 52 80 52 C96 52 110 62 108 88 C100 72 92 66 80 66 C68 66 60 72 52 88 Z", "#3B2A22"),
+      r(64, 81, 12, 3, "#3B2A22", 1.5),
+      r(84, 81, 12, 3, "#3B2A22", 1.5),
+      r(64, 89, 12, 3, TINTA, 1.5),
+      r(84, 89, 12, 3, TINTA, 1.5),
+      e(70, 96, 6, 2, "#B9825F", 0.6),
+      e(90, 96, 6, 2, "#B9825F", 0.6),
+      r(73, 105, 14, 3, "#7A3B2E", 1.5),
+      p("M14 190 C14 168 22 160 34 160 C46 160 54 168 54 190 Z", paleta.ocre),
+      c(34, 146, 14, PELL.veina),
+      p("M20 146 C20 132 26 128 34 128 C42 128 48 132 48 146 C44 138 40 136 34 136 C28 136 24 138 20 146 Z", "#3B2A22"),
+      c(29, 148, 2, TINTA),
+      c(39, 148, 2, TINTA),
+      p("M30 154 C32 156 36 156 38 154 L37 153 C35 154 33 154 31 153 Z", "#7A3B2E"),
+      p("M110 190 C110 172 116 166 126 166 C136 166 142 172 142 190 Z", paleta.teula),
+      c(126, 154, 12, PELL.veina),
+      p("M114 154 C114 142 119 138 126 138 C133 138 138 142 138 154 C134 147 131 145 126 145 C121 145 118 147 114 154 Z", "#3B2A22"),
+      c(116, 142, 4, "#3B2A22"),
+      c(136, 142, 4, "#3B2A22"),
+      c(122, 156, 2, TINTA),
+      c(130, 156, 2, TINTA),
+      p("M122 161 C124 163 128 163 130 161 L129 160 C127 161 125 161 123 160 Z", "#7A3B2E"),
+    ],
+  },
+  jove: {
+    descripcio: "L'Arnau, amb cabells arrissats i auriculars",
+    formes: [
+      coll(PELL.jove),
+      p(ESPATLLES, TINTA),
+      p("M50 150 C50 128 64 120 80 120 C96 120 110 128 110 150 C100 140 92 136 80 136 C68 136 60 140 50 150 Z", "#4A403A"),
+      r(70, 140, 3, 22, PEDRA),
+      r(87, 140, 3, 22, PEDRA),
+      cap(PELL.jove),
+      p("M50 84 C48 52 64 40 80 40 C96 40 112 52 110 84 C104 66 94 60 80 60 C66 60 56 66 50 84 Z", "#3B2A22"),
+      c(58, 56, 11, "#3B2A22"),
+      c(70, 44, 12, "#3B2A22"),
+      c(80, 38, 11, "#3B2A22"),
+      c(90, 44, 12, "#3B2A22"),
+      c(102, 56, 11, "#3B2A22"),
+      c(62, 66, 7, "#3B2A22"),
+      c(98, 66, 7, "#3B2A22"),
+      p("M46 92 C46 50 114 50 114 92 L109 92 C109 57 51 57 51 92 Z", paleta.alerta),
+      r(39, 78, 17, 30, paleta.alerta, 7),
+      r(104, 78, 17, 30, paleta.alerta, 7),
+      r(43, 84, 9, 18, TINTA, 4),
+      r(108, 84, 9, 18, TINTA, 4),
+      r(64, 80, 12, 3, TINTA, 1.5),
+      r(84, 78, 12, 3, TINTA, 1.5),
+      ...ulls,
+      p("M72 104 C76 108 84 108 88 104 L86 103 C82 106 78 106 74 103 Z", "#6B3424"),
+    ],
+  },
+  comerciant: {
+    descripcio: "La Carme, amb davantal i un cafè a la mà",
+    formes: [
+      coll(PELL.comerciant),
+      p(ESPATLLES, TINTA),
+      p("M46 190 L50 150 C62 157 98 157 110 150 L114 190 Z", PEDRA),
+      r(52, 136, 6, 18, PEDRA),
+      r(102, 136, 6, 18, PEDRA),
+      r(68, 166, 24, 14, "#D9C7A4", 3),
+      cap(PELL.comerciant),
+      p("M50 94 C46 60 62 50 80 50 C98 50 114 60 110 94 L104 94 C104 74 96 64 80 64 C66 64 58 72 56 94 Z", "#5A3A2C"),
+      p("M56 78 C64 62 92 56 106 76 C92 68 70 68 56 78 Z", "#5A3A2C"),
+      c(55, 102, 3, paleta.ocre),
+      c(105, 102, 3, paleta.ocre),
+      r(64, 80, 12, 3, "#5A3A2C", 1.5),
+      r(84, 80, 12, 3, "#5A3A2C", 1.5),
+      ...ulls,
+      c(63, 100, 5, "#D98C6A", 0.5),
+      c(97, 100, 5, "#D98C6A", 0.5),
+      r(73, 104, 14, 3, "#7A3B2E", 1.5),
+      p("M112 158 C120 152 130 148 136 150 C144 154 146 172 142 190 L118 190 C122 180 122 172 112 170 Z", TINTA),
+      p("M86 138 C82 132 90 128 86 122 C92 126 84 132 88 138 Z", PEDRA, 0.85),
+      p("M96 138 C92 130 100 126 96 118 C102 124 94 130 98 138 Z", PEDRA, 0.85),
+      r(66, 150, 10, 14, TINTA, 5),
+      r(74, 142, 32, 30, TINTA, 6),
+      r(77, 145, 26, 24, paleta.pedraClara, 4),
+      r(77, 145, 26, 5, "#5A3A2C"),
+      e(108, 160, 11, 10, PELL.comerciant),
+      e(101, 151, 4, 6, PELL.comerciant),
+    ],
+  },
+  gran: {
+    descripcio: "La Rosa, amb ulleres, xal i bastó",
+    formes: [
+      coll(PELL.gran),
+      p(ESPATLLES, "#6E3B2E"),
+      p("M30 160 C46 140 64 136 80 150 C96 136 114 140 130 160 C112 152 96 154 80 166 C64 154 48 152 30 160 Z", "#8E5040"),
+      c(80, 152, 6, paleta.ocre),
+      c(80, 152, 2.5, PEDRA),
+      cap(PELL.gran),
+      c(80, 48, 12, "#E9E3D8"),
+      c(60, 64, 10, "#E9E3D8"),
+      c(100, 64, 10, "#E9E3D8"),
+      p("M52 90 C50 60 64 50 80 50 C96 50 110 60 108 90 C104 70 94 64 80 64 C66 64 56 70 52 90 Z", "#E9E3D8"),
+      c(70, 90, 8, TINTA),
+      c(70, 90, 6, PELL.gran),
+      c(90, 90, 8, TINTA),
+      c(90, 90, 6, PELL.gran),
+      r(77, 88, 6, 2, TINTA),
+      c(70, 90, 2.5, TINTA),
+      c(90, 90, 2.5, TINTA),
+      c(62, 102, 5, "#E0A38A", 0.5),
+      c(98, 102, 5, "#E0A38A", 0.5),
+      p("M72 106 C76 109 84 109 88 106 L86 105 C82 107 78 107 74 105 Z", "#7A3B2E"),
+      r(138, 162, 7, 28, "#8A8580"),
+      p("M138 166 C138 144 160 144 160 160 L153 160 C153 152 145 152 145 166 Z", "#8A8580"),
+      e(142, 164, 13, 10, PELL.gran),
+      e(132, 158, 5, 7, PELL.gran),
+    ],
+  },
+  mobilitatReduida: {
+    descripcio: "En Jordi, amb barba, assegut a la seva cadira de rodes",
+    formes: [
+      r(22, 104, 7, 60, TINTA),
+      r(131, 104, 7, 60, TINTA),
+      r(12, 98, 20, 9, TINTA, 4.5),
+      r(128, 98, 20, 9, TINTA, 4.5),
+      r(29, 112, 102, 30, TINTA, 0, 0.55),
+      r(2, 150, 30, 8, TINTA, 4),
+      r(128, 150, 30, 8, TINTA, 4),
+      coll(PELL.mobilitatReduida),
+      p(ESPATLLES, "#2E4A5C"),
+      p("M68 134 L80 146 L92 134 Z", PEDRA),
+      cap(PELL.mobilitatReduida),
+      p("M54 80 C54 58 66 52 80 52 C94 52 106 58 106 80 C100 68 92 64 80 64 C68 64 60 68 54 80 Z", TINTA),
+      p("M56 90 C56 112 67 122 80 122 C93 122 104 112 104 90 C100 104 93 110 80 110 C67 110 60 104 56 90 Z", TINTA),
+      r(70, 101, 20, 5, TINTA, 2.5),
+      r(64, 80, 12, 3, TINTA, 1.5),
+      r(84, 80, 12, 3, TINTA, 1.5),
+      ...ulls,
+      r(2, 150, 14, 50, TINTA, 7),
+      r(16, 156, 5, 40, paleta.ocre, 2.5),
+      r(144, 150, 14, 50, TINTA, 7),
+      r(139, 156, 5, 40, paleta.ocre, 2.5),
+    ],
+  },
+};
+
+function Dibuix({ forma }: { forma: Forma }) {
+  switch (forma.t) {
+    case "r":
+      return <Rect x={forma.x} y={forma.y} width={forma.w} height={forma.h} rx={forma.rx} fill={forma.f} opacity={forma.o} />;
+    case "p":
+      return <Path d={forma.d} fill={forma.f} opacity={forma.o} />;
+    case "e":
+      return <Ellipse cx={forma.cx} cy={forma.cy} rx={forma.rx} ry={forma.ry} fill={forma.f} opacity={forma.o} />;
+    case "c":
+      return <Circle cx={forma.cx} cy={forma.cy} r={forma.r} fill={forma.f} opacity={forma.o} />;
+  }
+}
+
+interface Props {
+  perfilId: string;
+  /** Amplada en punts; l'alçada manté la proporció 160×190. */
+  mida?: number;
+  /** Es fa servir si el perfil no té retrat dibuixat. */
+  emoji?: string;
+}
+
+/** Retrat del perfil dins d'un arc. És decoratiu si al costat ja hi ha el nom. */
+export function Retrat({ perfilId, mida = 120, emoji = "🙂" }: Props) {
+  const alcada = Math.round((mida * 190) / 160);
+  const retrat = RETRATS[perfilId];
+  const vora = mida >= 80 ? 2 : 1.5;
+  return (
+    <View
+      style={[styles.arc, { width: mida, height: alcada, borderTopLeftRadius: mida / 2, borderTopRightRadius: mida / 2, borderWidth: vora, backgroundColor: colorPerfil[perfilId] ?? colors.track }]}
+      accessible={Boolean(retrat)}
+      accessibilityRole="image"
+      accessibilityLabel={retrat ? `Retrat: ${retrat.descripcio}` : undefined}
+    >
+      {retrat ? (
+        <Svg width="100%" height="100%" viewBox="0 0 160 190">
+          {retrat.formes.map((forma, i) => (
+            <Dibuix key={i} forma={forma} />
+          ))}
+        </Svg>
+      ) : (
+        <Text style={{ fontSize: mida / 2 }} accessibilityElementsHidden importantForAccessibility="no">
+          {emoji}
+        </Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  arc: {
+    overflow: "hidden",
+    borderColor: colors.ink,
+    borderBottomLeftRadius: 6,
+    borderBottomRightRadius: 6,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
