@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import type { IndicatorId } from "../api/types";
-import { colors, LLINDAR_ALERTA } from "../theme";
+import { type ColorsTema, LLINDAR_ALERTA } from "../theme";
+import { useTema } from "../tema";
 
 /**
  * Icona de cada indicador (viewBox 48×48). Totes les parts van en el mateix sentit perquè la regla
@@ -57,7 +58,7 @@ interface Props {
 const limita = (v: number) => Math.max(0, Math.min(100, v));
 
 /** Color del farciment: segons la tendència si hi ha valor d'abans, i si no, segons el llindar d'alerta. */
-export function colorFarciment(valor: number, valorAbans?: number): string {
+export function colorFarciment(colors: ColorsTema, valor: number, valorAbans?: number): string {
   if (valorAbans !== undefined && valor !== valorAbans) {
     return valor > valorAbans ? colors.positive : colors.negative;
   }
@@ -97,6 +98,7 @@ export function useNivellAnimat(valor: number, valorAbans: number | undefined, r
  */
 export function IconaIndicador({ id, valor, valorAbans, retard = 0, senseMoviment = false, mida = 38 }: Props) {
   const nivell = useNivellAnimat(valor, valorAbans, retard, senseMoviment);
+  const { colors } = useTema();
   const escala = mida / 48;
   // A 0 no es veu res; a partir de 0,5 ja es veu el fons de la forma.
   const alcada = nivell.interpolate({
@@ -112,7 +114,7 @@ export function IconaIndicador({ id, valor, valorAbans, retard = 0, senseMovimen
       </Svg>
       <Animated.View style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: alcada, overflow: "hidden" }}>
         <Svg width={mida} height={mida} viewBox="0 0 48 48" style={{ position: "absolute", left: 0, bottom: 0 }}>
-          <Path d={d} fill={colorFarciment(valor, valorAbans)} />
+          <Path d={d} fill={colorFarciment(colors, valor, valorAbans)} />
         </Svg>
       </Animated.View>
     </View>

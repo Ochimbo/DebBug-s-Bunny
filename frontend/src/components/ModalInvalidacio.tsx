@@ -1,6 +1,7 @@
-import { Modal, StyleSheet, Text, View } from "react-native";
+import { Modal, Text, View } from "react-native";
 import type { InvalidacioApi } from "../api/types";
-import { colors, fonts, radius, spacing } from "../theme";
+import { radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Boto } from "./Boto";
 
 /**
@@ -8,6 +9,7 @@ import { Boto } from "./Boto";
  * tanca amb Escape (`onRequestClose`); al mòbil, el contingut s'anuncia com a alerta modal.
  */
 export function ModalInvalidacio({ invalidacio, onTanca }: { invalidacio?: InvalidacioApi; onTanca: () => void }) {
+  const styles = useStyles();
   return (
     <Modal visible={invalidacio !== undefined} transparent animationType="fade" onRequestClose={onTanca}>
       <View style={styles.fons}>
@@ -34,10 +36,10 @@ export function ModalInvalidacio({ invalidacio, onTanca }: { invalidacio?: Inval
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   fons: {
     flex: 1,
-    backgroundColor: "rgba(43, 36, 32, 0.55)",
+    backgroundColor: colors.velo,
     alignItems: "center",
     justifyContent: "center",
     padding: spacing.lg,
@@ -52,8 +54,8 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     width: "100%",
   },
-  titol: { fontFamily: fonts.titol, fontSize: 22, color: colors.error },
-  text: { fontFamily: fonts.text, fontSize: 17, lineHeight: 24, color: colors.text },
-  recordatori: { fontFamily: fonts.textCursiva, fontSize: 16, lineHeight: 22, color: colors.accent },
-  pista: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.textMuted },
-});
+  titol: { ...tipus.titol2, color: colors.error },
+  text: { ...tipus.cos, color: colors.text },
+  recordatori: { ...tipus.cosCursiva, color: colors.accent },
+  pista: { ...tipus.petit, color: colors.textMuted },
+}));

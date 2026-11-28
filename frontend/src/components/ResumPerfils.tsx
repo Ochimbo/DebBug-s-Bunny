@@ -1,15 +1,18 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { DecisionReaction } from "../api/types";
 import { canviLabel, tendencia } from "../game/format";
-import { colors, fonts, spacing } from "../theme";
+import { spacing, tipus } from "../theme";
+import { creaEstils, useTema } from "../tema";
 import { Retrat } from "./Retrat";
 
 /** «+25», «−10» o «0»: el signe diu si puja o baixa, a més del color. */
 const diferencia = (d: number) => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0");
-const COLOR = { puja: colors.positive, baixa: colors.negative, igual: colors.neutral } as const;
 
 /** Un perfil: retrat gran, nom, rol i com li ha canviat la satisfacció. */
 function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
+  const styles = useStyles();
+  const { colors } = useTema();
+  const COLOR = { puja: colors.positive, baixa: colors.negative, igual: colors.neutral } as const;
   const { abans, despres } = reaccio.satisfaccio;
   const t = tendencia(despres - abans);
   return (
@@ -33,6 +36,7 @@ function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
  * amb el nom, el rol i si la satisfacció puja o baixa. Els detalls són més avall, a «Què en diuen».
  */
 export function ResumPerfils({ reaccions }: { reaccions: DecisionReaction[] }) {
+  const styles = useStyles();
   return (
     <View style={styles.graella}>
       {reaccions.map((r) => (
@@ -42,7 +46,7 @@ export function ResumPerfils({ reaccions }: { reaccions: DecisionReaction[] }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   graella: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -51,7 +55,7 @@ const styles = StyleSheet.create({
   },
   // Un terç de l'amplada: 3 a la primera fila i els 2 restants centrats a la segona.
   perfil: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
-  nom: { fontFamily: fonts.titol, fontSize: 18, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
-  rol: { fontFamily: fonts.text, fontSize: 13, lineHeight: 15, color: colors.textMuted, textAlign: "center" },
-  canvi: { fontFamily: fonts.textNegreta, fontSize: 18, fontVariant: ["tabular-nums"], textAlign: "center", marginTop: 2 },
-});
+  nom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
+  rol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
+  canvi: { ...tipus.xifra, fontVariant: ["tabular-nums"], textAlign: "center", marginTop: 2 },
+}));

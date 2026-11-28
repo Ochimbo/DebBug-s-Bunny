@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { colors, fonts, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
+import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
+import { MIN_TOUCH_TARGET, radius, spacing, tipus } from "../theme";
+import { creaEstils, useTema } from "../tema";
 import { Boto } from "./Boto";
 
 export const MAX_PROPOSTA = 280;
@@ -18,6 +19,8 @@ interface Props {
 
 /** 4a targeta, sota les 3 opcions: «✍️ La teva proposta». */
 export function PropostaLliure({ disponible, motiuNoDisponible, bloquejada, enviant, onProposar }: Props) {
+  const styles = useStyles();
+  const { colors } = useTema();
   const [oberta, setOberta] = useState(false);
   const [text, setText] = useState("");
   const desactivada = !disponible || bloquejada;
@@ -73,12 +76,12 @@ export function PropostaLliure({ disponible, motiuNoDisponible, bloquejada, envi
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   targeta: { borderRadius: radius.md, borderWidth: 2, borderColor: colors.ink, borderStyle: "dashed", backgroundColor: colors.card },
   desactivada: { opacity: 0.6 },
   capcalera: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", padding: spacing.md, gap: spacing.xs },
-  titol: { fontFamily: fonts.textNegreta, fontSize: 17, color: colors.text },
-  motiu: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  titol: { ...tipus.cosNegreta, color: colors.text },
+  motiu: { ...tipus.petit, color: colors.textMuted },
   cos: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.sm },
   input: {
     minHeight: 96,
@@ -87,11 +90,10 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.background,
     padding: spacing.md,
-    fontFamily: fonts.text,
-    fontSize: 16,
+    ...tipus.cos,
     color: colors.text,
     textAlignVertical: "top",
   },
-  comptador: { alignSelf: "flex-end", fontFamily: fonts.text, fontSize: 13, color: colors.textMuted },
+  comptador: { alignSelf: "flex-end", ...tipus.minim, color: colors.textMuted },
   esperant: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: MIN_TOUCH_TARGET },
-});
+}));

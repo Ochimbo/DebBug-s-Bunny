@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { GameContent, MediadorDecisio, OpcioCami, ResumApi, TornCami } from "../api/types";
 import { Boto } from "../components/Boto";
 import { Canvi } from "../components/Canvi";
+import { BotoMenu } from "../components/Menu";
 import { IconaIndicador } from "../components/IconaIndicador";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import { Retrat } from "../components/Retrat";
 import { comparaBranca, fraseBranca } from "../game/format";
-import { colors, fonts, LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing } from "../theme";
+import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
+import { creaEstils, useTema } from "../tema";
 
 interface Props {
   content: GameContent;
@@ -19,6 +21,7 @@ interface Props {
 
 /** Què hauria passat amb una opció no triada: convivència i com hauria acabat cada perfil. */
 function Branca({ content, resum, opcio }: { content: GameContent; resum: ResumApi; opcio: OpcioCami }) {
+  const styles = useStyles();
   const branca = opcio.branca;
   if (!branca) return null;
   return (
@@ -55,6 +58,8 @@ const FRASES_BALANC = [
 
 /** Com acaba la plaça d'un cop d'ull: el rosetó de la convivència i la satisfacció final de cada perfil. */
 function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
+  const styles = useStyles();
+  const { colors } = useTema();
   const conv = resum.real.convivencia;
   return (
     <View style={styles.final}>
@@ -95,6 +100,7 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
 
 /** Lectura neutra del mediador final sobre la partida, els perfils i els contrafactuals. */
 function MediadorCard({ resum }: { resum: ResumApi }) {
+  const styles = useStyles();
   const { source, sortida } = resum.mediador;
   return (
     <View style={styles.mediadorCard}>
@@ -132,6 +138,7 @@ function Fila({
   seleccionada: string | undefined;
   onSelecciona: (opcioId: string | undefined) => void;
 }) {
+  const styles = useStyles();
   const opcioSeleccionada = torn.opcions.find((o) => o.opcioId === seleccionada);
   return (
     <View style={styles.fila}>
@@ -181,6 +188,7 @@ function Fila({
 
 /** Pantalla final: el camí de la partida com un arbre, lectura del mediador i contrafactuals. */
 export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
+  const styles = useStyles();
   const [seleccio, setSeleccio] = useState<{ torn: number; opcioId: string } | undefined>();
   const decisionsPerTorn = new Map(
     (resum?.mediador.sortida.decisions ?? []).map((d) => [d.torn, d]),
@@ -199,9 +207,12 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <ScrollView contentContainerStyle={styles.contingut}>
-        <Text style={styles.titol} accessibilityRole="header">
-          El camí de la teva partida
-        </Text>
+        <View style={styles.filaTitol}>
+          <Text style={styles.titol} accessibilityRole="header">
+            El camí de la teva partida
+          </Text>
+          <BotoMenu />
+        </View>
         {error && (
           <Text style={styles.error} accessibilityRole="alert">
             {error}
@@ -238,7 +249,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   contingut: {
     padding: spacing.md,
@@ -248,10 +259,11 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  titol: { fontFamily: fonts.titol, fontSize: 30, lineHeight: 33, color: colors.text },
-  subtitol: { fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: colors.textMuted },
-  seccio: { fontFamily: fonts.titol, fontSize: 23, color: colors.text, marginTop: spacing.sm },
-  error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.error },
+  filaTitol: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  titol: { ...tipus.titol1, color: colors.text, flex: 1 },
+  subtitol: { ...tipus.cos, color: colors.textMuted },
+  seccio: { ...tipus.titol2, color: colors.text, marginTop: spacing.sm },
+  error: { ...tipus.cos, color: colors.error },
   final: { gap: spacing.md },
   convivencia: {
     flexDirection: "row",
@@ -263,13 +275,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.lg,
   },
-  convivenciaEtiqueta: { fontFamily: fonts.titolMitja, fontSize: 16, color: colors.textMuted },
-  convivenciaValor: { fontFamily: fonts.titol, fontSize: 34, lineHeight: 38, color: colors.text, fontVariant: ["tabular-nums"] },
+  convivenciaEtiqueta: { ...tipus.etiqueta, color: colors.textMuted },
+  convivenciaValor: { ...tipus.display, color: colors.text, fontVariant: ["tabular-nums"] },
   perfils: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", rowGap: spacing.md },
   perfilFinal: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
-  perfilFinalNom: { fontFamily: fonts.titol, fontSize: 18, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
-  perfilFinalRol: { fontFamily: fonts.text, fontSize: 13, lineHeight: 15, color: colors.textMuted, textAlign: "center" },
-  perfilFinalValor: { fontFamily: fonts.textNegreta, fontSize: 18, color: colors.text, fontVariant: ["tabular-nums"] },
+  perfilFinalNom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
+  perfilFinalRol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
+  perfilFinalValor: { ...tipus.xifra, color: colors.text, fontVariant: ["tabular-nums"] },
   mediadorCard: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -284,18 +296,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
   },
-  mediadorTitol: { fontFamily: fonts.titol, fontSize: 22, color: colors.text },
+  mediadorTitol: { ...tipus.titol2, color: colors.text },
   fontEtiqueta: {
-    fontFamily: fonts.textNegreta,
-    fontSize: 12,
-    color: paleta.pedraClara,
+    ...tipus.minimNegreta,
+    color: colors.surInk,
     backgroundColor: colors.ink,
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
     borderRadius: radius.sm,
     overflow: "hidden",
   },
-  mediadorText: { fontFamily: fonts.text, fontSize: 17, lineHeight: 24, color: colors.text },
+  mediadorText: { ...tipus.cos, color: colors.text },
   analisiDecisio: {
     backgroundColor: colors.card,
     borderRadius: radius.md,
@@ -305,8 +316,8 @@ const styles = StyleSheet.create({
     gap: 2,
     marginTop: spacing.xs,
   },
-  analisiEtiqueta: { fontFamily: fonts.titolMitja, fontSize: 14, color: colors.accent },
-  analisiText: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.text },
+  analisiEtiqueta: { ...tipus.etiqueta, color: colors.accent },
+  analisiText: { ...tipus.cos, color: colors.text },
   arbre: { borderLeftWidth: 3, borderLeftColor: colors.ink, marginLeft: spacing.sm },
   fila: { flexDirection: "row", paddingBottom: spacing.lg },
   node: {
@@ -320,17 +331,17 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   filaCos: { flex: 1, paddingLeft: spacing.md, gap: spacing.xs },
-  progres: { fontFamily: fonts.titolMitja, fontSize: 14, letterSpacing: 0.6, color: colors.accent },
-  titolFila: { fontFamily: fonts.titol, fontSize: 21, color: colors.text },
-  diferit: { fontFamily: fonts.textCursiva, fontSize: 15, color: colors.textMuted },
+  progres: { ...tipus.etiqueta, letterSpacing: 0.6, color: colors.accent },
+  titolFila: { ...tipus.titol3, color: colors.text },
+  diferit: { ...tipus.petitCursiva, color: colors.textMuted },
   opcions: { gap: spacing.xs, marginTop: spacing.xs },
   opcio: { borderRadius: radius.md, padding: spacing.sm, minHeight: MIN_TOUCH_TARGET, justifyContent: "center" },
   opcioTriada: { backgroundColor: paleta.ocre, borderWidth: 2, borderColor: colors.ink },
-  opcioTriadaText: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.ink },
-  triadaEtiqueta: { fontFamily: fonts.textNegreta, fontSize: 13, color: colors.ink },
+  opcioTriadaText: { ...tipus.cosNegreta, color: paleta.tinta },
+  triadaEtiqueta: { ...tipus.minimNegreta, color: paleta.tinta },
   opcioGris: { backgroundColor: colors.track, borderWidth: 1, borderColor: colors.border },
   opcioOberta: { borderColor: colors.ink, borderWidth: 2 },
-  opcioGrisText: { fontFamily: fonts.text, fontSize: 16, color: colors.textMuted },
+  opcioGrisText: { ...tipus.cos, color: colors.textMuted },
   branca: {
     backgroundColor: colors.card,
     borderRadius: radius.md,
@@ -339,9 +350,9 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.xs,
   },
-  brancaFrase: { fontFamily: fonts.textNegreta, fontSize: 16, lineHeight: 22, color: colors.text },
-  etiqueta: { fontFamily: fonts.titolMitja, fontSize: 14, color: colors.accent, marginTop: spacing.xs },
+  brancaFrase: { ...tipus.cosNegreta, color: colors.text },
+  etiqueta: { ...tipus.etiqueta, color: colors.accent, marginTop: spacing.xs },
   perfil: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  perfilNom: { fontFamily: fonts.text, fontSize: 16, color: colors.text },
-  aproximacio: { fontFamily: fonts.text, fontSize: 13, lineHeight: 18, color: colors.textMuted, marginTop: spacing.xs },
-});
+  perfilNom: { ...tipus.cos, color: colors.text },
+  aproximacio: { ...tipus.minim, color: colors.textMuted, marginTop: spacing.xs },
+}));

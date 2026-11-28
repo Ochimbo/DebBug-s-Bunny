@@ -13,6 +13,7 @@ import { Carregant, ErrorView } from "./src/components/StatusView";
 import { useGameContent } from "./src/game/useGameContent";
 import { IniciScreen } from "./src/screens/IniciScreen";
 import { Joc } from "./src/screens/Joc";
+import { ProveidorTema, useTema } from "./src/tema";
 
 function Arrel({ contingut }: { contingut: ReturnType<typeof useGameContent> }) {
   const { state, reload } = contingut;
@@ -21,6 +22,12 @@ function Arrel({ contingut }: { contingut: ReturnType<typeof useGameContent> }) 
     return <ErrorView titol="No s'ha pogut carregar el joc" missatge={state.message} onRetry={reload} />;
   }
   return <Joc content={state.content} />;
+}
+
+/** La barra d'estat del mòbil, amb el text fosc de dia i clar de nit. */
+function BarraEstat() {
+  const { esFosc } = useTema();
+  return <StatusBar style={esFosc ? "light" : "dark"} />;
 }
 
 export default function App() {
@@ -39,9 +46,11 @@ export default function App() {
   if (!fontsCarregades && !errorFonts) return null;
 
   return (
-    <SafeAreaProvider>
-      {introFeta ? <Arrel contingut={contingut} /> : <IniciScreen onAcabar={() => setIntroFeta(true)} />}
-      <StatusBar style="dark" />
-    </SafeAreaProvider>
+    <ProveidorTema>
+      <SafeAreaProvider>
+        {introFeta ? <Arrel contingut={contingut} /> : <IniciScreen onAcabar={() => setIntroFeta(true)} />}
+        <BarraEstat />
+      </SafeAreaProvider>
+    </ProveidorTema>
   );
 }

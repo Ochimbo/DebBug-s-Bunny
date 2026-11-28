@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
-import { colors, fonts, radius, spacing } from "../theme";
+import { radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 import { Canvi } from "./Canvi";
 import { Retrat } from "./Retrat";
 
@@ -11,6 +12,7 @@ interface Props {
 
 /** Què en diu cada personatge i com li canvia la satisfacció. */
 export function ReactionCard({ reaccio, perfil }: Props) {
+  const styles = useStyles();
   const { abans, despres } = reaccio.satisfaccio;
   return (
     <View style={styles.card}>
@@ -36,7 +38,7 @@ export function ReactionCard({ reaccio, perfil }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -47,10 +49,10 @@ const styles = StyleSheet.create({
   },
   header: { flexDirection: "row", alignItems: "flex-end", gap: spacing.md },
   qui: { flexShrink: 1, paddingBottom: 2 },
-  nom: { fontFamily: fonts.titol, fontSize: 21, color: colors.text },
-  rol: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
-  opinio: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 24, color: colors.text },
+  nom: { ...tipus.titol3, color: colors.text },
+  rol: { ...tipus.petit, color: colors.textMuted },
+  opinio: { ...tipus.cosCursiva, color: colors.text },
   satisfaccio: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
-  etiqueta: { fontFamily: fonts.titol, fontSize: 15, color: colors.accent },
-  motiu: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.textMuted },
-});
+  etiqueta: { ...tipus.etiquetaForta, color: colors.accent },
+  motiu: { ...tipus.petit, color: colors.textMuted },
+}));

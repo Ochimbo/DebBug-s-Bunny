@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { GameContent, Indicator, IndicatorValues, InvalidacioApi, Introduccio, Scenario, SeguentApi } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
+import { BotoMenu } from "../components/Menu";
 import { Horitzo } from "../components/Horitzo";
 import { ModalInvalidacio } from "../components/ModalInvalidacio";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import { PropostaLliure } from "../components/PropostaLliure";
 import type { Decisio } from "../game/useJoc";
-import { colors, fonts, MAX_CONTENT_WIDTH, paleta, radius, spacing } from "../theme";
+import { MAX_CONTENT_WIDTH, paleta, radius, spacing, tipus } from "../theme";
+import { creaEstils } from "../tema";
 
 /** Com està la plaça abans de decidir (el darrer resultat, o els valors inicials). */
 export interface EstatPlaca {
@@ -63,12 +65,12 @@ export function SituacioScreen({
   invalidacio,
   onTancaInvalidacio = () => {},
 }: Props) {
+  const styles = useStyles();
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
   const textDiferit = introduccio?.situacioId === situacio.id ? introduccio.text : diferit?.per;
 
-  if (enviant) return <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
@@ -76,9 +78,12 @@ export function SituacioScreen({
         <View style={styles.contingut}>
           <View style={styles.capcalera}>
             <Text style={styles.marca}>La Plaça</Text>
-            <Text style={styles.progres}>
-              Torn {seguent.torn} de {seguent.torns}
-            </Text>
+            <View style={styles.capcaleraDreta}>
+              <Text style={styles.progres}>
+                Torn {seguent.torn} de {seguent.torns}
+              </Text>
+              <BotoMenu />
+            </View>
           </View>
 
           <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
@@ -149,11 +154,18 @@ export function SituacioScreen({
         <Horitzo />
       </ScrollView>
       <ModalInvalidacio invalidacio={invalidacio} onTanca={onTancaInvalidacio} />
+      {/* Per sobre de la pantalla, sense desmuntar-la: es conserven l'opció triada i el text de la proposta. */}
+      {enviant && (
+        <View style={styles.carrega}>
+          <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = creaEstils((colors) => ({
+  carrega: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1, justifyContent: "space-between" },
   contingut: {
@@ -163,9 +175,10 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
-  marca: { fontFamily: fonts.titol, fontSize: 26, color: colors.text },
-  progres: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  marca: { ...tipus.titol2, color: colors.text },
+  progres: { ...tipus.petit, color: colors.textMuted },
   carta: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -174,18 +187,18 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.sm,
   },
-  categoria: { fontFamily: fonts.titolMitja, fontSize: 14, letterSpacing: 0.6, color: colors.accent },
-  titol: { fontFamily: fonts.titol, fontSize: 28, lineHeight: 31, color: colors.text },
+  categoria: { ...tipus.etiqueta, letterSpacing: 0.6, color: colors.accent },
+  titol: { ...tipus.titol1, color: colors.text },
   diferit: {
     backgroundColor: colors.track,
     borderRadius: radius.md,
     padding: spacing.md,
     gap: spacing.xs,
   },
-  diferitTitol: { fontFamily: fonts.textNegreta, fontSize: 14, color: colors.accent },
-  diferitText: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 23, color: colors.text },
-  contextText: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25, color: colors.text },
-  pregunta: { fontFamily: fonts.titol, fontSize: 20, color: colors.text },
+  diferitTitol: { ...tipus.minimNegreta, color: colors.accent },
+  diferitText: { ...tipus.cosCursiva, color: colors.text },
+  contextText: { ...tipus.cosGran, color: colors.text },
+  pregunta: { ...tipus.titol3, color: colors.text },
   opcions: { gap: spacing.sm },
   opcio: {
     minHeight: 56,
@@ -210,9 +223,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   lletraTriada: { backgroundColor: colors.ink },
-  lletraText: { fontFamily: fonts.titol, fontSize: 17, color: colors.ink },
-  lletraTextTriada: { color: paleta.pedraClara },
-  opcioText: { flex: 1, fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: paleta.pedraClara },
-  opcioTextTriada: { fontFamily: fonts.textNegreta, color: colors.ink },
-  error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.error },
-});
+  lletraText: { ...tipus.titol3, color: paleta.tinta },
+  lletraTextTriada: { color: colors.surInk },
+  opcioText: { flex: 1, ...tipus.cos, color: colors.surInk },
+  opcioTextTriada: { ...tipus.cosNegreta, color: paleta.tinta },
+  error: { ...tipus.cos, color: colors.error },
+}));
