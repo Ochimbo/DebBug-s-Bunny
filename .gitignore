@@ -1,15 +1,17 @@
-# Secrets
+# Secrets (backend/.env amb la clau de la IA, frontend/.env amb la IP local)
 .env
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
+.env.*
+!.env.example
 
 # Node
 node_modules/
 dist/
+coverage/
+*.log
+
+# Expo
+.expo/
+web-build/
 
 # OS / editors
 .DS_Store

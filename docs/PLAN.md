@@ -155,6 +155,29 @@ sense clau → resposta de reserva identificada.
 Durant la hackató es cobreix el nucli: càrrega i validació de contingut, rutes, motor d'indicadors i
 satisfacció, i el flux de reserva de la IA. No es persegueix el 80 % de cobertura a l'app.
 
-## 7. Pendent de confirmar
+## 7. Arrencar en local (fase 0)
+
+Requisits: Node 20.12+ i l'app **Expo Go** al mòbil (mateixa xarxa Wi‑Fi que el portàtil).
+
+```bash
+# 1. Backend (terminal 1)
+cd backend
+npm install
+cp .env.example .env          # la clau de la IA s'hi posarà a la fase 1
+npm run dev                   # mostra la URL per al mòbil: EXPO_PUBLIC_API_URL=http://<IP>:3001
+
+# 2. App (terminal 2)
+cd frontend
+npm install
+cp .env.example .env          # posa-hi la IP que ha mostrat el backend
+npx expo start                # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
+```
+
+Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`.
+
+Si el mòbil no arriba al backend: comprova que el portàtil i el mòbil són a la mateixa xarxa, que el
+tallafoc deixa passar el port 3001, i prova `http://<IP>:3001/api/health` al navegador del mòbil.
+
+## 8. Pendent de confirmar
 
 - Proveïdor d'IA i model concret (necessari per a la fase 1).

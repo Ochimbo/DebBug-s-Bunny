@@ -1,1 +1,6 @@
-{ "id": "soroll-placa", "title": "Soroll a la plaça", "decisions": [] }
+{
+  "id": "soroll-placa",
+  "titol": "Soroll a la plaça de nit",
+  "context": "És divendres a les 0:30. Les terrasses són plenes, un grup de joves escolta música al banc del mig i al primer pis s'encén un llum per tercera vegada.",
+  "opcions": []
+}

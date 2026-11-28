@@ -1,7 +1,97 @@
 [
-  { "id": "vei", "name": "Veí" },
-  { "id": "jove", "name": "Jove" },
-  { "id": "comerciant", "name": "Comerciant" },
-  { "id": "gent-gran", "name": "Gent gran" },
-  { "id": "mobilitat-reduida", "name": "Mobilitat reduïda" }
+  {
+    "id": "veina",
+    "nom": "Veïna",
+    "emoji": "🏠",
+    "descripcio": "La Núria, 44 anys, viu en un primer pis que dona a la plaça. Treballa d'infermera i té dos fills petits.",
+    "necessitats": [
+      "Dormir sense interrupcions entre setmana",
+      "Que els fills puguin jugar a la plaça amb seguretat",
+      "Una plaça neta al matí"
+    ],
+    "molesties": [
+      "Crits i música després de les 23 h",
+      "Gots i brutícia a la porta de casa",
+      "Sentir que ningú l'escolta quan es queixa"
+    ],
+    "horaris": "Es lleva a les 6:30 per anar a l'hospital; intenta dormir a partir de les 23 h.",
+    "toDeVeu": "Directa i cansada, però dialogant. Parla des de l'experiència de cada nit.",
+    "pesos": { "descans": 2, "accessibilitat": 0.5, "economia": 0 }
+  },
+  {
+    "id": "jove",
+    "nom": "Jove",
+    "emoji": "🛹",
+    "descripcio": "L'Arnau, 19 anys, estudia a la universitat i queda amb els amics a la plaça perquè és l'únic lloc on poden estar sense gastar.",
+    "necessitats": [
+      "Espais per trobar-se que no obliguin a consumir",
+      "Activitat i vida al barri els caps de setmana",
+      "Moure's en patinet de manera ràpida i barata"
+    ],
+    "molesties": [
+      "Que el tractin com un problema pel sol fet de ser jove",
+      "Normes que només s'apliquen a la gent jove",
+      "Que tanquin els espais sense oferir alternatives"
+    ],
+    "horaris": "Surt a la plaça cap a les 20 h i s'hi està fins tard, sobretot de dijous a dissabte.",
+    "toDeVeu": "Informal i espontani, una mica irònic; defensa el dret a ser a l'espai públic.",
+    "pesos": { "descans": -1, "accessibilitat": 0.5, "economia": 1 }
+  },
+  {
+    "id": "comerciant",
+    "nom": "Comerciant",
+    "emoji": "☕",
+    "descripcio": "La Carme, 52 anys, porta el bar de la cantonada des de fa vint anys. La terrassa és la meitat de la seva facturació.",
+    "necessitats": [
+      "Poder mantenir la terrassa i els horaris d'estiu",
+      "Clientela al barri tot l'any",
+      "Normes clares i estables"
+    ],
+    "molesties": [
+      "Restriccions sobtades que no ha pogut preveure",
+      "Ser culpada de tot el soroll de la plaça",
+      "Perdre clients per una mala imatge del barri"
+    ],
+    "horaris": "Obre a les 8 h i tanca la terrassa entre les 0 h i l'1 h segons el dia.",
+    "toDeVeu": "Pràctica i parla amb números; vol solucions que pugui aplicar demà mateix.",
+    "pesos": { "descans": -0.5, "accessibilitat": 0.5, "economia": 2 }
+  },
+  {
+    "id": "persona-gran",
+    "nom": "Persona gran",
+    "emoji": "👵",
+    "descripcio": "La Rosa, 78 anys, viu sola a la plaça des de fa cinquanta anys. Fa vida al barri: el mercat, el banc, la farmàcia.",
+    "necessitats": [
+      "Bancs a l'ombra i voreres per caminar tranquil·la",
+      "Descansar bé a la nit",
+      "Sentir-se segura quan surt a primera hora"
+    ],
+    "molesties": [
+      "Patinets que passen ràpid per la vorera",
+      "Soroll de matinada",
+      "Haver de fer esses entre taules i cadires"
+    ],
+    "horaris": "Surt a comprar a les 9 h i a passejar a la tarda; se'n va a dormir a les 22 h.",
+    "toDeVeu": "Amable i pausada, amb records de com era abans la plaça; no li agrada el conflicte.",
+    "pesos": { "descans": 1.5, "accessibilitat": 1.5, "economia": 0 }
+  },
+  {
+    "id": "mobilitat-reduida",
+    "nom": "Persona amb mobilitat reduïda",
+    "emoji": "🦽",
+    "descripcio": "En Jordi, 36 anys, va en cadira de rodes i travessa la plaça cada dia per anar a la feina i tornar.",
+    "necessitats": [
+      "Un pas lliure i continu a la vorera (mínim 1,8 m)",
+      "Rampes i guals sense obstacles",
+      "Poder accedir a les terrasses i comerços com qualsevol altra persona"
+    ],
+    "molesties": [
+      "Patinets aparcats al mig del pas",
+      "Taules i cadires que envaeixen la vorera",
+      "Que les decisions es prenguin sense comptar amb ell"
+    ],
+    "horaris": "Passa per la plaça a les 8 h i a les 18 h; algun vespre queda a la terrassa amb amics.",
+    "toDeVeu": "Serè i molt concret; reivindica drets, no favors.",
+    "pesos": { "descans": 0, "accessibilitat": 2, "economia": 0 }
+  }
 ]

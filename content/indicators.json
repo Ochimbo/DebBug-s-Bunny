@@ -1,0 +1,34 @@
+[
+  {
+    "id": "descans",
+    "nom": "Descans",
+    "emoji": "🌙",
+    "descripcio": "Fins a quin punt el veïnat pot descansar i gaudir de tranquil·litat.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "accessibilitat",
+    "nom": "Accessibilitat",
+    "emoji": "♿",
+    "descripcio": "Si tothom pot moure's per la plaça i les voreres sense obstacles.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "economia",
+    "nom": "Economia",
+    "emoji": "🛍️",
+    "descripcio": "La vitalitat dels comerços i de l'activitat del barri.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "convivencia",
+    "nom": "Convivència",
+    "emoji": "🤝",
+    "descripcio": "L'equilibri entre perfils: puja quan la majoria hi guanya i baixa quan algú queda molt perjudicat.",
+    "valorInicial": 50,
+    "origen": "calculat"
+  }
+]
