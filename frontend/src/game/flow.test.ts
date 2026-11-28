@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import type { DecisionResult, PartidaApi, ResumApi, SeguentApi } from "../api/types.ts";
 import { flowReducer, initialFlow, type FlowAction, type FlowState } from "./flow.ts";
 

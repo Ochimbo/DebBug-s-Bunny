@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { canviLabel, canviText, comparaBranca, fraseBranca, signed, tendencia } from "./format.ts";
 
 describe("format dels canvis", () => {

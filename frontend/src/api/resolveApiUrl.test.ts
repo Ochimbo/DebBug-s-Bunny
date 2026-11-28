@@ -1,6 +1,6 @@
 // S'executa amb el test runner de Node: `npm test` (Node 22.18+ executa TypeScript directament).
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { resolveApiUrl } from "./resolveApiUrl.ts";
 
 describe("resolveApiUrl", () => {
