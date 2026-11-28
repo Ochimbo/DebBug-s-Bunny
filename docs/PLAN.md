@@ -164,19 +164,24 @@ Requisits: Node 20.12+ i l'app **Expo Go** al mòbil (mateixa xarxa Wi‑Fi que 
 cd backend
 npm install
 cp .env.example .env          # la clau de la IA s'hi posarà a la fase 1
-npm run dev                   # mostra la URL per al mòbil: EXPO_PUBLIC_API_URL=http://<IP>:3001
+npm run dev                   # escolta al port 3001 i mostra la IP del portàtil
 
 # 2. App (terminal 2)
 cd frontend
 npm install
-cp .env.example .env          # posa-hi la IP que ha mostrat el backend
 npx expo start                # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
+
+L'app troba el backend sola: agafa la IP amb què Expo Go s'ha connectat al portàtil i hi posa el
+port 3001 (a la versió web, `localhost:3001`). Per això continua funcionant si canvies de Wi‑Fi.
+`EXPO_PUBLIC_API_URL` a `frontend/.env` és **opcional**: només cal per forçar una altra adreça, per
+exemple en mode túnel (`--tunnel`), que no exposa el backend. Si la canvies, reinicia amb `npx expo start -c`.
 
 Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`.
 
 Si el mòbil no arriba al backend: comprova que el portàtil i el mòbil són a la mateixa xarxa, que el
-tallafoc deixa passar el port 3001, i prova `http://<IP>:3001/api/health` al navegador del mòbil.
+tallafoc deixa passar el port 3001 (`sudo ufw allow 3001/tcp`), i prova `http://<IP>:3001/api/health`
+al navegador del mòbil.
 
 ## 8. Pendent de confirmar
 

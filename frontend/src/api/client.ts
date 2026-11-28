@@ -1,9 +1,16 @@
+import Constants from "expo-constants";
+import { Platform } from "react-native";
+import { resolveApiUrl } from "./resolveApiUrl";
 import type { GameContent } from "./types";
 
 const REQUEST_TIMEOUT_MS = 8000;
 
-// Expo només injecta la variable si s'hi accedeix exactament així.
-const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, "");
+const API_URL = resolveApiUrl({
+  // Expo només injecta la variable si s'hi accedeix exactament així.
+  envUrl: process.env.EXPO_PUBLIC_API_URL,
+  expoHostUri: Constants.expoConfig?.hostUri,
+  webHostname: Platform.OS === "web" ? globalThis.location?.hostname : undefined,
+});
 
 export class ApiError extends Error {
   constructor(message: string) {
@@ -19,7 +26,8 @@ export function apiUrl(): string | undefined {
 async function getJson(path: string): Promise<unknown> {
   if (!API_URL) {
     throw new ApiError(
-      "Falta EXPO_PUBLIC_API_URL. Copia frontend/.env.example a frontend/.env i reinicia Expo.",
+      "No s'ha pogut deduir on és el backend (passa en mode túnel). " +
+        "Posa EXPO_PUBLIC_API_URL a frontend/.env i reinicia Expo amb `npx expo start -c`.",
     );
   }
   const controller = new AbortController();
