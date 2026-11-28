@@ -6,16 +6,24 @@
     "situacio": "Un grup de joves posa música amb un altaveu a la plaça a les 23 h. Els veïns demanen descansar i un bar vol mantenir l'ambient.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Veïns que volen descansar"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Joves que es reuneixen"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Bar de la plaça"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -23,31 +31,37 @@
         "id": "A",
         "accio": "Demanar que apaguin la música i permetre que es quedin",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": -1
+          "veina": 2,
+          "jove": -1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Els veïns recuperen la tranquil·litat, però els joves perden una part de l'activitat i el bar pot perdre clients."
+        "consequencia": "Els veïns recuperen la tranquil·litat, però els joves perden una part de l'activitat i el bar pot perdre clients. La Núria i la Rosa descansen millor; l'Arnau pot quedar-se, però sense música, i la Carme pot perdre ambient."
       },
       {
         "id": "B",
         "accio": "Permetre música a volum baix fins a mitjanit",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 1
+          "veina": -1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": -1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es manté l'ambient amb molèsties moderades per a alguns veïns."
+        "consequencia": "Es manté l'ambient amb molèsties moderades per a alguns veïns. L'Arnau i la Carme mantenen part de l'activitat, però la Núria i la Rosa encara senten converses i música."
       },
       {
         "id": "C",
         "accio": "Oferir un espai juvenil alternatiu allunyat dels habitatges",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Els joves poden continuar la trobada i els veïns descansen, però el bar perd part de l'activitat i cal habilitar l'espai."
+        "consequencia": "Els joves poden continuar la trobada i els veïns descansen, però el bar perd part de l'activitat i cal habilitar l'espai. La Núria i la Rosa guanyen descans, l'Arnau té un espai de trobada i la Carme pot perdre clientela."
       }
     ]
   },
@@ -58,16 +72,24 @@
     "situacio": "Els bars d'un carrer residencial demanen ampliar l'horari de terrassa durant l'estiu.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Residents"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Comerciants de restauració"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Clients de les terrasses"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -75,31 +97,37 @@
         "id": "A",
         "accio": "Mantenir l'horari actual",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es protegeix el descans, però es limita l'activitat nocturna."
+        "consequencia": "Es protegeix el descans, però es limita l'activitat nocturna. La Núria i la Rosa eviten més soroll; l'Arnau i la Carme no disposen de l'ampliació d'horari."
       },
       {
         "id": "B",
         "accio": "Ampliar l'horari cada dia amb límits acústics",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 2
+          "veina": -2,
+          "jove": 2,
+          "comerciant": 2,
+          "persona-gran": -2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Augmenten les oportunitats comercials, però persisteix el soroll de converses."
+        "consequencia": "Augmenten les oportunitats comercials, però persisteix el soroll de converses. L'Arnau té més activitat nocturna i la Carme més ingressos potencials, però la Núria i la Rosa dormen pitjor."
       },
       {
         "id": "C",
         "accio": "Ampliar-lo només divendres i dissabte amb control de soroll",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 1
+          "veina": -1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": -1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es concentra l'impacte en el cap de setmana i cal supervisió."
+        "consequencia": "Es concentra l'impacte en el cap de setmana i cal supervisió. La Carme i l'Arnau guanyen activitat el cap de setmana, mentre la Núria i la Rosa assumeixen soroll en dies concrets."
       }
     ]
   },
@@ -110,16 +138,24 @@
     "situacio": "Una plaça residencial és l'emplaçament previst per a un concert que acabarà de matinada.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Residents"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Assistents al concert"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerços de la zona"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -127,31 +163,37 @@
         "id": "A",
         "accio": "Acabar el concert abans de mitjanit",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es redueix la molèstia nocturna però també l'oferta festiva."
+        "consequencia": "Es redueix la molèstia nocturna però també l'oferta festiva. La Núria i la Rosa pateixen menys soroll, tot i que encara poden perdre descans; l'Arnau i la Carme tenen menys activitat festiva."
       },
       {
         "id": "B",
         "accio": "Mantenir l'horari amb avís previ i control acústic",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 2
+          "veina": -2,
+          "jove": 2,
+          "comerciant": 2,
+          "persona-gran": -2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "La festa guanya activitat, però l'avís no evita la pèrdua de descans."
+        "consequencia": "La festa guanya activitat, però l'avís no evita la pèrdua de descans. L'Arnau gaudeix del concert i la Carme pot vendre més, però la Núria i la Rosa perden hores de son."
       },
       {
         "id": "C",
         "accio": "Traslladar el concert a un recinte allunyat amb transport",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es protegeix el descans i es conserva la festa, però els negocis de la plaça perden afluència i el transport costa diners."
+        "consequencia": "Es protegeix el descans i es conserva la festa, però els negocis de la plaça perden afluència i el transport costa diners. La Núria i la Rosa recuperen el descans, l'Arnau conserva la festa i el Jordi es beneficia si el transport és accessible; la Carme perd afluència."
       }
     ]
   },
@@ -159,19 +201,27 @@
     "id": 4,
     "categoria": "Soroll i descans",
     "titol": "Obres a primera hora",
-    "situacio": "Una obra al carrer ha d'avançar ràpidament, però el soroll matinal molesta persones que dormen després de treballar de nit.",
+    "situacio": "Una obra al carrer ha d'avançar ràpidament, però els treballs sorollosos de primera hora poden molestar els residents i dificultar els accessos als comerços i habitatges.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Treballadors nocturns residents"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Equip de l'obra"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerços amb accés afectat"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -179,31 +229,37 @@
         "id": "A",
         "accio": "Endarrerir l'inici dels treballs sorollosos",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": -1
         },
-        "consequencia": "Millora el descans, però l'obra es pot allargar i mantenir les afectacions comercials."
+        "consequencia": "Es redueix el soroll a primera hora, però l'obra es pot allargar i mantenir les afectacions comercials. La Núria i la Rosa eviten soroll a primera hora, però la Carme i el Jordi poden suportar afectacions d'accés durant més dies."
       },
       {
         "id": "B",
         "accio": "Mantenir l'horari autoritzat amb avís al barri",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 1
+          "veina": -1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": -1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es facilita acabar abans però el soroll matinal continua."
+        "consequencia": "Es facilita acabar abans però el soroll matinal continua. La Núria i la Rosa continuen sentint les obres; la Carme i el Jordi poden recuperar abans els accessos habituals."
       },
       {
         "id": "C",
         "accio": "Separar les tasques silencioses i sorolloses per franges",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueix la molèstia sense aturar tota l'obra, a canvi de planificar-la millor."
+        "consequencia": "Es redueix la molèstia sense aturar tota l'obra, a canvi de planificar-la millor. La Núria i la Rosa tenen menys soroll a primera hora i la Carme i el Jordi poden recuperar els accessos sense allargar tant l'obra."
       }
     ]
   },
@@ -214,16 +270,24 @@
     "situacio": "Els patinadors utilitzen una plaça amb bancs de pedra on els salts fan soroll repetitiu.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Patinadors"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Veïns de la plaça"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Vianants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -231,31 +295,37 @@
         "id": "A",
         "accio": "Reservar una franja diürna per patinar",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es manté part de l'activitat, però alguns usos se solapen."
+        "consequencia": "Es manté part de l'activitat, però alguns usos se solapen. L'Arnau conserva una activitat gratuïta i la Núria, la Rosa i el Jordi tenen més previsibilitat en l'ús de la plaça."
       },
       {
         "id": "B",
         "accio": "Habilitar una pista específica en un altre espai",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Disminueixen els conflictes a la plaça, però cal invertir en la pista i trobar una ubicació."
+        "consequencia": "Disminueixen els conflictes a la plaça, però cal invertir en la pista i trobar una ubicació. La Núria, la Rosa i el Jordi guanyen tranquil·litat i pas; l'Arnau té una alternativa i la Carme pot perdre part de l'afluència."
       },
       {
         "id": "C",
         "accio": "Mantenir l'ús compartit sense franges, amb senyalització",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": -1
+          "veina": -1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": -2,
+          "mobilitat-reduida": -1
         },
-        "consequencia": "Els patinadors tenen flexibilitat, però continuen sorolls i possibles encreuaments."
+        "consequencia": "Els patinadors tenen flexibilitat, però continuen sorolls i possibles encreuaments. L'Arnau té més flexibilitat, però la Núria i la Rosa suporten soroll i el Jordi pot trobar més encreuaments."
       }
     ]
   },
@@ -266,16 +336,24 @@
     "situacio": "Els caps de setmana, les famílies fan pícnics al parc i alguns grups hi deixen envasos.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Famílies usuàries"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Equip de neteja"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones que passegen"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -283,31 +361,37 @@
         "id": "A",
         "accio": "Augmentar papereres i recollida",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 2
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "És més fàcil mantenir el parc net, però augmenta la càrrega de servei."
+        "consequencia": "És més fàcil mantenir el parc net, però augmenta la càrrega de servei. La Núria troba el parc més net per als fills; l'Arnau conserva el lleure gratuït i la Carme, la Rosa i el Jordi guanyen un entorn més agradable."
       },
       {
         "id": "B",
         "accio": "Fer una campanya i controls contra l'abandonament de residus",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es fomenta la responsabilitat, però l'efecte depèn del compliment."
+        "consequencia": "Es fomenta la responsabilitat, però l'efecte depèn del compliment. La Núria, la Carme, la Rosa i el Jordi es beneficien si millora la neteja, sense penalitzar l'Arnau si respecta les normes."
       },
       {
         "id": "C",
         "accio": "Limitar els pícnics a una zona equipada",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es concentra la brutícia i es facilita netejar, però es redueix la llibertat d'ús."
+        "consequencia": "Es concentra la brutícia i es facilita netejar, però es redueix la llibertat d'ús. La Núria i la Rosa guanyen ordre, però l'Arnau disposa de menys espai per trobar-se lliurement."
       }
     ]
   },
@@ -318,16 +402,24 @@
     "situacio": "Els veïns troben excrements en una zona de pas i reclamen actuacions.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Propietaris de gossos"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Vianants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Equip de neteja"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -335,31 +427,37 @@
         "id": "A",
         "accio": "Instal·lar dispensadors de bosses i papereres",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 0
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es facilita recollir els excrements, però cal mantenir els dispensadors i no tothom els utilitzarà."
+        "consequencia": "Es facilita recollir els excrements, però cal mantenir els dispensadors i no tothom els utilitzarà. La Núria, la Rosa i el Jordi guanyen un entorn de pas més net i la Carme una millor imatge del barri."
       },
       {
         "id": "B",
         "accio": "Reforçar controls i sancionar els incompliments acreditats",
         "impactes": {
-          "p1": 0,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Pot millorar la neteja, però cal destinar recursos a la vigilància."
+        "consequencia": "Pot millorar la neteja, però cal destinar recursos a la vigilància. La Núria, la Carme, la Rosa i el Jordi es beneficien si disminueixen els excrements; l'Arnau no queda especialment afectat."
       },
       {
         "id": "C",
         "accio": "Crear una àrea canina i mantenir controls als carrers",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'ofereix un espai addicional, però cal terreny i manteniment."
+        "consequencia": "S'ofereix un espai addicional, però cal terreny i manteniment. La Núria i la Rosa guanyen espais compartits més nets i el Jordi menys obstacles bruts; la Carme pot beneficiar-se de la millora de l'entorn."
       }
     ]
   },
@@ -370,16 +468,24 @@
     "situacio": "Apareixen sofàs i matalassos al costat dels contenidors, envaint parcialment la vorera.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Veïns que han de llençar mobles"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Vianants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Servei de recollida"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -387,31 +493,37 @@
         "id": "A",
         "accio": "Ampliar la recollida concertada de voluminosos",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es facilita desfer-se dels mobles, però augmenten els recursos necessaris."
+        "consequencia": "Es facilita desfer-se dels mobles, però augmenten els recursos necessaris. La Rosa i el Jordi recuperen itineraris lliures, la Núria troba el carrer més net i la Carme millora l'accés al bar."
       },
       {
         "id": "B",
         "accio": "Fer controls i informar del servei existent",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen alguns abandonaments, però les barreres d'accés al servei poden persistir."
+        "consequencia": "Es redueixen alguns abandonaments, però les barreres d'accés al servei poden persistir. La neteja i els accessos de la Núria, la Carme, la Rosa i el Jordi poden millorar, però no desapareixen totes les dificultats de recollida."
       },
       {
         "id": "C",
         "accio": "Habilitar punts temporals supervisats de recollida",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es concentra la feina, però durant unes hores s'ocupa espai públic."
+        "consequencia": "Es concentra la feina, però durant unes hores s'ocupa espai públic. La Núria, la Rosa i el Jordi guanyen neteja a llarg termini, sempre que els punts temporals no bloquegin el pas."
       }
     ]
   },
@@ -422,16 +534,24 @@
     "situacio": "Algunes persones alimenten els coloms i els comerciants es queixen de la brutícia.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones que alimenten els coloms"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Comerciants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Usuaris dels bancs"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -439,31 +559,37 @@
         "id": "A",
         "accio": "Informar i desincentivar l'alimentació amb mesures de benestar animal",
         "impactes": {
-          "p1": -1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 2,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es pot reduir la concentració d'animals, però el canvi no és immediat."
+        "consequencia": "Es pot reduir la concentració d'animals, però el canvi no és immediat. La Carme redueix brutícia a la terrassa i la Núria, la Rosa i el Jordi gaudeixen d'una plaça més neta si la mesura funciona."
       },
       {
         "id": "B",
         "accio": "Incrementar la neteja sense canviar l'ús",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es manté el costum i millora l'aspecte, però es repeteix la despesa sense tractar la causa."
+        "consequencia": "Es manté el costum i millora l'aspecte, però es repeteix la despesa sense tractar la causa. La Carme, la Núria, la Rosa i el Jordi guanyen neteja a curt termini, però la brutícia pot reaparèixer."
       },
       {
         "id": "C",
         "accio": "Aplicar un programa professional de gestió no lesiva de la població",
         "impactes": {
-          "p1": 0,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 2,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es tracta el problema a llarg termini amb cost i seguiment especialitzat."
+        "consequencia": "Es tracta el problema a llarg termini amb cost i seguiment especialitzat. La Carme obté una resposta més duradora i la Núria, la Rosa i el Jordi poden beneficiar-se de la millora progressiva de la plaça."
       }
     ]
   },
@@ -474,16 +600,24 @@
     "situacio": "Una celebració genera molts residus de gots a la plaça.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Organitzadors"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Assistents"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Servei de neteja"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -491,31 +625,37 @@
         "id": "A",
         "accio": "Implantar gots reutilitzables amb dipòsit retornable",
         "impactes": {
-          "p1": -1,
-          "p2": 0,
-          "p3": 2
+          "veina": 2,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen residus, però cal gestionar retorns i avançar el dipòsit."
+        "consequencia": "Es redueixen residus, però cal gestionar retorns i avançar el dipòsit. La Núria troba menys residus al portal; la Rosa i el Jordi guanyen neteja, mentre l'Arnau ha d'avançar un dipòsit."
       },
       {
         "id": "B",
         "accio": "Mantenir els gots actuals i reforçar recollida selectiva",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "És senzill per al públic i l'organització, però es continuen generant residus."
+        "consequencia": "És senzill per al públic i l'organització, però es continuen generant residus. L'Arnau i la Carme mantenen un sistema senzill; la Núria i la Rosa guanyen neteja si la recollida funciona."
       },
       {
         "id": "C",
         "accio": "Oferir punts de recàrrega i incentivar portar got propi",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Baixa part del consum, tot i que cal infraestructura i participació."
+        "consequencia": "Baixa part del consum, tot i que cal infraestructura i participació. L'Arnau pot portar el seu got, la Núria i la Rosa troben menys residus i la Carme ha d'adaptar el servei."
       }
     ]
   },
@@ -526,16 +666,24 @@
     "situacio": "Els patinets passen sovint entre persones en un carrer comercial molt transitat.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuaris de patinet"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Vianants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerciants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -543,31 +691,37 @@
         "id": "A",
         "accio": "Reforçar la prohibició de circular per l'espai exclusiu de vianants i senyalitzar alternatives",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 1
+          "veina": 2,
+          "jove": -2,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora la seguretat dels vianants, però els trajectes en patinet poden ser més llargs."
+        "consequencia": "Millora la seguretat dels vianants, però els trajectes en patinet poden ser més llargs. La Núria, la Rosa i el Jordi guanyen seguretat als itineraris de vianants; l'Arnau ha d'allargar el trajecte."
       },
       {
         "id": "B",
         "accio": "Crear un itinerari de mobilitat separat on hi hagi amplada suficient",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 0
+          "veina": 2,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es redueixen encreuaments, però l'itinerari consumeix espai i pressupost."
+        "consequencia": "Es redueixen encreuaments, però l'itinerari consumeix espai i pressupost. L'Arnau conserva una ruta directa i la Núria, la Rosa i el Jordi tenen menys encreuaments si es garanteix el pas accessible."
       },
       {
         "id": "C",
         "accio": "Prioritzar una ruta alternativa pròxima amb aparcaments de patinets",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": -1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es protegeix el carrer, però part de l'espai d'aparcament o càrrega comercial es pot reduir."
+        "consequencia": "Es protegeix el carrer, però part de l'espai d'aparcament o càrrega comercial es pot reduir. L'Arnau obté una ruta alternativa i la Núria, la Rosa i el Jordi guanyen seguretat; la Carme pot perdre espai de càrrega."
       }
     ]
   },
@@ -578,16 +732,24 @@
     "situacio": "Un carrer necessita una connexió ciclista i l'espai disponible és una filera d'aparcaments.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Ciclistes"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents amb cotxe"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerciants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -595,31 +757,37 @@
         "id": "A",
         "accio": "Substituir aparcaments per un carril bici protegit",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 0,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora la connexió ciclista, però desapareixen places per a cotxes i canvien els fluxos comercials."
+        "consequencia": "Millora la connexió ciclista, però desapareixen places per a cotxes i canvien els fluxos comercials. L'Arnau pot beneficiar-se d'una xarxa de mobilitat lleugera si hi pot circular legalment; la Carme perd aparcament de proximitat i el Jordi guanya separació del trànsit."
       },
       {
         "id": "B",
         "accio": "Mantenir aparcaments i desviar la ruta ciclista",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 1
+          "veina": 0,
+          "jove": -1,
+          "comerciant": 1,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es conserva l'accés actual amb cotxe, però el recorregut ciclista és menys directe."
+        "consequencia": "Es conserva l'accés actual amb cotxe, però el recorregut ciclista és menys directe. La Carme manté l'accés actual en cotxe, però l'Arnau disposa d'una connexió menys directa si l'utilitza."
       },
       {
         "id": "C",
         "accio": "Crear carril bici i reservar espais de càrrega i descàrrega",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 0,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es combina mobilitat i logística, però continuen perdent-se places particulars."
+        "consequencia": "Es combina mobilitat i logística, però continuen perdent-se places particulars. L'Arnau guanya connexió, la Carme conserva espais de repartiment i el Jordi es beneficia d'un disseny que mantingui els guals lliures."
       }
     ]
   },
@@ -630,16 +798,24 @@
     "situacio": "A l'hora d'entrada, molts cotxes s'acumulen davant d'una escola.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Infants que van a peu"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Famílies que arriben amb cotxe"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Residents del carrer"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -647,31 +823,37 @@
         "id": "A",
         "accio": "Tancar el trànsit motoritzat durant entrada i sortida amb excepcions necessàries",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "L'entorn escolar és més segur, però algunes famílies han de caminar més."
+        "consequencia": "L'entorn escolar és més segur, però algunes famílies han de caminar més. La Núria guanya seguretat per als fills, la Rosa i el Jordi tenen menys trànsit i la Carme pot haver d'ajustar els repartiments."
       },
       {
         "id": "B",
         "accio": "Habilitar un punt de parada breu allunyat de la porta",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueix la congestió a la porta però es trasllada part del trànsit a un altre tram."
+        "consequencia": "Es redueix la congestió a la porta però es trasllada part del trànsit a un altre tram. La Núria, la Rosa i el Jordi tenen menys congestió a la porta, però cal assegurar que el punt alternatiu no creï obstacles."
       },
       {
         "id": "C",
         "accio": "Mantenir la circulació amb passos reforçats i personal de suport",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": -1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es conserva l'accés directe, però persisteixen trànsit i cost de supervisió."
+        "consequencia": "Es conserva l'accés directe, però persisteixen trànsit i cost de supervisió. La Núria guanya supervisió i la Carme conserva l'accés motoritzat; la Rosa i el Jordi encara conviuen amb el trànsit."
       }
     ]
   },
@@ -682,16 +864,24 @@
     "situacio": "Els repartidors necessiten accedir a un carrer de vianants a les hores amb més afluència.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Repartidors"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Comerciants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Vianants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -699,31 +889,37 @@
         "id": "A",
         "accio": "Limitar els lliuraments a franges de baixa afluència",
         "impactes": {
-          "p1": -1,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Els vianants guanyen espai, però es dificulta la logística de certs negocis."
+        "consequencia": "Els vianants guanyen espai, però es dificulta la logística de certs negocis. La Rosa i el Jordi disposen de més espai de pas, la Núria i l'Arnau guanyen comoditat i la Carme ha d'adaptar lliuraments."
       },
       {
         "id": "B",
         "accio": "Crear un punt de distribució amb carros de càrrega",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es redueix el trànsit, però cal infraestructura i una última etapa de repartiment."
+        "consequencia": "Es redueix el trànsit, però cal infraestructura i una última etapa de repartiment. La Rosa i el Jordi guanyen seguretat i la Carme pot assumir més gestió logística; l'Arnau i la Núria tenen menys vehicles al carrer."
       },
       {
         "id": "C",
         "accio": "Permetre accés controlat en casos necessaris i reservar zones de càrrega",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 0
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 2,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Millora el servei comercial, però encara hi ha interaccions amb vianants."
+        "consequencia": "Millora el servei comercial, però encara hi ha interaccions amb vianants. La Carme millora el proveïment; la Rosa i el Jordi continuen compartint l'espai amb alguns vehicles controlats."
       }
     ]
   },
@@ -734,16 +930,24 @@
     "situacio": "El bus acumula retards en una avinguda i es proposa un carril reservat que elimina aparcament.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuaris del bus"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Conductors que aparquen"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerços de l'avinguda"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -751,31 +955,37 @@
         "id": "A",
         "accio": "Crear un carril bus permanent",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora la regularitat del bus però es perden places d'aparcament."
+        "consequencia": "Millora la regularitat del bus però es perden places d'aparcament. La Rosa i el Jordi es beneficien d'un bus més regular si és accessible; la Núria i l'Arnau guanyen mobilitat i la Carme perd aparcament."
       },
       {
         "id": "B",
         "accio": "Crear un carril reservat només en hores punta amb senyalització clara",
         "impactes": {
-          "p1": 1,
-          "p2": -1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora el servei en moments crítics però és més complex de gestionar."
+        "consequencia": "Millora el servei en moments crítics però és més complex de gestionar. La Núria, l'Arnau, la Rosa i el Jordi guanyen regularitat a hores punta i la Carme conserva part de l'aparcament."
       },
       {
         "id": "C",
         "accio": "Prioritzar el bus als semàfors i mantenir aparcaments",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 1
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es preserva l'aparcament, però la millora del bus pot ser insuficient i cal inversió tecnològica."
+        "consequencia": "Es preserva l'aparcament, però la millora del bus pot ser insuficient i cal inversió tecnològica. La Carme manté aparcaments i la Rosa i el Jordi poden guanyar puntualitat, encara que la millora sigui limitada."
       }
     ]
   },
@@ -786,16 +996,24 @@
     "situacio": "Les taules d'una terrassa deixen poc espai per passar amb cadira de rodes o cotxet.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones amb mobilitat reduïda"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Restauradors"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Famílies amb cotxet"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -803,31 +1021,37 @@
         "id": "A",
         "accio": "Reduir el nombre de taules per garantir un itinerari accessible",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 2
+          "veina": 2,
+          "jove": 0,
+          "comerciant": -2,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es recupera el pas, però disminueix la capacitat comercial."
+        "consequencia": "Es recupera el pas, però disminueix la capacitat comercial. La Núria pot passar amb els fills i la Rosa i el Jordi recuperen un itinerari lliure; la Carme perd taules."
       },
       {
         "id": "B",
         "accio": "Reubicar la terrassa en una plaça d'aparcament adaptada i autoritzada",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 2
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es manté part del negoci i el pas, però es perd aparcament i cal adaptar l'espai."
+        "consequencia": "Es manté part del negoci i el pas, però es perd aparcament i cal adaptar l'espai. La Núria, la Rosa i el Jordi guanyen pas i la Carme conserva una part important del negoci; l'Arnau manté activitat a la plaça."
       },
       {
         "id": "C",
         "accio": "Reorganitzar mobiliari mantenint només les taules compatibles amb el pas accessible",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 2
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es conserva l'activitat possible, però requereix comprovacions i supervisió."
+        "consequencia": "Es conserva l'activitat possible, però requereix comprovacions i supervisió. La Núria, la Rosa i el Jordi guanyen accessibilitat i l'Arnau conserva un espai viu; la Carme ajusta la terrassa a l'espai disponible."
       }
     ]
   },
@@ -838,16 +1062,24 @@
     "situacio": "Algunes persones grans no tenen prou temps per travessar una avinguda.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones grans"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Conductors"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones amb mobilitat reduïda"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -855,31 +1087,37 @@
         "id": "A",
         "accio": "Allargar el temps de pas per als vianants",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora l'accessibilitat, però pot augmentar l'espera dels vehicles."
+        "consequencia": "Millora l'accessibilitat, però pot augmentar l'espera dels vehicles. La Rosa i el Jordi disposen de més temps per travessar i la Núria pot creuar amb els fills amb més seguretat."
       },
       {
         "id": "B",
         "accio": "Instal·lar detectors que adaptin el temps de pas",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es facilita el pas segons necessitat, però requereix inversió i manteniment."
+        "consequencia": "Es facilita el pas segons necessitat, però requereix inversió i manteniment. La Rosa, el Jordi i la Núria obtenen un temps de pas adaptat a les necessitats dels vianants."
       },
       {
         "id": "C",
         "accio": "Construir un refugi central accessible amb fases adequades",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es divideix el recorregut i es manté part de la fluïdesa, però cal obra i alguns usuaris han d'esperar dues fases."
+        "consequencia": "Es divideix el recorregut i es manté part de la fluïdesa, però cal obra i alguns usuaris han d'esperar dues fases. La Rosa, el Jordi i la Núria poden dividir el recorregut, però poden haver d'esperar un segon semàfor."
       }
     ]
   },
@@ -890,16 +1128,24 @@
     "situacio": "Les parades d'un mercat ambulant dificulten el pas de persones amb cadira de rodes.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Paradistes"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones amb mobilitat reduïda"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Clients del mercat"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -907,31 +1153,37 @@
         "id": "A",
         "accio": "Reduir parades per garantir passadissos accessibles",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora la circulació, però alguns paradistes perden espai o torns."
+        "consequencia": "Millora la circulació, però alguns paradistes perden espai o torns. La Rosa i el Jordi accedeixen al mercat i la Núria circula millor amb els fills; la Carme pot perdre part del flux comercial."
       },
       {
         "id": "B",
         "accio": "Reorganitzar el mercat en un recorregut més ampli",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es manté més activitat però cal modificar ubicacions i senyalització."
+        "consequencia": "Es manté més activitat però cal modificar ubicacions i senyalització. La Rosa i el Jordi guanyen accés i la Núria més comoditat, mentre la Carme pot haver d'adaptar-se als nous fluxos."
       },
       {
         "id": "C",
         "accio": "Dividir les parades en torns i mantenir passadissos accessibles",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 0
+          "veina": 1,
+          "jove": 0,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es garanteix el pas, però disminueix la varietat disponible alhora."
+        "consequencia": "Es garanteix el pas, però disminueix la varietat disponible alhora. La Rosa i el Jordi tenen passadissos lliures i la Núria guanya comoditat; la Carme pot notar menys afluència simultània."
       }
     ]
   },
@@ -942,16 +1194,24 @@
     "situacio": "La biblioteca de barri té activitats al primer pis sense accés autònom per a tothom.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuaris amb mobilitat reduïda"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris habituals"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Equip de biblioteca"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -959,31 +1219,37 @@
         "id": "A",
         "accio": "Instal·lar un ascensor accessible",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora l'accés general, però les obres i el cost afecten temporalment el servei."
+        "consequencia": "Millora l'accés general, però les obres i el cost afecten temporalment el servei. La Rosa i el Jordi guanyen accés permanent, i la Núria i l'Arnau poden participar en activitats després de les obres."
       },
       {
         "id": "B",
         "accio": "Traslladar les activitats a la planta baixa accessible",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "S'ofereix accés immediat, però es redueix espai per a altres usos."
+        "consequencia": "S'ofereix accés immediat, però es redueix espai per a altres usos. La Rosa i el Jordi poden participar immediatament i la Núria guanya accés familiar, però l'Arnau pot perdre espai d'estudi."
       },
       {
         "id": "C",
         "accio": "Traslladar temporalment activitats a un equipament accessible proper mentre es projecta la reforma",
         "impactes": {
-          "p1": 1,
-          "p2": -1,
-          "p3": 0
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es manté la participació, però cal desplaçar-se i coordinar dos equipaments."
+        "consequencia": "Es manté la participació, però cal desplaçar-se i coordinar dos equipaments. La Rosa i el Jordi mantenen l'accés a les activitats, però han de desplaçar-se a un altre equipament."
       }
     ]
   },
@@ -994,16 +1260,24 @@
     "situacio": "El parc necessita una reforma i hi ha infants que no poden utilitzar bona part dels jocs.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Infants amb discapacitat"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Altres infants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Famílies cuidadores"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1011,31 +1285,37 @@
         "id": "A",
         "accio": "Substituir els jocs per un conjunt de disseny inclusiu",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 2
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenten les possibilitats de joc compartit, però la inversió i les obres són importants."
+        "consequencia": "Augmenten les possibilitats de joc compartit, però la inversió i les obres són importants. La Núria guanya opcions de joc compartit per als fills i el Jordi pot accedir millor a l'entorn; la Rosa troba un parc més inclusiu."
       },
       {
         "id": "B",
         "accio": "Adaptar progressivament els jocs i els accessos",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es manté part del parc obert, però la inclusió completa triga més."
+        "consequencia": "Es manté part del parc obert, però la inclusió completa triga més. La Núria conserva part del parc durant les obres, però el Jordi i altres usuaris encara poden trobar barreres temporals."
       },
       {
         "id": "C",
         "accio": "Crear un segon espai amb jocs inclusius integrat al parc",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenta l'oferta, però ocupa superfície verda i cal més manteniment."
+        "consequencia": "Augmenta l'oferta, però ocupa superfície verda i cal més manteniment. La Núria guanya més oferta de joc i el Jordi més accessibilitat si l'espai es connecta bé; la Rosa pot perdre part de la zona verda de descans."
       }
     ]
   },
@@ -1046,16 +1326,24 @@
     "situacio": "Un itinerari al costat del riu té poca llum i alguns usuaris eviten passar-hi de nit.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Dones que tornen soles"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents propers"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Usuaris nocturns del camí"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1063,31 +1351,37 @@
         "id": "A",
         "accio": "Millorar l'enllumenat dirigit i els accessos",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 2
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenten visibilitat i confiança, però cal cost energètic i limitar la contaminació lumínica."
+        "consequencia": "Augmenten visibilitat i confiança, però cal cost energètic i limitar la contaminació lumínica. La Núria, l'Arnau i la Rosa tenen un recorregut nocturn o matinal més visible i el Jordi pot guanyar confiança si es milloren els accessos."
       },
       {
         "id": "B",
         "accio": "Oferir una ruta alternativa ben il·luminada i senyalitzada",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es facilita un recorregut alternatiu, però és més llarg i el camí original continua fosc."
+        "consequencia": "Es facilita un recorregut alternatiu, però és més llarg i el camí original continua fosc. La Núria i la Rosa tenen una alternativa més visible; per al Jordi i l'Arnau el desviament pot compensar el benefici."
       },
       {
         "id": "C",
         "accio": "Reforçar presència de personal de proximitat i arreglar punts sense visibilitat",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Pot augmentar la confiança sense il·luminar-ho tot, però necessita recursos recurrents."
+        "consequencia": "Pot augmentar la confiança sense il·luminar-ho tot, però necessita recursos recurrents. La Núria, l'Arnau, la Rosa i el Jordi guanyen visibilitat i suport, encara que no s'elimina tota la foscor."
       }
     ]
   },
@@ -1098,16 +1392,24 @@
     "situacio": "Diverses persones expliquen que han rebut comentaris sexuals no desitjats durant una festa a la plaça.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones afectades"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Organitzadors"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Assistents"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1115,31 +1417,37 @@
         "id": "A",
         "accio": "Habilitar un punt d'atenció i un protocol de resposta",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es facilita l'ajuda i la resposta a incidents, però cal personal format."
+        "consequencia": "Es facilita l'ajuda i la resposta a incidents, però cal personal format. La Núria i la resta de personatges disposen d'un lloc de suport si el necessiten; la Carme es beneficia d'una festa amb un protocol clar."
       },
       {
         "id": "B",
         "accio": "Formar personal de seguretat i reforçar el protocol amb canals de denúncia",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora la capacitat d'intervenir, però augmenten costos i necessitats de coordinació."
+        "consequencia": "Millora la capacitat d'intervenir, però augmenten costos i necessitats de coordinació. La Núria, l'Arnau, la Rosa i el Jordi poden demanar una resposta més preparada; la Carme guanya coordinació amb l'organització."
       },
       {
         "id": "C",
         "accio": "Incorporar un equip itinerant de prevenció i suport amb vies d'avís visibles",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 1
+          "veina": 2,
+          "jove": 2,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'arriba a més zones, però cal garantir que les persones sàpiguen com localitzar-lo."
+        "consequencia": "S'arriba a més zones, però cal garantir que les persones sàpiguen com localitzar-lo. La Núria i l'Arnau poden localitzar suport dins l'espai festiu, i la Carme, la Rosa i el Jordi disposen de vies d'avís si són accessibles."
       }
     ]
   },
@@ -1150,16 +1458,24 @@
     "situacio": "Després de diversos incidents, es proposa videovigilància en una plaça utilitzada diàriament.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Residents preocupats per la seguretat"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris preocupats per la privacitat"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerciants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1167,31 +1483,37 @@
         "id": "A",
         "accio": "Instal·lar càmeres només si estan justificades i autoritzades, amb garanties de privacitat",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Pot millorar la percepció de seguretat i facilitar investigacions, però implica tractament d'imatges i cost."
+        "consequencia": "Pot millorar la percepció de seguretat i facilitar investigacions, però implica tractament d'imatges i cost. La Núria, la Carme i la Rosa poden percebre més seguretat; l'Arnau pot sentir-se observat, una reacció hipotètica no explícita al perfil."
       },
       {
         "id": "B",
         "accio": "Millorar visibilitat, il·luminació i manteniment",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es modifica l'entorn sense enregistrar persones, però no resol tots els incidents."
+        "consequencia": "Es modifica l'entorn sense enregistrar persones, però no resol tots els incidents. La Rosa i el Jordi guanyen visibilitat i comoditat; la Núria, l'Arnau i la Carme es beneficien d'un entorn més cuidat."
       },
       {
         "id": "C",
         "accio": "Reforçar patrulles de proximitat i mediació",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'incrementa l'atenció presencial, però cal personal sostingut."
+        "consequencia": "S'incrementa l'atenció presencial, però cal personal sostingut. La Núria, la Carme, la Rosa i el Jordi guanyen un interlocutor de proximitat; per a l'Arnau depèn de si l'actuació és dialogant i no selectiva."
       }
     ]
   },
@@ -1202,16 +1524,24 @@
     "situacio": "Una parada nocturna queda lluny dels establiments oberts i genera inseguretat percebuda.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuàries nocturnes del bus"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents propers"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones amb dificultats per caminar"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1219,31 +1549,37 @@
         "id": "A",
         "accio": "Millorar la il·luminació i la visibilitat de la parada",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Augmenta la confiança sense canviar la ruta, però no redueix la distància a peu."
+        "consequencia": "Augmenta la confiança sense canviar la ruta, però no redueix la distància a peu. La Rosa guanya confiança, i la Núria, l'Arnau i el Jordi disposen d'una espera més visible sense allargar la ruta."
       },
       {
         "id": "B",
         "accio": "Traslladar-la a una zona més activa i accessible",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 0
+          "veina": 0,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Hi ha més presència de gent, però pot allargar alguns trajectes i afectar residents nous."
+        "consequencia": "Hi ha més presència de gent, però pot allargar alguns trajectes i afectar residents nous. L'Arnau, la Rosa i el Jordi guanyen una parada més activa i accessible; la Carme pot rebre més pas de gent i la Núria pot notar més moviment o soroll."
       },
       {
         "id": "C",
         "accio": "Oferir baixada a demanda en punts segurs i autoritzats",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen trajectes solitaris, però cal adaptar l'operativa nocturna."
+        "consequencia": "Es redueixen trajectes solitaris, però cal adaptar l'operativa nocturna. La Núria, l'Arnau, la Rosa i el Jordi poden reduir el recorregut solitari, si els punts de baixada són també accessibles."
       }
     ]
   },
@@ -1254,16 +1590,24 @@
     "situacio": "Un pas subterrani amb racons i poca llum és evitat per part dels usuaris.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuaris nocturns"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Vianants amb mobilitat reduïda"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Residents propers"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1271,31 +1615,37 @@
         "id": "A",
         "accio": "Reformar el pas amb llum, accessibilitat i millor visibilitat",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora la qualitat del recorregut, però implica obra i inversió."
+        "consequencia": "Millora la qualitat del recorregut, però implica obra i inversió. La Rosa i el Jordi guanyen un recorregut accessible i visible, i la Núria i l'Arnau poden utilitzar-lo amb més confiança."
       },
       {
         "id": "B",
         "accio": "Crear un pas de superfície accessible i segur",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "S'evita el túnel, però es modifica el trànsit i es poden crear cues."
+        "consequencia": "S'evita el túnel, però es modifica el trànsit i es poden crear cues. La Rosa i el Jordi eviten el túnel, la Núria i l'Arnau guanyen visibilitat, i la Carme pot patir canvis de trànsit en els repartiments."
       },
       {
         "id": "C",
         "accio": "Millorar llum i neteja de forma immediata mantenint el projecte de reforma",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es guanya confiança a curt termini, però persisteixen barreres estructurals."
+        "consequencia": "Es guanya confiança a curt termini, però persisteixen barreres estructurals. La Núria, l'Arnau i la Rosa guanyen llum; el Jordi continua limitat si no es resolen les barreres físiques."
       }
     ]
   },
@@ -1306,16 +1656,24 @@
     "situacio": "Uns infants juguen a pilota mentre altres persones volen seure tranquil·lament.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Infants que juguen"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones que descansen"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerciants de la plaça"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1323,31 +1681,37 @@
         "id": "A",
         "accio": "Reservar una zona de joc i una de descans",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es reparteix l'espai, però cal adaptar el mobiliari i evitar pilotes fora de zona."
+        "consequencia": "Es reparteix l'espai, però cal adaptar el mobiliari i evitar pilotes fora de zona. La Núria guanya joc segur per als fills, l'Arnau manté activitat i la Carme, la Rosa i el Jordi disposen d'espais més protegits."
       },
       {
         "id": "B",
         "accio": "Establir franges de joc amb pilota",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Cada ús té el seu moment, però es limita l'espontaneïtat."
+        "consequencia": "Cada ús té el seu moment, però es limita l'espontaneïtat. La Núria, la Carme, la Rosa i el Jordi guanyen franges previsibles, però l'Arnau té menys espontaneïtat en el lleure."
       },
       {
         "id": "C",
         "accio": "Oferir una pista propera i restringir els jocs de pilota a la plaça",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 1
+          "veina": 0,
+          "jove": -1,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Millora la tranquil·litat, però els infants han de desplaçar-se."
+        "consequencia": "Millora la tranquil·litat, però els infants han de desplaçar-se. La Rosa i el Jordi guanyen tranquil·litat i pas, la Carme té menys incidents i la Núria ha de portar els fills a un altre espai; l'Arnau perd una opció de joc a la plaça."
       }
     ]
   },
@@ -1358,16 +1722,24 @@
     "situacio": "Algunes persones volen deixar córrer els gossos i altres tenen por o necessiten espai de joc segur.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Propietaris de gossos"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Famílies amb infants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones amb por dels gossos"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1375,31 +1747,37 @@
         "id": "A",
         "accio": "Crear una zona canina tancada",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 2
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Se separen usos incompatibles, però es redueix l'espai verd general i cal manteniment."
+        "consequencia": "Se separen usos incompatibles, però es redueix l'espai verd general i cal manteniment. La Núria i la Rosa guanyen seguretat i el Jordi menys encreuaments, a canvi de perdre part de la superfície compartida."
       },
       {
         "id": "B",
         "accio": "Mantenir els gossos lligats a les zones compartides i reforçar la informació",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 2
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen ensurts, però els gossos tenen menys oportunitats de córrer lliurement al parc."
+        "consequencia": "Es redueixen ensurts, però els gossos tenen menys oportunitats de córrer lliurement al parc. La Núria i la Rosa guanyen confiança i el Jordi pot circular amb menys ensurts, sense canviar l'ús general del parc."
       },
       {
         "id": "C",
         "accio": "Habilitar una zona delimitada amb franges supervisades per a gossos",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'alterna l'ús, però cal una delimitació clara i control dels horaris."
+        "consequencia": "S'alterna l'ús, però cal una delimitació clara i control dels horaris. La Núria, la Rosa i el Jordi guanyen separació durant les franges establertes, si la delimitació és clara."
       }
     ]
   },
@@ -1410,16 +1788,24 @@
     "situacio": "Un grup reserva de manera informal una pista durant tota la tarda i altres grups no hi poden jugar.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Grup habitual"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Joves que arriben després"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Famílies amb infants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1427,31 +1813,37 @@
         "id": "A",
         "accio": "Establir torns quan hi hagi espera",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Augmenta la rotació, però el grup habitual ha de limitar els partits."
+        "consequencia": "Augmenta la rotació, però el grup habitual ha de limitar els partits. La Núria i el Jordi guanyen oportunitats d'accés i l'Arnau pot jugar més sovint o perdre temps de joc si forma part del grup habitual."
       },
       {
         "id": "B",
         "accio": "Implantar reserves gratuïtes amb franges lliures i suport presencial",
         "impactes": {
-          "p1": 0,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es facilita planificar l'ús, però cal gestionar reserves i evitar exclusions digitals."
+        "consequencia": "Es facilita planificar l'ús, però cal gestionar reserves i evitar exclusions digitals. L'Arnau pot planificar partits i el Jordi accedir a franges en igualtat de condicions si la pista és accessible; la Núria i la Rosa disposen d'un sistema més clar."
       },
       {
         "id": "C",
         "accio": "Organitzar sessions obertes de joc compartit i mantenir altres franges lliures",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es fomenta la barreja de grups, però no tothom prefereix jugar amb desconeguts."
+        "consequencia": "Es fomenta la barreja de grups, però no tothom prefereix jugar amb desconeguts. La Núria, l'Arnau, la Rosa i el Jordi poden participar en activitats compartides si són adaptades, però no sempre amb el grup que prefereixen."
       }
     ]
   },
@@ -1462,16 +1854,24 @@
     "situacio": "Un grup de persones es reuneix diàriament als únics bancs d'una plaça; altres usuaris necessiten seure.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Grup que es reuneix"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones grans que passegen"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerços propers"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1479,31 +1879,37 @@
         "id": "A",
         "accio": "Afegir bancs accessibles en punts diferents",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenta la capacitat sense expulsar ningú, però cal espai i pressupost."
+        "consequencia": "Augmenta la capacitat sense expulsar ningú, però cal espai i pressupost. L'Arnau conserva espais de trobada sense consumir, la Rosa guanya seients i el Jordi espais adjacents accessibles; la Núria guanya comoditat."
       },
       {
         "id": "B",
         "accio": "Fomentar compartir els seients mitjançant mediació",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 0
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es promou la convivència, però no es resol la manca física de seients."
+        "consequencia": "Es promou la convivència, però no es resol la manca física de seients. La Rosa i el Jordi poden compartir espai amb altres persones, però l'Arnau no guanya ni perd capacitat de manera clara."
       },
       {
         "id": "C",
         "accio": "Reorganitzar bancs en zones de conversa i descans",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es diversifiquen els usos, però cal obra i es modifica l'espai de pas."
+        "consequencia": "Es diversifiquen els usos, però cal obra i es modifica l'espai de pas. La Rosa guanya zones de descans, l'Arnau espais de conversa i el Jordi pot situar-se amb els altres si el disseny és accessible."
       }
     ]
   },
@@ -1514,16 +1920,24 @@
     "situacio": "Un solar municipal pot convertir-se en hort comunitari o en una zona oberta de lleure.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Veïns que volen cultivar"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Infants i joves"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones que passegen"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1531,31 +1945,37 @@
         "id": "A",
         "accio": "Crear un hort comunitari amb accés regulat",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 0
+          "veina": 0,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es fomenta el cultiu però hi ha menys espai de lleure lliure."
+        "consequencia": "Es fomenta el cultiu però hi ha menys espai de lleure lliure. La Rosa pot gaudir d'una activitat comunitària, però l'Arnau perd espai de lleure lliure; no es pressuposa que cap personatge cultivi un hort."
       },
       {
         "id": "B",
         "accio": "Crear un parc obert amb jocs i bancs",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 2
+          "veina": 2,
+          "jove": 2,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenta el lleure general, però es perd l'oportunitat de cultivar."
+        "consequencia": "Augmenta el lleure general, però es perd l'oportunitat de cultivar. La Núria guanya jocs per als fills, l'Arnau un espai gratuït, la Rosa bancs i el Jordi itineraris accessibles si es dissenyen així; la Carme pot rebre més afluència."
       },
       {
         "id": "C",
         "accio": "Dividir l'espai entre hort i zona pública",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es combinen els usos, però cadascun disposa de menys superfície."
+        "consequencia": "Es combinen els usos, però cadascun disposa de menys superfície. La Núria i l'Arnau mantenen part del lleure, la Rosa guanya usos diversos i el Jordi pot beneficiar-se d'accessos adaptats."
       }
     ]
   },
@@ -1566,16 +1986,24 @@
     "situacio": "Diverses associacions demanen la mateixa plaça per celebrar activitats culturals el mateix cap de setmana.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Associacions culturals"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerços de la plaça"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1583,31 +2011,37 @@
         "id": "A",
         "accio": "Assignar torns amb criteris transparents i rotatius",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es reparteixen oportunitats, però no tothom obté la data preferida."
+        "consequencia": "Es reparteixen oportunitats, però no tothom obté la data preferida. La Núria i la Rosa tenen horaris previsibles, l'Arnau manté activitats diverses i la Carme pot planificar l'afluència."
       },
       {
         "id": "B",
         "accio": "Organitzar una celebració conjunta voluntària",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 2
+          "veina": -1,
+          "jove": 2,
+          "comerciant": 2,
+          "persona-gran": -1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Augmenta l'intercanvi cultural i l'afluència, però també la concentració de soroll i públic."
+        "consequencia": "Augmenta l'intercanvi cultural i l'afluència, però també la concentració de soroll i públic. L'Arnau i la Carme guanyen activitat, mentre la Núria i la Rosa poden patir més soroll; el Jordi depèn del manteniment dels itineraris."
       },
       {
         "id": "C",
         "accio": "Distribuir les celebracions entre diversos espais accessibles",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es descongestiona la plaça, però cal més logística i alguns negocis perden afluència."
+        "consequencia": "Es descongestiona la plaça, però cal més logística i alguns negocis perden afluència. La Núria i la Rosa tenen menys concentració de soroll, l'Arnau conserva oferta cultural i el Jordi guanya espais accessibles; la Carme pot perdre afluència local."
       }
     ]
   },
@@ -1618,16 +2052,24 @@
     "situacio": "La senyalització del parc té textos llargs que algunes persones no entenen.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones que aprenen català"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones amb dificultats lectores"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Usuaris habituals"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1635,31 +2077,37 @@
         "id": "A",
         "accio": "Afegir pictogrames i català planer",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "La informació essencial és més comprensible, però cal redissenyar cartells."
+        "consequencia": "La informació essencial és més comprensible, però cal redissenyar cartells. La Rosa guanya informació més fàcil de llegir, la Núria la pot explicar als fills i el Jordi disposa d'instruccions més clares sobre l'espai."
       },
       {
         "id": "B",
         "accio": "Afegir traduccions de les instruccions principals",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 0
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es redueixen barreres lingüístiques, però la lectura encara pot ser complexa i l'espai és limitat."
+        "consequencia": "Es redueixen barreres lingüístiques, però la lectura encara pot ser complexa i l'espai és limitat. Les traduccions poden beneficiar altres persones del barri, però el JSON no indica barreres lingüístiques concretes en aquests cinc perfils."
       },
       {
         "id": "C",
         "accio": "Combinar pictogrames i text planer amb traduccions digitals complementàries",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es cobreixen diverses necessitats, però cal mantenir les versions actualitzades i garantir informació essencial sense mòbil."
+        "consequencia": "Es cobreixen diverses necessitats, però cal mantenir les versions actualitzades i garantir informació essencial sense mòbil. La Rosa i la Núria guanyen comprensibilitat, l'Arnau pot consultar informació digital i el Jordi disposa de senyals més clars."
       }
     ]
   },
@@ -1670,16 +2118,24 @@
     "situacio": "Les pistes i sales comunitàries només es poden reservar per una aplicació mòbil.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones sense habilitats digitals"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris habituats a l'aplicació"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Personal municipal"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1687,31 +2143,37 @@
         "id": "A",
         "accio": "Mantenir l'aplicació i afegir reserva telefònica",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueix la bretxa digital, però augmenta l'atenció necessària."
+        "consequencia": "Es redueix la bretxa digital, però augmenta l'atenció necessària. La Rosa pot reservar per telèfon si ho prefereix, l'Arnau conserva l'aplicació i la Núria i el Jordi disposen d'una via addicional."
       },
       {
         "id": "B",
         "accio": "Instal·lar un punt presencial d'ajuda amb reserva assistida",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'ofereix suport directe, però cal desplaçar-se i dedicar personal."
+        "consequencia": "S'ofereix suport directe, però cal desplaçar-se i dedicar personal. La Rosa guanya ajuda presencial i el Jordi un canal addicional si el punt és accessible, però comporta desplaçar-s'hi."
       },
       {
         "id": "C",
         "accio": "Combinar reserves digitals amb franges d'accés lliure",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es facilita l'accés espontani, però es redueixen les franges reservables."
+        "consequencia": "Es facilita l'accés espontani, però es redueixen les franges reservables. L'Arnau guanya accés espontani, la Rosa pot participar sense mòbil i la Núria i el Jordi tenen més vies d'accés, encara que hi ha menys torns reservables."
       }
     ]
   },
@@ -1722,16 +2184,24 @@
     "situacio": "Algunes persones dormen a la plaça perquè no tenen allotjament i hi ha conflictes per la manca de serveis i espai.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones sense llar"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Comerciants"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1739,31 +2209,37 @@
         "id": "A",
         "accio": "Reforçar l'acompanyament social i oferir allotjament voluntari adequat",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'aborden necessitats bàsiques i alguns conflictes, però cal disponibilitat d'allotjament i finançament."
+        "consequencia": "S'aborden necessitats bàsiques i alguns conflictes, però cal disponibilitat d'allotjament i finançament. La Núria, l'Arnau, la Carme, la Rosa i el Jordi poden beneficiar-se d'una millor convivència; el benefici principal recau en les persones ateses, no representades pel JSON."
       },
       {
         "id": "B",
         "accio": "Instal·lar lavabos i punts d'atenció social de proximitat",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Milloren condicions higièniques sense resoldre la manca d'habitatge."
+        "consequencia": "Milloren condicions higièniques sense resoldre la manca d'habitatge. Els cinc personatges poden guanyar neteja i serveis de proximitat; les persones sense llar continuen necessitant habitatge."
       },
       {
         "id": "C",
         "accio": "Combinar mediació d'usos, neteja i derivació voluntària a serveis",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen tensions a curt termini, però es necessita una resposta residencial sostinguda."
+        "consequencia": "Es redueixen tensions a curt termini, però es necessita una resposta residencial sostinguda. Els cinc personatges poden guanyar convivència i vies de mediació, però no es resol per si sola la manca d'allotjament."
       }
     ]
   },
@@ -1774,16 +2250,24 @@
     "situacio": "Una festa infantil amb altaveus i llums intenses dificulta la participació d'infants sensibles als estímuls.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Infants amb sensibilitat sensorial"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Altres infants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Organitzadors"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1791,31 +2275,37 @@
         "id": "A",
         "accio": "Reservar una franja de baixa estimulació",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": -1
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es facilita la participació en una part de la festa, però cal adaptar el programa."
+        "consequencia": "Es facilita la participació en una part de la festa, però cal adaptar el programa. La Núria guanya una opció de festa més adaptable per als fills i la Rosa pot beneficiar-se d'una franja tranquil·la."
       },
       {
         "id": "B",
         "accio": "Reduir el volum i eliminar els estímuls més intensos durant tota la festa",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Més infants poden compartir l'activitat, però cal modificar alguns espectacles."
+        "consequencia": "Més infants poden compartir l'activitat, però cal modificar alguns espectacles. La Núria i la Rosa guanyen una festa menys sorollosa, sense atribuir sensibilitat sensorial a cap personatge."
       },
       {
         "id": "C",
         "accio": "Habilitar una zona tranquil·la i oferir informació prèvia dels estímuls",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 0
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Hi ha opcions per descansar, però algunes activitats continuen sense ser accessibles."
+        "consequencia": "Hi ha opcions per descansar, però algunes activitats continuen sense ser accessibles. La Núria disposa d'una zona de descans per als fills i la Rosa pot evitar estímuls intensos, però algunes activitats segueixen sent poc accessibles."
       }
     ]
   },
@@ -1826,16 +2316,24 @@
     "situacio": "Els joves demanen un local municipal, però un grup de gent gran també necessita espai per a activitats.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Joves"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones grans"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Personal de l'equipament"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1843,31 +2341,37 @@
         "id": "A",
         "accio": "Distribuir l'horari entre els dos grups",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Ambdós tenen accés, però cap disposa del local sempre que vol."
+        "consequencia": "Ambdós tenen accés, però cap disposa del local sempre que vol. L'Arnau i la Rosa obtenen torns de local, la Núria pot notar menys soroll exterior i el Jordi guanya oferta si les activitats són accessibles."
       },
       {
         "id": "B",
         "accio": "Prioritzar les activitats juvenils i oferir un espai alternatiu accessible a la gent gran",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": -1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es cobreix la demanda juvenil, però el canvi genera desplaçaments i gestió addicional."
+        "consequencia": "Es cobreix la demanda juvenil, però el canvi genera desplaçaments i gestió addicional. L'Arnau guanya un local estable i la Núria menys concentració exterior; la Rosa ha de canviar d'equipament i el Jordi necessita accessos adequats."
       },
       {
         "id": "C",
         "accio": "Combinar activitats pròpies amb sessions intergeneracionals voluntàries",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es creen oportunitats de relació, però cal coordinació i no tothom vol compartir activitats."
+        "consequencia": "Es creen oportunitats de relació, però cal coordinació i no tothom vol compartir activitats. La Rosa i l'Arnau guanyen espais propis i opcions voluntàries de relació; la Núria i el Jordi poden beneficiar-se de l'activitat inclusiva."
       }
     ]
   },
@@ -1878,16 +2382,24 @@
     "situacio": "Un parc té espai limitat i dos col·lectius proposen instal·lacions diferents.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Joves esportistes"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Jugadors de petanca"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones que passegen"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1895,31 +2407,37 @@
         "id": "A",
         "accio": "Instal·lar una zona de cal·listènia",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 0
+          "veina": 0,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": -1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Augmenta l'oferta esportiva juvenil, però no s'atén l'altra demanda."
+        "consequencia": "Augmenta l'oferta esportiva juvenil, però no s'atén l'altra demanda. L'Arnau guanya una opció esportiva gratuïta, però la Rosa perd la possibilitat d'una zona de petanca, sense assumir que la practiqui."
       },
       {
         "id": "B",
         "accio": "Construir pistes de petanca",
         "impactes": {
-          "p1": -2,
-          "p2": 2,
-          "p3": 1
+          "veina": 0,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "S'afavoreix el joc de petanca, però els joves continuen sense equipament."
+        "consequencia": "S'afavoreix el joc de petanca, però els joves continuen sense equipament. La Rosa guanya una opció de lleure tranquil i l'Arnau continua sense el nou equipament esportiu."
       },
       {
         "id": "C",
         "accio": "Crear una zona mixta amb instal·lacions més petites",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "S'ofereixen els dos usos, però es redueix la superfície lliure del parc."
+        "consequencia": "S'ofereixen els dos usos, però es redueix la superfície lliure del parc. La Núria, l'Arnau i la Rosa guanyen varietat de lleure; per al Jordi el benefici depèn que els equipaments també siguin adaptats."
       }
     ]
   },
@@ -1930,16 +2448,24 @@
     "situacio": "Durant una reforma del passeig, hi ha persones que prefereixen bancs al sol i altres necessiten ombra.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones grans que eviten la calor"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris que busquen el sol"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones que necessiten pauses freqüents"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1947,31 +2473,37 @@
         "id": "A",
         "accio": "Situar la majoria de bancs sota arbres",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora el confort durant la calor, però es redueixen les opcions assolellades."
+        "consequencia": "Millora el confort durant la calor, però es redueixen les opcions assolellades. La Rosa guanya bancs a l'ombra i la Núria i el Jordi poden descansar en un entorn més fresc."
       },
       {
         "id": "B",
         "accio": "Repartir bancs entre sol i ombra",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es garanteixen opcions diverses, però cal suficient superfície."
+        "consequencia": "Es garanteixen opcions diverses, però cal suficient superfície. La Rosa pot triar segons el temps, i la Núria, l'Arnau i el Jordi disposen de més opcions de confort."
       },
       {
         "id": "C",
         "accio": "Instal·lar elements d'ombra regulables o estacionals",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es pot adaptar l'espai a l'estació, però puja el cost de manteniment."
+        "consequencia": "Es pot adaptar l'espai a l'estació, però puja el cost de manteniment. La Rosa guanya ombra adaptable i la Núria, l'Arnau i el Jordi més confort en diferents estacions."
       }
     ]
   },
@@ -1982,16 +2514,24 @@
     "situacio": "Alguns usuaris volen tranquil·litat i altres utilitzen el mòbil per comunicar-se i fer activitats digitals.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones que busquen silenci"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris d'activitats digitals"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Personal del centre"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -1999,31 +2539,37 @@
         "id": "A",
         "accio": "Crear una zona de silenci i una zona de conversa",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 0
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es diferencien usos, però cal espai suficient."
+        "consequencia": "Es diferencien usos, però cal espai suficient. L'Arnau manté activitats digitals i la Rosa disposa d'una zona tranquil·la; la Núria i el Jordi poden triar usos."
       },
       {
         "id": "B",
         "accio": "Permetre mòbils amb auriculars i trucades fora de les sales",
         "impactes": {
-          "p1": 2,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Disminueix el soroll, però les activitats grupals digitals han d'adaptar-se."
+        "consequencia": "Disminueix el soroll, però les activitats grupals digitals han d'adaptar-se. La Rosa i la Núria guanyen tranquil·litat, mentre l'Arnau ha d'adaptar les activitats que necessiten so."
       },
       {
         "id": "C",
         "accio": "Organitzar franges per a activitats amb dispositius i franges tranquil·les",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es facilita la coexistència, però es limita la flexibilitat i cal programació."
+        "consequencia": "Es facilita la coexistència, però es limita la flexibilitat i cal programació. La Rosa i la Núria guanyen horaris tranquils, però l'Arnau perd flexibilitat per a activitats digitals."
       }
     ]
   },
@@ -2034,16 +2580,24 @@
     "situacio": "L'Ajuntament només pot finançar una sessió diària d'exercici gratuït al parc.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones jubilades"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Persones que treballen o estudien al matí"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Monitoratge esportiu"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2051,31 +2605,37 @@
         "id": "A",
         "accio": "Fer totes les sessions al matí",
         "impactes": {
-          "p1": 2,
-          "p2": -2,
-          "p3": 1
+          "veina": -1,
+          "jove": 0,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": -1
         },
-        "consequencia": "Afavoreix les persones disponibles al matí, però exclou part de la població activa."
+        "consequencia": "Afavoreix les persones disponibles al matí, però exclou part de la població activa. La Rosa pot assistir a les sessions matinals; la Núria i el Jordi treballen i la Carme obre el bar a les 8 h."
       },
       {
         "id": "B",
         "accio": "Fer-les totes a la tarda",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": -1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Més treballadors i estudiants hi poden assistir, però alguns jubilats prefereixen altres horaris."
+        "consequencia": "Més treballadors i estudiants hi poden assistir, però alguns jubilats prefereixen altres horaris. La Núria, l'Arnau, la Rosa i el Jordi poden trobar opcions de tarda segons els seus horaris; la Carme continua treballant."
       },
       {
         "id": "C",
         "accio": "Alternar matins i tardes durant la setmana",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es reparteix l'accés, però es complica la continuïtat i l'horari del personal."
+        "consequencia": "Es reparteix l'accés, però es complica la continuïtat i l'horari del personal. La Rosa guanya flexibilitat i la Núria, l'Arnau i el Jordi poden escollir dies compatibles; per a la Carme dependrà dels seus torns."
       }
     ]
   },
@@ -2086,16 +2646,24 @@
     "situacio": "Una pilota colpeja accidentalment una taula de terrassa i s'inicia una discussió entre famílies i restauradors.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Famílies dels infants"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Restauradors"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Altres usuaris de la plaça"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2103,31 +2671,37 @@
         "id": "A",
         "accio": "Facilitar una conversa i acordar límits de joc",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 2
+          "veina": 2,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueix la tensió i es busca una reparació si cal, però l'acord requereix seguiment."
+        "consequencia": "Es redueix la tensió i es busca una reparació si cal, però l'acord requereix seguiment. La Núria pot defensar el joc dels fills, la Carme acordar límits i la Rosa i el Jordi gaudir de menys tensió."
       },
       {
         "id": "B",
         "accio": "Separar la zona de joc de les terrasses",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 2,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es prevenen incidents semblants, però cal espai i redistribució."
+        "consequencia": "Es prevenen incidents semblants, però cal espai i redistribució. La Núria guanya una zona de joc segura, l'Arnau manté espais de lleure i la Carme, la Rosa i el Jordi tenen menys risc d'incidents."
       },
       {
         "id": "C",
         "accio": "Reforçar temporalment supervisió i senyalització de la zona de joc",
         "impactes": {
-          "p1": 0,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es recupera l'ordre, però no es resol del tot el conflicte d'usos."
+        "consequencia": "Es recupera l'ordre, però no es resol del tot el conflicte d'usos. La Núria, la Carme, la Rosa i el Jordi guanyen ordre temporal, però cal continuar gestionant el conflicte d'usos."
       }
     ]
   },
@@ -2138,16 +2712,24 @@
     "situacio": "Dues persones discuteixen per una plaça i l'enfrontament impedeix que altres vehicles circulin.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Conductor que esperava"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Altre conductor"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Usuaris del carrer"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2155,31 +2737,37 @@
         "id": "A",
         "accio": "Intervenir verbalment des d'una distància segura si no hi ha risc i proposar respectar el torn",
         "impactes": {
-          "p1": 1,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es pot restablir la circulació, però un conductor pot no acceptar l'acord."
+        "consequencia": "Es pot restablir la circulació, però un conductor pot no acceptar l'acord. Si l'acord es produeix sense risc, els cinc personatges guanyen un carrer més fluid i tranquil, sense pressupostar qui condueix."
       },
       {
         "id": "B",
         "accio": "Avisar el servei de proximitat quan no es resolgui amb seguretat",
         "impactes": {
-          "p1": 0,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es deixa la mediació a personal competent, però hi pot haver espera."
+        "consequencia": "Es deixa la mediació a personal competent, però hi pot haver espera. La Núria, la Carme, la Rosa i el Jordi poden recuperar el pas amb suport competent; l'Arnau no té una afectació especial."
       },
       {
         "id": "C",
         "accio": "Alliberar el pas i proposar que el conflicte es resolgui en un lloc segur",
         "impactes": {
-          "p1": 0,
-          "p2": 0,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es redueix l'afectació al trànsit, però queda pendent acordar l'aparcament."
+        "consequencia": "Es redueix l'afectació al trànsit, però queda pendent acordar l'aparcament. Tots guanyen pas i el Jordi especialment si es mantenen lliures guals i itineraris, encara que la disputa segueix pendent."
       }
     ]
   },
@@ -2190,16 +2778,24 @@
     "situacio": "Un grup demana un espai per fer grafits després que apareguin pintades no autoritzades en un mur.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Artistes urbans"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Residents"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Servei de manteniment"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2207,31 +2803,37 @@
         "id": "A",
         "accio": "Netejar les pintades no autoritzades i habilitar un mur legal",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "S'ofereix una alternativa creativa, però cal neteja inicial i manteniment."
+        "consequencia": "S'ofereix una alternativa creativa, però cal neteja inicial i manteniment. La Núria, la Carme i la Rosa guanyen un mur cuidat i l'Arnau una possible activitat creativa legal, sense assumir que faci grafits."
       },
       {
         "id": "B",
         "accio": "Impulsar un mural participatiu amb autorització",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -1
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es crea una obra consensuada, però el procés necessita temps i recursos."
+        "consequencia": "Es crea una obra consensuada, però el procés necessita temps i recursos. L'Arnau té una oportunitat de participació juvenil i la Núria, la Carme i la Rosa poden contribuir a un espai compartit més cuidat."
       },
       {
         "id": "C",
         "accio": "Netejar i protegir el mur sense crear un espai artístic nou",
         "impactes": {
-          "p1": -2,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": -1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es recupera l'aspecte del mur, però queda sense resposta la demanda artística."
+        "consequencia": "Es recupera l'aspecte del mur, però queda sense resposta la demanda artística. La Núria, la Carme i la Rosa guanyen neteja visual, però l'Arnau pot percebre que manca una alternativa per a activitats juvenils."
       }
     ]
   },
@@ -2242,16 +2844,24 @@
     "situacio": "Una entitat musical assaja en una sala municipal i el soroll arriba a una aula d'estudi adjacent.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Músics"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Estudiants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Gestors del centre"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2259,31 +2869,37 @@
         "id": "A",
         "accio": "Separar els horaris d'assaig i estudi",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 0
+          "veina": 0,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es redueix el conflicte acústic, però els músics tenen menys opcions horàries."
+        "consequencia": "Es redueix el conflicte acústic, però els músics tenen menys opcions horàries. L'Arnau pot disposar d'una aula d'estudi més tranquil·la, però si participa en els assajos tindrà menys flexibilitat."
       },
       {
         "id": "B",
         "accio": "Insonoritzar la sala d'assaig",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -2
+          "veina": 0,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Es poden mantenir els usos simultanis, però cal una inversió important."
+        "consequencia": "Es poden mantenir els usos simultanis, però cal una inversió important. L'Arnau guanya compatibilitat entre estudi i activitat cultural; els altres perfils no tenen un ús acreditat d'aquest equipament."
       },
       {
         "id": "C",
         "accio": "Traslladar els assajos a un equipament compatible",
         "impactes": {
-          "p1": 0,
-          "p2": 2,
-          "p3": -1
+          "veina": 0,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Millora l'entorn d'estudi, però es modifica la logística dels músics i la gestió municipal."
+        "consequencia": "Millora l'entorn d'estudi, però es modifica la logística dels músics i la gestió municipal. L'Arnau pot estudiar amb menys soroll, però els músics han de canviar d'espai; no s'atribueix aquesta activitat als altres perfils."
       }
     ]
   },
@@ -2294,16 +2910,24 @@
     "situacio": "En un dia calorós, algunes persones omplen moltes ampolles mentre altres esperen per beure.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones que omplen recipients"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Esportistes"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones grans"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2311,31 +2935,37 @@
         "id": "A",
         "accio": "Demanar prioritat de pas a qui només necessita beure",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es redueixen esperes breus, però qui omple recipients necessita més temps."
+        "consequencia": "Es redueixen esperes breus, però qui omple recipients necessita més temps. La Núria, l'Arnau i la Rosa poden beure més ràpid i el Jordi espera menys si la font és accessible."
       },
       {
         "id": "B",
         "accio": "Instal·lar un segon punt de sortida d'aigua accessible",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenta la capacitat, però cal obra, aigua i manteniment."
+        "consequencia": "Augmenta la capacitat, però cal obra, aigua i manteniment. La Núria, l'Arnau i la Rosa tenen més capacitat de servei i el Jordi guanya un punt accessible."
       },
       {
         "id": "C",
         "accio": "Senyalitzar torns alterns entre ús breu i ompliment",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es reparteix el temps de manera més equilibrada, però cal que es respecti la pauta."
+        "consequencia": "Es reparteix el temps de manera més equilibrada, però cal que es respecti la pauta. La Núria, l'Arnau, la Rosa i el Jordi guanyen un torn més previsible, però han de respectar els temps dels altres."
       }
     ]
   },
@@ -2346,16 +2976,24 @@
     "situacio": "Una onada de calor obliga a decidir com obrir un centre municipal amb aire condicionat.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones grans vulnerables a la calor"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Famílies amb infants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Personal municipal"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2363,31 +3001,37 @@
         "id": "A",
         "accio": "Ampliar l'horari d'obertura amb personal addicional",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Augmenta el temps de protecció contra la calor, però requereix torns i pressupost."
+        "consequencia": "Augmenta el temps de protecció contra la calor, però requereix torns i pressupost. La Núria pot protegir els fills de la calor i la Rosa i el Jordi tenen més hores de refugi accessible; l'Arnau disposa d'un espai gratuït."
       },
       {
         "id": "B",
         "accio": "Obrir en les hores de més calor i habilitar zones d'ombra exteriors",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": 0
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es concentra el servei, però fora de l'horari l'oferta interior és limitada."
+        "consequencia": "Es concentra el servei, però fora de l'horari l'oferta interior és limitada. La Núria, l'Arnau, la Rosa i el Jordi disposen de protecció durant les hores més crítiques, però no sempre d'un espai interior."
       },
       {
         "id": "C",
         "accio": "Coordinar diversos equipaments existents amb horaris complementaris",
         "impactes": {
-          "p1": 2,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es reparteix la demanda, però cal informació actualitzada i coordinació."
+        "consequencia": "Es reparteix la demanda, però cal informació actualitzada i coordinació. La Rosa guanya alternatives i la Núria, l'Arnau i el Jordi poden triar equipaments, si coneixen els horaris i els accessos."
       }
     ]
   },
@@ -2398,16 +3042,24 @@
     "situacio": "Hi ha restriccions d'aigua i el municipi ha de prioritzar el reg dels espais verds respectant-les.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Usuaris del parc"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Personal de jardineria"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Veïns preocupats per l'estalvi d'aigua"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2415,31 +3067,37 @@
         "id": "A",
         "accio": "Prioritzar arbres d'ombra i reduir reg ornamental dins dels usos permesos",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es conserva ombra i s'estalvia aigua, però algunes superfícies perden verdor."
+        "consequencia": "Es conserva ombra i s'estalvia aigua, però algunes superfícies perden verdor. La Rosa conserva ombra i la Núria, l'Arnau i el Jordi tenen espais de passeig i descans més frescos."
       },
       {
         "id": "B",
         "accio": "Substituir gradualment plantes exigents per vegetació adaptada",
         "impactes": {
-          "p1": 1,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Disminueix la necessitat futura de reg, però implica obra i inversió inicial."
+        "consequencia": "Disminueix la necessitat futura de reg, però implica obra i inversió inicial. La Núria, l'Arnau i la Rosa guanyen un parc més sostenible a llarg termini, però les obres poden afectar temporalment el pas del Jordi."
       },
       {
         "id": "C",
         "accio": "Reduir el reg no essencial al mínim i protegir els arbres amb mesures no hídriques",
         "impactes": {
-          "p1": -1,
-          "p2": 0,
-          "p3": 2
+          "veina": -1,
+          "jove": 0,
+          "comerciant": 0,
+          "persona-gran": -1,
+          "mobilitat-reduida": -1
         },
-        "consequencia": "Es redueix el consum immediat, però una part de la vegetació es pot deteriorar."
+        "consequencia": "Es redueix el consum immediat, però una part de la vegetació es pot deteriorar. La Núria, la Rosa i el Jordi poden perdre confort si es deteriora la vegetació, tot i l'estalvi immediat d'aigua."
       }
     ]
   },
@@ -2450,16 +3108,24 @@
     "situacio": "Una fira comercial vol ocupar durant tres dies un parc que s'utilitza per descansar i fer esport.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Paradistes"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Esportistes"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones que busquen tranquil·litat"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2467,31 +3133,37 @@
         "id": "A",
         "accio": "Autoritzar la fira amb protecció del sòl i recorreguts lliures",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -2
+          "veina": -1,
+          "jove": 1,
+          "comerciant": 2,
+          "persona-gran": -1,
+          "mobilitat-reduida": 0
         },
-        "consequencia": "Augmenta l'activitat econòmica però es limita temporalment el lleure habitual."
+        "consequencia": "Augmenta l'activitat econòmica però es limita temporalment el lleure habitual. La Carme guanya clients i l'Arnau activitat, però la Núria i la Rosa perden part del lleure tranquil; el Jordi manté el pas si es garanteixen els recorreguts."
       },
       {
         "id": "B",
         "accio": "Traslladar-la a una superfície pavimentada adequada",
         "impactes": {
-          "p1": 1,
-          "p2": 2,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": -1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es protegeix el parc, però el nou espai pot ser menys atractiu i tenir altres costos."
+        "consequencia": "Es protegeix el parc, però el nou espai pot ser menys atractiu i tenir altres costos. La Núria i la Rosa recuperen el parc i el Jordi guanya espai de pas; la Carme pot perdre l'afluència de la fira."
       },
       {
         "id": "C",
         "accio": "Reduir la superfície i la durada de la fira",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": -1
+          "veina": 0,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 0,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es comparteix l'espai, però la fira té menys capacitat i continua havent-hi soroll."
+        "consequencia": "Es comparteix l'espai, però la fira té menys capacitat i continua havent-hi soroll. L'Arnau i la Carme mantenen part de l'activitat i el Jordi pot disposar de recorreguts més lliures; la Núria i la Rosa encara conviuen amb la fira."
       }
     ]
   },
@@ -2502,16 +3174,24 @@
     "situacio": "En una zona molt visitada no hi ha prou lavabos accessibles i els bars reben moltes peticions per utilitzar els seus.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones grans o amb necessitats urgents"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Comerciants"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Personal de manteniment"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2519,31 +3199,37 @@
         "id": "A",
         "accio": "Instal·lar lavabos públics accessibles permanents",
         "impactes": {
-          "p1": 2,
-          "p2": 2,
-          "p3": -1
+          "veina": 2,
+          "jove": 2,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es garanteix un servei estable, però cal inversió, neteja i manteniment."
+        "consequencia": "Es garanteix un servei estable, però cal inversió, neteja i manteniment. La Núria, l'Arnau, la Rosa i el Jordi guanyen autonomia sense haver de consumir, i la Carme rep menys peticions d'ús del lavabo."
       },
       {
         "id": "B",
         "accio": "Acordar l'ús voluntari de lavabos accessibles d'establiments amb compensació",
         "impactes": {
-          "p1": 1,
-          "p2": 0,
-          "p3": 1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 0,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "S'aprofiten recursos existents, però depèn d'horaris i participació comercial."
+        "consequencia": "S'aprofiten recursos existents, però depèn d'horaris i participació comercial. La Núria, l'Arnau, la Rosa i el Jordi guanyen accés durant els horaris acordats; la Carme rep compensació però assumeix més feina si hi participa."
       },
       {
         "id": "C",
         "accio": "Instal·lar lavabos accessibles temporals en moments d'alta demanda",
         "impactes": {
-          "p1": 1,
-          "p2": 1,
-          "p3": -1
+          "veina": 1,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 1,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Es cobreixen pics d'afluència, però la resta de dies persisteixen mancances."
+        "consequencia": "Es cobreixen pics d'afluència, però la resta de dies persisteixen mancances. Els cinc personatges es beneficien durant els pics d'afluència, però la manca de servei habitual continua."
       }
     ]
   },
@@ -2554,16 +3240,24 @@
     "situacio": "El barri té pressupost per una gran actuació: millorar l'enllumenat, rehabilitar la pista esportiva o eliminar barreres arquitectòniques existents.",
     "perfils": [
       {
-        "id": "p1",
-        "nom": "Persones que es desplacen de nit"
+        "id": "veina",
+        "nom": "Veïna"
       },
       {
-        "id": "p2",
-        "nom": "Usuaris de la pista"
+        "id": "jove",
+        "nom": "Jove"
       },
       {
-        "id": "p3",
-        "nom": "Persones amb mobilitat reduïda"
+        "id": "comerciant",
+        "nom": "Comerciant"
+      },
+      {
+        "id": "persona-gran",
+        "nom": "Persona gran"
+      },
+      {
+        "id": "mobilitat-reduida",
+        "nom": "Persona amb mobilitat reduïda"
       }
     ],
     "opcions": [
@@ -2571,31 +3265,37 @@
         "id": "A",
         "accio": "Prioritzar enllumenat en punts foscos",
         "impactes": {
-          "p1": 2,
-          "p2": -1,
-          "p3": -1
+          "veina": 2,
+          "jove": 1,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora la visibilitat nocturna, però s'ajornen les altres inversions sense deixar d'atendre obligacions d'accessibilitat i seguretat."
+        "consequencia": "Millora la visibilitat nocturna, però s'ajornen les altres inversions sense deixar d'atendre obligacions d'accessibilitat i seguretat. La Núria i la Rosa guanyen visibilitat i confiança; l'Arnau, la Carme i el Jordi també poden beneficiar-se, però les barreres físiques i la pista queden pendents."
       },
       {
         "id": "B",
         "accio": "Rehabilitar la pista esportiva amb disseny inclusiu",
         "impactes": {
-          "p1": -1,
-          "p2": 2,
-          "p3": 1
+          "veina": 1,
+          "jove": 2,
+          "comerciant": 0,
+          "persona-gran": 0,
+          "mobilitat-reduida": 1
         },
-        "consequencia": "Millora l'activitat física i l'accés a la pista, però no es resolen els punts foscos ni altres barreres."
+        "consequencia": "Millora l'activitat física i l'accés a la pista, però no es resolen els punts foscos ni altres barreres. L'Arnau guanya activitat gratuïta, la Núria una opció esportiva per als fills i el Jordi accés inclusiu a la pista, però altres barreres continuen pendents."
       },
       {
         "id": "C",
         "accio": "Prioritzar els itineraris accessibles del barri",
         "impactes": {
-          "p1": 0,
-          "p2": -1,
-          "p3": 2
+          "veina": 1,
+          "jove": 0,
+          "comerciant": 1,
+          "persona-gran": 2,
+          "mobilitat-reduida": 2
         },
-        "consequencia": "Es redueixen barreres de mobilitat, però les inversions esportives i lumíniques s'han de programar més endavant."
+        "consequencia": "Es redueixen barreres de mobilitat, però les inversions esportives i lumíniques s'han de programar més endavant. La Rosa i el Jordi guanyen autonomia, la Núria millora els itineraris familiars i la Carme l'accés al negoci; l'Arnau continua esperant la reforma esportiva."
       }
     ]
   }
