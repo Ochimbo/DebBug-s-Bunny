@@ -8,7 +8,7 @@ import { IconaIndicador } from "../components/IconaIndicador";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import { Retrat } from "../components/Retrat";
 import { comparaBranca, fraseBranca } from "../game/format";
-import { colors, fonts, LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing } from "../theme";
+import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, colors, paleta, radius, spacing, tipus } from "../theme";
 
 interface Props {
   content: GameContent;
@@ -248,10 +248,10 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  titol: { fontFamily: fonts.titol, fontSize: 30, lineHeight: 33, color: colors.text },
-  subtitol: { fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: colors.textMuted },
-  seccio: { fontFamily: fonts.titol, fontSize: 23, color: colors.text, marginTop: spacing.sm },
-  error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.error },
+  titol: { ...tipus.titol1, color: colors.text },
+  subtitol: { ...tipus.cos, color: colors.textMuted },
+  seccio: { ...tipus.titol2, color: colors.text, marginTop: spacing.sm },
+  error: { ...tipus.cos, color: colors.error },
   final: { gap: spacing.md },
   convivencia: {
     flexDirection: "row",
@@ -263,13 +263,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.lg,
   },
-  convivenciaEtiqueta: { fontFamily: fonts.titolMitja, fontSize: 16, color: colors.textMuted },
-  convivenciaValor: { fontFamily: fonts.titol, fontSize: 34, lineHeight: 38, color: colors.text, fontVariant: ["tabular-nums"] },
+  convivenciaEtiqueta: { ...tipus.etiqueta, color: colors.textMuted },
+  convivenciaValor: { ...tipus.display, color: colors.text, fontVariant: ["tabular-nums"] },
   perfils: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", rowGap: spacing.md },
   perfilFinal: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
-  perfilFinalNom: { fontFamily: fonts.titol, fontSize: 18, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
-  perfilFinalRol: { fontFamily: fonts.text, fontSize: 13, lineHeight: 15, color: colors.textMuted, textAlign: "center" },
-  perfilFinalValor: { fontFamily: fonts.textNegreta, fontSize: 18, color: colors.text, fontVariant: ["tabular-nums"] },
+  perfilFinalNom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
+  perfilFinalRol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
+  perfilFinalValor: { ...tipus.xifra, color: colors.text, fontVariant: ["tabular-nums"] },
   mediadorCard: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -284,10 +284,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
   },
-  mediadorTitol: { fontFamily: fonts.titol, fontSize: 22, color: colors.text },
+  mediadorTitol: { ...tipus.titol2, color: colors.text },
   fontEtiqueta: {
-    fontFamily: fonts.textNegreta,
-    fontSize: 12,
+    ...tipus.minimNegreta,
     color: paleta.pedraClara,
     backgroundColor: colors.ink,
     paddingHorizontal: spacing.sm,
@@ -295,7 +294,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     overflow: "hidden",
   },
-  mediadorText: { fontFamily: fonts.text, fontSize: 17, lineHeight: 24, color: colors.text },
+  mediadorText: { ...tipus.cos, color: colors.text },
   analisiDecisio: {
     backgroundColor: colors.card,
     borderRadius: radius.md,
@@ -305,8 +304,8 @@ const styles = StyleSheet.create({
     gap: 2,
     marginTop: spacing.xs,
   },
-  analisiEtiqueta: { fontFamily: fonts.titolMitja, fontSize: 14, color: colors.accent },
-  analisiText: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.text },
+  analisiEtiqueta: { ...tipus.etiqueta, color: colors.accent },
+  analisiText: { ...tipus.cos, color: colors.text },
   arbre: { borderLeftWidth: 3, borderLeftColor: colors.ink, marginLeft: spacing.sm },
   fila: { flexDirection: "row", paddingBottom: spacing.lg },
   node: {
@@ -320,17 +319,17 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   filaCos: { flex: 1, paddingLeft: spacing.md, gap: spacing.xs },
-  progres: { fontFamily: fonts.titolMitja, fontSize: 14, letterSpacing: 0.6, color: colors.accent },
-  titolFila: { fontFamily: fonts.titol, fontSize: 21, color: colors.text },
-  diferit: { fontFamily: fonts.textCursiva, fontSize: 15, color: colors.textMuted },
+  progres: { ...tipus.etiqueta, letterSpacing: 0.6, color: colors.accent },
+  titolFila: { ...tipus.titol3, color: colors.text },
+  diferit: { ...tipus.petitCursiva, color: colors.textMuted },
   opcions: { gap: spacing.xs, marginTop: spacing.xs },
   opcio: { borderRadius: radius.md, padding: spacing.sm, minHeight: MIN_TOUCH_TARGET, justifyContent: "center" },
   opcioTriada: { backgroundColor: paleta.ocre, borderWidth: 2, borderColor: colors.ink },
-  opcioTriadaText: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.ink },
-  triadaEtiqueta: { fontFamily: fonts.textNegreta, fontSize: 13, color: colors.ink },
+  opcioTriadaText: { ...tipus.cosNegreta, color: colors.ink },
+  triadaEtiqueta: { ...tipus.minimNegreta, color: colors.ink },
   opcioGris: { backgroundColor: colors.track, borderWidth: 1, borderColor: colors.border },
   opcioOberta: { borderColor: colors.ink, borderWidth: 2 },
-  opcioGrisText: { fontFamily: fonts.text, fontSize: 16, color: colors.textMuted },
+  opcioGrisText: { ...tipus.cos, color: colors.textMuted },
   branca: {
     backgroundColor: colors.card,
     borderRadius: radius.md,
@@ -339,9 +338,9 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.xs,
   },
-  brancaFrase: { fontFamily: fonts.textNegreta, fontSize: 16, lineHeight: 22, color: colors.text },
-  etiqueta: { fontFamily: fonts.titolMitja, fontSize: 14, color: colors.accent, marginTop: spacing.xs },
+  brancaFrase: { ...tipus.cosNegreta, color: colors.text },
+  etiqueta: { ...tipus.etiqueta, color: colors.accent, marginTop: spacing.xs },
   perfil: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  perfilNom: { fontFamily: fonts.text, fontSize: 16, color: colors.text },
-  aproximacio: { fontFamily: fonts.text, fontSize: 13, lineHeight: 18, color: colors.textMuted, marginTop: spacing.xs },
+  perfilNom: { ...tipus.cos, color: colors.text },
+  aproximacio: { ...tipus.minim, color: colors.textMuted, marginTop: spacing.xs },
 });

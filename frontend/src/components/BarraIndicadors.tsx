@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, StyleSheet, Text, View } from "react-native";
 import type { ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
-import { colors, fonts, LLINDAR_ALERTA, radius, spacing } from "../theme";
+import { LLINDAR_ALERTA, colors, radius, spacing, tipus } from "../theme";
 import { IconaIndicador } from "./IconaIndicador";
 
 /** Noms curts perquè càpiguen sota la icona. */
@@ -125,8 +125,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
   },
   item: { flex: 1, alignItems: "center", gap: 2 },
-  nom: { fontFamily: fonts.text, fontSize: 12, lineHeight: 14, color: colors.text, textAlign: "center" },
-  percentatge: { fontFamily: fonts.textNegreta, fontSize: 13, lineHeight: 15, color: colors.text, fontVariant: ["tabular-nums"] },
-  tendencia: { fontFamily: fonts.textNegreta, fontSize: 13, fontVariant: ["tabular-nums"] },
+  nom: { ...tipus.minim, color: colors.text, textAlign: "center" },
+  percentatge: { ...tipus.minimNegreta, color: colors.text, fontVariant: ["tabular-nums"] },
+  tendencia: { ...tipus.minimNegreta, fontVariant: ["tabular-nums"] },
   separador: { width: 1, alignSelf: "stretch", backgroundColor: colors.border, marginHorizontal: 2 },
 });

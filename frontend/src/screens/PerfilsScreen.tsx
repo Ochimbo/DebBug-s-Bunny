@@ -4,7 +4,7 @@ import type { Profile } from "../api/types";
 import { Boto } from "../components/Boto";
 import { Horitzo } from "../components/Horitzo";
 import { ProfileCard } from "../components/ProfileCard";
-import { colors, fonts, MAX_CONTENT_WIDTH, spacing } from "../theme";
+import { MAX_CONTENT_WIDTH, colors, spacing, tipus } from "../theme";
 
 interface Props {
   perfils: Profile[];
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
   separador: { height: spacing.md },
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },
-  titol: { fontFamily: fonts.titol, fontSize: 38, color: colors.text },
-  subtitol: { fontFamily: fonts.text, fontSize: 18, lineHeight: 24, color: colors.textMuted },
+  titol: { ...tipus.display, color: colors.text },
+  subtitol: { ...tipus.cosGran, color: colors.textMuted },
   peu: { marginTop: spacing.lg, gap: spacing.md },
 });

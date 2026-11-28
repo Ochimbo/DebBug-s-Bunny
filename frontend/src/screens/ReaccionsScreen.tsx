@@ -7,7 +7,7 @@ import { Boto } from "../components/Boto";
 import { ReactionCard } from "../components/ReactionCard";
 import { ResumPerfils } from "../components/ResumPerfils";
 import { FALLBACK_REASONS } from "../game/format";
-import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing } from "../theme";
+import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, colors, radius, spacing, tipus } from "../theme";
 
 interface Props {
   content: GameContent;
@@ -140,11 +140,11 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
-  marca: { fontFamily: fonts.titol, fontSize: 26, color: colors.text },
-  capcaleraText: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
-  progres: { fontFamily: fonts.titolMitja, fontSize: 15, letterSpacing: 0.6, color: colors.accent },
-  decisio: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 23, color: colors.textMuted },
-  seccio: { fontFamily: fonts.titol, fontSize: 23, color: colors.text, marginTop: spacing.sm },
+  marca: { ...tipus.titol2, color: colors.text },
+  capcaleraText: { ...tipus.petit, color: colors.textMuted },
+  progres: { ...tipus.etiqueta, letterSpacing: 0.6, color: colors.accent },
+  decisio: { ...tipus.cosCursiva, color: colors.textMuted },
+  seccio: { ...tipus.titol2, color: colors.text, marginTop: spacing.sm },
   consequencia: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -152,19 +152,19 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     padding: spacing.md,
   },
-  consequenciaText: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25, color: colors.text },
+  consequenciaText: { ...tipus.cosGran, color: colors.text },
   llista: { gap: spacing.md },
   perQue: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card },
   perQueBoto: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: spacing.md },
-  perQueTitol: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.accent },
+  perQueTitol: { ...tipus.cosNegreta, color: colors.accent },
   perQueCos: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.xs },
-  perQueText: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.text },
+  perQueText: { ...tipus.petit, color: colors.text },
   avis: {
     backgroundColor: colors.warningBackground,
     borderRadius: radius.md,
     padding: spacing.md,
     gap: spacing.xs,
   },
-  avisTitol: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.warningText },
-  avisText: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.warningText },
+  avisTitol: { ...tipus.cosNegreta, color: colors.warningText },
+  avisText: { ...tipus.petit, color: colors.warningText },
 });

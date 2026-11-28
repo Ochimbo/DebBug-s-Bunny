@@ -1,6 +1,6 @@
 import { ActivityIndicator, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, fonts, spacing } from "../theme";
+import { colors, spacing, tipus } from "../theme";
 import { Boto } from "./Boto";
 
 export function Carregant({ missatge }: { missatge: string }) {
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.md,
   },
-  missatge: { fontFamily: fonts.text, fontSize: 17, lineHeight: 23, color: colors.textMuted, textAlign: "center" },
-  titol: { fontFamily: fonts.titol, fontSize: 22, color: colors.error, textAlign: "center" },
-  error: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.text, textAlign: "center" },
+  missatge: { ...tipus.cos, color: colors.textMuted, textAlign: "center" },
+  titol: { ...tipus.titol2, color: colors.error, textAlign: "center" },
+  error: { ...tipus.cos, color: colors.text, textAlign: "center" },
 });

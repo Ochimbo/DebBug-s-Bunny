@@ -7,7 +7,7 @@ import { Horitzo } from "../components/Horitzo";
 import { IconaIndicador } from "../components/IconaIndicador";
 import { LogoDebBug } from "../components/LogoDebBug";
 import { Retrat } from "../components/Retrat";
-import { colors, fonts, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing } from "../theme";
+import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, colors, paleta, radius, spacing, tipus } from "../theme";
 
 /** Quant es queda cada pantalla abans de passar sola a la següent. */
 const DURADA_PORTADA = 2200;
@@ -254,11 +254,11 @@ const estils = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colors.background },
   tocable: { flex: 1, justifyContent: "space-between" },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.sm, padding: spacing.lg },
-  portadaTitol: { fontFamily: fonts.titol, fontSize: 64, lineHeight: 70, color: colors.text, marginTop: spacing.md },
-  portadaSubtitol: { fontFamily: fonts.titolMitja, fontSize: 22, color: colors.accent },
-  developed: { fontFamily: fonts.text, fontSize: 18, color: colors.textMuted, marginBottom: spacing.sm },
-  equip: { fontFamily: fonts.titol, fontSize: 36, color: colors.text, marginTop: spacing.md },
-  esdeveniment: { fontFamily: fonts.text, fontSize: 17, color: colors.textMuted },
+  portadaTitol: { ...tipus.portada, color: colors.text, marginTop: spacing.md },
+  portadaSubtitol: { ...tipus.subtitol, color: colors.accent },
+  developed: { ...tipus.cosGran, color: colors.textMuted, marginBottom: spacing.sm },
+  equip: { ...tipus.display, color: colors.text, marginTop: spacing.md },
+  esdeveniment: { ...tipus.cos, color: colors.textMuted },
   intro: {
     flex: 1,
     padding: spacing.md,
@@ -268,14 +268,14 @@ const estils = StyleSheet.create({
     alignSelf: "center",
   },
   introCap: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  introPas: { fontFamily: fonts.text, fontSize: 15, color: colors.textMuted },
+  introPas: { ...tipus.petit, color: colors.textMuted },
   ometre: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: spacing.sm },
-  ometreText: { fontFamily: fonts.textNegreta, fontSize: 16, color: colors.accent, textDecorationLine: "underline" },
+  ometreText: { ...tipus.cosNegreta, color: colors.accent, textDecorationLine: "underline" },
   lliscable: { flex: 1, width: "100%" },
   introCos: { flex: 1, justifyContent: "center", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.sm },
   visual: { alignItems: "center", marginBottom: spacing.md },
-  introTitol: { fontFamily: fonts.titol, fontSize: 32, lineHeight: 36, color: colors.text, textAlign: "center" },
-  introText: { fontFamily: fonts.text, fontSize: 19, lineHeight: 27, color: colors.text, textAlign: "center" },
+  introTitol: { ...tipus.titol1, color: colors.text, textAlign: "center" },
+  introText: { ...tipus.cosGran, color: colors.text, textAlign: "center" },
   punts: { flexDirection: "row", justifyContent: "center", gap: spacing.sm },
   punt: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border },
   puntActiu: { backgroundColor: colors.ink, width: 24 },
@@ -287,5 +287,5 @@ const estils = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  lletraText: { fontFamily: fonts.titol, fontSize: 28, color: paleta.ocre },
+  lletraText: { ...tipus.titol1, color: paleta.ocre },
 });

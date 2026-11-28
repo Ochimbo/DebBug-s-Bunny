@@ -53,6 +53,86 @@ export const fonts = {
   textNegreta: "AlegreyaSans_700Bold",
 } as const;
 
+/**
+ * Colors de les il·lustracions (retrats dels perfils i logo), agrupats pel que pinten.
+ * Els components de dibuix només fan servir aquests noms, mai colors escrits a mà.
+ */
+export const ilustracio = {
+  /** To de pell de cada perfil. */
+  pell: {
+    veina: "#E2B48F",
+    jove: "#C98E63",
+    comerciant: "#EBC3A0",
+    gran: "#F0CFB2",
+    mobilitatReduida: "#A8734F",
+  },
+  /** Ombres i colors sobre la pell. */
+  rostre: {
+    ulleres: "#B9825F",
+    galtes: "#D98C6A",
+    galtesGran: "#E0A38A",
+    boca: "#7A3B2E",
+    bocaJove: "#6B3424",
+  },
+  cabell: {
+    fosc: "#3B2A22",
+    castany: "#5A3A2C",
+    blanc: "#E9E3D8",
+  },
+  roba: {
+    uniformeInfermera: "#8DB7AE",
+    caputxa: "#4A403A",
+    butxacaDavantal: "#D9C7A4",
+    xal: "#6E3B2E",
+    xalClar: "#8E5040",
+    jaqueta: "#2E4A5C",
+  },
+  objectes: {
+    cafe: "#5A3A2C",
+    basto: "#8A8580",
+  },
+  pastanaga: {
+    base: "#D9772E",
+    fosca: "#B85E1F",
+  },
+} as const;
+
+/**
+ * Escala tipogràfica. Cada estil porta la família, la mida i l'interlineat, i s'aplica amb
+ * `...tipus.cos` dins dels estils. Els components no escriuen mides de lletra a mà.
+ */
+export const tipus = {
+  /** Títol de la portada. */
+  portada: { fontFamily: fonts.titol, fontSize: 64, lineHeight: 70 },
+  /** Títols molt grans: nom de l'equip, convivència final, títol de la llista de perfils. */
+  display: { fontFamily: fonts.titol, fontSize: 36, lineHeight: 40 },
+  /** Títol principal d'una pantalla. */
+  titol1: { fontFamily: fonts.titol, fontSize: 30, lineHeight: 34 },
+  /** Títols de secció i noms destacats. */
+  titol2: { fontFamily: fonts.titol, fontSize: 24, lineHeight: 28 },
+  /** Títols petits: noms de personatge, títols de fila. */
+  titol3: { fontFamily: fonts.titol, fontSize: 20, lineHeight: 24 },
+  /** Subtítol en versaletes. */
+  subtitol: { fontFamily: fonts.titolMitja, fontSize: 22, lineHeight: 28 },
+  /** Etiqueta en versaletes (categoria, «Necessita», torn…). */
+  etiqueta: { fontFamily: fonts.titolMitja, fontSize: 15, lineHeight: 20 },
+  /** Etiqueta en versaletes i negreta. */
+  etiquetaForta: { fontFamily: fonts.titol, fontSize: 15, lineHeight: 20 },
+  /** Text principal llarg: context de la situació, conseqüència, intro. */
+  cosGran: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25 },
+  cos: { fontFamily: fonts.text, fontSize: 17, lineHeight: 24 },
+  cosCursiva: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 24 },
+  cosNegreta: { fontFamily: fonts.textNegreta, fontSize: 17, lineHeight: 24 },
+  petit: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21 },
+  petitCursiva: { fontFamily: fonts.textCursiva, fontSize: 15, lineHeight: 21 },
+  petitNegreta: { fontFamily: fonts.textNegreta, fontSize: 15, lineHeight: 21 },
+  /** Text mínim: noms sota les icones, rols, notes. */
+  minim: { fontFamily: fonts.text, fontSize: 13, lineHeight: 16 },
+  minimNegreta: { fontFamily: fonts.textNegreta, fontSize: 13, lineHeight: 16 },
+  /** Xifres destacades (+25, 60%). */
+  xifra: { fontFamily: fonts.textNegreta, fontSize: 18, lineHeight: 24 },
+} as const;
+
 /** Color de fons del retrat de cada perfil. */
 export const colorPerfil: Record<string, string> = {
   veina: paleta.segre,

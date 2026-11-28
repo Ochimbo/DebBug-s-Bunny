@@ -1,8 +1,8 @@
 import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
-import { paleta } from "../theme";
+import { ilustracio, paleta } from "../theme";
 
-const PASTANAGA = "#D9772E";
-const PASTANAGA_FOSCA = "#B85E1F";
+const PASTANAGA = ilustracio.pastanaga.base;
+const PASTANAGA_FOSCA = ilustracio.pastanaga.fosca;
 
 /**
  * Logo de l'equip DebBug's Bunny, pla i minimalista: silueta d'un conill amb una pastanaga gran i un

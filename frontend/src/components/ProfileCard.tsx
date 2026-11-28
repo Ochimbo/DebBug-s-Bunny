@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Profile } from "../api/types";
-import { colors, fonts, radius, spacing } from "../theme";
+import { colors, radius, spacing, tipus } from "../theme";
 import { Retrat } from "./Retrat";
 
 interface Props {
@@ -51,11 +51,11 @@ const styles = StyleSheet.create({
   },
   header: { flexDirection: "row", alignItems: "flex-end", gap: spacing.md },
   qui: { flexShrink: 1, gap: 2, paddingBottom: spacing.xs },
-  nom: { fontFamily: fonts.titol, fontSize: 24, color: colors.text },
-  rol: { fontFamily: fonts.text, fontSize: 16, color: colors.textMuted },
-  descripcio: { fontFamily: fonts.text, fontSize: 16, lineHeight: 22, color: colors.text },
+  nom: { ...tipus.titol2, color: colors.text },
+  rol: { ...tipus.cos, color: colors.textMuted },
+  descripcio: { ...tipus.cos, color: colors.text },
   section: { gap: 2 },
-  sectionTitle: { fontFamily: fonts.titol, fontSize: 15, color: colors.accent },
-  item: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.textMuted },
-  horaris: { fontFamily: fonts.textCursiva, fontSize: 15, lineHeight: 21, color: colors.textMuted },
+  sectionTitle: { ...tipus.etiquetaForta, color: colors.accent },
+  item: { ...tipus.petit, color: colors.textMuted },
+  horaris: { ...tipus.petitCursiva, color: colors.textMuted },
 });

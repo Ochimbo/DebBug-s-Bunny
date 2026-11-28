@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, fonts, spacing } from "../theme";
+import { colors, spacing, tipus } from "../theme";
 import { Horitzo } from "./Horitzo";
 import { IconaIndicador } from "./IconaIndicador";
 import { Retrat } from "./Retrat";
@@ -141,7 +141,7 @@ export function PantallaCarrega({ titol, frases, personatges }: Props) {
 const estils = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: colors.background, justifyContent: "space-between" },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg },
-  titol: { fontFamily: fonts.titol, fontSize: 30, lineHeight: 34, color: colors.text, textAlign: "center", marginTop: spacing.sm },
-  frase: { fontFamily: fonts.textCursiva, fontSize: 19, lineHeight: 26, color: colors.textMuted, textAlign: "center", minHeight: 52 },
+  titol: { ...tipus.titol1, color: colors.text, textAlign: "center", marginTop: spacing.sm },
+  frase: { ...tipus.cosCursiva, color: colors.textMuted, textAlign: "center", minHeight: 52 },
   personatges: { flexDirection: "row", justifyContent: "center", gap: spacing.sm, marginBottom: -spacing.sm },
 });

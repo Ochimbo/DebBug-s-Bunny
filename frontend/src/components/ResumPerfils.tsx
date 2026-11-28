@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { DecisionReaction } from "../api/types";
 import { canviLabel, tendencia } from "../game/format";
-import { colors, fonts, spacing } from "../theme";
+import { colors, spacing, tipus } from "../theme";
 import { Retrat } from "./Retrat";
 
 /** «+25», «−10» o «0»: el signe diu si puja o baixa, a més del color. */
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   },
   // Un terç de l'amplada: 3 a la primera fila i els 2 restants centrats a la segona.
   perfil: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
-  nom: { fontFamily: fonts.titol, fontSize: 18, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
-  rol: { fontFamily: fonts.text, fontSize: 13, lineHeight: 15, color: colors.textMuted, textAlign: "center" },
-  canvi: { fontFamily: fonts.textNegreta, fontSize: 18, fontVariant: ["tabular-nums"], textAlign: "center", marginTop: 2 },
+  nom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
+  rol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
+  canvi: { ...tipus.xifra, fontVariant: ["tabular-nums"], textAlign: "center", marginTop: 2 },
 });

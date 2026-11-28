@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Convivencia, ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
-import { colors, fonts, radius, spacing } from "../theme";
+import { colors, radius, spacing, tipus } from "../theme";
 import { Canvi } from "./Canvi";
 import { IconaIndicador } from "./IconaIndicador";
 
@@ -68,5 +68,5 @@ const styles = StyleSheet.create({
   },
   destacat: { backgroundColor: colors.track, borderColor: colors.ink, borderWidth: 2 },
   cos: { flex: 1, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
-  nom: { fontFamily: fonts.titolMitja, fontSize: 17, color: colors.text },
+  nom: { ...tipus.etiqueta, color: colors.text },
 });
