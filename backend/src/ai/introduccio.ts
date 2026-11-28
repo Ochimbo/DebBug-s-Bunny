@@ -9,6 +9,7 @@ import { neutralizeDelimiters } from "./prompt.js";
 import type { LlmProvider } from "./providers.js";
 import { AiTimeoutError, completeWithTimeout, errorMessage } from "./reactions.js";
 import { extractJson } from "./schema.js";
+import { netejaApostrof } from "./textCatala.js";
 
 const MAX_INTRO_LENGTH = 400;
 const introSchema = z.object({ introduccio: z.string().trim().min(1).max(MAX_INTRO_LENGTH) });
@@ -70,7 +71,9 @@ export function createIntroService(deps: {
         );
         const json = extractJson(raw);
         const parsed = json.ok ? introSchema.safeParse(json.value) : undefined;
-        if (parsed?.success) return { text: parsed.data.introduccio, source: "ia" };
+        if (parsed?.success) {
+          return { text: netejaApostrof(parsed.data.introduccio), source: "ia" };
+        }
         logger.warn("[ia] introducció: la resposta no és vàlida; es fa servir la frase de reserva");
       } catch (error) {
         const motiu = error instanceof AiTimeoutError ? "temps esgotat" : "error del proveïdor";

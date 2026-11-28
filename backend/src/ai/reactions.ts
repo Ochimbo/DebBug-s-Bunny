@@ -4,6 +4,7 @@ import { zeroImpacts } from "../engine/index.js";
 import { buildRetryMessage, buildUserMessage, type DecidedContext } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
 import { createAiOutputSchema, parseAiOutput, type AiOutput } from "./schema.js";
+import { netejaApostrof } from "./textCatala.js";
 
 /** Primer intent + un reintent si el JSON no és vàlid. */
 export const MAX_ATTEMPTS = 2;
@@ -44,6 +45,19 @@ export const FALLBACK_TEXT = {
   consequencia: "De moment la plaça no canvia: la proposta queda pendent de valorar.",
   motiu: "Resposta de reserva, sense valoració de la IA.",
 } as const;
+
+function netejaSortidaReaccions(sortida: AiOutput): AiOutput {
+  return {
+    ...sortida,
+    interpretacio: netejaApostrof(sortida.interpretacio),
+    consequencia: netejaApostrof(sortida.consequencia),
+    reaccions: sortida.reaccions.map((reaccio) => ({
+      ...reaccio,
+      opinio: netejaApostrof(reaccio.opinio),
+      motiu: netejaApostrof(reaccio.motiu),
+    })),
+  };
+}
 
 /** Resposta de reserva: no mou cap número i cada perfil diu la seva frase de `profiles.json`. */
 export function buildFallbackOutput(profiles: readonly Profile[]): AiOutput {
@@ -123,7 +137,9 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
         }
 
         const parsed = parseAiOutput(raw, schema);
-        if (parsed.ok) return { source: "ia", sortida: parsed.value, intents: intent };
+        if (parsed.ok) {
+          return { source: "ia", sortida: netejaSortidaReaccions(parsed.value), intents: intent };
+        }
 
         logger.warn(`[ia] JSON invàlid (intent ${intent}): ${parsed.error}`);
         const previous: LlmMessage[] = raw.trim() ? [{ role: "assistant", content: raw }] : [];

@@ -1,7 +1,7 @@
 /**
- * Mediador final de la partida: sintetitza a qui ha beneficiat o perjudicat cada decisió,
- * quins equilibris s'han format i què mostren els contrafactuals, sense jutjar.
- * Si falla, triga massa o no està configurat, retorna una síntesi neutra de reserva.
+- Mediador final de la partida: sintetitza a qui ha beneficiat o perjudicat cada decisió,
+- quins equilibris s'han format i què mostren els contrafactuals, sense jutjar.
+- Si falla, triga massa o no està configurat, retorna una síntesi neutra de reserva.
  */
 import { z } from "zod";
 import type { AiMode } from "../config.js";
@@ -11,6 +11,7 @@ import { neutralizeDelimiters } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
 import { AiTimeoutError, completeWithTimeout, errorMessage } from "./reactions.js";
 import { extractJson } from "./schema.js";
+import { netejaApostrof } from "./textCatala.js";
 
 const MAX_LENGTH = {
   sintesi: 700,
@@ -43,6 +44,19 @@ export type MediadorResult =
 
 export interface MediadorService {
   request(resum: ResumApi): Promise<MediadorResult>;
+}
+
+function netejaSortidaMediador(sortida: MediadorOutput): MediadorOutput {
+  return {
+    sintesi: netejaApostrof(sortida.sintesi),
+    decisions: sortida.decisions.map((decisio) => ({
+      ...decisio,
+      titol: netejaApostrof(decisio.titol),
+      analisi: netejaApostrof(decisio.analisi),
+    })),
+    perspectives: netejaApostrof(sortida.perspectives),
+    contrafactuals: netejaApostrof(sortida.contrafactuals),
+  };
 }
 
 function formatSatisfaccio(
@@ -206,7 +220,7 @@ export function createMediadorService(deps: {
           logger.warn(`[ia] mediador: esquema invàlid: ${z.prettifyError(parsed.error)}`);
           return fallback;
         }
-        return { source: "ia", sortida: parsed.data };
+        return { source: "ia", sortida: netejaSortidaMediador(parsed.data) };
       } catch (error) {
         const motiu = error instanceof AiTimeoutError ? "temps esgotat" : "error del proveïdor";
         logger.warn(`[ia] mediador: ${motiu}: ${errorMessage(error)}`);
