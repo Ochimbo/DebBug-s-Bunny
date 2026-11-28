@@ -132,3 +132,19 @@ las voces y los números tienen sentido.
    pase por la IA y muestre las diferencias. Todavía no existe.
 5. ⏳ **Proveedor y modelo de la demo, y quién pone la clave.**
 6. **Límite de peticiones** en `POST /api/decision`, para que nadie gaste la clave desde la red local.
+
+## 7. Propuesta libre («✍️ La teva proposta»)
+
+| Archivo | Qué hace |
+| --- | --- |
+| [`content/prompts/proposta.md`](../content/prompts/proposta.md) | Prompt con `{{PERFILS}}` y `{{ACTUACIONS}}`, las reglas de invalidación y 6 ejemplos (buena, poco viable, manipulación, ofensiva, delegación, fuera de tema). |
+| [`content/actuacions.json`](../content/actuacions.json) | Lista cerrada de etiquetas: las 149 del árbol y 14 actuaciones municipales genéricas (multas, mediación nocturna, programación cultural…). |
+| `backend/src/engine/prefiltre.ts` | Para la delegación evidente antes de llamar a la IA. |
+| `backend/src/engine/proposta.ts` | Esquema (mismos campos que una opción + extras) y verificación: etiquetas, escala, viabilidad, límites. |
+| `backend/src/ai/proposta.ts` | Llamada (temperatura 0), un reintento si el JSON no es válido o la escala no cuadra, caché. |
+
+La IA recibe la situación, las 3 opciones con sus impactos como **referencia de escala**, las fichas de los perfiles, la lista de actuaciones, el historial y el texto entre `<proposta_usuari>`. La temperatura 0 solo se envía a los proveedores compatibles con OpenAI: los modelos actuales de Claude rechazan el parámetro.
+
+Para probarlo: `npm run provar -- --lliure 2 "<proposta>"` imprime la opción generada en JSON (o la invalidación) y el resultado (opiniones, indicadores antes y después, convivencia). **Probado con la IA real** (`gemini-flash-lite-latest`) con 6 textos en «Terrasses fins tard».
+
+Pendiente: probar el pop-up y la 4.ª tarjeta en el móvil; ajustar el prompt si la IA invalida propuestas legítimas o deja pasar ofensivas.

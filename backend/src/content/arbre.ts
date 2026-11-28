@@ -8,6 +8,7 @@ import type { LibrarySituation } from "./library.js";
 import { IMPACT_INDICATOR_IDS, INDICATOR_IDS, type ImpactIndicatorId, type IndicatorId } from "./schemas.js";
 
 export const ARBRE_FILE = "arbre.json";
+export const ACTUACIONS_FILE = "actuacions.json";
 
 export type Condicio =
   | { indicador: IndicatorId; menorQue: number }
@@ -32,7 +33,8 @@ export const condicioSchema: z.ZodType<Condicio> = z.lazy(() =>
   ]),
 );
 
-const impactesBaseSchema = z.strictObject(
+/** Impactes base d'una opció: els fa servir l'arbre i també les propostes de la IA. */
+export const impactesBaseSchema = z.strictObject(
   Object.fromEntries(IMPACT_INDICATOR_IDS.map((id) => [id, impact])) as Record<
     ImpactIndicatorId,
     typeof impact
@@ -87,6 +89,27 @@ export const arbreSchema = z.strictObject({
 });
 
 export type Arbre = z.infer<typeof arbreSchema>;
+
+/** Llista tancada d'actuacions: les úniques etiquetes que pot posar la IA a una proposta. */
+export const actuacionsSchema = z.strictObject({
+  actuacions: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/, "ha de ser en minúscules, números i guions"),
+        descripcio: text,
+        situacions: z.array(situacioId),
+      }),
+    )
+    .min(1),
+});
+export type Actuacio = z.infer<typeof actuacionsSchema>["actuacions"][number];
+
+/** Etiquetes de l'arbre que no són a la llista d'actuacions. */
+export function etiquetesSenseActuacio(arbre: Arbre, actuacions: readonly Actuacio[]): string[] {
+  const conegudes = new Set(actuacions.map((a) => a.id));
+  const etiquetes = arbre.situacions.flatMap((s) => Object.values(s.opcions).flatMap((o) => o.etiquetes));
+  return [...new Set(etiquetes)].filter((e) => !conegudes.has(e)).sort();
+}
 export type SituacioArbre = Arbre["situacions"][number];
 export type OpcioArbre = SituacioArbre["opcions"][string];
 export type Regla = OpcioArbre["regles"][number];

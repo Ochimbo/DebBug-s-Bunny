@@ -1,7 +1,9 @@
 import cors from "cors";
 import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import { z } from "zod";
+import { impactesBaseSchema } from "./content/arbre.js";
 import type { GameContent } from "./content/schemas.js";
+import { MAX_PROPOSTA, MIN_PROPOSTA } from "./engine/proposta.js";
 import { PartidaError, type PartidaService } from "./partida.js";
 import type { AiStatus } from "./runtime.js";
 
@@ -16,6 +18,38 @@ export interface AppDeps {
   partida: PartidaService;
   /** Torns del mandat, per limitar la llargada de l'historial. */
   torns: number;
+  /** Límit de peticions a `/api/decision` per adreça IP (per defecte, 30 per minut). */
+  limitDecisions?: { finestraMs: number; max: number };
+}
+
+const LIMIT_DECISIONS = { finestraMs: 60_000, max: 30 };
+
+/** Neteja el text del jugador: sense caràcters de control ni espais repetits, i com a molt 280 caràcters. */
+export function netejaTextLliure(text: string): string {
+  return text
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAX_PROPOSTA)
+    .trim();
+}
+
+/** Límit simple de peticions per IP i finestra de temps, en memòria. */
+function limitPeticions({ finestraMs, max }: { finestraMs: number; max: number }): RequestHandler {
+  const comptadors = new Map<string, { inici: number; n: number }>();
+  return (req, res, next) => {
+    const ara = Date.now();
+    const ip = req.ip ?? "desconeguda";
+    const actual = comptadors.get(ip);
+    const c = actual && ara - actual.inici < finestraMs ? actual : { inici: ara, n: 0 };
+    c.n += 1;
+    comptadors.set(ip, c);
+    if (c.n > max) {
+      res.status(429).json({ error: "Massa peticions seguides. Espera un moment i torna-ho a provar." });
+      return;
+    }
+    next();
+  };
 }
 
 /** Esquema de la partida que l'app envia a cada petició: `{ llavor, historial }`. */
@@ -34,9 +68,23 @@ function partidaSchema(content: GameContent, torns: number) {
           situacioId: z.string().min(1).max(MAX_ID_LENGTH),
           opcioId: z.string().min(1).max(MAX_ID_LENGTH),
           ajustos: ajustos.default({}),
+          proposta: z
+            .object({
+              original: z.string().min(1).max(MAX_PROPOSTA),
+              text: z.string().min(1).max(200),
+              etiquetes: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(5),
+              impactesBase: impactesBaseSchema,
+            })
+            .optional(),
         }),
       )
       .max(torns),
+    propostes: z
+      .record(
+        z.string().max(MAX_ID_LENGTH),
+        z.object({ intentsInvalids: z.number().int().min(0).max(10), bloquejada: z.boolean() }),
+      )
+      .optional(),
   });
 }
 
@@ -80,7 +128,14 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ error: "Error intern del servidor" });
 };
 
-export function createApp({ content, corsOrigins, ai, partida, torns }: AppDeps): express.Express {
+export function createApp({
+  content,
+  corsOrigins,
+  ai,
+  partida,
+  torns,
+  limitDecisions = LIMIT_DECISIONS,
+}: AppDeps): express.Express {
   const app = express();
   app.disable("x-powered-by");
   // Expo Go (natiu) no envia Origin; la llista només afecta Expo web al navegador.
@@ -95,7 +150,12 @@ export function createApp({ content, corsOrigins, ai, partida, torns }: AppDeps)
   });
 
   app.get("/api/game", (_req, res) => {
-    res.json(content);
+    res.json({
+      ...content,
+      propostes: partida.propostesDisponibles
+        ? { disponible: true }
+        : { disponible: false, motiu: "Les propostes lliures necessiten la IA, i ara no està activada." },
+    });
   });
 
   /** Comença una partida (sense `partida`) o diu quina situació toca ara. */
@@ -104,17 +164,32 @@ export function createApp({ content, corsOrigins, ai, partida, torns }: AppDeps)
     handler(z.object({ partida: partidaBody.optional() }), (b) => partida.estat(b.partida)),
   );
 
-  /** Decideix la situació que toca. No hi ha text lliure (DECISIONS.md). */
+  /** Decideix la situació que toca: una de les opcions (`opcioId`) o una proposta lliure (`freeText`). */
   app.post(
     "/api/decision",
+    limitPeticions(limitDecisions),
     handler(
-      z.object({
-        partida: partidaBody,
-        situacioId: z.string({ error: "Falta la situació." }).min(1).max(MAX_ID_LENGTH),
-        opcioId: z.string({ error: "Tria una opció." }).min(1).max(MAX_ID_LENGTH),
-        resposta: z.never({ error: "No hi ha text lliure: tria una de les opcions." }).optional(),
-      }),
-      (b) => partida.decidir(b.partida, b.situacioId, b.opcioId),
+      z
+        .object({
+          partida: partidaBody,
+          situacioId: z.string({ error: "Falta la situació." }).min(1).max(MAX_ID_LENGTH),
+          opcioId: z.string().min(1).max(MAX_ID_LENGTH).optional(),
+          freeText: z
+            .preprocess(
+              (v) => (typeof v === "string" ? netejaTextLliure(v) : v),
+              z.string().min(MIN_PROPOSTA, `La proposta ha de tenir almenys ${MIN_PROPOSTA} caràcters.`),
+            )
+            .optional(),
+        })
+        .refine((b) => (b.opcioId === undefined) !== (b.freeText === undefined), {
+          message: "Tria una opció o escriu una proposta.",
+        }),
+      (b) =>
+        partida.decidir(
+          b.partida,
+          b.situacioId,
+          b.opcioId !== undefined ? { opcioId: b.opcioId } : { freeText: b.freeText! },
+        ),
     ),
   );
 

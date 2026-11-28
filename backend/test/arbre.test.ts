@@ -270,6 +270,28 @@ describe("contrafactuals", () => {
   });
 });
 
+describe("proposta del jugador (opció «P»)", () => {
+  const proposta = opcio({ economia: 1, descans: -1 }, { etiquetes: ["soroll"], diferits: [{ despres: 2, situacio: 40, per: "Ve de la proposta." }] });
+  const partida: Partida = {
+    llavor: 7,
+    historial: [{ situacio: 10, opcio: "P", ajustos: {}, proposta }, jugada(20, "A"), jugada(40, "B")],
+  };
+
+  it("es juga com una opció més: impactes, etiquetes per a les regles i diferits", () => {
+    const sim = reprodueix(base(), partida);
+
+    expect(sim.torns[0]?.impactes).toMatchObject({ economia: 1, descans: -1 });
+    expect(sim.torns[1]?.regles.map((r) => r.per)).toEqual(["Hi ha soroll."]);
+    expect(sim.torns[2]?.diferit?.per).toBe("Ve de la proposta.");
+  });
+
+  it("als contrafactuals, es compara amb les opcions de l'arbre", () => {
+    const result = contrafactuals(base(), partida);
+
+    expect(result.branques.filter((b) => b.torn === 1).map((b) => b.opcio)).toEqual(["A", "B"]);
+  });
+});
+
 describe("arbre real (content/arbre.json)", () => {
   it("«Terrasses fins tard» B posa a la cua «Música nocturna» dos torns després", async () => {
     const { content, arbre } = await loadGame(path.resolve(import.meta.dirname, "../../content"));

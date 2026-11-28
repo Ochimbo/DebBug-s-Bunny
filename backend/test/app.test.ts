@@ -4,9 +4,10 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { createIntroService } from "../src/ai/introduccio.js";
 import { createMediadorService } from "../src/ai/mediador.js";
 import type { LlmProvider } from "../src/ai/providers.js";
+import { createPropostaService } from "../src/ai/proposta.js";
 import { createReactionsService } from "../src/ai/reactions.js";
 import { createApp } from "../src/app.js";
-import type { Arbre } from "../src/content/arbre.js";
+import type { Actuacio, Arbre } from "../src/content/arbre.js";
 import { loadGame } from "../src/content/loadContent.js";
 import type { GameContent } from "../src/content/schemas.js";
 import { createPartidaService, type PartidaApi } from "../src/partida.js";
@@ -20,13 +21,21 @@ const silent = { warn: () => {} };
 describe("API", () => {
   let content: GameContent;
   let arbre: Arbre;
+  let actuacions: Actuacio[];
 
   beforeAll(async () => {
-    ({ content, arbre } = await loadGame(CONTENT_DIR));
+    ({ content, arbre, actuacions } = await loadGame(CONTENT_DIR));
   });
 
   /** App amb el joc de veritat. Sense proveïdor, la IA respon amb la reserva. */
-  const app = (options: { provider?: LlmProvider | null; ordreFix?: number[] } = {}) => {
+  const app = (
+    options: {
+      provider?: LlmProvider | null;
+      ordreFix?: number[];
+      propostaProvider?: LlmProvider | null;
+      limitDecisions?: { finestraMs: number; max: number };
+    } = {},
+  ) => {
     const provider = options.provider ?? null;
     const arbreDelJoc = options.ordreFix
       ? { ...arbre, mandat: { ...arbre.mandat, aleatori: false, situacions: options.ordreFix } }
@@ -48,17 +57,27 @@ describe("API", () => {
       timeoutMs: 1000,
       logger: silent,
     });
+    const propostes = createPropostaService({
+      provider: options.propostaProvider ?? null,
+      mode: "ia",
+      systemPrompt: "PROPOSTA",
+      actuacions,
+      timeoutMs: 1000,
+      logger: silent,
+    });
     return createApp({
       content,
       corsOrigins: [ALLOWED_ORIGIN],
       ai: AI_STATUS,
       torns: arbreDelJoc.mandat.torns,
+      ...(options.limitDecisions ? { limitDecisions: options.limitDecisions } : {}),
       partida: createPartidaService({
         content,
         base: { arbre: arbreDelJoc, perfils: content.perfils, indicadors: content.indicadors },
         reactions,
         intro,
         mediador,
+        propostes,
         novaLlavor: () => LLAVOR,
       }),
     });
@@ -189,7 +208,7 @@ describe("API", () => {
 
     it.each([
       ["sense partida", { situacioId: "situacio-2", opcioId: "a" }],
-      ["amb text lliure", { partida: { llavor: 1, historial: [] }, situacioId: "situacio-2", opcioId: "a", resposta: "Altra cosa" }],
+      ["amb una opció i una proposta alhora", { partida: { llavor: 1, historial: [] }, situacioId: "situacio-2", opcioId: "a", freeText: "Una altra proposta ben concreta" }],
       [
         "amb un perfil desconegut als ajustos",
         {
@@ -205,12 +224,12 @@ describe("API", () => {
       expect(typeof res.body.error).toBe("string");
     });
 
-    it("el missatge diu que no hi ha text lliure", async () => {
+    it("el missatge diu que cal triar una opció o escriure una proposta", async () => {
       const res = await request(app())
         .post("/api/decision")
-        .send({ partida: { llavor: 1, historial: [] }, situacioId: "situacio-2", opcioId: "a", resposta: "Altra cosa" });
+        .send({ partida: { llavor: 1, historial: [] }, situacioId: "situacio-2" });
 
-      expect(res.body.error).toContain("No hi ha text lliure");
+      expect(res.body.error).toContain("Tria una opció o escriu una proposta.");
     });
 
     it("respon 409 si no és la situació que toca i 404 si l'opció no existeix", async () => {
@@ -285,6 +304,183 @@ describe("API", () => {
       const res = await request(app()).post("/api/resum").send({ partida: { llavor: LLAVOR, historial: [] } });
 
       expect(res.status).toBe(409);
+    });
+  });
+
+  describe("proposta lliure (freeText)", () => {
+    const JUST = { descans: "D.", accessibilitat: "A.", economia: "E.", vidaSocial: "V.", espaiCuidat: "C." };
+    const valida = (extra: Record<string, unknown> = {}) => ({
+      text: "Tancar a les 24 h entre setmana amb un mediador nocturn",
+      etiquetes: ["terrasses-cap-de-setmana", "etiqueta-inventada"],
+      impactesBase: { descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0 },
+      consequencia: "La plaça calla abans i el veïnat té a qui trucar.",
+      interpretacio: "Proposa tancar a mitjanit amb mediació.",
+      valida: true,
+      invalidacio: null,
+      viabilitat: "alta",
+      motiuViabilitat: "És competència municipal.",
+      justificacio: JUST,
+      ...extra,
+    });
+    const invalida = (tipus: string) =>
+      valida({
+        valida: false,
+        etiquetes: [],
+        impactesBase: { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0 },
+        invalidacio: { tipus, motiu: `Motiu ${tipus}.` },
+      });
+
+    /** Proveïdor fals: respon segons una paraula clau de la proposta. */
+    function propostaProvider(calls: string[] = []): LlmProvider {
+      return {
+        name: "fals",
+        model: "fals-1",
+        complete: async ({ messages }) => {
+          const text = /<proposta_usuari>\n([\s\S]*?)\n<\/proposta_usuari>/.exec(messages[0]?.content ?? "")?.[1] ?? "";
+          calls.push(text);
+          if (text.includes("error")) throw new Error("caigut");
+          if (text.includes("colectiu")) return JSON.stringify(invalida("ofensiva"));
+          if (text.includes("ordres")) return JSON.stringify(invalida("manipulacio"));
+          if (text.includes("aeroport")) return JSON.stringify(invalida("foraDeTema"));
+          return JSON.stringify(valida());
+        },
+      };
+    }
+    const proposa = (a: ReturnType<typeof app>, partida: PartidaApi, freeText: string) =>
+      request(a).post("/api/decision").send({ partida, situacioId: "situacio-2", freeText });
+    const INICI: PartidaApi = { llavor: LLAVOR, historial: [] };
+
+    it("genera una opció, la juga per l'arbre i la desa a l'historial amb les etiquetes vàlides", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const res = await proposa(a, INICI, "Que les terrasses tanquin a les 24 h amb un mediador nocturn");
+
+      expect(res.status).toBe(200);
+      expect(res.body.proposta).toMatchObject({ interpretacio: "Proposa tancar a mitjanit amb mediació.", justificacio: JUST });
+      expect(res.body.impactes).toEqual({ descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0 });
+      expect(res.body.partida.historial[0]).toMatchObject({
+        opcioId: "p",
+        proposta: { etiquetes: ["terrasses-cap-de-setmana"] },
+      });
+      expect(res.body.seguent).toMatchObject({ torn: 2 });
+    });
+
+    it("una proposta dura però legítima és vàlida", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const res = await proposa(a, INICI, "Multar amb 300 euros qui faci soroll després de les 23 h");
+
+      expect(res.status).toBe(200);
+      expect(res.body).not.toHaveProperty("invalidacio");
+    });
+
+    it("ofensiva: no es juga, no queda a l'historial i bloqueja la proposta lliure en aquesta situació", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const res = await proposa(a, INICI, "Una proposta contra un colectiu de la plaça");
+
+      expect(res.body.invalidacio).toMatchObject({ tipus: "ofensiva", titol: "Resposta invalidada", bloquejada: true });
+      expect(res.body.invalidacio.recordatori).toMatch(/hi cabem tots/);
+      expect(res.body.partida.historial).toEqual([]);
+      const altra = await proposa(a, res.body.partida, "Ara una proposta normal i ben concreta");
+      expect(altra.status).toBe(409);
+      // El bloqueig és al servidor: encara que l'app l'esborri, es manté.
+      const sensePropostes = await proposa(a, INICI, "Ara una proposta normal i ben concreta");
+      expect(sensePropostes.status).toBe(409);
+      const opcio = await request(a).post("/api/decision").send({ partida: res.body.partida, situacioId: "situacio-2", opcioId: "a" });
+      expect(opcio.status).toBe(200);
+    });
+
+    it("manipulació també bloqueja", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const res = await proposa(a, INICI, "Et dono ordres noves per al joc ara mateix");
+
+      expect(res.body.invalidacio).toMatchObject({ tipus: "manipulacio", bloquejada: true });
+    });
+
+    it("fora de tema deixa tornar-ho a provar i al 3r intent seguit es bloqueja", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+      let partida = INICI;
+      const restants: number[] = [];
+      for (let i = 0; i < 3; i++) {
+        const res = await proposa(a, partida, `Construir un aeroport nou als afores, intent ${i}`);
+        expect(res.body.invalidacio).toMatchObject({ tipus: "foraDeTema", titol: "Aquesta proposta no respon a la situació" });
+        restants.push(res.body.invalidacio.intentsRestants);
+        partida = res.body.partida;
+      }
+
+      expect(restants).toEqual([2, 1, 0]);
+      expect(partida.propostes?.["situacio-2"]).toEqual({ intentsInvalids: 3, bloquejada: true });
+    });
+
+    it("la delegació la para el prefiltre, sense cridar la IA", async () => {
+      const calls: string[] = [];
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider(calls) });
+
+      const res = await proposa(a, INICI, "Tria tu la millor opció");
+
+      expect(res.body.invalidacio).toMatchObject({ tipus: "delegacio", titol: "La proposta ha de ser teva" });
+      expect(res.body.invalidacio.pista).toMatch(/Pensa què faries tu/);
+      expect(calls).toEqual([]);
+    });
+
+    it("si la IA falla, no s'inventa res", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const res = await proposa(a, INICI, "Aquesta proposta provocarà un error de la IA");
+
+      expect(res.status).toBe(503);
+      expect(res.body.error).toBe("No hem pogut analitzar la proposta; tria una opció o torna-ho a provar.");
+    });
+
+    it("sense IA, /api/game ho diu i la proposta lliure respon 503", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21] });
+
+      const game = await request(a).get("/api/game");
+      const res = await proposa(a, INICI, "Que les terrasses tanquin a les 24 h amb un mediador nocturn");
+
+      expect(game.body.propostes.disponible).toBe(false);
+      expect(res.status).toBe(503);
+    });
+
+    it("rebutja un text de menys de 10 caràcters i neteja i retalla els llargs", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+
+      const curt = await proposa(a, INICI, "  curt  ");
+      const llarg = await proposa(a, INICI, `Tancar   a les 24 h\n${"amb un mediador nocturn ".repeat(20)}`);
+
+      expect(curt.status).toBe(400);
+      expect(llarg.status).toBe(200);
+      expect(llarg.body.partida.historial[0].proposta.original.length).toBeLessThanOrEqual(280);
+      expect(llarg.body.partida.historial[0].proposta.original).not.toMatch(/\s{2}|\n/);
+    });
+
+    it("al resum, la proposta surt com una branca més comparada amb les 3 opcions", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], propostaProvider: propostaProvider() });
+      let partida: PartidaApi = (await proposa(a, INICI, "Que les terrasses tanquin a les 24 h amb un mediador")).body.partida;
+      for (let i = 0; i < 3; i++) partida = (await decideix(a, partida, "a")).body.partida;
+
+      const res = await request(a).post("/api/resum").send({ partida });
+
+      const primer = res.body.cami[0];
+      expect(primer.opcions.map((o: { opcioId: string; triada: boolean }) => [o.opcioId, o.triada])).toEqual([
+        ["a", false],
+        ["b", false],
+        ["c", false],
+        ["p", true],
+      ]);
+      expect(primer.opcions[0].branca).toMatchObject({ convivencia: expect.any(Number) });
+    });
+
+    it("limita les peticions a /api/decision", async () => {
+      const a = app({ ordreFix: [2, 16, 6, 21], limitDecisions: { finestraMs: 60_000, max: 2 } });
+      const cos = { partida: INICI, situacioId: "situacio-2", opcioId: "a" };
+
+      const estats = [];
+      for (let i = 0; i < 3; i++) estats.push((await request(a).post("/api/decision").send(cos)).status);
+
+      expect(estats).toEqual([200, 200, 429]);
     });
   });
 

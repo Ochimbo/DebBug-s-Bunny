@@ -16,6 +16,11 @@ export interface LlmRequest {
   messages: LlmMessage[];
   /** S'avorta quan s'esgota el temps límit. */
   signal: AbortSignal;
+  /**
+   * Temperatura demanada (p. ex. 0 perquè el mateix text doni el mateix resultat). Només l'envien
+   * els proveïdors que l'accepten: els models actuals de Claude la rebutgen.
+   */
+  temperature?: number;
 }
 
 export interface LlmProvider {
@@ -92,7 +97,7 @@ export function createOpenAiCompatibleProvider(options: OpenAiCompatibleOptions)
   return {
     name: "openai",
     model: options.model,
-    async complete({ system, messages, signal }) {
+    async complete({ system, messages, signal, temperature }) {
       const response = await fetchFn(url, {
         method: "POST",
         headers: {
@@ -102,6 +107,7 @@ export function createOpenAiCompatibleProvider(options: OpenAiCompatibleOptions)
         body: JSON.stringify({
           model: options.model,
           messages: [{ role: "system", content: system }, ...messages],
+          ...(temperature !== undefined ? { temperature } : {}),
         }),
         signal,
       });

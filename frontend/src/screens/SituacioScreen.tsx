@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Indicator, IndicatorValues, Introduccio, Scenario, SeguentApi } from "../api/types";
+import type { GameContent, Indicator, IndicatorValues, InvalidacioApi, Introduccio, Scenario, SeguentApi } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { BotoMenu } from "../components/Menu";
 import { Horitzo } from "../components/Horitzo";
+import { ModalInvalidacio } from "../components/ModalInvalidacio";
 import { PantallaCarrega } from "../components/PantallaCarrega";
+import { PropostaLliure } from "../components/PropostaLliure";
 import type { Decisio } from "../game/useJoc";
 import { MAX_CONTENT_WIDTH, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
@@ -27,6 +29,13 @@ interface Props {
   enviant: boolean;
   error?: string;
   onDecidir: (decisio: Decisio) => void;
+  /** Si el backend pot analitzar propostes lliures. */
+  propostes?: GameContent["propostes"];
+  /** Proposta lliure bloquejada en aquesta situació. */
+  propostaBloquejada?: boolean;
+  /** Pop-up quan la proposta lliure no compta. */
+  invalidacio?: InvalidacioApi;
+  onTancaInvalidacio?: () => void;
 }
 
 const LLETRES = ["A", "B", "C", "D", "E"];
@@ -42,14 +51,26 @@ const FRASES_DECISIO = [
 ];
 
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
-export function SituacioScreen({ situacio, seguent, indicadors, estat, introduccio, enviant, error, onDecidir }: Props) {
+export function SituacioScreen({
+  situacio,
+  seguent,
+  indicadors,
+  estat,
+  introduccio,
+  enviant,
+  error,
+  onDecidir,
+  propostes,
+  propostaBloquejada = false,
+  invalidacio,
+  onTancaInvalidacio = () => {},
+}: Props) {
   const styles = useStyles();
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
   const textDiferit = introduccio?.situacioId === situacio.id ? introduccio.text : diferit?.per;
 
-  if (enviant) return <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
@@ -109,6 +130,14 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
             })}
           </View>
 
+          <PropostaLliure
+            disponible={propostes?.disponible ?? false}
+            motiuNoDisponible={propostes?.motiu}
+            bloquejada={propostaBloquejada}
+            enviant={enviant}
+            onProposar={(freeText) => onDecidir({ freeText })}
+          />
+
           {error && (
             <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
               {error}
@@ -124,11 +153,19 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
         </View>
         <Horitzo />
       </ScrollView>
+      <ModalInvalidacio invalidacio={invalidacio} onTanca={onTancaInvalidacio} />
+      {/* Per sobre de la pantalla, sense desmuntar-la: es conserven l'opció triada i el text de la proposta. */}
+      {enviant && (
+        <View style={styles.carrega}>
+          <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
 
 const useStyles = creaEstils((colors) => ({
+  carrega: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1, justifyContent: "space-between" },
   contingut: {

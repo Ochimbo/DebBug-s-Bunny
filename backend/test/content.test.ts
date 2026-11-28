@@ -17,6 +17,7 @@ const FIXTURE_FILES = {
   indicators: "indicators.json",
   library: "hackeps_50_situacions.json",
   arbre: "arbre.json",
+  actuacions: "actuacions.json",
 } as const;
 
 /** Copia el contingut real a una carpeta temporal, aplicant-hi canvis per fitxer. */
@@ -190,6 +191,14 @@ describe("loadContent amb contingut invàlid", () => {
     await writeFixture(dir, { library: broken });
 
     await expect(loadContent(dir)).rejects.toThrow(/perfil desconegut «turista»/);
+  });
+
+  it("rebutja un arbre amb una etiqueta que no és a actuacions.json", async () => {
+    const actuacions = (await readRealJson(FIXTURE_FILES.actuacions)) as { actuacions: Array<{ id: string }> };
+    actuacions.actuacions = actuacions.actuacions.filter((a) => a.id !== "terrasses-cada-dia");
+    await writeFixture(dir, { actuacions });
+
+    await expect(loadContent(dir)).rejects.toThrow(/actuacions\.json[\s\S]*terrasses-cada-dia/);
   });
 
   it("rebutja un JSON mal format", async () => {

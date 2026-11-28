@@ -27,7 +27,7 @@ function PerQue({ resultat }: { resultat: DecisionResult }) {
   const styles = useStyles();
   const [obert, setObert] = useState(true);
   const { regles, diferit } = resultat;
-  if (regles.length === 0 && !diferit) return null;
+  if (regles.length === 0 && !diferit && !resultat.proposta) return null;
   return (
     <View style={styles.perQue}>
       <Pressable
@@ -53,9 +53,32 @@ function PerQue({ resultat }: { resultat: DecisionResult }) {
               • {regla}
             </Text>
           ))}
+          {resultat.proposta &&
+            Object.entries(resultat.proposta.justificacio).map(([indicador, frase]) => (
+              <Text key={indicador} style={styles.perQueText}>
+                • {indicador}: {frase}
+              </Text>
+            ))}
         </View>
       )}
     </View>
+  );
+}
+
+/** Proposta lliure: com l'ha entesa la IA i, si n'hi ha, els avisos (poc viable, sense efecte…). */
+function AvisProposta({ resultat }: { resultat: DecisionResult }) {
+  const styles = useStyles();
+  const { proposta } = resultat;
+  if (!proposta) return null;
+  return (
+    <>
+      <Text style={styles.perQueText}>Com ho ha entès la IA: {proposta.interpretacio}</Text>
+      {proposta.avisos.map((avis) => (
+        <View key={avis} style={styles.avis} accessibilityRole="alert">
+          <Text style={styles.avisText}>{avis}</Text>
+        </View>
+      ))}
+    </>
   );
 }
 
@@ -121,6 +144,7 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
         <View style={styles.consequencia}>
           <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
         </View>
+        <AvisProposta resultat={resultat} />
         <PerQue resultat={resultat} />
 
         <Text style={styles.seccio} accessibilityRole="header">

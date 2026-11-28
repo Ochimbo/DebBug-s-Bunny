@@ -21,7 +21,7 @@ function estatInicial(indicadors: Indicator[]): EstatPlaca {
 
 /** Tria quina pantalla es veu segons el punt de la partida. */
 export function Joc({ content }: { content: GameContent }) {
-  const { state, introduccio, comencar, decidir, seguent, reiniciar } = useJoc();
+  const { state, introduccio, comencar, decidir, seguent, reiniciar, tancaInvalidacio } = useJoc();
   const { pantalla } = state;
 
   // Com està la plaça abans de cada decisió: el darrer resultat o, en començar, els valors inicials.
@@ -83,6 +83,10 @@ export function Joc({ content }: { content: GameContent }) {
         enviant={pantalla.enviant}
         error={pantalla.error}
         onDecidir={decidir}
+        propostes={content.propostes}
+        propostaBloquejada={state.partida?.propostes?.[situacio.id]?.bloquejada ?? false}
+        invalidacio={pantalla.invalidacio}
+        onTancaInvalidacio={tancaInvalidacio}
       />
     );
   }

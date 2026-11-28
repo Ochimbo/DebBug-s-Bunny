@@ -45,6 +45,7 @@
   - `backend/src/engine/arbre.ts`: condiciones en JSON (sin `eval`), reglas, cola de diferidos, reconstrucción de la partida a partir de `{ llavor, historial }` y contrafactuales deterministas.
   - API: `POST /api/partida`, `/api/decision` (con la partida), `/api/introduccio` y `/api/resum`. La IA recibe los impactos decididos y escribe la introducción de los diferidos (prompt `content/prompts/introduccio.md`).
   - App: el backend dice qué situación toca; «Per què ha passat això» en las reacciones; pantalla final con el camino como un árbol y «Si haguessis triat X…».
+- **Propuesta libre «✍️ La teva proposta»** (rama `feat/resposta-oberta`): la IA genera una opción nueva con el formato de la biblioteca, el código la verifica (escala, viabilidad, etiquetas de `content/actuacions.json`) y se juega por el árbol como las demás. Invalidación (ofensiva, manipulación, delegación, fuera de tema) con pop-up y bloqueo por situación controlado en el backend, prefiltro de delegación, caché, límite de peticiones y `npm run provar -- --lliure`. Detalles en `docs/DECISIONS.md` (punto 2) y `docs/IA.md` (sección 7).
 
 ## Archivos y carpetas que toco
 
