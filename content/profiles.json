@@ -1,0 +1,7 @@
+[
+  { "id": "vei", "name": "Veí" },
+  { "id": "jove", "name": "Jove" },
+  { "id": "comerciant", "name": "Comerciant" },
+  { "id": "gent-gran", "name": "Gent gran" },
+  { "id": "mobilitat-reduida", "name": "Mobilitat reduïda" }
+]
