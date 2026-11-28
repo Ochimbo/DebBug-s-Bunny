@@ -181,6 +181,8 @@ export const tipus = {
   etiquetaForta: { fontFamily: fonts.titol, fontSize: 15, lineHeight: 20 },
   /** Text principal llarg: context de la situació, conseqüència, intro. */
   cosGran: { fontFamily: fonts.text, fontSize: 18, lineHeight: 25 },
+  /** Text principal a l'ordinador (intro, rol dels personatges). */
+  cosMoltGran: { fontFamily: fonts.text, fontSize: 22, lineHeight: 31 },
   cos: { fontFamily: fonts.text, fontSize: 17, lineHeight: 24 },
   cosCursiva: { fontFamily: fonts.textCursiva, fontSize: 17, lineHeight: 24 },
   cosNegreta: { fontFamily: fonts.textNegreta, fontSize: 17, lineHeight: 24 },

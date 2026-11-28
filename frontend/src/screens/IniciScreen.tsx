@@ -48,10 +48,10 @@ const PAGINES: Pagina[] = [
     text:
       "Una plaça de Lleida que comparteixen persones molt diferents: una veïna, un jove, una comerciant, " +
       "una persona gran i una persona amb mobilitat reduïda.",
-    visual: (estils) => (
-      <View style={{ flexDirection: "row", gap: spacing.xs }}>
+    visual: (estils, esAmple) => (
+      <View style={{ flexDirection: "row", gap: esAmple ? spacing.md : spacing.xs }}>
         {PERFILS.map((id) => (
-          <Retrat key={id} perfilId={id} mida={56} />
+          <Retrat key={id} perfilId={id} mida={esAmple ? 120 : 56} />
         ))}
       </View>
     ),
@@ -61,11 +61,11 @@ const PAGINES: Pagina[] = [
     text:
       "A cada torn arriba una situació de convivència: soroll, terrasses, neteja, mobilitat… Tria què fer entre " +
       "tres opcions. No hi ha respostes correctes: totes tenen conseqüències.",
-    visual: (estils) => (
-      <View style={{ flexDirection: "row", gap: spacing.md }}>
+    visual: (estils, esAmple) => (
+      <View style={{ flexDirection: "row", gap: esAmple ? spacing.lg : spacing.md }}>
         {["A", "B", "C"].map((lletra) => (
-          <View key={lletra} style={estils.lletra}>
-            <Text style={estils.lletraText}>{lletra}</Text>
+          <View key={lletra} style={[estils.lletra, esAmple && estils.lletraAmple]}>
+            <Text style={[estils.lletraText, esAmple && estils.lletraTextAmple]}>{lletra}</Text>
           </View>
         ))}
       </View>
@@ -76,10 +76,10 @@ const PAGINES: Pagina[] = [
     text:
       "Els indicadors de la plaça pugen o baixen i cada persona et diu què en pensa. Al final, un mediador repassa " +
       "el teu camí i què hauria passat amb altres decisions.",
-    visual: () => (
-      <View style={{ flexDirection: "row", gap: spacing.sm }}>
+    visual: (_estils, esAmple) => (
+      <View style={{ flexDirection: "row", gap: esAmple ? spacing.lg : spacing.sm }}>
         {INDICADORS_EXEMPLE.map((i) => (
-          <IconaIndicador key={i.id} id={i.id} valor={i.valor} mida={40} />
+          <IconaIndicador key={i.id} id={i.id} valor={i.valor} mida={esAmple ? 76 : 40} />
         ))}
       </View>
     ),
@@ -92,9 +92,9 @@ const PAGINES: Pagina[] = [
         {INDICADORS_INTRO.map((i) => (
           <View key={i.id} style={[estils.cela, esAmple && estils.celaAmple]}>
             <View style={estils.targetaIndicador} accessible accessibilityLabel={`${i.nom}: ${i.descripcio}`}>
-              <IconaIndicador id={i.id} valor={100} mida={44} />
-              <Text style={estils.indicadorNom}>{i.nom}</Text>
-              <Text style={estils.indicadorDescripcio}>{i.descripcio}</Text>
+              <IconaIndicador id={i.id} valor={100} mida={esAmple ? 64 : 44} />
+              <Text style={[estils.indicadorNom, esAmple && estils.indicadorNomAmple]}>{i.nom}</Text>
+              <Text style={[estils.indicadorDescripcio, esAmple && estils.indicadorDescripcioAmple]}>{i.descripcio}</Text>
             </View>
           </View>
         ))}
@@ -196,6 +196,7 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
   const { esAmple } = useDisseny();
   const [index, setIndex] = useState(0);
   const [ample, setAmple] = useState(0);
+  const [alt, setAlt] = useState(0);
   const carrusel = useRef<FlatList<Pagina>>(null);
   const esUltima = index === PAGINES.length - 1;
 
@@ -221,7 +222,13 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
         </Pressable>
       </View>
 
-      <View style={estils.lliscable} onLayout={(e) => setAmple(e.nativeEvent.layout.width)}>
+      <View
+        style={estils.lliscable}
+        onLayout={(e) => {
+          setAmple(e.nativeEvent.layout.width);
+          setAlt(e.nativeEvent.layout.height);
+        }}
+      >
         {ample > 0 && (
           <FlatList
             ref={carrusel}
@@ -238,16 +245,17 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
             }}
             renderItem={({ item }) => (
               <ScrollView
-                style={{ width: ample }}
+                // Cada pàgina ocupa tot el carrusel, i el contingut queda centrat verticalment.
+                style={{ width: ample, height: alt }}
                 contentContainerStyle={estils.introCos}
                 showsVerticalScrollIndicator={false}
                 nestedScrollEnabled
               >
                 <View style={estils.visual}>{item.visual(estils, esAmple)}</View>
-                <Text style={estils.introTitol} accessibilityRole="header">
+                <Text style={[estils.introTitol, esAmple && estils.introTitolAmple]} accessibilityRole="header">
                   {item.titol}
                 </Text>
-                <Text style={estils.introText}>{item.text}</Text>
+                <Text style={[estils.introText, esAmple && estils.introTextAmple]}>{item.text}</Text>
               </ScrollView>
             )}
           />
@@ -332,9 +340,14 @@ const useEstils = creaEstils((colors) => ({
   },
   indicadorNom: { ...tipus.etiquetaForta, color: colors.text, textAlign: "center" },
   indicadorDescripcio: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
+  indicadorNomAmple: { ...tipus.titol3 },
+  indicadorDescripcioAmple: { ...tipus.petit },
   visual: { alignItems: "center", marginBottom: spacing.md },
   introTitol: { ...tipus.titol1, color: colors.text, textAlign: "center" },
   introText: { ...tipus.cosGran, color: colors.text, textAlign: "center" },
+  // A l'ordinador, el títol i el text de cada pàgina, més grans.
+  introTitolAmple: { ...tipus.display },
+  introTextAmple: { ...tipus.cosMoltGran, maxWidth: 720 },
   punts: { flexDirection: "row", justifyContent: "center", gap: spacing.sm },
   punt: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border },
   puntActiu: { backgroundColor: colors.ink, width: 24 },
@@ -347,4 +360,6 @@ const useEstils = creaEstils((colors) => ({
     justifyContent: "center",
   },
   lletraText: { ...tipus.titol1, color: paleta.ocre },
+  lletraAmple: { width: 104, height: 104, borderRadius: radius.lg },
+  lletraTextAmple: { ...tipus.portada },
 }));

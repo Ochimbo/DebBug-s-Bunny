@@ -6,6 +6,10 @@ import { Retrat } from "./Retrat";
 
 interface Props {
   profile: Profile;
+  /** Omple l'alçada disponible: a la graella d'ordinador, totes les targetes d'una fila fan igual. */
+  omple?: boolean;
+  /** Nom, edat i rol més grans (ordinador). */
+  gran?: boolean;
 }
 
 function Llista({ titol, items }: { titol: string; items: string[] }) {
@@ -22,17 +26,17 @@ function Llista({ titol, items }: { titol: string; items: string[] }) {
   );
 }
 
-export function ProfileCard({ profile }: Props) {
+export function ProfileCard({ profile, omple = false, gran = false }: Props) {
   const styles = useStyles();
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, omple && styles.omple]}>
       <View style={styles.header}>
         <Retrat perfilId={profile.id} emoji={profile.emoji} mida={96} />
         <View style={styles.qui}>
-          <Text style={styles.nom} accessibilityRole="header">
+          <Text style={[styles.nom, gran && styles.nomGran]} accessibilityRole="header">
             {profile.nom} · {profile.edat}
           </Text>
-          <Text style={styles.rol}>{profile.rol}</Text>
+          <Text style={[styles.rol, gran && styles.rolGran]}>{profile.rol}</Text>
         </View>
       </View>
       <Text style={styles.descripcio}>{profile.descripcio}</Text>
@@ -44,6 +48,7 @@ export function ProfileCard({ profile }: Props) {
 }
 
 const useStyles = creaEstils((colors) => ({
+  omple: { flex: 1 },
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
@@ -56,6 +61,8 @@ const useStyles = creaEstils((colors) => ({
   qui: { flexShrink: 1, gap: 2, paddingBottom: spacing.xs },
   nom: { ...tipus.titol2, color: colors.text },
   rol: { ...tipus.cos, color: colors.textMuted },
+  nomGran: { ...tipus.display },
+  rolGran: { ...tipus.cosMoltGran },
   descripcio: { ...tipus.cos, color: colors.text },
   section: { gap: 2 },
   sectionTitle: { ...tipus.etiquetaForta, color: colors.accent },
