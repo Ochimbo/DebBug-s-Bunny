@@ -125,9 +125,28 @@ export interface TornCami {
   opcions: OpcioCami[];
 }
 
+export interface MediadorDecisio {
+  torn: number;
+  titol: string;
+  analisi: string;
+}
+
+export interface MediadorSortida {
+  sintesi: string;
+  decisions: MediadorDecisio[];
+  perspectives: string;
+  contrafactuals: string;
+}
+
+export interface MediadorResult {
+  source: "ia" | "reserva";
+  sortida: MediadorSortida;
+}
+
 export interface ResumApi {
   real: { convivencia: number; satisfaccio: Record<string, number> };
   cami: TornCami[];
+  mediador: MediadorResult;
 }
 
 export interface Convivencia {

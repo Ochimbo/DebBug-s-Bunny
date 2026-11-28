@@ -1,12 +1,18 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { createIntroService } from "./ai/introduccio.js";
+import { createMediadorService } from "./ai/mediador.js";
 import { buildSystemPrompt } from "./ai/prompt.js";
 import { createProvider } from "./ai/providers.js";
 import { createReactionsService } from "./ai/reactions.js";
 import { loadConfig, type Config } from "./config.js";
 import type { Arbre } from "./content/arbre.js";
-import { loadGame, loadIntroPrompt, loadReactionsPrompt } from "./content/loadContent.js";
+import {
+  loadGame,
+  loadIntroPrompt,
+  loadMediadorPrompt,
+  loadReactionsPrompt,
+} from "./content/loadContent.js";
 import type { GameContent } from "./content/schemas.js";
 import { createDecider, type Decide } from "./decision.js";
 import type { Base } from "./engine/arbre.js";
@@ -50,10 +56,11 @@ export async function createRuntime(
   const contentDir = config.contentDir
     ? path.resolve(BACKEND_DIR, config.contentDir)
     : DEFAULT_CONTENT_DIR;
-  const [{ content, arbre }, reactionsPrompt, introPrompt] = await Promise.all([
+  const [{ content, arbre }, reactionsPrompt, introPrompt, mediadorPrompt] = await Promise.all([
     loadGame(contentDir),
     loadReactionsPrompt(contentDir),
     loadIntroPrompt(contentDir),
+    loadMediadorPrompt(contentDir),
   ]);
 
   // El terminal pot fixar el primer torn per comparar opcions des del mateix estat.
@@ -86,6 +93,15 @@ export async function createRuntime(
     systemPrompt: introPrompt,
     timeoutMs: config.ai.timeoutMs,
   });
+
+  const mediador = createMediadorService({
+    provider,
+    mode: config.ai.mode,
+    profiles: content.perfils,
+    systemPrompt: mediadorPrompt,
+    timeoutMs: config.ai.timeoutMs,
+  });
+
   const base: Base = { arbre: arbrePartida, perfils: content.perfils, indicadors: content.indicadors };
 
   return {
@@ -93,7 +109,7 @@ export async function createRuntime(
     content,
     arbre: arbrePartida,
     ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
-    partida: createPartidaService({ content, base, reactions, intro }),
+    partida: createPartidaService({ content, base, reactions, intro, mediador }),
     torns: arbre.mandat.torns,
     decide: createDecider({ content, reactions }),
   };

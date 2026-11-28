@@ -2,6 +2,7 @@ import path from "node:path";
 import request from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createIntroService } from "../src/ai/introduccio.js";
+import { createMediadorService } from "../src/ai/mediador.js";
 import type { LlmProvider } from "../src/ai/providers.js";
 import { createReactionsService } from "../src/ai/reactions.js";
 import { createApp } from "../src/app.js";
@@ -39,6 +40,14 @@ describe("API", () => {
       logger: silent,
     });
     const intro = createIntroService({ provider, mode: "ia", systemPrompt: "INTRO", timeoutMs: 1000, logger: silent });
+    const mediador = createMediadorService({
+      provider,
+      mode: "ia",
+      profiles: content.perfils,
+      systemPrompt: "MEDIADOR",
+      timeoutMs: 1000,
+      logger: silent,
+    });
     return createApp({
       content,
       corsOrigins: [ALLOWED_ORIGIN],
@@ -49,6 +58,7 @@ describe("API", () => {
         base: { arbre: arbreDelJoc, perfils: content.perfils, indicadors: content.indicadors },
         reactions,
         intro,
+        mediador,
         novaLlavor: () => LLAVOR,
       }),
     });
@@ -234,7 +244,7 @@ describe("API", () => {
   });
 
   describe("POST /api/resum", () => {
-    it("dona el camí i què hauria passat amb cada opció no triada", async () => {
+    it("dona el camí, què hauria passat amb cada opció no triada i el mediador", async () => {
       const a = app();
       const partida = await jugaTot(a, "a");
 
@@ -250,6 +260,15 @@ describe("API", () => {
         }
       }
       expect(res.body.real.convivencia).toEqual(expect.any(Number));
+      expect(res.body.mediador).toMatchObject({
+        source: "reserva",
+        sortida: {
+          sintesi: expect.any(String),
+          decisions: expect.any(Array),
+          perspectives: expect.any(String),
+          contrafactuals: expect.any(String),
+        },
+      });
     });
 
     it("és determinista", async () => {

@@ -110,3 +110,9 @@ export async function loadIntroPrompt(contentDir: string): Promise<string> {
   if (!text.trim()) throw new ContentError(file, "és buit");
   return text;
 }
+
+export async function loadMediadorPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "mediador.md");
+  if (!text.trim()) throw new ContentError(file, "és buit");
+  return text;
+}

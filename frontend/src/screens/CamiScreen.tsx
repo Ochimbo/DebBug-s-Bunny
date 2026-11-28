@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { GameContent, OpcioCami, ResumApi, TornCami } from "../api/types";
+import type { GameContent, MediadorDecisio, OpcioCami, ResumApi, TornCami } from "../api/types";
 import { Boto } from "../components/Boto";
 import { Canvi } from "../components/Canvi";
 import { comparaBranca, fraseBranca } from "../game/format";
@@ -39,17 +39,42 @@ function Branca({ content, resum, opcio }: { content: GameContent; resum: ResumA
   );
 }
 
+/** Lectura neutra del mediador final sobre la partida, els perfils i els contrafactuals. */
+function MediadorCard({ resum }: { resum: ResumApi }) {
+  const { source, sortida } = resum.mediador;
+  return (
+    <View style={styles.mediadorCard}>
+      <View style={styles.mediadorCapcalera}>
+        <Text style={styles.mediadorTitol} accessibilityRole="header">
+          Lectura del mediador
+        </Text>
+        <Text style={styles.fontEtiqueta}>{source === "ia" ? "IA" : "Reserva"}</Text>
+      </View>
+
+      <Text style={styles.mediadorText}>{sortida.sintesi}</Text>
+
+      <Text style={styles.etiqueta}>Perspectives en joc</Text>
+      <Text style={styles.mediadorText}>{sortida.perspectives}</Text>
+
+      <Text style={styles.etiqueta}>Què hauria canviat (contrafactuals)</Text>
+      <Text style={styles.mediadorText}>{sortida.contrafactuals}</Text>
+    </View>
+  );
+}
+
 /** Una fila de l'arbre: la situació, l'opció triada destacada i les altres en gris. */
 function Fila({
   content,
   resum,
   torn,
+  analisiMediador,
   seleccionada,
   onSelecciona,
 }: {
   content: GameContent;
   resum: ResumApi;
   torn: TornCami;
+  analisiMediador?: MediadorDecisio;
   seleccionada: string | undefined;
   onSelecciona: (opcioId: string | undefined) => void;
 }) {
@@ -88,15 +113,24 @@ function Fila({
             ),
           )}
         </View>
+        {analisiMediador && (
+          <View style={styles.analisiDecisio}>
+            <Text style={styles.analisiEtiqueta}>Mediador · impacte en els perfils</Text>
+            <Text style={styles.analisiText}>{analisiMediador.analisi}</Text>
+          </View>
+        )}
         {opcioSeleccionada && <Branca content={content} resum={resum} opcio={opcioSeleccionada} />}
       </View>
     </View>
   );
 }
 
-/** Pantalla final: el camí de la partida com un arbre i què hauria passat amb les altres opcions. */
+/** Pantalla final: el camí de la partida com un arbre, lectura del mediador i contrafactuals. */
 export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
   const [seleccio, setSeleccio] = useState<{ torn: number; opcioId: string } | undefined>();
+  const decisionsPerTorn = new Map(
+    (resum?.mediador.sortida.decisions ?? []).map((d) => [d.torn, d]),
+  );
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
@@ -108,7 +142,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
         {!resum && !error && (
           <View style={styles.esperant}>
             <ActivityIndicator color={colors.accent} />
-            <Text style={styles.subtitol}>Repassant les decisions…</Text>
+            <Text style={styles.subtitol}>Repassant les decisions i preparant el mediador…</Text>
           </View>
         )}
         {error && (
@@ -122,6 +156,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
             <Text style={styles.subtitol}>
               Convivència final: {resum.real.convivencia}. Toca una opció en gris per veure què hauria passat.
             </Text>
+            <MediadorCard resum={resum} />
             <View style={styles.arbre}>
               {resum.cami.map((torn) => (
                 <Fila
@@ -129,6 +164,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
                   content={content}
                   resum={resum}
                   torn={torn}
+                  analisiMediador={decisionsPerTorn.get(torn.torn)}
                   seleccionada={seleccio?.torn === torn.torn ? seleccio.opcioId : undefined}
                   onSelecciona={(opcioId) => setSeleccio(opcioId ? { torn: torn.torn, opcioId } : undefined)}
                 />
@@ -157,6 +193,43 @@ const styles = StyleSheet.create({
   subtitol: { fontSize: 16, lineHeight: 22, color: colors.textMuted },
   esperant: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: MIN_TOUCH_TARGET },
   error: { fontSize: 15, lineHeight: 21, color: colors.error },
+  mediadorCard: {
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    gap: spacing.xs,
+  },
+  mediadorCapcalera: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: spacing.sm,
+  },
+  mediadorTitol: { fontSize: 18, fontWeight: "700", color: colors.text },
+  fontEtiqueta: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: colors.accent,
+    backgroundColor: colors.accentSoft,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: 2,
+    borderRadius: radius.sm ?? 4,
+    textTransform: "uppercase",
+  },
+  mediadorText: { fontSize: 14, lineHeight: 20, color: colors.text },
+  analisiDecisio: {
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.sm,
+    gap: 2,
+    marginTop: spacing.xs,
+  },
+  analisiEtiqueta: { fontSize: 11, fontWeight: "700", color: colors.accent, textTransform: "uppercase" },
+  analisiText: { fontSize: 14, lineHeight: 20, color: colors.text },
   arbre: { borderLeftWidth: 3, borderLeftColor: colors.accent, marginLeft: spacing.sm },
   fila: { flexDirection: "row", paddingBottom: spacing.lg },
   node: {

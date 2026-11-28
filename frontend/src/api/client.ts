@@ -7,6 +7,8 @@ import type {
   EstatPartida,
   GameContent,
   Introduccio,
+  MediadorResult,
+  MediadorSortida,
   PartidaApi,
   ResumApi,
 } from "./types";
@@ -105,8 +107,29 @@ const isEstatPartida = (data: unknown): data is EstatPartida =>
 const isIntroduccio = (data: unknown): data is Introduccio =>
   isObject(data) && typeof data.text === "string" && typeof data.situacioId === "string";
 
+function isMediadorSortida(data: unknown): data is MediadorSortida {
+  return (
+    isObject(data) &&
+    typeof data.sintesi === "string" &&
+    Array.isArray(data.decisions) &&
+    typeof data.perspectives === "string" &&
+    typeof data.contrafactuals === "string"
+  );
+}
+
+function isMediadorResult(data: unknown): data is MediadorResult {
+  return (
+    isObject(data) &&
+    (data.source === "ia" || data.source === "reserva") &&
+    isMediadorSortida(data.sortida)
+  );
+}
+
 const isResum = (data: unknown): data is ResumApi =>
-  isObject(data) && isObject(data.real) && Array.isArray(data.cami);
+  isObject(data) &&
+  isObject(data.real) &&
+  Array.isArray(data.cami) &&
+  isMediadorResult(data.mediador);
 
 function postJson(path: string, body: unknown, timeoutMs: number): Promise<unknown> {
   return requestJson(path, timeoutMs, {
@@ -131,7 +154,7 @@ export async function postIntroduccio(partida: PartidaApi): Promise<Introduccio>
 }
 
 export async function postResum(partida: PartidaApi): Promise<ResumApi> {
-  return checked(await postJson("/api/resum", { partida }, GAME_TIMEOUT_MS), isResum);
+  return checked(await postJson("/api/resum", { partida }, INTRO_TIMEOUT_MS), isResum);
 }
 
 export async function fetchGame(): Promise<GameContent> {

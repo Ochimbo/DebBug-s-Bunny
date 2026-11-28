@@ -6,6 +6,7 @@
  */
 import { randomInt } from "node:crypto";
 import type { IntroResult, IntroService } from "./ai/introduccio.js";
+import type { MediadorResult, MediadorService } from "./ai/mediador.js";
 import type { ReactionsService } from "./ai/reactions.js";
 import { libraryIdFor, scenarioIdFor } from "./content/library.js";
 import type { GameContent, Scenario } from "./content/schemas.js";
@@ -89,13 +90,14 @@ export interface ResumApi {
     diferit?: DiferitApi;
     opcions: OpcioCami[];
   }>;
+  mediador: MediadorResult;
 }
 
 export interface PartidaService {
   estat(partida?: PartidaApi): EstatPartidaApi;
   decidir(partida: PartidaApi, situacioId: string, opcioId: string): Promise<DecisioPartida>;
   introduccio(partida: PartidaApi): Promise<IntroResult & { situacioId: string }>;
-  resum(partida: PartidaApi): ResumApi;
+  resum(partida: PartidaApi): Promise<ResumApi>;
 }
 
 export function createPartidaService(deps: {
@@ -103,6 +105,7 @@ export function createPartidaService(deps: {
   base: Base;
   reactions: ReactionsService;
   intro: IntroService;
+  mediador: MediadorService;
   novaLlavor?: () => number;
 }): PartidaService {
   const { content, base } = deps;
@@ -232,7 +235,7 @@ export function createPartidaService(deps: {
       return { ...result, situacioId: scenario.id };
     },
 
-    resum(partida) {
+    async resum(partida) {
       const engine = toEngine(partida);
       const sim = replay(engine);
       if (sim.seguent) throw new PartidaError(409, "La partida encara no s'ha acabat.");
@@ -240,7 +243,7 @@ export function createPartidaService(deps: {
       const ambTitol = (motiu: string) =>
         motiu.replace(/situació (\d+)/, (_, id: string) => `situació «${scenarioFor(Number(id)).titol}»`);
 
-      return {
+      const baseResum: Omit<ResumApi, "mediador"> = {
         real: cf.real,
         cami: sim.torns.map((t) => {
           const scenario = scenarioFor(t.situacio);
@@ -270,6 +273,9 @@ export function createPartidaService(deps: {
           };
         }),
       };
+
+      const mediador = await deps.mediador.request(baseResum as ResumApi);
+      return { ...baseResum, mediador };
     },
   };
 }
