@@ -188,6 +188,24 @@ describe("resolveTurn", () => {
     expect(result.convivencia.despres.valor).toBe(35);
   });
 
+  it("oblida una part de la satisfacció abans de sumar la decisió nova", () => {
+    const first = resolveTurn(start(), exampleTurn, PROFILES);
+    const neutral = { valida: true, impactes: zeroImpacts(), ajustos: {} };
+    const second = resolveTurn(first.estat, neutral, PROFILES);
+
+    // Veïna: 75 → 50 + (75 − 50) × 0,8 = 70, sense impactes ni ajust.
+    expect(second.satisfaccio[0]).toMatchObject({ abans: 75, despres: 70, oblit: -5 });
+    // Persona gran: 95 → 86.
+    expect(second.satisfaccio[3]).toMatchObject({ abans: 95, despres: 86, oblit: -9 });
+  });
+
+  it("no oblida res si la resposta no és vàlida", () => {
+    const first = resolveTurn(start(), exampleTurn, PROFILES);
+    const invalid = resolveTurn(first.estat, { ...exampleTurn, valida: false }, PROFILES);
+
+    expect(invalid.satisfaccio.every((s) => s.oblit === 0 && s.canvi === 0)).toBe(true);
+  });
+
   it("retorna el nou estat per encadenar decisions", () => {
     const first = resolveTurn(start(), exampleTurn, PROFILES);
     const second = resolveTurn(first.estat, exampleTurn, PROFILES);

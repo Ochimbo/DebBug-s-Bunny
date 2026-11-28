@@ -25,3 +25,10 @@ export const UNHAPPY_THRESHOLD = 25;
 export const PENALTY_PER_UNHAPPY = 10;
 /** Punts de convivència que es perden per cada punt de desviació típica entre perfils. */
 export const PENALTY_PER_DEVIATION_POINT = 0.5;
+
+/**
+ * Factor d'oblit de la satisfacció (💡 pendent de validar amb l'equip). A cada decisió vàlida,
+ * la satisfacció de cada perfil es retorna una part cap al valor inicial abans de sumar-hi l'impacte.
+ * 1 = acumulació estricta (sense oblit); 0,8 = cada torn es conserva el 80 % de la diferència.
+ */
+export const SATISFACTION_RETENTION = 0.8;
