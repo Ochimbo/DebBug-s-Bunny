@@ -1,13 +1,15 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import {
-  indicatorsSchema,
-  profilesSchema,
-  scenarioSchema,
-  type GameContent,
-  type Scenario,
-} from "./schemas.js";
+  GAME_FILE,
+  gameSelectionSchema,
+  LIBRARY_FILE,
+  libraryProblems,
+  librarySchema,
+  selectScenarios,
+} from "./library.js";
+import { indicatorsSchema, profilesSchema, type GameContent, type Scenario } from "./schemas.js";
 
 /** Error de contingut: indica sempre quin fitxer falla i per què. */
 export class ContentError extends Error {
@@ -42,28 +44,35 @@ async function parseFile<T>(file: string, schema: z.ZodType<T>): Promise<T> {
   return result.data;
 }
 
-async function loadScenarios(dir: string): Promise<Scenario[]> {
-  const files = (await readdir(dir)).filter((f) => f.endsWith(".json")).sort();
-  const scenarios = await Promise.all(
-    files.map((f) => parseFile(path.join(dir, f), scenarioSchema)),
-  );
-  const seen = new Set<string>();
-  for (const scenario of scenarios) {
-    if (seen.has(scenario.id)) {
-      throw new ContentError(dir, `id de situació repetit: «${scenario.id}»`);
-    }
-    seen.add(scenario.id);
+/** Situacions de la partida: les de `partida.json`, agafades de la biblioteca. */
+async function loadScenarios(contentDir: string, profileIds: readonly string[]): Promise<Scenario[]> {
+  const libraryFile = path.join(contentDir, LIBRARY_FILE);
+  const gameFile = path.join(contentDir, GAME_FILE);
+  const [library, selection] = await Promise.all([
+    parseFile(libraryFile, librarySchema),
+    parseFile(gameFile, gameSelectionSchema),
+  ]);
+  const problems = libraryProblems(library, profileIds);
+  if (problems.length > 0) {
+    throw new ContentError(libraryFile, problems.join("\n"));
   }
-  return scenarios;
+  try {
+    return selectScenarios(library, selection);
+  } catch (error) {
+    throw new ContentError(gameFile, (error as Error).message);
+  }
 }
 
 /** Llegeix i valida tot el contingut del joc. Falla de seguida si alguna cosa no quadra. */
 export async function loadContent(contentDir: string): Promise<GameContent> {
-  const [perfils, indicadors, situacions] = await Promise.all([
+  const [perfils, indicadors] = await Promise.all([
     parseFile(path.join(contentDir, "profiles.json"), profilesSchema),
     parseFile(path.join(contentDir, "indicators.json"), indicatorsSchema),
-    loadScenarios(path.join(contentDir, "scenarios")),
   ]);
+  const situacions = await loadScenarios(
+    contentDir,
+    perfils.map((p) => p.id),
+  );
   return { perfils, indicadors, situacions };
 }
 

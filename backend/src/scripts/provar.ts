@@ -12,7 +12,7 @@ const MAX_WIDTH = 140;
 
 const USAGE = [
   'Ús: npm run provar -- "<situació>" "<resposta>"',
-  "  <situació> pot ser un text o l'id d'una situació de content/scenarios (p. ex. soroll-placa).",
+  "  <situació> pot ser un text o l'id d'una situació de la partida (p. ex. situacio-2).",
 ].join("\n");
 
 async function main(): Promise<void> {

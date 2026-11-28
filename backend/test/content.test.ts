@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -11,18 +11,22 @@ async function readRealJson(relativePath: string): Promise<unknown> {
   return JSON.parse(raw);
 }
 
+const FIXTURE_FILES = {
+  profiles: "profiles.json",
+  indicators: "indicators.json",
+  library: "hackeps_50_situacions.json",
+  partida: "partida.json",
+} as const;
+
 /** Copia el contingut real a una carpeta temporal, aplicant-hi canvis per fitxer. */
 async function writeFixture(
   dir: string,
-  overrides: Partial<Record<"profiles" | "indicators", unknown>> = {},
+  overrides: Partial<Record<keyof typeof FIXTURE_FILES, unknown>> = {},
 ): Promise<void> {
-  const profiles = overrides.profiles ?? (await readRealJson("profiles.json"));
-  const indicators = overrides.indicators ?? (await readRealJson("indicators.json"));
-  const scenario = await readRealJson("scenarios/soroll-placa.json");
-  await mkdir(path.join(dir, "scenarios"), { recursive: true });
-  await writeFile(path.join(dir, "profiles.json"), JSON.stringify(profiles));
-  await writeFile(path.join(dir, "indicators.json"), JSON.stringify(indicators));
-  await writeFile(path.join(dir, "scenarios", "soroll-placa.json"), JSON.stringify(scenario));
+  for (const [key, file] of Object.entries(FIXTURE_FILES) as Array<[keyof typeof FIXTURE_FILES, string]>) {
+    const data = overrides[key] ?? (await readRealJson(file));
+    await writeFile(path.join(dir, file), JSON.stringify(data));
+  }
 }
 
 describe("loadContent amb el contingut real", () => {
@@ -84,10 +88,15 @@ describe("loadContent amb el contingut real", () => {
     expect(prompt).toContain("<resposta_usuari>");
   });
 
-  it("carrega les 2 situacions ordenades per id", async () => {
+  it("carrega de la biblioteca les situacions de partida.json, en ordre i amb les 3 opcions", async () => {
     const content = await loadContent(REAL_CONTENT_DIR);
 
-    expect(content.situacions.map((s) => s.id)).toEqual(["soroll-placa", "terrassa-vorera"]);
+    expect(content.situacions.map((s) => [s.id, s.categoria, s.titol])).toEqual([
+      ["situacio-2", "Soroll i descans", "Terrasses fins tard"],
+      ["situacio-16", "Accessibilitat", "Terrasses que ocupen voreres"],
+    ]);
+    expect(content.situacions[0]?.opcions.map((o) => o.id)).toEqual(["a", "b", "c"]);
+    expect(content.situacions[0]?.opcions[0]?.text).toBe("Mantenir l'horari actual");
   });
 });
 
@@ -135,6 +144,22 @@ describe("loadContent amb contingut invàlid", () => {
     await writeFile(path.join(dir, "prompts", "reaccions.md"), "Prompt sense fitxes");
 
     await expect(loadReactionsPrompt(dir)).rejects.toThrow(/\{\{PERFILS\}\}/);
+  });
+
+  it("rebutja una partida amb una situació que no és a la biblioteca", async () => {
+    await writeFixture(dir, { partida: { situacions: [2, 999] } });
+
+    await expect(loadContent(dir)).rejects.toThrow(/partida\.json[\s\S]*999/);
+  });
+
+  it("rebutja una biblioteca que parla d'un perfil que no existeix", async () => {
+    const library = (await readRealJson(FIXTURE_FILES.library)) as Array<Record<string, unknown>>;
+    const broken = library.map((s, i) =>
+      i === 0 ? { ...s, perfils: [...(s.perfils as unknown[]), { id: "turista", nom: "Turista" }] } : s,
+    );
+    await writeFixture(dir, { library: broken });
+
+    await expect(loadContent(dir)).rejects.toThrow(/perfil desconegut «turista»/);
   });
 
   it("rebutja un JSON mal format", async () => {

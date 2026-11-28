@@ -59,7 +59,7 @@ describe("API", () => {
     it("respon amb la reserva identificada si no hi ha IA, sense moure els números", async () => {
       const res = await request(app())
         .post("/api/decision")
-        .send({ situacioId: "soroll-placa", resposta: "Tancar les terrasses a les 23 h" });
+        .send({ situacioId: "situacio-2", opcioId: "a" });
 
       expect(res.status).toBe(200);
       expect(res.body).toMatchObject({ source: "reserva", motiuReserva: "sense-proveidor", valida: true });
@@ -87,12 +87,12 @@ describe("API", () => {
 
       const res = await request(app(provider))
         .post("/api/decision")
-        .send({ situacioId: "soroll-placa", resposta: "Tancar les terrasses a les 23 h" });
+        .send({ situacioId: "situacio-2", opcioId: "a" });
 
       expect(res.status).toBe(200);
       expect(res.body.source).toBe("ia");
       expect(res.body.indicadors.despres).toMatchObject({ descans: 55, economia: 45, vidaSocial: 45 });
-      expect(prompts[0]).toContain("Soroll a la plaça de nit");
+      expect(prompts[0]).toContain("Terrasses fins tard");
     });
 
     it("accepta l'estat de la decisió anterior", async () => {
@@ -103,7 +103,7 @@ describe("API", () => {
 
       const res = await request(app())
         .post("/api/decision")
-        .send({ situacioId: "terrassa-vorera", resposta: "Prohibir aparcar patinets a la vorera", estat });
+        .send({ situacioId: "situacio-16", opcioId: "b", estat });
 
       expect(res.status).toBe(200);
       expect(res.body.indicadors.abans).toEqual(estat.indicadors);
@@ -111,11 +111,11 @@ describe("API", () => {
     });
 
     it.each([
-      ["sense resposta", { situacioId: "soroll-placa" }],
-      ["amb una resposta de més de 280 caràcters", { situacioId: "soroll-placa", resposta: "a".repeat(281) }],
+      ["sense opció", { situacioId: "situacio-2" }],
+      ["sense situació", { opcioId: "a" }],
       [
         "amb un estat incomplet",
-        { situacioId: "soroll-placa", resposta: "Res", estat: { indicadors: { descans: 50 }, satisfaccio: {} } },
+        { situacioId: "situacio-2", opcioId: "a", estat: { indicadors: { descans: 50 }, satisfaccio: {} } },
       ],
     ])("respon 400 %s", async (_name, body) => {
       const res = await request(app()).post("/api/decision").send(body);
@@ -124,27 +124,60 @@ describe("API", () => {
       expect(typeof res.body.error).toBe("string");
     });
 
-    it("respon 400 amb un missatge net si falta la resposta", async () => {
-      const res = await request(app()).post("/api/decision").send({ situacioId: "soroll-placa", resposta: " " });
+    it("respon 400 amb un missatge net si falta l'opció", async () => {
+      const res = await request(app()).post("/api/decision").send({ situacioId: "situacio-2" });
 
       expect(res.status).toBe(400);
-      expect(res.body.error).toBe("resposta: Escriu una resposta.");
+      expect(res.body.error).toBe("opcioId: Tria una opció.");
     });
 
     it("respon 400, no 500, si el cos no és JSON vàlid", async () => {
       const res = await request(app())
         .post("/api/decision")
         .set("content-type", "application/json")
-        .send('{"situacioId":"soroll-placa","estat":}');
+        .send('{"situacioId":"situacio-2","estat":}');
 
       expect(res.status).toBe(400);
       expect(res.body.error).toMatch(/JSON/);
     });
 
+    it("amb una opció, la IA rep el text de l'opció", async () => {
+      const prompts: string[] = [];
+      const provider: LlmProvider = {
+        name: "fals",
+        model: "fals-1",
+        complete: async ({ messages }) => {
+          prompts.push(messages[0]?.content ?? "");
+          return "no és json";
+        },
+      };
+
+      const res = await request(app(provider)).post("/api/decision").send({ situacioId: "situacio-2", opcioId: "a" });
+
+      expect(res.status).toBe(200);
+      expect(prompts[0]).toContain("<resposta_usuari>\nMantenir l'horari actual\n</resposta_usuari>");
+    });
+
+    it.each([
+      ["sola", { situacioId: "situacio-2", resposta: "Tancar les terrasses a les 23 h" }],
+      ["amb una opció", { situacioId: "situacio-2", opcioId: "a", resposta: "Una altra cosa" }],
+    ])("rebutja una proposta escrita %s: no hi ha text lliure", async (_name, body) => {
+      const res = await request(app()).post("/api/decision").send(body);
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toContain("No hi ha text lliure");
+    });
+
+    it("respon 404 si l'opció no és de la situació", async () => {
+      const res = await request(app()).post("/api/decision").send({ situacioId: "situacio-2", opcioId: "z" });
+
+      expect(res.status).toBe(404);
+    });
+
     it("respon 404 si la situació no existeix", async () => {
       const res = await request(app())
         .post("/api/decision")
-        .send({ situacioId: "no-existeix", resposta: "Res" });
+        .send({ situacioId: "no-existeix", opcioId: "a" });
 
       expect(res.status).toBe(404);
     });

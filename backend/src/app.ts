@@ -2,12 +2,7 @@ import cors from "cors";
 import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import { z } from "zod";
 import { IMPACT_INDICATOR_IDS, type GameContent } from "./content/schemas.js";
-import {
-  describeScenario,
-  InvalidDecisionError,
-  MAX_RESPOSTA_LENGTH,
-  type Decide,
-} from "./decision.js";
+import { describeScenario, InvalidDecisionError, type Decide } from "./decision.js";
 import { MAX_VALUE, MIN_VALUE } from "./engine/constants.js";
 import type { AiStatus } from "./runtime.js";
 
@@ -27,15 +22,15 @@ function keysOf<K extends string>(ids: readonly K[]) {
   return z.object(Object.fromEntries(ids.map((id) => [id, value])) as Record<K, typeof value>);
 }
 
-/** Cos de `POST /api/decision`. L'estat és opcional: si no hi és, es parteix de l'inicial. */
+/**
+ * Cos de `POST /api/decision`: la situació i l'opció triada. No hi ha text lliure
+ * (DECISIONS.md). L'estat és opcional: si no hi és, es parteix de l'inicial.
+ */
 function decisionBodySchema(content: GameContent) {
   return z.object({
-    situacioId: z.string().min(1).max(MAX_ID_LENGTH),
-    resposta: z
-      .string()
-      .trim()
-      .min(1, "Escriu una resposta.")
-      .max(MAX_RESPOSTA_LENGTH, `La resposta pot tenir com a màxim ${MAX_RESPOSTA_LENGTH} caràcters.`),
+    situacioId: z.string({ error: "Falta la situació." }).min(1).max(MAX_ID_LENGTH),
+    opcioId: z.string({ error: "Tria una opció." }).min(1).max(MAX_ID_LENGTH),
+    resposta: z.never({ error: "No hi ha text lliure: tria una de les opcions." }).optional(),
     estat: z
       .object({
         indicadors: keysOf(IMPACT_INDICATOR_IDS),
@@ -60,14 +55,19 @@ function decisionHandler(content: GameContent, decide: Decide): RequestHandler {
       res.status(400).json({ error: userMessage(body.error) });
       return;
     }
-    const { situacioId, resposta, estat } = body.data;
+    const { situacioId, opcioId, estat } = body.data;
     const scenario = content.situacions.find((s) => s.id === situacioId);
     if (!scenario) {
       res.status(404).json({ error: `No existeix la situació «${situacioId}».` });
       return;
     }
+    const option = scenario.opcions.find((o) => o.id === opcioId);
+    if (!option) {
+      res.status(404).json({ error: `La situació «${situacioId}» no té l'opció «${opcioId}».` });
+      return;
+    }
     try {
-      res.json(await decide({ situacio: describeScenario(scenario), resposta, estat }));
+      res.json(await decide({ situacio: describeScenario(scenario), resposta: option.text, estat }));
     } catch (error) {
       if (error instanceof InvalidDecisionError) {
         res.status(400).json({ error: error.message });

@@ -2,8 +2,7 @@
 
 ## En curso
 
-- **Usar la biblioteca de situaciones** (`content/hackeps_50_situacions.json`, que no modifico): el backend la lee con un conversor, `content/partida.json` (nuevo) dice qué situaciones se juegan, `POST /api/decision` acepta `opcioId` y la app muestra las opciones en lugar del texto libre.
-  - Archivos: `backend/src/content/`, `backend/src/app.ts`, `backend/test/`, `content/partida.json`, `content/scenarios/` (se retira), `frontend/src/` (`api/`, `game/`, `screens/SituacioScreen.tsx`).
+*Nada ahora mismo.*
 
 ## Hecho
 
@@ -30,6 +29,10 @@
   - Reacciones: qué pasa en la plaza, una tarjeta por personaje con la opinión y el cambio de satisfacción, los indicadores y la convivencia antes y después, y avisos de «Resposta de reserva» y de propuesta no válida. Los cambios llevan signo y flecha, no solo color.
   - El flujo es un reducer puro (`game/flow.ts`) con tests; `postDecision` espera hasta 35 s para que quepan la IA y el reintento.
   - Backend: un JSON mal formado ahora da 400 (antes 500) y los errores de validación llegan como texto limpio.
+- **Biblioteca de situaciones en el juego**: el backend lee `content/hackeps_50_situacions.json` (de Eloi) tal como está, sin modificarlo, con un conversor en `backend/src/content/library.ts`. Si la biblioteca nombra un perfil que no existe, el backend no arranca y dice dónde está el error.
+  - `content/partida.json` dice qué situaciones se juegan y en qué orden. Ahora: la 2 («Terrasses fins tard») y la 16 («Terrasses que ocupen voreres»), las equivalentes a las dos que teníamos. Se retira `content/scenarios/`.
+  - Sin texto libre, como dice `DECISIONS.md`: `POST /api/decision` solo acepta `opcioId` (el servidor pone el texto de la opción) y responde 400 a una `resposta` escrita. La app muestra la categoría y las 3 opciones, sin campo de texto. `npm run provar` sigue aceptando texto porque es una herramienta de desarrollo.
+  - `/api/game` solo envía el texto de cada opción: los impactos y las consecuencias de la biblioteca no llegan a la app.
 
 ## Archivos y carpetas que toco
 
@@ -41,7 +44,7 @@
 
 ## Necesito de otros
 
-- **Kiara**: el `README.md` todavía describe FastAPI y Python. Habría que cambiar el stack y el apartado «Com arrencar-ho»; las instrucciones nuevas están en la sección 7 de [`docs/PLAN.md`](../PLAN.md). No lo toco porque el README es tuyo.
+- **Eloi**: en `hackeps_50_situacions.json`, de 750 impactos por perfil, 498 son positivos y solo 61 negativos. ¿Los equilibramos para que cada decisión tenga ganadores y perdedores? Por ahora el juego no usa esos impactos ni las consecuencias (está ⏳ en `DECISIONS.md`).
 - **Todo el equipo**:
   - ¿Qué proveedor de IA usamos y quién tiene la clave? Hasta entonces, el juego responde con la reserva.
-  - El prototipo no sigue todo [`docs/DECISIONS.md`](../DECISIONS.md): tiene texto libre, 5 indicadores en lugar de 3, y la satisfacción y la convivencia van de 0 a 100 con otras fórmulas. Hay que decidir con qué nos quedamos.
+  - ¿Cuántas situaciones tiene una partida y cómo se eligen (⏳ en `DECISIONS.md`)? Ahora son 2, en `content/partida.json`.

@@ -41,6 +41,7 @@ export interface ScenarioOption {
 
 export interface Scenario {
   id: string;
+  categoria: string;
   titol: string;
   context: string;
   opcions: ScenarioOption[];
@@ -62,9 +63,10 @@ export interface GameState {
   satisfaccio: Record<string, number>;
 }
 
+/** La situació i l'opció triada. No hi ha text lliure (DECISIONS.md). */
 export interface DecisionRequest {
   situacioId: string;
-  resposta: string;
+  opcioId: string;
   estat?: GameState;
 }
 

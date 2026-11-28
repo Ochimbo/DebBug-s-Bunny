@@ -19,7 +19,6 @@ const MIN_INDICATOR_VALUE = 0;
 const MAX_INDICATOR_VALUE = 100;
 const MAX_AGE = 120;
 
-const slug = z.string().regex(/^[a-z0-9-]+$/, "ha de ser en minúscules, números i guions");
 /** Els ids de perfil fan de clau als JSON de la IA i dels pesos (p. ex. «mobilitatReduida»). */
 const identifier = z
   .string()
@@ -88,22 +87,25 @@ export const indicatorsSchema = z
     }
   });
 
-/** Opció d'una situació. Més endavant hi haurà impactes de referència i reaccions de reserva. */
-export const optionSchema = z.object({ id: slug, text }).strict();
-
-export const scenarioSchema = z
-  .object({
-    id: slug,
-    titol: text,
-    context: text,
-    opcions: z.array(optionSchema).superRefine(uniqueIds),
-  })
-  .strict();
-
 export type Profile = z.infer<typeof profileSchema>;
 export type Weights = Profile["pesos"];
 export type Indicator = z.infer<typeof indicatorSchema>;
-export type Scenario = z.infer<typeof scenarioSchema>;
+
+export interface ScenarioOption {
+  /** «a», «b», «c»… */
+  id: string;
+  text: string;
+}
+
+/** Situació que es juga. Surt de la biblioteca (`content/library.ts`). */
+export interface Scenario {
+  /** «situacio-2»: l'id de la biblioteca amb prefix. */
+  id: string;
+  categoria: string;
+  titol: string;
+  context: string;
+  opcions: ScenarioOption[];
+}
 
 export interface GameContent {
   perfils: Profile[];
