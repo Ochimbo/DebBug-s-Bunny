@@ -136,20 +136,15 @@ esgotat), la càrrega i validació del contingut i de la biblioteca, l'API i el 
 
 ## 7. Arrencar en local
 
-Requisits: Node 20.12+ i l'app **Expo Go** al mòbil, a la mateixa wifi que el portàtil.
+Requisits: Node 20.12+ i l'app **Expo Go** al mòbil, a la mateixa wifi que el portàtil. L'app fa servir l'SDK 57 d'Expo.
 
 ```bash
-# 1. Backend (terminal 1)
-cd backend
-npm install
-cp .env.example .env          # sense clau, el joc funciona amb respostes de reserva
-npm run dev                   # escolta al port 3001 i mostra la IP del portàtil
-
-# 2. App (terminal 2)
-cd frontend
-npm install
-npx expo start                # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
+npm run setup                 # una vegada: instal·la backend i app (npm ci) i crea backend/.env si no hi és
+npm run dev:backend           # terminal 1: escolta al port 3001 i mostra la IP del portàtil
+npm run dev:app               # terminal 2: escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
+
+Si algú canvia dependències (un `package.json` o un `package-lock.json`), torna a fer `npm run setup`.
 
 Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test`,
 `npm run typecheck` i `npm run provar -- situacio-2 "Mantenir l'horari actual"`.

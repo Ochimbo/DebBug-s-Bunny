@@ -3,10 +3,14 @@
   "private": true,
   "description": "La Plaça — HackEPS 2026, repte de La Paeria. Dreceres per arrencar el backend i l'app.",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "dev:backend": "npm --prefix backend run dev",
     "dev:app": "npm --prefix frontend run start",
     "provar": "npm --prefix backend run provar --",
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+  },
+  "engines": {
+    "node": ">=20.12"
   }
 }

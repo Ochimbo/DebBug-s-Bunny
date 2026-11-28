@@ -38,13 +38,15 @@
   - [`docs/PLAN.md`](../PLAN.md) reescrito con el estado real y las fases hechas.
   - Datos actualizados en `README.md` y `docs/DECISIONS.md` (lo que ya está hecho y dónde mirar), sin cambiar ninguna decisión.
   - En el prompt, el jugador «tria una de les mesures» en lugar de «respon amb una mesura».
+- **Expo SDK 57** en la app (antes 58), para que funcione con el Expo Go del móvil. `expo-doctor` pasa los 21 controles.
+- **`npm run setup`** (`scripts/setup.mjs`): instala de una vez las dependencias exactas del backend y de la app (`npm ci`) y crea `backend/.env` si no existe.
 
 ## Archivos y carpetas que toco
 
 - `backend/`
 - `frontend/`
 - `content/profiles.json`, `content/indicators.json`, `content/partida.json`, `content/prompts/`
-- `.gitignore`, `package.json` de la raíz
+- `.gitignore`, `package.json` de la raíz, `scripts/`
 - `docs/PLAN.md`, `docs/IA.md`
 
 ## Necesito de otros

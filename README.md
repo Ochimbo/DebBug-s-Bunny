@@ -82,20 +82,20 @@ app Expo (mòbil i web)  ──►  backend Node + Express  ──►  IA (Anthr
 
 ## 🚀 Com arrencar-ho
 
-**Requisits**: Node.js 20.12+ i l'app **Expo Go** al mòbil (a la mateixa wifi que l'ordinador).
+**Requisits**: Node.js 20.12+ i l'app **Expo Go** al mòbil (a la mateixa wifi que l'ordinador). L'app fa servir l'**SDK 57 d'Expo**: l'Expo Go del mòbil ha de ser compatible amb aquesta versió.
 
 ```bash
+# 0. Una sola vegada (i quan algú canviï dependències): instal·la-ho tot
+npm run setup            # backend i app amb les versions exactes, i crea backend/.env si no hi és
+
 # 1. Backend (terminal 1)
-cd backend
-npm install
-cp .env.example .env     # configura la IA aquí; sense clau, el joc funciona amb respostes de reserva
-npm run dev              # port 3001
+npm run dev:backend      # port 3001; la IA es configura a backend/.env (sense clau, respostes de reserva)
 
 # 2. App (terminal 2)
-cd frontend
-npm install
-npx expo start           # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
+npm run dev:app          # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
+
+Les dependències són als `package.json` de `backend/` i `frontend/`, amb les versions exactes als `package-lock.json` (l'equivalent del `requirements.txt` de Python). `npm run setup` les instal·la totes amb `npm ci`.
 
 Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Per provar la IA sense l'app: `npm run provar -- situacio-2 "Mantenir l'horari actual"`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
 
