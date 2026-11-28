@@ -12,8 +12,11 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
 - **Bucle de joc**: perfils → situació → la persona que juga tria una de les 3 opcions → què passa a la
   plaça i com hi reacciona cada perfil → indicadors i convivència → situació següent.
 - **Situacions**: biblioteca de l'Eloi, [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json)
-  (50 situacions, 10 categories, 3 opcions cadascuna). [`content/partida.json`](../content/partida.json) diu
-  quines es juguen i en quin ordre: ara la 2 («Terrasses fins tard») i la 16 («Terrasses que ocupen voreres»).
+  (50 situacions, 10 categories, 3 opcions cadascuna).
+- **Mandat i arbre de decisions** ([`content/arbre.json`](../content/arbre.json), en curs): cada partida són 4 torns
+  amb situacions a l'atzar d'entre les que tenen fitxa a l'arbre. L'arbre decideix els impactes segons el context,
+  pot portar situacions més endavant (diferits) i al final mostra què hauria passat amb altres decisions
+  (contrafactuals). Substitueix `content/partida.json`.
 - **No hi ha text lliure**: només les opcions de la biblioteca.
 - **Perfils (5)**: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda
   ([`content/profiles.json`](../content/profiles.json)).
@@ -30,7 +33,8 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
 | Què | Qui | On |
 | --- | --- | --- |
 | Situacions i opcions | Biblioteca | `content/hackeps_50_situacions.json` |
-| Impacte a cada indicador (−2…+2) | IA | `backend/src/ai/` |
+| Impacte a cada indicador (−2…+2): base + regles de context, limitat a −2…+2 | Arbre | `content/arbre.json`, `backend/src/engine/arbre.ts` |
+| Introducció d'una situació que arriba per una decisió antiga | IA (reserva: la frase `per`) | prompt `content/prompts/introduccio.md` |
 | Ajust per perfil (−1, 0, +1) i el seu motiu | IA | `backend/src/ai/` |
 | Què passa a la plaça i l'opinió de cada personatge | IA | prompt [`content/prompts/reaccions.md`](../content/prompts/reaccions.md) |
 | Punts a cada indicador: impacte × 5, entre 0 i 100 | Codi | `backend/src/engine/` |
@@ -52,6 +56,16 @@ Totes les constants són a [`backend/src/engine/constants.ts`](../backend/src/en
 | GET | `/api/health` | — | `ok`, mode de la IA, proveïdor i model |
 | GET | `/api/game` | — | perfils, indicadors i les situacions de la partida (només el text de cada opció) |
 | POST | `/api/decision` | `situacioId`, `opcioId` i, opcionalment, `estat` | interpretació, conseqüència, reaccions, indicadors i convivència abans i després, nou `estat`, `source` |
+
+**En curs (arbre de decisions):** la partida passa a ser `{ llavor, historial }` i el backend la reconstrueix a cada
+petició.
+
+| Mètode | Ruta | Entrada | Sortida |
+| --- | --- | --- | --- |
+| POST | `/api/partida` | `partida` (opcional: si no hi és, en comença una) | la situació que toca (i si ve d'un diferit) |
+| POST | `/api/decision` | `partida`, `situacioId`, `opcioId` | com abans + regles activades, partida nova i situació següent |
+| POST | `/api/introduccio` | `partida` | introducció de la situació diferida que toca (IA o frase `per`) |
+| POST | `/api/resum` | `partida` acabada | camí de la partida i contrafactuals de cada opció no triada |
 
 `POST /api/decision` respon 400 si li arriba una `resposta` escrita (no hi ha text lliure).
 
@@ -80,26 +94,31 @@ perfils i troba sola el backend.
 - Pantalles de situació (opcions) i de reaccions, amb el flux entre situacions.
 - Biblioteca de situacions amb convertidor (`backend/src/content/library.ts`) i `content/partida.json`.
 
-### Fase 2 — IA real i mediador
+### Fase 2 — Arbre de decisions (en curs)
+
+1. `content/arbre.json`: impactes base, regles de context, etiquetes i diferits per opció; mandat a l'atzar.
+2. `backend/src/engine/arbre.ts`: condicions, regles, cua de diferits, reconstrucció de la partida i contrafactuals.
+3. API de partida i prompt d'introducció dels diferits.
+4. App: «Per què ha passat això» (regles activades) i pantalla final amb el camí com un arbre i els contrafactuals.
+
+### Fase 3 — IA real i mediador
 
 Detall a [`IA.md`](IA.md), secció 6.
 
 1. Provar-ho amb una IA real i ajustar el prompt.
-2. ⏳ Decidir com es fan servir els impactes i les conseqüències de la biblioteca: com a referència per a
-   la IA, a la reserva o com a límit.
+2. ⏳ Decidir si es fan servir els impactes per perfil i les conseqüències de la biblioteca (per exemple, a la reserva).
 3. Mediador final: `POST /api/summary`, prompt `mediador.md` i pantalla de resum.
 4. Calibratge: exemples esperats i `npm run eval`.
 
-### Fase 3 — Preparar la demo
+### Fase 4 — Preparar la demo
 
 - Repàs al mòbil i a la web, i accessibilitat.
 - Límit de peticions a `POST /api/decision`.
 - Assaig amb `AI_MODE=reserva` i guió de la demo.
 - ⏳ Costos (pressupost i cost per opció, `DECISIONS.md` punt 6).
 
-### Fase 4 — Extres si sobra temps
+### Fase 5 — Extres si sobra temps
 
-- Situacions encadenades (una opció decideix la següent).
 - Il·lustracions i animacions.
 - Desplegament del backend.
 

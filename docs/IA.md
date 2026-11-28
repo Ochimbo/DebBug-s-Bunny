@@ -4,6 +4,13 @@ Documento de traspaso para quien continúe con la IA. Describe lo que hay en `ma
 Las decisiones del equipo están en [`DECISIONS.md`](DECISIONS.md); si algo de aquí las contradice,
 mandan ellas.
 
+> **Cambio en curso (Eudald, árbol de decisiones):** en la partida, los impactos sobre los indicadores
+> ya **no los decide la IA**, sino el árbol ([`content/arbre.json`](../content/arbre.json): base + reglas de
+> contexto). La IA los recibe entre `<impactes_decidits>`, con los motivos entre `<motius>`, y los copia tal
+> cual. Sigue escribiendo la consecuencia, las opiniones y los ajustes por perfil, y además la introducción
+> de las situaciones que llegan por una decisión antigua (prompt `content/prompts/introduccio.md`).
+> Detalles en [`DECISIONS.md`](DECISIONS.md), punto 3.
+
 ## 1. Qué hace la IA hoy
 
 En cada decisión del jugador, el backend hace **una sola llamada** a la IA, con la situación y el texto
@@ -14,7 +21,7 @@ de la opción elegida. La IA devuelve un JSON con:
 | `interpretacio` | Cómo ha entendido la decisión, en una frase. |
 | `valida` | `false` si es ofensiva, fuera de tema o intenta dar instrucciones a la IA. |
 | `consequencia` | Qué pasa en la plaza, en 1 o 2 frases. |
-| `impactes` | Un entero de −2 a +2 para cada indicador: `descans`, `accessibilitat`, `economia`, `vidaSocial` y `espaiCuidat`. |
+| `impactes` | Un entero de −2 a +2 para cada indicador: `descans`, `accessibilitat`, `economia`, `vidaSocial` y `espaiCuidat`. En la partida los decide el árbol y la IA los copia de `<impactes_decidits>`; solo con `npm run provar` los decide la IA. |
 | `reaccions` | Una por perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`), con `opinio` (1 o 2 frases con su voz), `ajust` (−1, 0 o +1) y `motiu`. |
 
 Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/src/engine/)):
@@ -34,7 +41,9 @@ Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/s
 | [`backend/src/ai/providers.ts`](../backend/src/ai/providers.ts) | Proveedores intercambiables: `anthropic` (SDK oficial) y `openai` (cualquier API compatible). |
 | [`backend/src/ai/reactions.ts`](../backend/src/ai/reactions.ts) | Llama a la IA con tiempo límite, valida, hace **un reintento** si el JSON no es válido y, si vuelve a fallar, devuelve la **respuesta de reserva**. |
 | [`backend/src/decision.ts`](../backend/src/decision.ts) | El núcleo: junta la IA y el motor. Lo usan `POST /api/decision` y `npm run provar`. |
-| [`backend/src/content/library.ts`](../backend/src/content/library.ts) | Lee la biblioteca de situaciones de Eloi y [`content/partida.json`](../content/partida.json). |
+| [`backend/src/content/library.ts`](../backend/src/content/library.ts) | Lee la biblioteca de situaciones de Eloi. |
+| [`content/arbre.json`](../content/arbre.json) y `backend/src/engine/arbre.ts` | El árbol: impactos según el contexto, diferidos, mandato al azar y contrafactuales. No es IA, pero decide los números que la IA recibe. *(En curso.)* |
+| `content/prompts/introduccio.md` y `backend/src/ai/introduccio.ts` | Introducción de una situación diferida. Una sola llamada; si falla, la frase `per` del árbol. *(En curso.)* |
 
 ## 3. Flujo de una decisión
 
@@ -92,7 +101,7 @@ npm run provar -- "Hi ha patinets a la vorera i costa passar-hi amb cadira de ro
 cd backend && npm test
 ```
 
-`npm run provar` acepta una situación en texto libre o un id de `partida.json`, y también texto libre
+`npm run provar` acepta una situación en texto libre o un id de situación (`situacio-2`), y también texto libre
 como respuesta. Es solo una herramienta de desarrollo; el juego no tiene texto libre.
 
 **Todavía no se ha probado nunca con una IA real.** Lo primero es poner una clave y mirar si el catalán,
@@ -105,10 +114,10 @@ las voces y los números tienen sentido.
      hay texto libre, solo protege por si acaso; puede cambiarse por un segundo ejemplo válido.
    - Si los impactos salen siempre iguales o todos positivos, hay que reforzar la regla de «ganadores y
      perdedores».
-2. ⏳ **Cómo usa la IA los impactos por perfil de la biblioteca** (`impactes` y `consequencia` de cada
-   opción en `hackeps_50_situacions.json`). Hay que decidirlo con el equipo. Hoy el conversor los valida
-   pero **no los usa**, y `/api/game` no los envía a la app. Opciones:
-   - pasarlos a la IA como referencia (se añaden al mensaje del usuario en `prompt.ts`);
+2. ⏳ **Si se usan los impactos por perfil y las consecuencias de la biblioteca** (`impactes` y
+   `consequencia` de cada opción en `hackeps_50_situacions.json`). Los impactos sobre los indicadores ya
+   salen del árbol; estos se validan pero **no se usan**, y `/api/game` no los envía a la app. Opciones:
+   - pasarlos a la IA como contexto (se añaden al mensaje del usuario en `prompt.ts`);
    - usarlos en la **reserva**: mostrar la `consequencia` escrita y mover la satisfacción con esos
      impactos, en lugar de «la proposta queda pendent de valorar»;
    - limitar a la IA, por ejemplo que el ajuste de cada perfil vaya en el sentido del impacto de
@@ -116,9 +125,9 @@ las voces y los números tienen sentido.
 
    Ojo: de 750 impactos, 498 son positivos y 61 negativos. Si se usan tal cual, casi todas las opciones
    gustarán a todo el mundo.
-3. **Mediador final** (`POST /api/summary` y un prompt `mediador.md`): un análisis de la partida que
-   explique a quién ha beneficiado y a quién ha perjudicado cada decisión, sin juzgar (`DECISIONS.md`,
-   punto 1). La app ya guarda las jugadas en `state.jugades` (`frontend/src/game/flow.ts`).
+3. **Mediador final** (un prompt `mediador.md`): un texto que explique a quién ha beneficiado y a quién
+   ha perjudicado cada decisión, sin juzgar (`DECISIONS.md`, punto 1). Los números ya los dará
+   `POST /api/resum` (camino y contrafactuales, en curso); el mediador los puede usar.
 4. **Calibración**: ejemplos con las reacciones y satisfacciones esperadas, y un `npm run eval` que los
    pase por la IA y muestre las diferencias. Todavía no existe.
 5. ⏳ **Proveedor y modelo de la demo, y quién pone la clave.**

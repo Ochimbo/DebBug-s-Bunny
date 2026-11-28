@@ -17,24 +17,26 @@ L'objectiu és **reflexionar, aprendre i conscienciar** sobre convivència i civ
 
 1. **Situació**: es presenta un conflicte real de l'espai públic (p. ex. música a la plaça a la nit, una terrassa que ocupa la vorera).
 2. **Decisió**: la persona usuària tria una de les 3 opcions de la situació.
-3. **Conseqüències**: la IA interpreta la decisió, diu què passa a la plaça i com afecta els indicadors (descans, accessibilitat, economia, vida social, espai cuidat), i cada perfil hi reacciona amb la seva veu.
+3. **Conseqüències**: l'arbre de decisions calcula com afecta els indicadors (descans, accessibilitat, economia, vida social, espai cuidat) segons el context, és a dir, les decisions anteriors i com està el barri. La IA explica què passa a la plaça i cada perfil hi reacciona amb la seva veu. Algunes decisions porten una situació nova uns torns més tard.
 4. **Convivència**: el codi calcula la satisfacció de cada perfil i la convivència, que baixa si algú queda molt enrere.
+5. **Final**: el camí de la partida com un arbre, amb què hauria passat si haguessis triat una altra opció.
 
 ## ✅ Requisits de la demo
 
 | Requisit | Com el cobrim |
 | --- | --- |
-| Mínim 2 situacions | Biblioteca de 50 situacions en 10 categories ([`content/hackeps_50_situacions.json`](content/hackeps_50_situacions.json)); la partida en juga les que diu [`content/partida.json`](content/partida.json) (ara, 2) |
+| Mínim 2 situacions | Biblioteca de 50 situacions en 10 categories ([`content/hackeps_50_situacions.json`](content/hackeps_50_situacions.json)); cada partida en juga 4 a l'atzar d'entre les que tenen fitxa a l'arbre ([`content/arbre.json`](content/arbre.json)) |
 | Mínim 3 perfils | 5 perfils: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda ([`content/profiles.json`](content/profiles.json)) |
 | Decisions de l'usuari | 3 opcions per situació |
 | Conseqüències diferenciades | Satisfacció per perfil i 5 indicadors, calculats pel motor ([`backend/src/engine/`](backend/src/engine/)) |
-| Ús real de la IA | Interpreta cada decisió, en decideix els impactes i dona veu als perfils (vegeu a sota) |
+| Ús real de la IA | Interpreta cada decisió, explica què passa a la plaça i dona veu als perfils (vegeu a sota) |
 
 ## 🤖 Ús de la intel·ligència artificial
 
 La IA no és decorativa: forma part del bucle de joc.
 
-- **Interpreta la decisió**: llegeix l'opció triada en el seu context i decideix com afecta cada indicador (−2…+2) i cada perfil (ajust −1, 0 o +1).
+- **Interpreta la decisió**: llegeix l'opció triada en el seu context, amb els impactes que ha decidit l'arbre i el motiu de les regles que s'han activat, i decideix un matís per perfil (ajust −1, 0 o +1).
+- **Enllaça les decisions**: quan una decisió antiga porta una situació nova, n'escriu la introducció.
 - **Simula els perfils**: cada personatge "respon" amb la seva veu i els seus arguments, a partir de la seva fitxa.
 - **El codi mana sobre els números**: la sortida de la IA es valida i es limita, i les fórmules de satisfacció i convivència són fixes. Així els números són coherents encara que la IA s'equivoqui.
 
@@ -75,7 +77,7 @@ app Expo (mòbil i web)  ──►  backend Node + Express  ──►  IA (Anthr
 │   ├── profiles.json         # els 5 perfils
 │   ├── indicators.json       # els indicadors
 │   ├── hackeps_50_situacions.json  # biblioteca de situacions
-│   ├── partida.json          # quines situacions es juguen i en quin ordre
+│   ├── arbre.json            # impactes segons el context, diferits i mandat
 │   └── prompts/              # prompts de la IA
 └── docs/                     # pla, decisions, IA, estat de l'equip i el PDF del repte
 ```
@@ -102,7 +104,7 @@ Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm 
 ## ✍️ Afegir contingut
 
 - **Nova situació**: afegeix-la a `content/hackeps_50_situacions.json`, amb la categoria, el context, 3 opcions i l'impacte de cada opció per perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`).
-- **Triar quines situacions es juguen**: posa'n els ids, en ordre, a `content/partida.json`.
+- **Que una situació pugui sortir a la partida**: dona-li fitxa a `content/arbre.json` (impactes base, regles, etiquetes i diferits de cada opció) i afegeix-la a `mandat.situacions`. Les condicions són JSON estructurat; vegeu [`docs/DECISIONS.md`](docs/DECISIONS.md), punt 3.
 - **Canviar un perfil**: edita'l a `content/profiles.json`.
 - **Canviar el comportament de la IA**: edita `content/prompts/reaccions.md`.
 

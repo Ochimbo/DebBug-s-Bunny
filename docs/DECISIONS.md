@@ -21,7 +21,7 @@ Cada punto lleva su estado:
 - ✅ **Las situaciones están en una biblioteca:** [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json), escrita por Eloi. Tiene 50 situaciones, con 3 opciones cada una.
   - Cada opción tiene un texto (`accio`), un impacto de −2 a +2 **por perfil** (`impactes`) y una consecuencia escrita (`consequencia`).
   - La IA no genera situaciones durante la partida.
-- ✅ **El backend lee la biblioteca con un conversor** que la traduce al formato del motor. `content/partida.json` dice qué situaciones se juegan. *Hecho:* [`backend/src/content/library.ts`](../backend/src/content/library.ts). Sustituye a `content/scenarios/`, que ya no existe. Ahora se juegan la 2 y la 16.
+- ✅ **El backend lee la biblioteca con un conversor** que la traduce al formato del motor. *Hecho:* [`backend/src/content/library.ts`](../backend/src/content/library.ts). Qué situaciones se juegan lo decide ahora el mandato de `content/arbre.json` (punto 3); `content/partida.json` se retira.
 - ✅ **Las situaciones se clasifican por categorías.** La biblioteca tiene 10, con 5 situaciones cada una:
   - Soroll i descans
   - Neteja i medi ambient
@@ -37,33 +37,56 @@ Cada punto lleva su estado:
     - cada ronda es una categoría;
     - el jugador elige con qué categoría jugar;
     - o las rondas mezclan categorías y la categoría solo sirve para organizar la biblioteca y para el resumen final.
-- ✅ **El jugador no ve el efecto de una opción antes de elegirla.** Lo descubre al ver las reacciones. La única excepción es el coste (punto 6).
-- ⏳ **Cuántas situaciones tiene una partida.** Lo fija `content/partida.json`.
-- 💡 **Al principio las situaciones son independientes entre sí.** Se ha hablado de un árbol de decisiones, en el que una opción decide la situación siguiente, pero está aparcado.
+- ✅ **El jugador no ve el efecto de una opción antes de elegirla.** Lo descubre al ver las reacciones. La única excepción es el coste (punto 7).
+- ✅ **Las situaciones salen al azar.** Cada partida es un *mandato* de varios turnos con situaciones al azar entre las que tienen ficha en `content/arbre.json` (`mandat.aleatori: true`). Cada partida tiene una semilla, así que se puede reconstruir igual.
+  - 💡 **4 turnos por mandato** (`mandat.torns`). Para que pueda salir cualquiera de las 50 situaciones, cada una necesita su ficha en el árbol.
+- ✅ **Hay árbol de decisiones** (punto 3): una decisión puede cambiar los impactos de las siguientes y traer una situación más adelante.
 
-## 3. Perfiles
+## 3. Árbol de decisiones
+
+*En curso (Eudald):* [`content/arbre.json`](../content/arbre.json) y `backend/src/engine/arbre.ts`.
+
+- ✅ **El árbol decide el impacto sobre los indicadores.** Cada opción tiene `impactesBase` (−2…+2 por indicador) y `regles`. Una regla tiene `si` (condición), `aplica` (ajustes por indicador) y `per` (frase en catalán que lo explica). El resultado se limita a −2…+2.
+- ✅ **Condiciones estructuradas en JSON, nunca texto que se evalúe como código** (`eval` está prohibido):
+  - `{ "indicador": "descans", "menorQue": 40 }` o `"majorQue"`, con el estado de antes de decidir (también vale `convivencia`);
+  - `{ "historialInclou": "etiqueta" }`: alguna decisión anterior tiene esa etiqueta (cada opción lleva `etiquetes`);
+  - `{ "situacioPrevia": 16 }`: la situación 16 ya se ha jugado antes, en cualquier turno;
+  - `{ "totes": [ … ] }` y `{ "alguna": [ … ] }` para combinarlas, también anidadas.
+- ✅ **Consecuencias diferidas:** una opción puede tener `diferits: [{ despres, situacio, si?, per }]`.
+  - La situación entra en una cola para el turno actual + `despres`. Cuando toca, se evalúa `si` con el estado de ese momento: si se cumple, sustituye a la del azar; si no, se descarta.
+  - Si dos tocan el mismo turno, el segundo pasa al siguiente. Se descartan si caen fuera del mandato o llevan a una situación ya jugada. Una situación que está en la cola no sale antes al azar.
+  - La IA escribe una introducción que enlaza con la decisión antigua; si falla, se muestra la frase `per`.
+- ✅ **Contrafactuales:** al final, para cada decisión y cada opción no elegida, se vuelve a jugar el mandato cambiando solo esa decisión y se da la convivencia final y la satisfacción de cada perfil. La app lo enseña como un árbol: «Si hubieras elegido X: convivencia A en lugar de B».
+  - **Son aproximados en tres casos:**
+    1. La decisión cambiada no tiene ajuste de la IA (sería otra llamada); las demás reaprovechan la opción y los ajustes reales.
+    2. Si la rama lleva a una situación que no se jugó (porque activa o deja de activar un diferido), ese turno cuenta la **media de los impactos de sus opciones**, sin ajuste de la IA. La rama lo indica en `aproximacions`.
+    3. Con la misma semilla, el azar puede elegir otras situaciones si la rama cambia la cola de diferidos.
+  - Son deterministas: la misma partida da siempre el mismo resultado.
+
+## 4. Perfiles
 
 - ✅ **Los identificadores de los perfiles son los de [`content/profiles.json`](../content/profiles.json):** `veina`, `jove`, `comerciant`, `gran` y `mobilitatReduida`. Todo el contenido (biblioteca, prompts, ejemplos) usa estos mismos identificadores.
 - Cada perfil tiene un peso de 0 a 3 para cada indicador: cuánto le importa.
 
-## 4. Papel de la IA
+## 5. Papel de la IA
 
-- ✅ **La IA interpreta la opción elegida y decide cómo afecta a los indicadores y a cada perfil.** Este es el uso real de la IA que exige el reto.
+- ✅ **La IA interpreta la opción elegida, explica qué pasa en la plaza y da voz a cada perfil.** Este es el uso real de la IA que exige el reto. Los impactos sobre los indicadores los decide el árbol (punto 3), y la IA los recibe para que el texto cuadre.
 
 | Qué | Quién |
 | --- | --- |
 | Situaciones, opciones e impactos de referencia por perfil | Biblioteca (`content/`), escrita por el equipo |
-| Impacto en cada indicador (−2…+2) | IA |
+| Impacto en cada indicador (−2…+2) | Árbol: base + reglas de contexto (`content/arbre.json`) |
 | Ajuste por perfil (−1, 0, +1) | IA |
-| Satisfacción de cada perfil y convivencia | Código (punto 5) |
+| Satisfacción de cada perfil y convivencia | Código (punto 6) |
 | Qué pasa en la plaza y la opinión de cada personaje | IA, con la voz del perfil |
+| Introducción de una situación que llega por una decisión antigua | IA (reserva: la frase `per` del árbol) |
 | Respuesta si la IA falla o tarda más de 12 s | Reserva (`source: "reserva"`) |
 
 - La IA se configura en `backend/.env`. Se puede usar Anthropic o cualquier API compatible con OpenAI: Gemini, Groq, OpenRouter u Ollama. Las instrucciones están en `backend/.env.example`, y cómo funciona la capa de IA y qué falta, en [`IA.md`](IA.md).
-- ⏳ **Cómo usa la IA los impactos por perfil de la biblioteca:** si son solo una referencia, si limitan lo que puede decidir la IA o si se usan en la respuesta de reserva. El conversor ya está hecho: valida los impactos y las consecuencias, pero todavía no los usa. Las opciones están en [`IA.md`](IA.md), sección 6.
+- ⏳ **Si se usan los impactos por perfil y las consecuencias escritas de la biblioteca** (por ejemplo, en la respuesta de reserva). Los impactos sobre los indicadores ya salen del árbol; los de la biblioteca se validan pero no se usan.
 - ⏳ **Proveedor y modelo que usaremos en la demo, y quién pone la clave.**
 
-## 5. Números
+## 6. Números
 
 Están implementados en [`backend/src/engine/`](../backend/src/engine/). Todas las constantes están en [`constants.ts`](../backend/src/engine/constants.ts) para poder calibrarlas.
 
@@ -84,7 +107,7 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 
 - ⏳ **Acumulación.** El equipo decidió que la satisfacción se acumula "pero no de forma estricta". Ahora el código la acumula de forma estricta: cada decisión suma sobre la anterior. Hay que decidir si se deja así o si se añade un factor de olvido para que lo antiguo pese menos.
 
-## 6. Costes
+## 7. Costes
 
 - ✅ **Habrá una variable de costes.** Todavía no está implementada ni existe en la biblioteca.
 - 💡 **Funcionará como un presupuesto municipal** limitado para toda la partida, que se muestra aparte de los indicadores, como un monedero.
@@ -93,26 +116,27 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 - 💡 **Si no queda presupuesto,** las opciones que no se pueden pagar aparecen bloqueadas.
 - ⏳ **Unidades** (euros redondeados o puntos) y **presupuesto inicial** (`pressupostInicial`).
 
-## 7. Pendiente de decidir
+## 8. Pendiente de decidir
 
 - ⏳ Cómo se usan las categorías en la partida (punto 2).
-- ⏳ Cuántas situaciones tiene una partida (punto 2).
-- ⏳ Cómo usa la IA los impactos de la biblioteca (punto 4).
-- ⏳ Acumulación estricta o con olvido (punto 5).
-- ⏳ Unidades y presupuesto inicial de los costes (punto 6).
+- ⏳ Si se usan los impactos por perfil y las consecuencias de la biblioteca (punto 5).
+- ⏳ Acumulación estricta o con olvido (punto 6).
+- ⏳ Unidades y presupuesto inicial de los costes (punto 7).
 - ⏳ Proveedor y modelo de IA para la demo, y quién pone la clave.
 - ⏳ Quién hace qué dentro del equipo.
 - ⏳ Si se trabaja con ramas y pull requests o directamente en `main`.
 - ⏳ Dónde se hace la demo y si el backend se despliega o se queda en local.
 
-## 8. Qué cambia respecto a `PLAN.md`
+## 9. Qué cambia respecto a `PLAN.md`
 
 | `PLAN.md` | Ahora |
 | --- | --- |
 | Cada situación tiene 3 opciones o una propuesta libre | Solo opciones predefinidas; no hay texto libre |
-| Dos situaciones: `soroll-placa` y `terrassa-vorera` | Biblioteca de 50 situaciones en 10 categorías; `partida.json` elige cuáles se juegan |
+| Dos situaciones: `soroll-placa` y `terrassa-vorera` | Biblioteca de 50 situaciones en 10 categorías; mandato de 4 turnos al azar entre las que tienen ficha en `arbre.json` |
+| La IA decide los impactos sobre los indicadores | Los decide el árbol según el contexto; la IA escribe el texto y los ajustes por perfil |
+| Situaciones independientes | Árbol: reglas de contexto, consecuencias diferidas y contrafactuales |
 | Impactos de referencia por indicador | La biblioteca da impactos por perfil y el backend los convierte |
 | 4 indicadores | 5 indicadores más la convivencia |
 | La satisfacción va de −3 a +3 | La satisfacción va de 0 a 100 y empieza en 50 |
-| La convivencia solo se describe con palabras | Fórmula de Eudald (punto 5) |
+| La convivencia solo se describe con palabras | Fórmula de Eudald (punto 6) |
 | No hay costes | Presupuesto y coste por opción (punto 6, pendiente de implementar) |

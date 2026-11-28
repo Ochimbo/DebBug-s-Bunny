@@ -1,0 +1,212 @@
+{
+  "mandat": {
+    "torns": 4,
+    "aleatori": true,
+    "situacions": [1, 2, 6, 16, 21]
+  },
+  "situacions": [
+    {
+      "situacio": 2,
+      "opcions": {
+        "A": {
+          "etiquetes": ["horari-terrasses-mantingut"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "economia", "menorQue": 40 },
+              "aplica": { "economia": -1 },
+              "per": "Els bars ja anaven justos: sense l'horari d'estiu, alguns perden la temporada."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["terrasses-cada-dia"],
+          "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "indicador": "descans", "menorQue": 40 },
+              "aplica": { "descans": -1 },
+              "per": "El veïnat ja arrossegava nits dolentes: allargar les terrasses cada dia encara pesa més."
+            },
+            {
+              "si": { "alguna": [{ "historialInclou": "vorera-lliure" }, { "indicador": "accessibilitat", "majorQue": 60 }] },
+              "aplica": { "accessibilitat": 1 },
+              "per": "Com que la vorera ja s'havia alliberat, les hores de més de terrassa no tallen el pas."
+            }
+          ],
+          "diferits": [
+            {
+              "despres": 2,
+              "situacio": 1,
+              "si": { "indicador": "descans", "menorQue": 45 },
+              "per": "Des que les terrasses tanquen tard cada dia, el carrer s'ha acostumat a la gresca i ara hi ha música a la plaça a les 23 h."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["terrasses-cap-de-setmana"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "totes": [{ "situacioPrevia": 1 }, { "indicador": "convivencia", "majorQue": 55 }] },
+              "aplica": { "descans": 1 },
+              "per": "Després de pactar la música a la plaça, el barri ja té costum d'acordar horaris i el cap de setmana es viu amb menys tensió."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 16,
+      "opcions": {
+        "A": {
+          "etiquetes": ["vorera-lliure"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "descans": 1 },
+              "per": "Amb menys taules, les nits d'horari ampliat fan menys soroll."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["vorera-lliure", "terrassa-a-la-calcada"],
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "alguna": [{ "historialInclou": "terrasses-cada-dia" }, { "historialInclou": "terrasses-cap-de-setmana" }] },
+              "aplica": { "descans": -1 },
+              "per": "Amb la terrassa a la calçada i l'horari ampliat, el soroll arriba més a prop de les finestres."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["vorera-lliure"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 40 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Amb el barri tens, ningú no vigila que el mobiliari es mantingui on toca i el pas torna a quedar estret."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 1,
+      "opcions": {
+        "A": {
+          "etiquetes": ["musica-apagada"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "descans": -1 },
+              "per": "Encara que s'apagui la música, les terrasses obertes fins tard continuen fent soroll."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["musica-pactada"],
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 2, "espaiCuidat": -1 },
+          "regles": [
+            {
+              "si": { "totes": [{ "historialInclou": "terrasses-cada-dia" }, { "indicador": "descans", "menorQue": 45 }] },
+              "aplica": { "descans": -1 },
+              "per": "Amb terrasses cada dia i música fins a mitjanit, el veïnat no té cap nit de treva."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["espai-juvenil"],
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "vidaSocial", "majorQue": 55 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "La plaça ja estava animada: quan els joves se'n van a l'espai nou, es nota més el buit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 6,
+      "opcions": {
+        "A": {
+          "etiquetes": ["mes-recollida"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "espaiCuidat": -1 },
+              "per": "Amb les terrasses obertes fins tard cada dia, les papereres s'omplen abans i la recollida no dona l'abast."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["campanya-civisme"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "totes": [{ "situacioPrevia": 1 }, { "indicador": "convivencia", "majorQue": 50 }] },
+              "aplica": { "espaiCuidat": 1 },
+              "per": "El barri ja ha après a pactar a la plaça: la campanya cala més de pressa."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["picnic-limitat"],
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
+          "regles": [
+            {
+              "si": { "indicador": "vidaSocial", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "La plaça ja tenia poca vida: limitar els pícnics la buida encara més."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "situacio": 21,
+      "opcions": {
+        "A": {
+          "etiquetes": ["cami-il-luminat"],
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "historialInclou": "terrasses-cada-dia" },
+              "aplica": { "vidaSocial": 1 },
+              "per": "Amb les terrasses obertes fins tard, molta gent torna de nit per aquest camí: la llum s'aprofita més."
+            }
+          ]
+        },
+        "B": {
+          "etiquetes": ["ruta-alternativa"],
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "regles": [
+            {
+              "si": { "indicador": "accessibilitat", "menorQue": 45 },
+              "aplica": { "accessibilitat": -1 },
+              "per": "Les voreres ja anaven justes: una ruta més llarga es fa difícil amb cadira de rodes o caminador."
+            }
+          ]
+        },
+        "C": {
+          "etiquetes": ["personal-proximitat"],
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "regles": [
+            {
+              "si": { "indicador": "convivencia", "menorQue": 45 },
+              "aplica": { "vidaSocial": -1 },
+              "per": "Amb el barri tens, la presència constant de personal fa que alguns joves evitin la zona."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
