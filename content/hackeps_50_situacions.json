@@ -1,0 +1,2602 @@
+[
+  {
+    "id": 1,
+    "categoria": "Soroll i descans",
+    "titol": "Música nocturna a la plaça",
+    "situacio": "Un grup de joves posa música amb un altaveu a la plaça a les 23 h. Els veïns demanen descansar i un bar vol mantenir l'ambient.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Veïns que volen descansar"
+      },
+      {
+        "id": "p2",
+        "nom": "Joves que es reuneixen"
+      },
+      {
+        "id": "p3",
+        "nom": "Bar de la plaça"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Demanar que apaguin la música i permetre que es quedin",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": -1
+        },
+        "consequencia": "Els veïns recuperen la tranquil·litat, però els joves perden una part de l'activitat i el bar pot perdre clients."
+      },
+      {
+        "id": "B",
+        "accio": "Permetre música a volum baix fins a mitjanit",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es manté l'ambient amb molèsties moderades per a alguns veïns."
+      },
+      {
+        "id": "C",
+        "accio": "Oferir un espai juvenil alternatiu allunyat dels habitatges",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Els joves poden continuar la trobada i els veïns descansen, però el bar perd part de l'activitat i cal habilitar l'espai."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "categoria": "Soroll i descans",
+    "titol": "Terrasses fins tard",
+    "situacio": "Els bars d'un carrer residencial demanen ampliar l'horari de terrassa durant l'estiu.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Residents"
+      },
+      {
+        "id": "p2",
+        "nom": "Comerciants de restauració"
+      },
+      {
+        "id": "p3",
+        "nom": "Clients de les terrasses"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Mantenir l'horari actual",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "Es protegeix el descans, però es limita l'activitat nocturna."
+      },
+      {
+        "id": "B",
+        "accio": "Ampliar l'horari cada dia amb límits acústics",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Augmenten les oportunitats comercials, però persisteix el soroll de converses."
+      },
+      {
+        "id": "C",
+        "accio": "Ampliar-lo només divendres i dissabte amb control de soroll",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es concentra l'impacte en el cap de setmana i cal supervisió."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "categoria": "Soroll i descans",
+    "titol": "Concert de festa major",
+    "situacio": "Una plaça residencial és l'emplaçament previst per a un concert que acabarà de matinada.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Residents"
+      },
+      {
+        "id": "p2",
+        "nom": "Assistents al concert"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerços de la zona"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Acabar el concert abans de mitjanit",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "Es redueix la molèstia nocturna però també l'oferta festiva."
+      },
+      {
+        "id": "B",
+        "accio": "Mantenir l'horari amb avís previ i control acústic",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "La festa guanya activitat, però l'avís no evita la pèrdua de descans."
+      },
+      {
+        "id": "C",
+        "accio": "Traslladar el concert a un recinte allunyat amb transport",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es protegeix el descans i es conserva la festa, però els negocis de la plaça perden afluència i el transport costa diners."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "categoria": "Soroll i descans",
+    "titol": "Obres a primera hora",
+    "situacio": "Una obra al carrer ha d'avançar ràpidament, però el soroll matinal molesta persones que dormen després de treballar de nit.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Treballadors nocturns residents"
+      },
+      {
+        "id": "p2",
+        "nom": "Equip de l'obra"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerços amb accés afectat"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Endarrerir l'inici dels treballs sorollosos",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "Millora el descans, però l'obra es pot allargar i mantenir les afectacions comercials."
+      },
+      {
+        "id": "B",
+        "accio": "Mantenir l'horari autoritzat amb avís al barri",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es facilita acabar abans però el soroll matinal continua."
+      },
+      {
+        "id": "C",
+        "accio": "Separar les tasques silencioses i sorolloses per franges",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es redueix la molèstia sense aturar tota l'obra, a canvi de planificar-la millor."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "categoria": "Soroll i descans",
+    "titol": "Skate sota els habitatges",
+    "situacio": "Els patinadors utilitzen una plaça amb bancs de pedra on els salts fan soroll repetitiu.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Patinadors"
+      },
+      {
+        "id": "p2",
+        "nom": "Veïns de la plaça"
+      },
+      {
+        "id": "p3",
+        "nom": "Vianants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reservar una franja diürna per patinar",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Es manté part de l'activitat, però alguns usos se solapen."
+      },
+      {
+        "id": "B",
+        "accio": "Habilitar una pista específica en un altre espai",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Disminueixen els conflictes a la plaça, però cal invertir en la pista i trobar una ubicació."
+      },
+      {
+        "id": "C",
+        "accio": "Mantenir l'ús compartit sense franges, amb senyalització",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Els patinadors tenen flexibilitat, però continuen sorolls i possibles encreuaments."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "categoria": "Neteja i medi ambient",
+    "titol": "Residus després d'un pícnic",
+    "situacio": "Els caps de setmana, les famílies fan pícnics al parc i alguns grups hi deixen envasos.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Famílies usuàries"
+      },
+      {
+        "id": "p2",
+        "nom": "Equip de neteja"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones que passegen"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Augmentar papereres i recollida",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "És més fàcil mantenir el parc net, però augmenta la càrrega de servei."
+      },
+      {
+        "id": "B",
+        "accio": "Fer una campanya i controls contra l'abandonament de residus",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es fomenta la responsabilitat, però l'efecte depèn del compliment."
+      },
+      {
+        "id": "C",
+        "accio": "Limitar els pícnics a una zona equipada",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es concentra la brutícia i es facilita netejar, però es redueix la llibertat d'ús."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "categoria": "Neteja i medi ambient",
+    "titol": "Excrements de gossos",
+    "situacio": "Els veïns troben excrements en una zona de pas i reclamen actuacions.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Propietaris de gossos"
+      },
+      {
+        "id": "p2",
+        "nom": "Vianants"
+      },
+      {
+        "id": "p3",
+        "nom": "Equip de neteja"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Instal·lar dispensadors de bosses i papereres",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 0
+        },
+        "consequencia": "Es facilita recollir els excrements, però cal mantenir els dispensadors i no tothom els utilitzarà."
+      },
+      {
+        "id": "B",
+        "accio": "Reforçar controls i sancionar els incompliments acreditats",
+        "impactes": {
+          "p1": 0,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Pot millorar la neteja, però cal destinar recursos a la vigilància."
+      },
+      {
+        "id": "C",
+        "accio": "Crear una àrea canina i mantenir controls als carrers",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "S'ofereix un espai addicional, però cal terreny i manteniment."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "categoria": "Neteja i medi ambient",
+    "titol": "Mobles abandonats al carrer",
+    "situacio": "Apareixen sofàs i matalassos al costat dels contenidors, envaint parcialment la vorera.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Veïns que han de llençar mobles"
+      },
+      {
+        "id": "p2",
+        "nom": "Vianants"
+      },
+      {
+        "id": "p3",
+        "nom": "Servei de recollida"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Ampliar la recollida concertada de voluminosos",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Es facilita desfer-se dels mobles, però augmenten els recursos necessaris."
+      },
+      {
+        "id": "B",
+        "accio": "Fer controls i informar del servei existent",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Es redueixen alguns abandonaments, però les barreres d'accés al servei poden persistir."
+      },
+      {
+        "id": "C",
+        "accio": "Habilitar punts temporals supervisats de recollida",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es concentra la feina, però durant unes hores s'ocupa espai públic."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "categoria": "Neteja i medi ambient",
+    "titol": "Coloms a la plaça",
+    "situacio": "Algunes persones alimenten els coloms i els comerciants es queixen de la brutícia.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones que alimenten els coloms"
+      },
+      {
+        "id": "p2",
+        "nom": "Comerciants"
+      },
+      {
+        "id": "p3",
+        "nom": "Usuaris dels bancs"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Informar i desincentivar l'alimentació amb mesures de benestar animal",
+        "impactes": {
+          "p1": -1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es pot reduir la concentració d'animals, però el canvi no és immediat."
+      },
+      {
+        "id": "B",
+        "accio": "Incrementar la neteja sense canviar l'ús",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es manté el costum i millora l'aspecte, però es repeteix la despesa sense tractar la causa."
+      },
+      {
+        "id": "C",
+        "accio": "Aplicar un programa professional de gestió no lesiva de la població",
+        "impactes": {
+          "p1": 0,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Es tracta el problema a llarg termini amb cost i seguiment especialitzat."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "categoria": "Neteja i medi ambient",
+    "titol": "Gots d'un sol ús en festes",
+    "situacio": "Una celebració genera molts residus de gots a la plaça.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Organitzadors"
+      },
+      {
+        "id": "p2",
+        "nom": "Assistents"
+      },
+      {
+        "id": "p3",
+        "nom": "Servei de neteja"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Implantar gots reutilitzables amb dipòsit retornable",
+        "impactes": {
+          "p1": -1,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es redueixen residus, però cal gestionar retorns i avançar el dipòsit."
+      },
+      {
+        "id": "B",
+        "accio": "Mantenir els gots actuals i reforçar recollida selectiva",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "És senzill per al públic i l'organització, però es continuen generant residus."
+      },
+      {
+        "id": "C",
+        "accio": "Oferir punts de recàrrega i incentivar portar got propi",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Baixa part del consum, tot i que cal infraestructura i participació."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "categoria": "Mobilitat",
+    "titol": "Patinets a la zona de vianants",
+    "situacio": "Els patinets passen sovint entre persones en un carrer comercial molt transitat.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuaris de patinet"
+      },
+      {
+        "id": "p2",
+        "nom": "Vianants"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerciants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reforçar la prohibició de circular per l'espai exclusiu de vianants i senyalitzar alternatives",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Millora la seguretat dels vianants, però els trajectes en patinet poden ser més llargs."
+      },
+      {
+        "id": "B",
+        "accio": "Crear un itinerari de mobilitat separat on hi hagi amplada suficient",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Es redueixen encreuaments, però l'itinerari consumeix espai i pressupost."
+      },
+      {
+        "id": "C",
+        "accio": "Prioritzar una ruta alternativa pròxima amb aparcaments de patinets",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Es protegeix el carrer, però part de l'espai d'aparcament o càrrega comercial es pot reduir."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "categoria": "Mobilitat",
+    "titol": "Carril bici o aparcaments",
+    "situacio": "Un carrer necessita una connexió ciclista i l'espai disponible és una filera d'aparcaments.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Ciclistes"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents amb cotxe"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerciants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Substituir aparcaments per un carril bici protegit",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 0
+        },
+        "consequencia": "Millora la connexió ciclista, però desapareixen places per a cotxes i canvien els fluxos comercials."
+      },
+      {
+        "id": "B",
+        "accio": "Mantenir aparcaments i desviar la ruta ciclista",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es conserva l'accés actual amb cotxe, però el recorregut ciclista és menys directe."
+      },
+      {
+        "id": "C",
+        "accio": "Crear carril bici i reservar espais de càrrega i descàrrega",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 1
+        },
+        "consequencia": "Es combina mobilitat i logística, però continuen perdent-se places particulars."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "categoria": "Mobilitat",
+    "titol": "Cotxes a l'entrada de l'escola",
+    "situacio": "A l'hora d'entrada, molts cotxes s'acumulen davant d'una escola.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Infants que van a peu"
+      },
+      {
+        "id": "p2",
+        "nom": "Famílies que arriben amb cotxe"
+      },
+      {
+        "id": "p3",
+        "nom": "Residents del carrer"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Tancar el trànsit motoritzat durant entrada i sortida amb excepcions necessàries",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 1
+        },
+        "consequencia": "L'entorn escolar és més segur, però algunes famílies han de caminar més."
+      },
+      {
+        "id": "B",
+        "accio": "Habilitar un punt de parada breu allunyat de la porta",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es redueix la congestió a la porta però es trasllada part del trànsit a un altre tram."
+      },
+      {
+        "id": "C",
+        "accio": "Mantenir la circulació amb passos reforçats i personal de suport",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Es conserva l'accés directe, però persisteixen trànsit i cost de supervisió."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "categoria": "Mobilitat",
+    "titol": "Repartidors al centre",
+    "situacio": "Els repartidors necessiten accedir a un carrer de vianants a les hores amb més afluència.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Repartidors"
+      },
+      {
+        "id": "p2",
+        "nom": "Comerciants"
+      },
+      {
+        "id": "p3",
+        "nom": "Vianants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Limitar els lliuraments a franges de baixa afluència",
+        "impactes": {
+          "p1": -1,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Els vianants guanyen espai, però es dificulta la logística de certs negocis."
+      },
+      {
+        "id": "B",
+        "accio": "Crear un punt de distribució amb carros de càrrega",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 2
+        },
+        "consequencia": "Es redueix el trànsit, però cal infraestructura i una última etapa de repartiment."
+      },
+      {
+        "id": "C",
+        "accio": "Permetre accés controlat en casos necessaris i reservar zones de càrrega",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Millora el servei comercial, però encara hi ha interaccions amb vianants."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "categoria": "Mobilitat",
+    "titol": "Autobús o aparcament",
+    "situacio": "El bus acumula retards en una avinguda i es proposa un carril reservat que elimina aparcament.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuaris del bus"
+      },
+      {
+        "id": "p2",
+        "nom": "Conductors que aparquen"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerços de l'avinguda"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Crear un carril bus permanent",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 0
+        },
+        "consequencia": "Millora la regularitat del bus però es perden places d'aparcament."
+      },
+      {
+        "id": "B",
+        "accio": "Crear un carril reservat només en hores punta amb senyalització clara",
+        "impactes": {
+          "p1": 1,
+          "p2": -1,
+          "p3": 1
+        },
+        "consequencia": "Millora el servei en moments crítics però és més complex de gestionar."
+      },
+      {
+        "id": "C",
+        "accio": "Prioritzar el bus als semàfors i mantenir aparcaments",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es preserva l'aparcament, però la millora del bus pot ser insuficient i cal inversió tecnològica."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "categoria": "Accessibilitat",
+    "titol": "Terrasses que ocupen voreres",
+    "situacio": "Les taules d'una terrassa deixen poc espai per passar amb cadira de rodes o cotxet.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones amb mobilitat reduïda"
+      },
+      {
+        "id": "p2",
+        "nom": "Restauradors"
+      },
+      {
+        "id": "p3",
+        "nom": "Famílies amb cotxet"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reduir el nombre de taules per garantir un itinerari accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 2
+        },
+        "consequencia": "Es recupera el pas, però disminueix la capacitat comercial."
+      },
+      {
+        "id": "B",
+        "accio": "Reubicar la terrassa en una plaça d'aparcament adaptada i autoritzada",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es manté part del negoci i el pas, però es perd aparcament i cal adaptar l'espai."
+      },
+      {
+        "id": "C",
+        "accio": "Reorganitzar mobiliari mantenint només les taules compatibles amb el pas accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 2
+        },
+        "consequencia": "Es conserva l'activitat possible, però requereix comprovacions i supervisió."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "categoria": "Accessibilitat",
+    "titol": "Semàfor massa ràpid",
+    "situacio": "Algunes persones grans no tenen prou temps per travessar una avinguda.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones grans"
+      },
+      {
+        "id": "p2",
+        "nom": "Conductors"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones amb mobilitat reduïda"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Allargar el temps de pas per als vianants",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Millora l'accessibilitat, però pot augmentar l'espera dels vehicles."
+      },
+      {
+        "id": "B",
+        "accio": "Instal·lar detectors que adaptin el temps de pas",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es facilita el pas segons necessitat, però requereix inversió i manteniment."
+      },
+      {
+        "id": "C",
+        "accio": "Construir un refugi central accessible amb fases adequades",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es divideix el recorregut i es manté part de la fluïdesa, però cal obra i alguns usuaris han d'esperar dues fases."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "categoria": "Accessibilitat",
+    "titol": "Mercat amb carrers estrets",
+    "situacio": "Les parades d'un mercat ambulant dificulten el pas de persones amb cadira de rodes.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Paradistes"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones amb mobilitat reduïda"
+      },
+      {
+        "id": "p3",
+        "nom": "Clients del mercat"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reduir parades per garantir passadissos accessibles",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Millora la circulació, però alguns paradistes perden espai o torns."
+      },
+      {
+        "id": "B",
+        "accio": "Reorganitzar el mercat en un recorregut més ampli",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es manté més activitat però cal modificar ubicacions i senyalització."
+      },
+      {
+        "id": "C",
+        "accio": "Dividir les parades en torns i mantenir passadissos accessibles",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Es garanteix el pas, però disminueix la varietat disponible alhora."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "categoria": "Accessibilitat",
+    "titol": "Biblioteca sense ascensor",
+    "situacio": "La biblioteca de barri té activitats al primer pis sense accés autònom per a tothom.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuaris amb mobilitat reduïda"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris habituals"
+      },
+      {
+        "id": "p3",
+        "nom": "Equip de biblioteca"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Instal·lar un ascensor accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": -1
+        },
+        "consequencia": "Millora l'accés general, però les obres i el cost afecten temporalment el servei."
+      },
+      {
+        "id": "B",
+        "accio": "Traslladar les activitats a la planta baixa accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "S'ofereix accés immediat, però es redueix espai per a altres usos."
+      },
+      {
+        "id": "C",
+        "accio": "Traslladar temporalment activitats a un equipament accessible proper mentre es projecta la reforma",
+        "impactes": {
+          "p1": 1,
+          "p2": -1,
+          "p3": 0
+        },
+        "consequencia": "Es manté la participació, però cal desplaçar-se i coordinar dos equipaments."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "categoria": "Accessibilitat",
+    "titol": "Parc infantil inclusiu",
+    "situacio": "El parc necessita una reforma i hi ha infants que no poden utilitzar bona part dels jocs.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Infants amb discapacitat"
+      },
+      {
+        "id": "p2",
+        "nom": "Altres infants"
+      },
+      {
+        "id": "p3",
+        "nom": "Famílies cuidadores"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Substituir els jocs per un conjunt de disseny inclusiu",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 2
+        },
+        "consequencia": "Augmenten les possibilitats de joc compartit, però la inversió i les obres són importants."
+      },
+      {
+        "id": "B",
+        "accio": "Adaptar progressivament els jocs i els accessos",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es manté part del parc obert, però la inclusió completa triga més."
+      },
+      {
+        "id": "C",
+        "accio": "Crear un segon espai amb jocs inclusius integrat al parc",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Augmenta l'oferta, però ocupa superfície verda i cal més manteniment."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "categoria": "Seguretat i perspectiva de gènere",
+    "titol": "Camí fosc de tornada a casa",
+    "situacio": "Un itinerari al costat del riu té poca llum i alguns usuaris eviten passar-hi de nit.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Dones que tornen soles"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents propers"
+      },
+      {
+        "id": "p3",
+        "nom": "Usuaris nocturns del camí"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Millorar l'enllumenat dirigit i els accessos",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Augmenten visibilitat i confiança, però cal cost energètic i limitar la contaminació lumínica."
+      },
+      {
+        "id": "B",
+        "accio": "Oferir una ruta alternativa ben il·luminada i senyalitzada",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es facilita un recorregut alternatiu, però és més llarg i el camí original continua fosc."
+      },
+      {
+        "id": "C",
+        "accio": "Reforçar presència de personal de proximitat i arreglar punts sense visibilitat",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Pot augmentar la confiança sense il·luminar-ho tot, però necessita recursos recurrents."
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "categoria": "Seguretat i perspectiva de gènere",
+    "titol": "Assetjament en un espai festiu",
+    "situacio": "Diverses persones expliquen que han rebut comentaris sexuals no desitjats durant una festa a la plaça.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones afectades"
+      },
+      {
+        "id": "p2",
+        "nom": "Organitzadors"
+      },
+      {
+        "id": "p3",
+        "nom": "Assistents"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Habilitar un punt d'atenció i un protocol de resposta",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 1
+        },
+        "consequencia": "Es facilita l'ajuda i la resposta a incidents, però cal personal format."
+      },
+      {
+        "id": "B",
+        "accio": "Formar personal de seguretat i reforçar el protocol amb canals de denúncia",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 1
+        },
+        "consequencia": "Millora la capacitat d'intervenir, però augmenten costos i necessitats de coordinació."
+      },
+      {
+        "id": "C",
+        "accio": "Incorporar un equip itinerant de prevenció i suport amb vies d'avís visibles",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "S'arriba a més zones, però cal garantir que les persones sàpiguen com localitzar-lo."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "categoria": "Seguretat i perspectiva de gènere",
+    "titol": "Càmeres a la plaça",
+    "situacio": "Després de diversos incidents, es proposa videovigilància en una plaça utilitzada diàriament.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Residents preocupats per la seguretat"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris preocupats per la privacitat"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerciants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Instal·lar càmeres només si estan justificades i autoritzades, amb garanties de privacitat",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 1
+        },
+        "consequencia": "Pot millorar la percepció de seguretat i facilitar investigacions, però implica tractament d'imatges i cost."
+      },
+      {
+        "id": "B",
+        "accio": "Millorar visibilitat, il·luminació i manteniment",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es modifica l'entorn sense enregistrar persones, però no resol tots els incidents."
+      },
+      {
+        "id": "C",
+        "accio": "Reforçar patrulles de proximitat i mediació",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "S'incrementa l'atenció presencial, però cal personal sostingut."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "categoria": "Seguretat i perspectiva de gènere",
+    "titol": "Parada de bus aïllada",
+    "situacio": "Una parada nocturna queda lluny dels establiments oberts i genera inseguretat percebuda.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuàries nocturnes del bus"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents propers"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones amb dificultats per caminar"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Millorar la il·luminació i la visibilitat de la parada",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Augmenta la confiança sense canviar la ruta, però no redueix la distància a peu."
+      },
+      {
+        "id": "B",
+        "accio": "Traslladar-la a una zona més activa i accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 0
+        },
+        "consequencia": "Hi ha més presència de gent, però pot allargar alguns trajectes i afectar residents nous."
+      },
+      {
+        "id": "C",
+        "accio": "Oferir baixada a demanda en punts segurs i autoritzats",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es redueixen trajectes solitaris, però cal adaptar l'operativa nocturna."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "categoria": "Seguretat i perspectiva de gènere",
+    "titol": "Túnel de vianants amb poca visibilitat",
+    "situacio": "Un pas subterrani amb racons i poca llum és evitat per part dels usuaris.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuaris nocturns"
+      },
+      {
+        "id": "p2",
+        "nom": "Vianants amb mobilitat reduïda"
+      },
+      {
+        "id": "p3",
+        "nom": "Residents propers"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reformar el pas amb llum, accessibilitat i millor visibilitat",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Millora la qualitat del recorregut, però implica obra i inversió."
+      },
+      {
+        "id": "B",
+        "accio": "Crear un pas de superfície accessible i segur",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "S'evita el túnel, però es modifica el trànsit i es poden crear cues."
+      },
+      {
+        "id": "C",
+        "accio": "Millorar llum i neteja de forma immediata mantenint el projecte de reforma",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es guanya confiança a curt termini, però persisteixen barreres estructurals."
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "categoria": "Ús de l'espai públic",
+    "titol": "Futbol a la plaça",
+    "situacio": "Uns infants juguen a pilota mentre altres persones volen seure tranquil·lament.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Infants que juguen"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones que descansen"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerciants de la plaça"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reservar una zona de joc i una de descans",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es reparteix l'espai, però cal adaptar el mobiliari i evitar pilotes fora de zona."
+      },
+      {
+        "id": "B",
+        "accio": "Establir franges de joc amb pilota",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Cada ús té el seu moment, però es limita l'espontaneïtat."
+      },
+      {
+        "id": "C",
+        "accio": "Oferir una pista propera i restringir els jocs de pilota a la plaça",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Millora la tranquil·litat, però els infants han de desplaçar-se."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "categoria": "Ús de l'espai públic",
+    "titol": "Gossos deslligats al parc",
+    "situacio": "Algunes persones volen deixar córrer els gossos i altres tenen por o necessiten espai de joc segur.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Propietaris de gossos"
+      },
+      {
+        "id": "p2",
+        "nom": "Famílies amb infants"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones amb por dels gossos"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Crear una zona canina tancada",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Se separen usos incompatibles, però es redueix l'espai verd general i cal manteniment."
+      },
+      {
+        "id": "B",
+        "accio": "Mantenir els gossos lligats a les zones compartides i reforçar la informació",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Es redueixen ensurts, però els gossos tenen menys oportunitats de córrer lliurement al parc."
+      },
+      {
+        "id": "C",
+        "accio": "Habilitar una zona delimitada amb franges supervisades per a gossos",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "S'alterna l'ús, però cal una delimitació clara i control dels horaris."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "categoria": "Ús de l'espai públic",
+    "titol": "Pista esportiva monopolitzada",
+    "situacio": "Un grup reserva de manera informal una pista durant tota la tarda i altres grups no hi poden jugar.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Grup habitual"
+      },
+      {
+        "id": "p2",
+        "nom": "Joves que arriben després"
+      },
+      {
+        "id": "p3",
+        "nom": "Famílies amb infants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Establir torns quan hi hagi espera",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Augmenta la rotació, però el grup habitual ha de limitar els partits."
+      },
+      {
+        "id": "B",
+        "accio": "Implantar reserves gratuïtes amb franges lliures i suport presencial",
+        "impactes": {
+          "p1": 0,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es facilita planificar l'ús, però cal gestionar reserves i evitar exclusions digitals."
+      },
+      {
+        "id": "C",
+        "accio": "Organitzar sessions obertes de joc compartit i mantenir altres franges lliures",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es fomenta la barreja de grups, però no tothom prefereix jugar amb desconeguts."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "categoria": "Ús de l'espai públic",
+    "titol": "Bancs ocupats durant hores",
+    "situacio": "Un grup de persones es reuneix diàriament als únics bancs d'una plaça; altres usuaris necessiten seure.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Grup que es reuneix"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones grans que passegen"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerços propers"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Afegir bancs accessibles en punts diferents",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Augmenta la capacitat sense expulsar ningú, però cal espai i pressupost."
+      },
+      {
+        "id": "B",
+        "accio": "Fomentar compartir els seients mitjançant mediació",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Es promou la convivència, però no es resol la manca física de seients."
+      },
+      {
+        "id": "C",
+        "accio": "Reorganitzar bancs en zones de conversa i descans",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Es diversifiquen els usos, però cal obra i es modifica l'espai de pas."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "categoria": "Ús de l'espai públic",
+    "titol": "Horts urbans en un solar",
+    "situacio": "Un solar municipal pot convertir-se en hort comunitari o en una zona oberta de lleure.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Veïns que volen cultivar"
+      },
+      {
+        "id": "p2",
+        "nom": "Infants i joves"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones que passegen"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Crear un hort comunitari amb accés regulat",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 0
+        },
+        "consequencia": "Es fomenta el cultiu però hi ha menys espai de lleure lliure."
+      },
+      {
+        "id": "B",
+        "accio": "Crear un parc obert amb jocs i bancs",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Augmenta el lleure general, però es perd l'oportunitat de cultivar."
+      },
+      {
+        "id": "C",
+        "accio": "Dividir l'espai entre hort i zona pública",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es combinen els usos, però cadascun disposa de menys superfície."
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "categoria": "Inclusió i diversitat",
+    "titol": "Festes de diferents cultures",
+    "situacio": "Diverses associacions demanen la mateixa plaça per celebrar activitats culturals el mateix cap de setmana.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Associacions culturals"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerços de la plaça"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Assignar torns amb criteris transparents i rotatius",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es reparteixen oportunitats, però no tothom obté la data preferida."
+      },
+      {
+        "id": "B",
+        "accio": "Organitzar una celebració conjunta voluntària",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Augmenta l'intercanvi cultural i l'afluència, però també la concentració de soroll i públic."
+      },
+      {
+        "id": "C",
+        "accio": "Distribuir les celebracions entre diversos espais accessibles",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es descongestiona la plaça, però cal més logística i alguns negocis perden afluència."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "categoria": "Inclusió i diversitat",
+    "titol": "Informació municipal difícil d'entendre",
+    "situacio": "La senyalització del parc té textos llargs que algunes persones no entenen.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones que aprenen català"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones amb dificultats lectores"
+      },
+      {
+        "id": "p3",
+        "nom": "Usuaris habituals"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Afegir pictogrames i català planer",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "La informació essencial és més comprensible, però cal redissenyar cartells."
+      },
+      {
+        "id": "B",
+        "accio": "Afegir traduccions de les instruccions principals",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 0
+        },
+        "consequencia": "Es redueixen barreres lingüístiques, però la lectura encara pot ser complexa i l'espai és limitat."
+      },
+      {
+        "id": "C",
+        "accio": "Combinar pictogrames i text planer amb traduccions digitals complementàries",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es cobreixen diverses necessitats, però cal mantenir les versions actualitzades i garantir informació essencial sense mòbil."
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "categoria": "Inclusió i diversitat",
+    "titol": "Tràmits per reservar equipaments",
+    "situacio": "Les pistes i sales comunitàries només es poden reservar per una aplicació mòbil.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones sense habilitats digitals"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris habituats a l'aplicació"
+      },
+      {
+        "id": "p3",
+        "nom": "Personal municipal"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Mantenir l'aplicació i afegir reserva telefònica",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es redueix la bretxa digital, però augmenta l'atenció necessària."
+      },
+      {
+        "id": "B",
+        "accio": "Instal·lar un punt presencial d'ajuda amb reserva assistida",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "S'ofereix suport directe, però cal desplaçar-se i dedicar personal."
+      },
+      {
+        "id": "C",
+        "accio": "Combinar reserves digitals amb franges d'accés lliure",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es facilita l'accés espontani, però es redueixen les franges reservables."
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "categoria": "Inclusió i diversitat",
+    "titol": "Persones sense llar en una plaça",
+    "situacio": "Algunes persones dormen a la plaça perquè no tenen allotjament i hi ha conflictes per la manca de serveis i espai.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones sense llar"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents"
+      },
+      {
+        "id": "p3",
+        "nom": "Comerciants"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reforçar l'acompanyament social i oferir allotjament voluntari adequat",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "S'aborden necessitats bàsiques i alguns conflictes, però cal disponibilitat d'allotjament i finançament."
+      },
+      {
+        "id": "B",
+        "accio": "Instal·lar lavabos i punts d'atenció social de proximitat",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Milloren condicions higièniques sense resoldre la manca d'habitatge."
+      },
+      {
+        "id": "C",
+        "accio": "Combinar mediació d'usos, neteja i derivació voluntària a serveis",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es redueixen tensions a curt termini, però es necessita una resposta residencial sostinguda."
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "categoria": "Inclusió i diversitat",
+    "titol": "Joc i sensibilitat sensorial",
+    "situacio": "Una festa infantil amb altaveus i llums intenses dificulta la participació d'infants sensibles als estímuls.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Infants amb sensibilitat sensorial"
+      },
+      {
+        "id": "p2",
+        "nom": "Altres infants"
+      },
+      {
+        "id": "p3",
+        "nom": "Organitzadors"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Reservar una franja de baixa estimulació",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": -1
+        },
+        "consequencia": "Es facilita la participació en una part de la festa, però cal adaptar el programa."
+      },
+      {
+        "id": "B",
+        "accio": "Reduir el volum i eliminar els estímuls més intensos durant tota la festa",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Més infants poden compartir l'activitat, però cal modificar alguns espectacles."
+      },
+      {
+        "id": "C",
+        "accio": "Habilitar una zona tranquil·la i oferir informació prèvia dels estímuls",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Hi ha opcions per descansar, però algunes activitats continuen sense ser accessibles."
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "categoria": "Diversitat generacional",
+    "titol": "Espai de trobada per a joves",
+    "situacio": "Els joves demanen un local municipal, però un grup de gent gran també necessita espai per a activitats.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Joves"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones grans"
+      },
+      {
+        "id": "p3",
+        "nom": "Personal de l'equipament"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Distribuir l'horari entre els dos grups",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Ambdós tenen accés, però cap disposa del local sempre que vol."
+      },
+      {
+        "id": "B",
+        "accio": "Prioritzar les activitats juvenils i oferir un espai alternatiu accessible a la gent gran",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "Es cobreix la demanda juvenil, però el canvi genera desplaçaments i gestió addicional."
+      },
+      {
+        "id": "C",
+        "accio": "Combinar activitats pròpies amb sessions intergeneracionals voluntàries",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es creen oportunitats de relació, però cal coordinació i no tothom vol compartir activitats."
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "categoria": "Diversitat generacional",
+    "titol": "Zona de cal·listènia o petanca",
+    "situacio": "Un parc té espai limitat i dos col·lectius proposen instal·lacions diferents.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Joves esportistes"
+      },
+      {
+        "id": "p2",
+        "nom": "Jugadors de petanca"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones que passegen"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Instal·lar una zona de cal·listènia",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 0
+        },
+        "consequencia": "Augmenta l'oferta esportiva juvenil, però no s'atén l'altra demanda."
+      },
+      {
+        "id": "B",
+        "accio": "Construir pistes de petanca",
+        "impactes": {
+          "p1": -2,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "S'afavoreix el joc de petanca, però els joves continuen sense equipament."
+      },
+      {
+        "id": "C",
+        "accio": "Crear una zona mixta amb instal·lacions més petites",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "S'ofereixen els dos usos, però es redueix la superfície lliure del parc."
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "categoria": "Diversitat generacional",
+    "titol": "Bancs al sol o a l'ombra",
+    "situacio": "Durant una reforma del passeig, hi ha persones que prefereixen bancs al sol i altres necessiten ombra.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones grans que eviten la calor"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris que busquen el sol"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones que necessiten pauses freqüents"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Situar la majoria de bancs sota arbres",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Millora el confort durant la calor, però es redueixen les opcions assolellades."
+      },
+      {
+        "id": "B",
+        "accio": "Repartir bancs entre sol i ombra",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es garanteixen opcions diverses, però cal suficient superfície."
+      },
+      {
+        "id": "C",
+        "accio": "Instal·lar elements d'ombra regulables o estacionals",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": 2
+        },
+        "consequencia": "Es pot adaptar l'espai a l'estació, però puja el cost de manteniment."
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "categoria": "Diversitat generacional",
+    "titol": "Mòbils en un centre cívic",
+    "situacio": "Alguns usuaris volen tranquil·litat i altres utilitzen el mòbil per comunicar-se i fer activitats digitals.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones que busquen silenci"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris d'activitats digitals"
+      },
+      {
+        "id": "p3",
+        "nom": "Personal del centre"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Crear una zona de silenci i una zona de conversa",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Es diferencien usos, però cal espai suficient."
+      },
+      {
+        "id": "B",
+        "accio": "Permetre mòbils amb auriculars i trucades fora de les sales",
+        "impactes": {
+          "p1": 2,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Disminueix el soroll, però les activitats grupals digitals han d'adaptar-se."
+      },
+      {
+        "id": "C",
+        "accio": "Organitzar franges per a activitats amb dispositius i franges tranquil·les",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es facilita la coexistència, però es limita la flexibilitat i cal programació."
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "categoria": "Diversitat generacional",
+    "titol": "Activitats esportives al matí o a la tarda",
+    "situacio": "L'Ajuntament només pot finançar una sessió diària d'exercici gratuït al parc.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones jubilades"
+      },
+      {
+        "id": "p2",
+        "nom": "Persones que treballen o estudien al matí"
+      },
+      {
+        "id": "p3",
+        "nom": "Monitoratge esportiu"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Fer totes les sessions al matí",
+        "impactes": {
+          "p1": 2,
+          "p2": -2,
+          "p3": 1
+        },
+        "consequencia": "Afavoreix les persones disponibles al matí, però exclou part de la població activa."
+      },
+      {
+        "id": "B",
+        "accio": "Fer-les totes a la tarda",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Més treballadors i estudiants hi poden assistir, però alguns jubilats prefereixen altres horaris."
+      },
+      {
+        "id": "C",
+        "accio": "Alternar matins i tardes durant la setmana",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es reparteix l'accés, però es complica la continuïtat i l'horari del personal."
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "categoria": "Mediació i resolució de conflictes",
+    "titol": "Discussió per una pilota",
+    "situacio": "Una pilota colpeja accidentalment una taula de terrassa i s'inicia una discussió entre famílies i restauradors.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Famílies dels infants"
+      },
+      {
+        "id": "p2",
+        "nom": "Restauradors"
+      },
+      {
+        "id": "p3",
+        "nom": "Altres usuaris de la plaça"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Facilitar una conversa i acordar límits de joc",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 2
+        },
+        "consequencia": "Es redueix la tensió i es busca una reparació si cal, però l'acord requereix seguiment."
+      },
+      {
+        "id": "B",
+        "accio": "Separar la zona de joc de les terrasses",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Es prevenen incidents semblants, però cal espai i redistribució."
+      },
+      {
+        "id": "C",
+        "accio": "Reforçar temporalment supervisió i senyalització de la zona de joc",
+        "impactes": {
+          "p1": 0,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es recupera l'ordre, però no es resol del tot el conflicte d'usos."
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "categoria": "Mediació i resolució de conflictes",
+    "titol": "Conflicte per una plaça d'aparcament",
+    "situacio": "Dues persones discuteixen per una plaça i l'enfrontament impedeix que altres vehicles circulin.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Conductor que esperava"
+      },
+      {
+        "id": "p2",
+        "nom": "Altre conductor"
+      },
+      {
+        "id": "p3",
+        "nom": "Usuaris del carrer"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Intervenir verbalment des d'una distància segura si no hi ha risc i proposar respectar el torn",
+        "impactes": {
+          "p1": 1,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Es pot restablir la circulació, però un conductor pot no acceptar l'acord."
+      },
+      {
+        "id": "B",
+        "accio": "Avisar el servei de proximitat quan no es resolgui amb seguretat",
+        "impactes": {
+          "p1": 0,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "Es deixa la mediació a personal competent, però hi pot haver espera."
+      },
+      {
+        "id": "C",
+        "accio": "Alliberar el pas i proposar que el conflicte es resolgui en un lloc segur",
+        "impactes": {
+          "p1": 0,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es redueix l'afectació al trànsit, però queda pendent acordar l'aparcament."
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "categoria": "Mediació i resolució de conflictes",
+    "titol": "Pintades en un mur públic",
+    "situacio": "Un grup demana un espai per fer grafits després que apareguin pintades no autoritzades en un mur.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Artistes urbans"
+      },
+      {
+        "id": "p2",
+        "nom": "Residents"
+      },
+      {
+        "id": "p3",
+        "nom": "Servei de manteniment"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Netejar les pintades no autoritzades i habilitar un mur legal",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "S'ofereix una alternativa creativa, però cal neteja inicial i manteniment."
+      },
+      {
+        "id": "B",
+        "accio": "Impulsar un mural participatiu amb autorització",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Es crea una obra consensuada, però el procés necessita temps i recursos."
+      },
+      {
+        "id": "C",
+        "accio": "Netejar i protegir el mur sense crear un espai artístic nou",
+        "impactes": {
+          "p1": -2,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es recupera l'aspecte del mur, però queda sense resposta la demanda artística."
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "categoria": "Mediació i resolució de conflictes",
+    "titol": "Queixes per assajos de música",
+    "situacio": "Una entitat musical assaja en una sala municipal i el soroll arriba a una aula d'estudi adjacent.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Músics"
+      },
+      {
+        "id": "p2",
+        "nom": "Estudiants"
+      },
+      {
+        "id": "p3",
+        "nom": "Gestors del centre"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Separar els horaris d'assaig i estudi",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 0
+        },
+        "consequencia": "Es redueix el conflicte acústic, però els músics tenen menys opcions horàries."
+      },
+      {
+        "id": "B",
+        "accio": "Insonoritzar la sala d'assaig",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -2
+        },
+        "consequencia": "Es poden mantenir els usos simultanis, però cal una inversió important."
+      },
+      {
+        "id": "C",
+        "accio": "Traslladar els assajos a un equipament compatible",
+        "impactes": {
+          "p1": 0,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Millora l'entorn d'estudi, però es modifica la logística dels músics i la gestió municipal."
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "categoria": "Mediació i resolució de conflictes",
+    "titol": "Cua en una font pública",
+    "situacio": "En un dia calorós, algunes persones omplen moltes ampolles mentre altres esperen per beure.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones que omplen recipients"
+      },
+      {
+        "id": "p2",
+        "nom": "Esportistes"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones grans"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Demanar prioritat de pas a qui només necessita beure",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Es redueixen esperes breus, però qui omple recipients necessita més temps."
+      },
+      {
+        "id": "B",
+        "accio": "Instal·lar un segon punt de sortida d'aigua accessible",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Augmenta la capacitat, però cal obra, aigua i manteniment."
+      },
+      {
+        "id": "C",
+        "accio": "Senyalitzar torns alterns entre ús breu i ompliment",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "consequencia": "Es reparteix el temps de manera més equilibrada, però cal que es respecti la pauta."
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "categoria": "Gestió urbana i sostenibilitat",
+    "titol": "Refugi climàtic a l'estiu",
+    "situacio": "Una onada de calor obliga a decidir com obrir un centre municipal amb aire condicionat.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones grans vulnerables a la calor"
+      },
+      {
+        "id": "p2",
+        "nom": "Famílies amb infants"
+      },
+      {
+        "id": "p3",
+        "nom": "Personal municipal"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Ampliar l'horari d'obertura amb personal addicional",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Augmenta el temps de protecció contra la calor, però requereix torns i pressupost."
+      },
+      {
+        "id": "B",
+        "accio": "Obrir en les hores de més calor i habilitar zones d'ombra exteriors",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": 0
+        },
+        "consequencia": "Es concentra el servei, però fora de l'horari l'oferta interior és limitada."
+      },
+      {
+        "id": "C",
+        "accio": "Coordinar diversos equipaments existents amb horaris complementaris",
+        "impactes": {
+          "p1": 2,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es reparteix la demanda, però cal informació actualitzada i coordinació."
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "categoria": "Gestió urbana i sostenibilitat",
+    "titol": "Reg del parc durant la sequera",
+    "situacio": "Hi ha restriccions d'aigua i el municipi ha de prioritzar el reg dels espais verds respectant-les.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Usuaris del parc"
+      },
+      {
+        "id": "p2",
+        "nom": "Personal de jardineria"
+      },
+      {
+        "id": "p3",
+        "nom": "Veïns preocupats per l'estalvi d'aigua"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Prioritzar arbres d'ombra i reduir reg ornamental dins dels usos permesos",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es conserva ombra i s'estalvia aigua, però algunes superfícies perden verdor."
+      },
+      {
+        "id": "B",
+        "accio": "Substituir gradualment plantes exigents per vegetació adaptada",
+        "impactes": {
+          "p1": 1,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Disminueix la necessitat futura de reg, però implica obra i inversió inicial."
+      },
+      {
+        "id": "C",
+        "accio": "Reduir el reg no essencial al mínim i protegir els arbres amb mesures no hídriques",
+        "impactes": {
+          "p1": -1,
+          "p2": 0,
+          "p3": 2
+        },
+        "consequencia": "Es redueix el consum immediat, però una part de la vegetació es pot deteriorar."
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "categoria": "Gestió urbana i sostenibilitat",
+    "titol": "Fira al passeig o zona verda",
+    "situacio": "Una fira comercial vol ocupar durant tres dies un parc que s'utilitza per descansar i fer esport.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Paradistes"
+      },
+      {
+        "id": "p2",
+        "nom": "Esportistes"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones que busquen tranquil·litat"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Autoritzar la fira amb protecció del sòl i recorreguts lliures",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -2
+        },
+        "consequencia": "Augmenta l'activitat econòmica però es limita temporalment el lleure habitual."
+      },
+      {
+        "id": "B",
+        "accio": "Traslladar-la a una superfície pavimentada adequada",
+        "impactes": {
+          "p1": 1,
+          "p2": 2,
+          "p3": 2
+        },
+        "consequencia": "Es protegeix el parc, però el nou espai pot ser menys atractiu i tenir altres costos."
+      },
+      {
+        "id": "C",
+        "accio": "Reduir la superfície i la durada de la fira",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": -1
+        },
+        "consequencia": "Es comparteix l'espai, però la fira té menys capacitat i continua havent-hi soroll."
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "categoria": "Gestió urbana i sostenibilitat",
+    "titol": "Lavabos públics insuficients",
+    "situacio": "En una zona molt visitada no hi ha prou lavabos accessibles i els bars reben moltes peticions per utilitzar els seus.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones grans o amb necessitats urgents"
+      },
+      {
+        "id": "p2",
+        "nom": "Comerciants"
+      },
+      {
+        "id": "p3",
+        "nom": "Personal de manteniment"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Instal·lar lavabos públics accessibles permanents",
+        "impactes": {
+          "p1": 2,
+          "p2": 2,
+          "p3": -1
+        },
+        "consequencia": "Es garanteix un servei estable, però cal inversió, neteja i manteniment."
+      },
+      {
+        "id": "B",
+        "accio": "Acordar l'ús voluntari de lavabos accessibles d'establiments amb compensació",
+        "impactes": {
+          "p1": 1,
+          "p2": 0,
+          "p3": 1
+        },
+        "consequencia": "S'aprofiten recursos existents, però depèn d'horaris i participació comercial."
+      },
+      {
+        "id": "C",
+        "accio": "Instal·lar lavabos accessibles temporals en moments d'alta demanda",
+        "impactes": {
+          "p1": 1,
+          "p2": 1,
+          "p3": -1
+        },
+        "consequencia": "Es cobreixen pics d'afluència, però la resta de dies persisteixen mancances."
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "categoria": "Gestió urbana i sostenibilitat",
+    "titol": "Pressupost limitat per millorar el barri",
+    "situacio": "El barri té pressupost per una gran actuació: millorar l'enllumenat, rehabilitar la pista esportiva o eliminar barreres arquitectòniques existents.",
+    "perfils": [
+      {
+        "id": "p1",
+        "nom": "Persones que es desplacen de nit"
+      },
+      {
+        "id": "p2",
+        "nom": "Usuaris de la pista"
+      },
+      {
+        "id": "p3",
+        "nom": "Persones amb mobilitat reduïda"
+      }
+    ],
+    "opcions": [
+      {
+        "id": "A",
+        "accio": "Prioritzar enllumenat en punts foscos",
+        "impactes": {
+          "p1": 2,
+          "p2": -1,
+          "p3": -1
+        },
+        "consequencia": "Millora la visibilitat nocturna, però s'ajornen les altres inversions sense deixar d'atendre obligacions d'accessibilitat i seguretat."
+      },
+      {
+        "id": "B",
+        "accio": "Rehabilitar la pista esportiva amb disseny inclusiu",
+        "impactes": {
+          "p1": -1,
+          "p2": 2,
+          "p3": 1
+        },
+        "consequencia": "Millora l'activitat física i l'accés a la pista, però no es resolen els punts foscos ni altres barreres."
+      },
+      {
+        "id": "C",
+        "accio": "Prioritzar els itineraris accessibles del barri",
+        "impactes": {
+          "p1": 0,
+          "p2": -1,
+          "p3": 2
+        },
+        "consequencia": "Es redueixen barreres de mobilitat, però les inversions esportives i lumíniques s'han de programar més endavant."
+      }
+    ]
+  }
+]
