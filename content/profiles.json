@@ -9,7 +9,8 @@
     "necessitats": [
       "Dormir sense interrupcions entre setmana",
       "Que els fills puguin jugar a la plaça amb seguretat",
-      "Una plaça neta al matí"
+      "Una plaça neta al matí",
+      "Que viure al barri continuï sent assumible per a la família"
     ],
     "molesties": [
       "Crits i música després de les 23 h",
@@ -18,7 +19,7 @@
     ],
     "horaris": "Es lleva a les 6:30 per anar a l'hospital; intenta dormir a partir de les 23 h.",
     "toDeVeu": "Directa i cansada, però dialogant. Parla des de l'experiència de cada nit.",
-    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 2 },
+    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 2, "vidaSocial": 1, "espaiCuidat": 2 },
     "reaccioReserva": "Ara mateix no sé com m'afectarà; ja us ho diré després d'unes quantes nits."
   },
   {
@@ -27,20 +28,22 @@
     "nom": "Arnau",
     "edat": 19,
     "emoji": "🛹",
-    "descripcio": "Jove de 19 anys. Estudia a la universitat i queda amb els amics a la plaça perquè és l'únic lloc on poden estar sense gastar.",
+    "descripcio": "Jove de 19 anys. Estudia a la universitat, no té ingressos estables i queda amb els amics a la plaça perquè és l'únic lloc on poden estar sense gastar.",
     "necessitats": [
       "Espais per trobar-se que no obliguin a consumir",
       "Activitat i vida al barri els caps de setmana",
-      "Moure's en patinet de manera ràpida i barata"
+      "Moure's en patinet de manera ràpida i barata",
+      "Poder fer vida al barri gastant molt poc o res"
     ],
     "molesties": [
       "Que el tractin com un problema pel sol fet de ser jove",
       "Normes que només s'apliquen a la gent jove",
-      "Que tanquin els espais sense oferir alternatives"
+      "Que tanquin els espais sense oferir alternatives",
+      "Haver de pagar una consumició per poder estar amb els amics"
     ],
     "horaris": "Surt a la plaça cap a les 20 h i s'hi està fins tard, sobretot de dijous a dissabte.",
     "toDeVeu": "Informal i espontani, una mica irònic; defensa el dret a ser a l'espai públic.",
-    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 1, "vidaSocial": 3, "espaiCuidat": 1 },
+    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 3, "vidaSocial": 3, "espaiCuidat": 1 },
     "reaccioReserva": "Doncs ja veurem què vol dir això per a nosaltres. De moment m'espero a veure-ho."
   },
   {
@@ -75,7 +78,8 @@
     "necessitats": [
       "Bancs a l'ombra i voreres per caminar tranquil·la",
       "Descansar bé a la nit",
-      "Sentir-se segura quan surt a primera hora"
+      "Sentir-se segura quan surt a primera hora",
+      "Poder comprar a prop de casa a preus que pugui pagar amb la pensió"
     ],
     "molesties": [
       "Patinets que passen ràpid per la vorera",
@@ -84,7 +88,7 @@
     ],
     "horaris": "Surt a comprar a les 9 h i a passejar a la tarda; se'n va a dormir a les 22 h.",
     "toDeVeu": "Amable i pausada, amb records de com era abans la plaça; no li agrada el conflicte.",
-    "pesos": { "descans": 3, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+    "pesos": { "descans": 2, "accessibilitat": 2, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2 },
     "reaccioReserva": "Encara no sé què dir-ne. Ja m'ho explicaran les veïnes i en parlarem amb calma."
   },
   {
@@ -95,18 +99,19 @@
     "emoji": "🦽",
     "descripcio": "Persona amb mobilitat reduïda de 36 anys. Va en cadira de rodes i travessa la plaça cada dia per anar a la feina i tornar.",
     "necessitats": [
-      "Un pas lliure i continu a la vorera (mínim 1,8 m)",
-      "Rampes i guals sense obstacles",
-      "Poder accedir a les terrasses i comerços com qualsevol altra persona"
+      "Un pas lliure i continu a la vorera (mínim 1,8 m) a més de rampes i guals sense obstacles",
+      "Poder accedir a les terrasses i comerços com qualsevol altra persona",
+      "Trobar al barri comerços i terrasses a preus assumibles",
+      "Li agrada veure com el barri funciona en armonia i que tothom hi pugui conviure amb respecte"
     ],
     "molesties": [
       "Patinets aparcats al mig del pas",
       "Taules i cadires que envaeixen la vorera",
-      "Que les decisions es prenguin sense comptar amb ell"
+      "Que les decisions es prenguin sense comptar amb ell i puguin ocasionar-li problemes d'accessibilitat i seguretat"
     ],
     "horaris": "Passa per la plaça a les 8 h i a les 18 h; algun vespre queda a la terrassa amb amics.",
     "toDeVeu": "Serè i molt concret; reivindica drets, no favors.",
-    "pesos": { "descans": 1, "accessibilitat": 3, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+    "pesos": { "descans": 1, "accessibilitat": 3, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2 },
     "reaccioReserva": "Abans de dir res, vull comprovar si el pas de la vorera queda lliure de veritat."
   }
 ]
