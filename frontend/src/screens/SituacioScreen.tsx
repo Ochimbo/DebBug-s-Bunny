@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Indicator, IndicatorValues, Introduccio, Scenario, SeguentApi } from "../api/types";
+import type { GameContent, Indicator, IndicatorValues, InvalidacioApi, Introduccio, Scenario, SeguentApi } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { Horitzo } from "../components/Horitzo";
+import { ModalInvalidacio } from "../components/ModalInvalidacio";
 import { PantallaCarrega } from "../components/PantallaCarrega";
+import { PropostaLliure } from "../components/PropostaLliure";
 import type { Decisio } from "../game/useJoc";
 import { colors, fonts, MAX_CONTENT_WIDTH, paleta, radius, spacing } from "../theme";
 
@@ -25,6 +27,13 @@ interface Props {
   enviant: boolean;
   error?: string;
   onDecidir: (decisio: Decisio) => void;
+  /** Si el backend pot analitzar propostes lliures. */
+  propostes?: GameContent["propostes"];
+  /** Proposta lliure bloquejada en aquesta situació. */
+  propostaBloquejada?: boolean;
+  /** Pop-up quan la proposta lliure no compta. */
+  invalidacio?: InvalidacioApi;
+  onTancaInvalidacio?: () => void;
 }
 
 const LLETRES = ["A", "B", "C", "D", "E"];
@@ -40,7 +49,20 @@ const FRASES_DECISIO = [
 ];
 
 /** Una situació de la plaça: la persona que juga tria una de les opcions de la biblioteca. */
-export function SituacioScreen({ situacio, seguent, indicadors, estat, introduccio, enviant, error, onDecidir }: Props) {
+export function SituacioScreen({
+  situacio,
+  seguent,
+  indicadors,
+  estat,
+  introduccio,
+  enviant,
+  error,
+  onDecidir,
+  propostes,
+  propostaBloquejada = false,
+  invalidacio,
+  onTancaInvalidacio = () => {},
+}: Props) {
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
@@ -103,6 +125,14 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
             })}
           </View>
 
+          <PropostaLliure
+            disponible={propostes?.disponible ?? false}
+            motiuNoDisponible={propostes?.motiu}
+            bloquejada={propostaBloquejada}
+            enviant={enviant}
+            onProposar={(freeText) => onDecidir({ freeText })}
+          />
+
           {error && (
             <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
               {error}
@@ -118,6 +148,7 @@ export function SituacioScreen({ situacio, seguent, indicadors, estat, introducc
         </View>
         <Horitzo />
       </ScrollView>
+      <ModalInvalidacio invalidacio={invalidacio} onTanca={onTancaInvalidacio} />
     </SafeAreaView>
   );
 }

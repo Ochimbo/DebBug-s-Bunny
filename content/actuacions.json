@@ -1,0 +1,1117 @@
+{
+  "actuacions": [
+    {
+      "id": "acord-veinal",
+      "descripcio": "Impulsar un acord entre veïns, comerços i usuaris de l'espai",
+      "situacions": []
+    },
+    {
+      "id": "allotjament-voluntari-amb-suport",
+      "descripcio": "Reforçar l'acompanyament social i oferir allotjament voluntari adequat",
+      "situacions": [
+        34
+      ]
+    },
+    {
+      "id": "ampliacio-horaria",
+      "descripcio": "Ampliar l'horari d'una activitat a l'espai públic",
+      "situacions": []
+    },
+    {
+      "id": "area-canina-amb-controls",
+      "descripcio": "Crear una àrea canina i mantenir controls als carrers",
+      "situacions": [
+        7
+      ]
+    },
+    {
+      "id": "ascensor-a-la-biblioteca",
+      "descripcio": "Instal·lar un ascensor accessible",
+      "situacions": [
+        19
+      ]
+    },
+    {
+      "id": "assaig-i-estudi-per-franges",
+      "descripcio": "Separar els horaris d'assaig i estudi",
+      "situacions": [
+        44
+      ]
+    },
+    {
+      "id": "assajos-en-un-altre-equipament",
+      "descripcio": "Traslladar els assajos a un equipament compatible",
+      "situacions": [
+        44
+      ]
+    },
+    {
+      "id": "baixada-a-demanda",
+      "descripcio": "Oferir baixada a demanda en punts segurs i autoritzats",
+      "situacions": [
+        24
+      ]
+    },
+    {
+      "id": "bancs-accessibles-nous",
+      "descripcio": "Afegir bancs accessibles en punts diferents",
+      "situacions": [
+        29
+      ]
+    },
+    {
+      "id": "bancs-al-sol-i-a-lombra",
+      "descripcio": "Repartir bancs entre sol i ombra",
+      "situacions": [
+        38
+      ]
+    },
+    {
+      "id": "bancs-en-zones-diferenciades",
+      "descripcio": "Reorganitzar bancs en zones de conversa i descans",
+      "situacions": [
+        29
+      ]
+    },
+    {
+      "id": "biblioteca-amb-activitats-a-baix",
+      "descripcio": "Traslladar les activitats a la planta baixa accessible",
+      "situacions": [
+        19
+      ]
+    },
+    {
+      "id": "biblioteca-amb-seu-provisional",
+      "descripcio": "Traslladar temporalment activitats a un equipament accessible proper mentre es projecta la reforma",
+      "situacions": [
+        19
+      ]
+    },
+    {
+      "id": "bici-desviada",
+      "descripcio": "Mantenir aparcaments i desviar la ruta ciclista",
+      "situacions": [
+        12
+      ]
+    },
+    {
+      "id": "bosses-per-a-gossos",
+      "descripcio": "Instal·lar dispensadors de bosses i papereres",
+      "situacions": [
+        7
+      ]
+    },
+    {
+      "id": "bus-amb-prioritat-semaforica",
+      "descripcio": "Prioritzar el bus als semàfors i mantenir aparcaments",
+      "situacions": [
+        15
+      ]
+    },
+    {
+      "id": "cameres-amb-garanties",
+      "descripcio": "Instal·lar càmeres només si estan justificades i autoritzades, amb garanties de privacitat",
+      "situacions": [
+        23
+      ]
+    },
+    {
+      "id": "cami-il-luminat",
+      "descripcio": "Millorar l'enllumenat dirigit i els accessos",
+      "situacions": [
+        21
+      ]
+    },
+    {
+      "id": "campanya-civisme",
+      "descripcio": "Fer una campanya i controls contra l'abandonament de residus",
+      "situacions": [
+        6
+      ]
+    },
+    {
+      "id": "carrega-i-bici",
+      "descripcio": "Crear carril bici i reservar espais de càrrega i descàrrega",
+      "situacions": [
+        12
+      ]
+    },
+    {
+      "id": "carril-bus-en-hora-punta",
+      "descripcio": "Crear un carril reservat només en hores punta amb senyalització clara",
+      "situacions": [
+        15
+      ]
+    },
+    {
+      "id": "carril-bus-fix",
+      "descripcio": "Crear un carril bus permanent",
+      "situacions": [
+        15
+      ]
+    },
+    {
+      "id": "cartells-planers-amb-suport-digital",
+      "descripcio": "Combinar pictogrames i text planer amb traduccions digitals complementàries",
+      "situacions": [
+        32
+      ]
+    },
+    {
+      "id": "concert-amb-transport",
+      "descripcio": "Traslladar el concert a un recinte allunyat amb transport",
+      "situacions": [
+        3
+      ]
+    },
+    {
+      "id": "concert-de-matinada",
+      "descripcio": "Mantenir l'horari amb avís previ i control acústic",
+      "situacions": [
+        3
+      ]
+    },
+    {
+      "id": "concert-fins-mitjanit",
+      "descripcio": "Acabar el concert abans de mitjanit",
+      "situacions": [
+        3
+      ]
+    },
+    {
+      "id": "control-soroll",
+      "descripcio": "Controlar el soroll amb sonòmetres, inspeccions o límits acústics",
+      "situacions": []
+    },
+    {
+      "id": "controls-de-voluminosos",
+      "descripcio": "Fer controls i informar del servei existent",
+      "situacions": [
+        8
+      ]
+    },
+    {
+      "id": "enllumenat-en-punts-foscos",
+      "descripcio": "Prioritzar enllumenat en punts foscos",
+      "situacions": [
+        50
+      ]
+    },
+    {
+      "id": "equip-itinerant-de-suport",
+      "descripcio": "Incorporar un equip itinerant de prevenció i suport amb vies d'avís visibles",
+      "situacions": [
+        22
+      ]
+    },
+    {
+      "id": "escola-parada-allunyada",
+      "descripcio": "Habilitar un punt de parada breu allunyat de la porta",
+      "situacions": [
+        13
+      ]
+    },
+    {
+      "id": "escola-passos-amb-suport",
+      "descripcio": "Mantenir la circulació amb passos reforçats i personal de suport",
+      "situacions": [
+        13
+      ]
+    },
+    {
+      "id": "escola-sense-transit-en-hora-punta",
+      "descripcio": "Tancar el trànsit motoritzat durant entrada i sortida amb excepcions necessàries",
+      "situacions": [
+        13
+      ]
+    },
+    {
+      "id": "espai-juvenil",
+      "descripcio": "Oferir un espai juvenil alternatiu allunyat dels habitatges",
+      "situacions": [
+        1
+      ]
+    },
+    {
+      "id": "esport-a-la-tarda",
+      "descripcio": "Fer-les totes a la tarda",
+      "situacions": [
+        40
+      ]
+    },
+    {
+      "id": "esport-al-mati",
+      "descripcio": "Fer totes les sessions al matí",
+      "situacions": [
+        40
+      ]
+    },
+    {
+      "id": "esport-amb-horari-altern",
+      "descripcio": "Alternar matins i tardes durant la setmana",
+      "situacions": [
+        40
+      ]
+    },
+    {
+      "id": "festa-amb-franja-tranquil-la",
+      "descripcio": "Reservar una franja de baixa estimulació",
+      "situacions": [
+        35
+      ]
+    },
+    {
+      "id": "festa-amb-zona-tranquil-la",
+      "descripcio": "Habilitar una zona tranquil·la i oferir informació prèvia dels estímuls",
+      "situacions": [
+        35
+      ]
+    },
+    {
+      "id": "festa-cultural-conjunta",
+      "descripcio": "Organitzar una celebració conjunta voluntària",
+      "situacions": [
+        31
+      ]
+    },
+    {
+      "id": "festa-cultural-en-diversos-espais",
+      "descripcio": "Distribuir les celebracions entre diversos espais accessibles",
+      "situacions": [
+        31
+      ]
+    },
+    {
+      "id": "festa-sense-estimuls-intensos",
+      "descripcio": "Reduir el volum i eliminar els estímuls més intensos durant tota la festa",
+      "situacions": [
+        35
+      ]
+    },
+    {
+      "id": "fira-amb-sol-protegit",
+      "descripcio": "Autoritzar la fira amb protecció del sòl i recorreguts lliures",
+      "situacions": [
+        48
+      ]
+    },
+    {
+      "id": "fira-en-superficie-pavimentada",
+      "descripcio": "Traslladar-la a una superfície pavimentada adequada",
+      "situacions": [
+        48
+      ]
+    },
+    {
+      "id": "fira-mes-breu-i-petita",
+      "descripcio": "Reduir la superfície i la durada de la fira",
+      "situacions": [
+        48
+      ]
+    },
+    {
+      "id": "futbol-per-franges",
+      "descripcio": "Establir franges de joc amb pilota",
+      "situacions": [
+        26
+      ]
+    },
+    {
+      "id": "futbol-traslladat-a-la-pista",
+      "descripcio": "Oferir una pista propera i restringir els jocs de pilota a la plaça",
+      "situacions": [
+        26
+      ]
+    },
+    {
+      "id": "gestio-no-lesiva-de-coloms",
+      "descripcio": "Aplicar un programa professional de gestió no lesiva de la població",
+      "situacions": [
+        9
+      ]
+    },
+    {
+      "id": "gossos-lligats-al-parc",
+      "descripcio": "Mantenir els gossos lligats a les zones compartides i reforçar la informació",
+      "situacions": [
+        27
+      ]
+    },
+    {
+      "id": "gots-amb-diposit",
+      "descripcio": "Implantar gots reutilitzables amb dipòsit retornable",
+      "situacions": [
+        10
+      ]
+    },
+    {
+      "id": "horari-terrasses-mantingut",
+      "descripcio": "Mantenir l'horari actual",
+      "situacions": [
+        2
+      ]
+    },
+    {
+      "id": "hort-amb-acces-regulat",
+      "descripcio": "Crear un hort comunitari amb accés regulat",
+      "situacions": [
+        30
+      ]
+    },
+    {
+      "id": "informacio-amb-pictogrames",
+      "descripcio": "Afegir pictogrames i català planer",
+      "situacions": [
+        32
+      ]
+    },
+    {
+      "id": "informacio-sobre-coloms",
+      "descripcio": "Informar i desincentivar l'alimentació amb mesures de benestar animal",
+      "situacions": [
+        9
+      ]
+    },
+    {
+      "id": "instruccions-traduides",
+      "descripcio": "Afegir traduccions de les instruccions principals",
+      "situacions": [
+        32
+      ]
+    },
+    {
+      "id": "itinerari-separat-per-a-patinets",
+      "descripcio": "Crear un itinerari de mobilitat separat on hi hagi amplada suficient",
+      "situacions": [
+        11
+      ]
+    },
+    {
+      "id": "itineraris-amb-bici-protegida",
+      "descripcio": "Substituir aparcaments per un carril bici protegit",
+      "situacions": [
+        12
+      ]
+    },
+    {
+      "id": "joc-separat-de-terrasses",
+      "descripcio": "Separar la zona de joc de les terrasses",
+      "situacions": [
+        41
+      ]
+    },
+    {
+      "id": "lavabos-accessibles-als-bars",
+      "descripcio": "Acordar l'ús voluntari de lavabos accessibles d'establiments amb compensació",
+      "situacions": [
+        49
+      ]
+    },
+    {
+      "id": "lavabos-i-atencio-de-proximitat",
+      "descripcio": "Instal·lar lavabos i punts d'atenció social de proximitat",
+      "situacions": [
+        34
+      ]
+    },
+    {
+      "id": "lavabos-publics-permanents",
+      "descripcio": "Instal·lar lavabos públics accessibles permanents",
+      "situacions": [
+        49
+      ]
+    },
+    {
+      "id": "lavabos-temporals-en-punta",
+      "descripcio": "Instal·lar lavabos accessibles temporals en moments d'alta demanda",
+      "situacions": [
+        49
+      ]
+    },
+    {
+      "id": "limitacio-horaria",
+      "descripcio": "Limitar l'horari d'una activitat a l'espai públic",
+      "situacions": []
+    },
+    {
+      "id": "limits-de-joc-acordats",
+      "descripcio": "Facilitar una conversa i acordar límits de joc",
+      "situacions": [
+        41
+      ]
+    },
+    {
+      "id": "local-compartit-per-horaris",
+      "descripcio": "Distribuir l'horari entre els dos grups",
+      "situacions": [
+        36
+      ]
+    },
+    {
+      "id": "local-per-a-joves-amb-alternativa",
+      "descripcio": "Prioritzar les activitats juvenils i oferir un espai alternatiu accessible a la gent gran",
+      "situacions": [
+        36
+      ]
+    },
+    {
+      "id": "mediacio-i-serveis-socials",
+      "descripcio": "Combinar mediació d'usos, neteja i derivació voluntària a serveis",
+      "situacions": [
+        34
+      ]
+    },
+    {
+      "id": "mediacio-nocturna",
+      "descripcio": "Posar un servei de mediació nocturna per al veïnat",
+      "situacions": []
+    },
+    {
+      "id": "mediacio-per-compartir-bancs",
+      "descripcio": "Fomentar compartir els seients mitjançant mediació",
+      "situacions": [
+        29
+      ]
+    },
+    {
+      "id": "mercat-amb-menys-parades",
+      "descripcio": "Reduir parades per garantir passadissos accessibles",
+      "situacions": [
+        18
+      ]
+    },
+    {
+      "id": "mercat-amb-parades-per-torns",
+      "descripcio": "Dividir les parades en torns i mantenir passadissos accessibles",
+      "situacions": [
+        18
+      ]
+    },
+    {
+      "id": "mercat-per-itinerari-ample",
+      "descripcio": "Reorganitzar el mercat en un recorregut més ampli",
+      "situacions": [
+        18
+      ]
+    },
+    {
+      "id": "mes-recollida",
+      "descripcio": "Augmentar papereres i recollida",
+      "situacions": [
+        6
+      ]
+    },
+    {
+      "id": "millora-accessibilitat",
+      "descripcio": "Millorar l'accessibilitat: pas lliure, rampes i voreres",
+      "situacions": []
+    },
+    {
+      "id": "mobils-amb-auriculars",
+      "descripcio": "Permetre mòbils amb auriculars i trucades fora de les sales",
+      "situacions": [
+        39
+      ]
+    },
+    {
+      "id": "mur-legal-per-a-grafits",
+      "descripcio": "Netejar les pintades no autoritzades i habilitar un mur legal",
+      "situacions": [
+        43
+      ]
+    },
+    {
+      "id": "mur-net-i-protegit",
+      "descripcio": "Netejar i protegir el mur sense crear un espai artístic nou",
+      "situacions": [
+        43
+      ]
+    },
+    {
+      "id": "mural-participatiu",
+      "descripcio": "Impulsar un mural participatiu amb autorització",
+      "situacions": [
+        43
+      ]
+    },
+    {
+      "id": "musica-apagada",
+      "descripcio": "Demanar que apaguin la música i permetre que es quedin",
+      "situacions": [
+        1
+      ]
+    },
+    {
+      "id": "musica-pactada",
+      "descripcio": "Permetre música a volum baix fins a mitjanit",
+      "situacions": [
+        1
+      ]
+    },
+    {
+      "id": "neteja-i-llum-al-tunel",
+      "descripcio": "Millorar llum i neteja de forma immediata mantenint el projecte de reforma",
+      "situacions": [
+        25
+      ]
+    },
+    {
+      "id": "neteja-reforcada",
+      "descripcio": "Reforçar la neteja i la recollida de residus",
+      "situacions": []
+    },
+    {
+      "id": "neteja-reforcada-de-coloms",
+      "descripcio": "Incrementar la neteja sense canviar l'ús",
+      "situacions": [
+        9
+      ]
+    },
+    {
+      "id": "obra-inici-endarrerit",
+      "descripcio": "Endarrerir l'inici dels treballs sorollosos",
+      "situacions": [
+        4
+      ]
+    },
+    {
+      "id": "obra-matinera-avisada",
+      "descripcio": "Mantenir l'horari autoritzat amb avís al barri",
+      "situacions": [
+        4
+      ]
+    },
+    {
+      "id": "obra-per-franges",
+      "descripcio": "Separar les tasques silencioses i sorolloses per franges",
+      "situacions": [
+        4
+      ]
+    },
+    {
+      "id": "ombra-estacional-regulable",
+      "descripcio": "Instal·lar elements d'ombra regulables o estacionals",
+      "situacions": [
+        38
+      ]
+    },
+    {
+      "id": "ombra-per-als-bancs",
+      "descripcio": "Situar la majoria de bancs sota arbres",
+      "situacions": [
+        38
+      ]
+    },
+    {
+      "id": "parada-al-carrer-actiu",
+      "descripcio": "Traslladar-la a una zona més activa i accessible",
+      "situacions": [
+        24
+      ]
+    },
+    {
+      "id": "parada-mes-visible",
+      "descripcio": "Millorar la il·luminació i la visibilitat de la parada",
+      "situacions": [
+        24
+      ]
+    },
+    {
+      "id": "parc-amb-adaptacio-gradual",
+      "descripcio": "Adaptar progressivament els jocs i els accessos",
+      "situacions": [
+        20
+      ]
+    },
+    {
+      "id": "parc-amb-segon-espai-inclusiu",
+      "descripcio": "Crear un segon espai amb jocs inclusius integrat al parc",
+      "situacions": [
+        20
+      ]
+    },
+    {
+      "id": "parc-de-disseny-inclusiu",
+      "descripcio": "Substituir els jocs per un conjunt de disseny inclusiu",
+      "situacions": [
+        20
+      ]
+    },
+    {
+      "id": "parc-esportiu-mixt",
+      "descripcio": "Crear una zona mixta amb instal·lacions més petites",
+      "situacions": [
+        37
+      ]
+    },
+    {
+      "id": "participacio-ciutadana",
+      "descripcio": "Consultar el veïnat o fer-lo participar en la decisió",
+      "situacions": []
+    },
+    {
+      "id": "pas-alliberat-en-conflicte",
+      "descripcio": "Alliberar el pas i proposar que el conflicte es resolgui en un lloc segur",
+      "situacions": [
+        42
+      ]
+    },
+    {
+      "id": "pas-segur-en-superficie",
+      "descripcio": "Crear un pas de superfície accessible i segur",
+      "situacions": [
+        25
+      ]
+    },
+    {
+      "id": "patinets-fora-de-zona-de-vianants",
+      "descripcio": "Reforçar la prohibició de circular per l'espai exclusiu de vianants i senyalitzar alternatives",
+      "situacions": [
+        11
+      ]
+    },
+    {
+      "id": "patinets-per-ruta-alternativa",
+      "descripcio": "Prioritzar una ruta alternativa pròxima amb aparcaments de patinets",
+      "situacions": [
+        11
+      ]
+    },
+    {
+      "id": "patrulles-amb-mediacio",
+      "descripcio": "Reforçar patrulles de proximitat i mediació",
+      "situacions": [
+        23
+      ]
+    },
+    {
+      "id": "personal-proximitat",
+      "descripcio": "Reforçar presència de personal de proximitat i arreglar punts sense visibilitat",
+      "situacions": [
+        21
+      ]
+    },
+    {
+      "id": "picnic-limitat",
+      "descripcio": "Limitar els pícnics a una zona equipada",
+      "situacions": [
+        6
+      ]
+    },
+    {
+      "id": "pista-amb-disseny-inclusiu",
+      "descripcio": "Rehabilitar la pista esportiva amb disseny inclusiu",
+      "situacions": [
+        50
+      ]
+    },
+    {
+      "id": "pista-amb-joc-compartit",
+      "descripcio": "Organitzar sessions obertes de joc compartit i mantenir altres franges lliures",
+      "situacions": [
+        28
+      ]
+    },
+    {
+      "id": "pista-de-skate",
+      "descripcio": "Habilitar una pista específica en un altre espai",
+      "situacions": [
+        5
+      ]
+    },
+    {
+      "id": "pistes-de-petanca",
+      "descripcio": "Construir pistes de petanca",
+      "situacions": [
+        37
+      ]
+    },
+    {
+      "id": "placa-mes-visible",
+      "descripcio": "Millorar visibilitat, il·luminació i manteniment",
+      "situacions": [
+        23
+      ]
+    },
+    {
+      "id": "prioritat-per-beure",
+      "descripcio": "Demanar prioritat de pas a qui només necessita beure",
+      "situacions": [
+        45
+      ]
+    },
+    {
+      "id": "programacio-cultural",
+      "descripcio": "Programar activitats culturals o música a l'espai públic",
+      "situacions": []
+    },
+    {
+      "id": "punt-datencio-a-la-festa",
+      "descripcio": "Habilitar un punt d'atenció i un protocol de resposta",
+      "situacions": [
+        22
+      ]
+    },
+    {
+      "id": "punts-de-voluminosos",
+      "descripcio": "Habilitar punts temporals supervisats de recollida",
+      "situacions": [
+        8
+      ]
+    },
+    {
+      "id": "recarrega-i-got-propi",
+      "descripcio": "Oferir punts de recàrrega i incentivar portar got propi",
+      "situacions": [
+        10
+      ]
+    },
+    {
+      "id": "recollida-de-gots-dun-sol-us",
+      "descripcio": "Mantenir els gots actuals i reforçar recollida selectiva",
+      "situacions": [
+        10
+      ]
+    },
+    {
+      "id": "recollida-de-voluminosos",
+      "descripcio": "Ampliar la recollida concertada de voluminosos",
+      "situacions": [
+        8
+      ]
+    },
+    {
+      "id": "reforma-del-tunel",
+      "descripcio": "Reformar el pas amb llum, accessibilitat i millor visibilitat",
+      "situacions": [
+        25
+      ]
+    },
+    {
+      "id": "refugi-en-hores-de-calor",
+      "descripcio": "Obrir en les hores de més calor i habilitar zones d'ombra exteriors",
+      "situacions": [
+        46
+      ]
+    },
+    {
+      "id": "refugi-obert-mes-hores",
+      "descripcio": "Ampliar l'horari d'obertura amb personal addicional",
+      "situacions": [
+        46
+      ]
+    },
+    {
+      "id": "reg-minim-amb-proteccio",
+      "descripcio": "Reduir el reg no essencial al mínim i protegir els arbres amb mesures no hídriques",
+      "situacions": [
+        47
+      ]
+    },
+    {
+      "id": "reg-prioritari-per-a-arbres",
+      "descripcio": "Prioritzar arbres d'ombra i reduir reg ornamental dins dels usos permesos",
+      "situacions": [
+        47
+      ]
+    },
+    {
+      "id": "reordenacio-espai",
+      "descripcio": "Reordenar l'ús de l'espai públic (zones, mobiliari, pas)",
+      "situacions": []
+    },
+    {
+      "id": "repartiment-amb-acces-controlat",
+      "descripcio": "Permetre accés controlat en casos necessaris i reservar zones de càrrega",
+      "situacions": [
+        14
+      ]
+    },
+    {
+      "id": "repartiment-amb-carros",
+      "descripcio": "Crear un punt de distribució amb carros de càrrega",
+      "situacions": [
+        14
+      ]
+    },
+    {
+      "id": "repartiment-hora-tranquil-la",
+      "descripcio": "Limitar els lliuraments a franges de baixa afluència",
+      "situacions": [
+        14
+      ]
+    },
+    {
+      "id": "reserva-amb-suport-presencial",
+      "descripcio": "Instal·lar un punt presencial d'ajuda amb reserva assistida",
+      "situacions": [
+        33
+      ]
+    },
+    {
+      "id": "reserva-digital-i-acces-lliure",
+      "descripcio": "Combinar reserves digitals amb franges d'accés lliure",
+      "situacions": [
+        33
+      ]
+    },
+    {
+      "id": "reserva-i-franges-lliures",
+      "descripcio": "Implantar reserves gratuïtes amb franges lliures i suport presencial",
+      "situacions": [
+        28
+      ]
+    },
+    {
+      "id": "reserva-telefonica",
+      "descripcio": "Mantenir l'aplicació i afegir reserva telefònica",
+      "situacions": [
+        33
+      ]
+    },
+    {
+      "id": "ruta-alternativa",
+      "descripcio": "Oferir una ruta alternativa ben il·luminada i senyalitzada",
+      "situacions": [
+        21
+      ]
+    },
+    {
+      "id": "rutes-sense-barreres",
+      "descripcio": "Prioritzar els itineraris accessibles del barri",
+      "situacions": [
+        50
+      ]
+    },
+    {
+      "id": "sala-dassaig-insonoritzada",
+      "descripcio": "Insonoritzar la sala d'assaig",
+      "situacions": [
+        44
+      ]
+    },
+    {
+      "id": "sales-amb-franges-digitals",
+      "descripcio": "Organitzar franges per a activitats amb dispositius i franges tranquil·les",
+      "situacions": [
+        39
+      ]
+    },
+    {
+      "id": "sales-de-silenci-i-conversa",
+      "descripcio": "Crear una zona de silenci i una zona de conversa",
+      "situacions": [
+        39
+      ]
+    },
+    {
+      "id": "sancions-civisme",
+      "descripcio": "Sancionar amb multes les conductes incíviques (soroll, brutícia, ocupació indeguda)",
+      "situacions": []
+    },
+    {
+      "id": "sancions-per-excrements",
+      "descripcio": "Reforçar controls i sancionar els incompliments acreditats",
+      "situacions": [
+        7
+      ]
+    },
+    {
+      "id": "segona-sortida-daigua",
+      "descripcio": "Instal·lar un segon punt de sortida d'aigua accessible",
+      "situacions": [
+        45
+      ]
+    },
+    {
+      "id": "seguretat-formada-contra-lassetjament",
+      "descripcio": "Formar personal de seguretat i reforçar el protocol amb canals de denúncia",
+      "situacions": [
+        22
+      ]
+    },
+    {
+      "id": "semafor-amb-detectors",
+      "descripcio": "Instal·lar detectors que adaptin el temps de pas",
+      "situacions": [
+        17
+      ]
+    },
+    {
+      "id": "semafor-amb-refugi-central",
+      "descripcio": "Construir un refugi central accessible amb fases adequades",
+      "situacions": [
+        17
+      ]
+    },
+    {
+      "id": "semafor-vianants-mes-llarg",
+      "descripcio": "Allargar el temps de pas per als vianants",
+      "situacions": [
+        17
+      ]
+    },
+    {
+      "id": "senyalitzacio-i-informacio",
+      "descripcio": "Senyalitzar i informar de les normes d'ús de l'espai",
+      "situacions": []
+    },
+    {
+      "id": "servei-de-proximitat-avisat",
+      "descripcio": "Avisar el servei de proximitat quan no es resolgui amb seguretat",
+      "situacions": [
+        42
+      ]
+    },
+    {
+      "id": "sessions-intergeneracionals",
+      "descripcio": "Combinar activitats pròpies amb sessions intergeneracionals voluntàries",
+      "situacions": [
+        36
+      ]
+    },
+    {
+      "id": "skate-amb-senyals",
+      "descripcio": "Mantenir l'ús compartit sense franges, amb senyalització",
+      "situacions": [
+        5
+      ]
+    },
+    {
+      "id": "skate-diurn",
+      "descripcio": "Reservar una franja diürna per patinar",
+      "situacions": [
+        5
+      ]
+    },
+    {
+      "id": "solar-amb-hort-i-parc",
+      "descripcio": "Dividir l'espai entre hort i zona pública",
+      "situacions": [
+        30
+      ]
+    },
+    {
+      "id": "solar-com-a-parc-obert",
+      "descripcio": "Crear un parc obert amb jocs i bancs",
+      "situacions": [
+        30
+      ]
+    },
+    {
+      "id": "supervisio-del-joc",
+      "descripcio": "Reforçar temporalment supervisió i senyalització de la zona de joc",
+      "situacions": [
+        41
+      ]
+    },
+    {
+      "id": "suport-comerc-local",
+      "descripcio": "Donar suport econòmic o tècnic al comerç local",
+      "situacions": []
+    },
+    {
+      "id": "terrassa-a-la-calcada",
+      "descripcio": "Reubicar la terrassa en una plaça d'aparcament adaptada i autoritzada",
+      "situacions": [
+        16
+      ]
+    },
+    {
+      "id": "terrasses-cada-dia",
+      "descripcio": "Ampliar l'horari cada dia amb límits acústics",
+      "situacions": [
+        2
+      ]
+    },
+    {
+      "id": "terrasses-cap-de-setmana",
+      "descripcio": "Ampliar-lo només divendres i dissabte amb control de soroll",
+      "situacions": [
+        2
+      ]
+    },
+    {
+      "id": "torn-daparcament-acordat",
+      "descripcio": "Intervenir verbalment des d'una distància segura si no hi ha risc i proposar respectar el torn",
+      "situacions": [
+        42
+      ]
+    },
+    {
+      "id": "torns-a-la-pista",
+      "descripcio": "Establir torns quan hi hagi espera",
+      "situacions": [
+        28
+      ]
+    },
+    {
+      "id": "torns-alterns-a-la-font",
+      "descripcio": "Senyalitzar torns alterns entre ús breu i ompliment",
+      "situacions": [
+        45
+      ]
+    },
+    {
+      "id": "torns-culturals-rotatius",
+      "descripcio": "Assignar torns amb criteris transparents i rotatius",
+      "situacions": [
+        31
+      ]
+    },
+    {
+      "id": "vegetacio-adaptada",
+      "descripcio": "Substituir gradualment plantes exigents per vegetació adaptada",
+      "situacions": [
+        47
+      ]
+    },
+    {
+      "id": "vigilancia-proximitat",
+      "descripcio": "Reforçar la presència d'agents o personal de proximitat",
+      "situacions": []
+    },
+    {
+      "id": "vorera-lliure",
+      "descripcio": "Reduir el nombre de taules per garantir un itinerari accessible",
+      "situacions": [
+        16
+      ]
+    },
+    {
+      "id": "xarxa-de-refugis-climatics",
+      "descripcio": "Coordinar diversos equipaments existents amb horaris complementaris",
+      "situacions": [
+        46
+      ]
+    },
+    {
+      "id": "zona-canina-amb-franges",
+      "descripcio": "Habilitar una zona delimitada amb franges supervisades per a gossos",
+      "situacions": [
+        27
+      ]
+    },
+    {
+      "id": "zona-canina-tancada",
+      "descripcio": "Crear una zona canina tancada",
+      "situacions": [
+        27
+      ]
+    },
+    {
+      "id": "zona-de-cal-listenia",
+      "descripcio": "Instal·lar una zona de cal·listènia",
+      "situacions": [
+        37
+      ]
+    },
+    {
+      "id": "zones-de-joc-i-descans",
+      "descripcio": "Reservar una zona de joc i una de descans",
+      "situacions": [
+        26
+      ]
+    }
+  ]
+}

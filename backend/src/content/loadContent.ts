@@ -1,7 +1,16 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { ARBRE_FILE, arbreProblems, arbreSchema, type Arbre } from "./arbre.js";
+import {
+  ACTUACIONS_FILE,
+  actuacionsSchema,
+  ARBRE_FILE,
+  arbreProblems,
+  arbreSchema,
+  etiquetesSenseActuacio,
+  type Actuacio,
+  type Arbre,
+} from "./arbre.js";
 import { LIBRARY_FILE, libraryProblems, librarySchema, toScenario } from "./library.js";
 import { indicatorsSchema, profilesSchema, type GameContent, type Scenario } from "./schemas.js";
 
@@ -42,20 +51,26 @@ async function parseFile<T>(file: string, schema: z.ZodType<T>): Promise<T> {
 async function loadScenarios(
   contentDir: string,
   profileIds: readonly string[],
-): Promise<{ situacions: Scenario[]; arbre: Arbre }> {
+): Promise<{ situacions: Scenario[]; arbre: Arbre; actuacions: Actuacio[] }> {
   const libraryFile = path.join(contentDir, LIBRARY_FILE);
   const arbreFile = path.join(contentDir, ARBRE_FILE);
-  const [library, arbre] = await Promise.all([
+  const actuacionsFile = path.join(contentDir, ACTUACIONS_FILE);
+  const [library, arbre, { actuacions }] = await Promise.all([
     parseFile(libraryFile, librarySchema),
     parseFile(arbreFile, arbreSchema),
+    parseFile(actuacionsFile, actuacionsSchema),
   ]);
   const libraryErrors = libraryProblems(library, profileIds);
   if (libraryErrors.length > 0) throw new ContentError(libraryFile, libraryErrors.join("\n"));
   const arbreErrors = arbreProblems(arbre, library);
   if (arbreErrors.length > 0) throw new ContentError(arbreFile, arbreErrors.join("\n"));
+  const senseActuacio = etiquetesSenseActuacio(arbre, actuacions);
+  if (senseActuacio.length > 0) {
+    throw new ContentError(actuacionsFile, `hi falten etiquetes de l'arbre: ${senseActuacio.join(", ")}`);
+  }
 
   const byId = new Map(library.map((s) => [s.id, s]));
-  return { situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)), arbre };
+  return { situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)), arbre, actuacions };
 }
 
 export interface LoadedGame {
@@ -63,6 +78,8 @@ export interface LoadedGame {
   content: GameContent;
   /** Impactes, regles i diferits: només per al backend, perquè el jugador no vegi l'efecte abans de triar. */
   arbre: Arbre;
+  /** Etiquetes que pot posar la IA a una proposta del jugador. */
+  actuacions: Actuacio[];
 }
 
 /** Llegeix i valida tot el contingut del joc. Falla de seguida si alguna cosa no quadra. */
@@ -71,11 +88,11 @@ export async function loadGame(contentDir: string): Promise<LoadedGame> {
     parseFile(path.join(contentDir, "profiles.json"), profilesSchema),
     parseFile(path.join(contentDir, "indicators.json"), indicatorsSchema),
   ]);
-  const { situacions, arbre } = await loadScenarios(
+  const { situacions, arbre, actuacions } = await loadScenarios(
     contentDir,
     perfils.map((p) => p.id),
   );
-  return { content: { perfils, indicadors, situacions }, arbre };
+  return { content: { perfils, indicadors, situacions }, arbre, actuacions };
 }
 
 /** Només el contingut públic. */
@@ -103,6 +120,20 @@ export async function loadReactionsPrompt(contentDir: string): Promise<string> {
   }
   return text;
 }
+
+/** Llegeix `prompts/proposta.md` i comprova que té el lloc per als perfils i per a les actuacions. */
+export async function loadPropostaPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "proposta.md");
+  for (const placeholder of [PROFILES_PLACEHOLDER, ACTUACIONS_PLACEHOLDER]) {
+    if (text.split(placeholder).length !== 2) {
+      throw new ContentError(file, `ha de contenir ${placeholder} exactament una vegada`);
+    }
+  }
+  return text;
+}
+
+/** Lloc del prompt de proposta on va la llista tancada d'actuacions. */
+export const ACTUACIONS_PLACEHOLDER = "{{ACTUACIONS}}";
 
 /** Llegeix `prompts/introduccio.md` (introducció de les conseqüències diferides). */
 export async function loadIntroPrompt(contentDir: string): Promise<string> {

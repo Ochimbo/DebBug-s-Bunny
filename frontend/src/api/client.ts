@@ -10,6 +10,7 @@ import type {
   MediadorResult,
   MediadorSortida,
   PartidaApi,
+  PropostaInvalidada,
   ResumApi,
 } from "./types";
 
@@ -165,6 +166,12 @@ export async function fetchGame(): Promise<GameContent> {
   return data;
 }
 
-export async function postDecision(request: DecisionRequest): Promise<DecisionResult> {
-  return checked(await postJson("/api/decision", request, DECISION_TIMEOUT_MS), isDecisionResult);
+const isInvalidada = (data: unknown): data is PropostaInvalidada =>
+  isObject(data) && isObject(data.invalidacio) && isObject(data.partida);
+
+/** Decideix: el resultat del torn, o la invalidació si la proposta lliure no compta. */
+export async function postDecision(request: DecisionRequest): Promise<DecisionResult | PropostaInvalidada> {
+  const data = await postJson("/api/decision", request, DECISION_TIMEOUT_MS);
+  if (isInvalidada(data)) return data;
+  return checked(data, isDecisionResult);
 }

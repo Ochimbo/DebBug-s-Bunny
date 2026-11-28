@@ -7,6 +7,7 @@
 import { randomInt } from "node:crypto";
 import type { IntroResult, IntroService } from "./ai/introduccio.js";
 import type { MediadorResult, MediadorService } from "./ai/mediador.js";
+import type { PropostaService } from "./ai/proposta.js";
 import type { ReactionsService } from "./ai/reactions.js";
 import { libraryIdFor, scenarioIdFor } from "./content/library.js";
 import type { GameContent, Scenario } from "./content/schemas.js";
@@ -21,12 +22,26 @@ import {
   type Seguent,
   type Simulacio,
 } from "./engine/arbre.js";
+import type { Impacts } from "./engine/index.js";
+import { prefiltra } from "./engine/prefiltre.js";
+import {
+  opcioDeProposta,
+  PROPOSTA_OPCIO_ID,
+  type PropostaVerificada,
+  type TipusInvalidacio,
+} from "./engine/proposta.js";
+
+/** Intents invàlids seguits (delegació o fora de tema) abans de bloquejar la proposta lliure. */
+export const MAX_INTENTS_INVALIDS = 3;
+const PISTA = "Pensa què faries tu: un horari, una norma, un acord…";
+const RECORDATORI_PACTE =
+  "A la plaça hi cabem tots. El Pacte per la Convivència i el Civisme demana respecte per a totes les persones.";
 
 const MAX_LLAVOR = 2 ** 31;
 
 export class PartidaError extends Error {
   constructor(
-    readonly status: 400 | 404 | 409,
+    readonly status: 400 | 404 | 409 | 503,
     message: string,
   ) {
     super(message);
@@ -34,16 +49,66 @@ export class PartidaError extends Error {
   }
 }
 
+/** Opció generada a partir de la proposta del jugador, tal com es desa a l'historial. */
+export interface PropostaGuardada {
+  /** Text del jugador (per a la memòria cau i el camí final). */
+  original: string;
+  /** La proposta reescrita per la IA com una decisió de ciutat. */
+  text: string;
+  etiquetes: string[];
+  impactesBase: Impacts;
+}
+
 export interface JugadaApi {
   situacioId: string;
   opcioId: string;
   ajustos: Record<string, number>;
+  proposta?: PropostaGuardada;
+}
+
+/** Estat de la proposta lliure en una situació. */
+export interface EstatProposta {
+  intentsInvalids: number;
+  bloquejada: boolean;
 }
 
 export interface PartidaApi {
   llavor: number;
   historial: JugadaApi[];
+  /** Per situació: intents invàlids i si la proposta lliure està bloquejada. */
+  propostes?: Record<string, EstatProposta>;
 }
+
+export interface PropostaApi {
+  original: string;
+  text: string;
+  interpretacio: string;
+  viabilitat: PropostaVerificada["viabilitat"];
+  motiuViabilitat: string;
+  justificacio: PropostaVerificada["justificacio"];
+  etiquetes: string[];
+  avisos: string[];
+}
+
+export interface InvalidacioApi {
+  tipus: TipusInvalidacio;
+  titol: string;
+  motiu: string;
+  /** Per a delegació i fora de tema. */
+  pista?: string;
+  /** Per a ofensiva i manipulació. */
+  recordatori?: string;
+  bloquejada: boolean;
+  intentsRestants: number;
+}
+
+/** Proposta lliure que no compta: no es juga el torn i no queda a l'historial. */
+export interface PropostaInvalidada {
+  invalidacio: InvalidacioApi;
+  partida: PartidaApi;
+}
+
+export type Eleccio = { opcioId: string } | { freeText: string };
 
 export interface DiferitApi {
   /** Per què arriba aquesta situació (frase `per` de l'arbre). */
@@ -70,12 +135,16 @@ export interface DecisioPartida extends DecisionResult {
   diferit?: DiferitApi;
   partida: PartidaApi;
   seguent: SeguentApi | null;
+  /** Si la decisió era una proposta lliure: com l'ha entesa la IA, justificacions i avisos. */
+  proposta?: PropostaApi;
 }
 
 export interface OpcioCami {
   opcioId: string;
   text: string;
   triada: boolean;
+  /** És la proposta lliure del jugador. */
+  proposta?: boolean;
   /** Què hauria passat amb aquesta opció (només les no triades). */
   branca?: { convivencia: number; satisfaccio: Record<string, number>; aproximacions: string[] };
 }
@@ -95,7 +164,9 @@ export interface ResumApi {
 
 export interface PartidaService {
   estat(partida?: PartidaApi): EstatPartidaApi;
-  decidir(partida: PartidaApi, situacioId: string, opcioId: string): Promise<DecisioPartida>;
+  decidir(partida: PartidaApi, situacioId: string, eleccio: Eleccio): Promise<DecisioPartida | PropostaInvalidada>;
+  /** Si hi ha IA per analitzar propostes lliures. */
+  readonly propostesDisponibles: boolean;
   introduccio(partida: PartidaApi): Promise<IntroResult & { situacioId: string }>;
   resum(partida: PartidaApi): Promise<ResumApi>;
 }
@@ -106,6 +177,7 @@ export function createPartidaService(deps: {
   reactions: ReactionsService;
   intro: IntroService;
   mediador: MediadorService;
+  propostes: PropostaService;
   novaLlavor?: () => number;
 }): PartidaService {
   const { content, base } = deps;
@@ -128,9 +200,77 @@ export function createPartidaService(deps: {
       if (situacio === undefined) {
         throw new PartidaError(400, `Torn ${i + 1}: «${j.situacioId}» no és una situació.`);
       }
-      return { situacio, opcio: j.opcioId.toUpperCase(), ajustos: j.ajustos };
+      const opcio = j.opcioId.toUpperCase();
+      if (opcio !== PROPOSTA_OPCIO_ID) return { situacio, opcio, ajustos: j.ajustos };
+      if (!j.proposta) throw new PartidaError(400, `Torn ${i + 1}: falta la proposta.`);
+      // Si la proposta és a la memòria del servidor, mana la del servidor (no la que envia l'app).
+      const memoria = deps.propostes.deMemoria(j.situacioId, j.proposta.original);
+      const dades = memoria ?? j.proposta;
+      return {
+        situacio,
+        opcio,
+        ajustos: j.ajustos,
+        proposta: opcioDeProposta(dades, situacioArbre(situacio)),
+      };
     }),
   });
+
+  const situacioArbre = (libraryId: number) => {
+    const found = base.arbre.situacions.find((s) => s.situacio === libraryId);
+    if (!found) throw new PartidaError(400, `La situació ${libraryId} no és a l'arbre.`);
+    return found;
+  };
+
+  /** Bloquejos de la proposta lliure al servidor (per llavor i situació): l'app no els pot esborrar. */
+  const bloqueigs = new Map<string, EstatProposta>();
+  const estatProposta = (partida: PartidaApi, situacioId: string): EstatProposta => {
+    const servidor = bloqueigs.get(`${partida.llavor}|${situacioId}`);
+    const app = partida.propostes?.[situacioId];
+    return {
+      intentsInvalids: Math.max(servidor?.intentsInvalids ?? 0, app?.intentsInvalids ?? 0),
+      bloquejada: Boolean(servidor?.bloquejada || app?.bloquejada),
+    };
+  };
+  const desaEstatProposta = (partida: PartidaApi, situacioId: string, estat: EstatProposta): PartidaApi => {
+    bloqueigs.set(`${partida.llavor}|${situacioId}`, estat);
+    return { ...partida, propostes: { ...partida.propostes, [situacioId]: estat } };
+  };
+
+  /** Decisions anteriors, per al prompt de la proposta. */
+  const historialText = (partida: PartidaApi): string[] =>
+    partida.historial.map((j, i) => {
+      const scenario = scenarios.get(j.situacioId);
+      const triada = j.proposta?.text ?? (scenario ? optionText(scenario, j.opcioId) : j.opcioId);
+      return `Torn ${i + 1} · ${scenario?.titol ?? j.situacioId}: ${triada}`;
+    });
+
+  const invalidada = (
+    partida: PartidaApi,
+    situacioId: string,
+    tipus: TipusInvalidacio,
+    motiu: string,
+  ): PropostaInvalidada => {
+    const abans = estatProposta(partida, situacioId);
+    const greu = tipus === "ofensiva" || tipus === "manipulacio";
+    const intentsInvalids = abans.intentsInvalids + 1;
+    const bloquejada = greu || intentsInvalids >= MAX_INTENTS_INVALIDS;
+    const titol = greu
+      ? "Resposta invalidada"
+      : tipus === "delegacio"
+        ? "La proposta ha de ser teva"
+        : "Aquesta proposta no respon a la situació";
+    return {
+      invalidacio: {
+        tipus,
+        titol,
+        motiu,
+        ...(greu ? { recordatori: RECORDATORI_PACTE } : { pista: PISTA }),
+        bloquejada,
+        intentsRestants: bloquejada ? 0 : MAX_INTENTS_INVALIDS - intentsInvalids,
+      },
+      partida: desaEstatProposta(partida, situacioId, { intentsInvalids, bloquejada }),
+    };
+  };
 
   const replay = (partida: Partida): Simulacio => {
     try {
@@ -168,7 +308,9 @@ export function createPartidaService(deps: {
       return { partida: actual, seguent: seguentApi(replay(toEngine(actual)).seguent) };
     },
 
-    async decidir(partida, situacioId, opcioId) {
+    propostesDisponibles: deps.propostes.disponible,
+
+    async decidir(partida, situacioId, eleccio) {
       const engine = toEngine(partida);
       const { seguent } = replay(engine);
       if (!seguent) throw new PartidaError(409, "La partida ja s'ha acabat.");
@@ -176,27 +318,84 @@ export function createPartidaService(deps: {
         throw new PartidaError(409, `Ara toca la situació «${scenarioIdFor(seguent.situacio)}».`);
       }
       const scenario = scenarioFor(seguent.situacio);
-      const option = scenario.opcions.find((o) => o.id === opcioId);
-      if (!option) throw new PartidaError(404, `La situació «${situacioId}» no té l'opció «${opcioId}».`);
-      const opcio = option.id.toUpperCase();
+
+      let jugada: JugadaApi;
+      let opcioText: string;
+      let propostaApi: PropostaApi | undefined;
+      let consequenciaProposta: string | undefined;
+      let motiusExtra: string[] = [];
+      if ("opcioId" in eleccio) {
+        const option = scenario.opcions.find((o) => o.id === eleccio.opcioId);
+        if (!option) {
+          throw new PartidaError(404, `La situació «${situacioId}» no té l'opció «${eleccio.opcioId}».`);
+        }
+        jugada = { situacioId: scenario.id, opcioId: option.id, ajustos: {} };
+        opcioText = option.text;
+      } else {
+        if (estatProposta(partida, scenario.id).bloquejada) {
+          throw new PartidaError(409, "Proposta lliure no disponible en aquesta situació.");
+        }
+        const filtre = prefiltra(eleccio.freeText);
+        if (!filtre.ok) return invalidada(partida, scenario.id, filtre.tipus, filtre.motiu);
+        if (!deps.propostes.disponible) {
+          throw new PartidaError(503, "Les propostes lliures necessiten la IA, i ara no està disponible.");
+        }
+        const arbreSituacio = situacioArbre(seguent.situacio);
+        const result = await deps.propostes.request({
+          situacioId: scenario.id,
+          situacio: describeScenario(scenario),
+          referencia: scenario.opcions.map((o) => ({
+            text: o.text,
+            impactesBase: arbreSituacio.opcions[o.id.toUpperCase()]!.impactesBase,
+          })),
+          situacioArbre: arbreSituacio,
+          historial: historialText(partida),
+          text: eleccio.freeText,
+        });
+        if (!result.ok) {
+          throw new PartidaError(503, "No hem pogut analitzar la proposta; tria una opció o torna-ho a provar.");
+        }
+        const p = result.proposta;
+        if (p.invalidacio) return invalidada(partida, scenario.id, p.invalidacio.tipus, p.invalidacio.motiu);
+        jugada = {
+          situacioId: scenario.id,
+          opcioId: PROPOSTA_OPCIO_ID.toLowerCase(),
+          ajustos: {},
+          proposta: { original: eleccio.freeText, text: p.text, etiquetes: p.etiquetes, impactesBase: p.impactesBase },
+        };
+        opcioText = p.text;
+        consequenciaProposta = p.consequencia;
+        motiusExtra = Object.values(p.justificacio);
+        propostaApi = {
+          original: eleccio.freeText,
+          text: p.text,
+          interpretacio: p.interpretacio,
+          viabilitat: p.viabilitat,
+          motiuViabilitat: p.motiuViabilitat,
+          justificacio: p.justificacio,
+          etiquetes: p.etiquetes,
+          avisos: p.avisos,
+        };
+      }
 
       // Els impactes i les regles no depenen dels ajustos de la IA: es calculen abans de cridar-la.
-      const previsio = replay({
-        ...engine,
-        historial: [...engine.historial, { situacio: seguent.situacio, opcio, ajustos: {} }],
-      }).torns.at(-1)!;
+      const previsio = replay(toEngine({ ...partida, historial: [...partida.historial, jugada] })).torns.at(-1)!;
       const ai = await deps.reactions.request({
         situacio: describeScenario(scenario),
-        resposta: option.text,
-        context: { impactes: previsio.impactes, motius: previsio.regles.map((r) => r.per) },
+        resposta: opcioText,
+        context: {
+          impactes: previsio.impactes,
+          motius: [...previsio.regles.map((r) => r.per), ...motiusExtra],
+        },
       });
+      // Una proposta sense cap actuació coneguda no canvia res: tampoc no compten els ajustos de la IA.
+      const senseEfecte = jugada.proposta !== undefined && jugada.proposta.etiquetes.length === 0;
       const ajustos =
-        ai.source === "ia" ? Object.fromEntries(ai.sortida.reaccions.map((r) => [r.perfil, r.ajust])) : {};
+        ai.source === "ia" && !senseEfecte
+          ? Object.fromEntries(ai.sortida.reaccions.map((r) => [r.perfil, r.ajust]))
+          : {};
 
-      const nova: PartidaApi = {
-        llavor: partida.llavor,
-        historial: [...partida.historial, { situacioId: scenario.id, opcioId: option.id, ajustos }],
-      };
+      const nova: PartidaApi = { ...partida, historial: [...partida.historial, { ...jugada, ajustos }] };
       const sim = replay(toEngine(nova));
       const torn = sim.torns.at(-1)!;
       const { resultat } = torn;
@@ -204,10 +403,9 @@ export function createPartidaService(deps: {
       return {
         source: ai.source,
         ...(ai.source === "reserva" ? { motiuReserva: ai.motiu } : {}),
-        interpretacio: ai.sortida.interpretacio,
-        // Les opcions són de la biblioteca: sempre compten.
+        interpretacio: propostaApi?.interpretacio ?? ai.sortida.interpretacio,
         valida: true,
-        consequencia: ai.sortida.consequencia,
+        consequencia: consequenciaProposta ?? ai.sortida.consequencia,
         impactes: resultat.impactes,
         reaccions: buildReactions(content.perfils, resultat.satisfaccio, ai.sortida),
         indicadors: resultat.indicadors,
@@ -217,6 +415,7 @@ export function createPartidaService(deps: {
         ...(torn.diferit ? { diferit: diferitApi(torn.diferit) } : {}),
         partida: nova,
         seguent: seguentApi(sim.seguent),
+        ...(propostaApi ? { proposta: propostaApi } : {}),
       };
     },
 
@@ -247,13 +446,15 @@ export function createPartidaService(deps: {
         real: cf.real,
         cami: sim.torns.map((t) => {
           const scenario = scenarioFor(t.situacio);
+          const proposta = partida.historial[t.torn - 1]?.proposta;
           return {
             torn: t.torn,
             situacioId: scenario.id,
             titol: scenario.titol,
             categoria: scenario.categoria,
             ...(t.diferit ? { diferit: diferitApi(t.diferit) } : {}),
-            opcions: scenario.opcions.map((o): OpcioCami => {
+            opcions: [
+              ...scenario.opcions.map((o): OpcioCami => {
               const branca = cf.branques.find((b) => b.torn === t.torn && b.opcio === o.id.toUpperCase());
               return {
                 opcioId: o.id,
@@ -269,7 +470,10 @@ export function createPartidaService(deps: {
                     }
                   : {}),
               };
-            }),
+              }),
+              // La proposta lliure surt com una branca més, comparada amb les opcions als «I si…?».
+              ...(proposta ? [{ opcioId: "p", text: proposta.text, triada: true, proposta: true }] : []),
+            ],
           };
         }),
       };

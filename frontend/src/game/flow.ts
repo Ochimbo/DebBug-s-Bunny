@@ -1,4 +1,12 @@
-import type { DecisionResult, EstatPartida, PartidaApi, ResumApi, SeguentApi } from "../api/types";
+import type {
+  DecisionResult,
+  EstatPartida,
+  InvalidacioApi,
+  PartidaApi,
+  PropostaInvalidada,
+  ResumApi,
+  SeguentApi,
+} from "../api/types";
 
 /**
  * Flux de la partida: perfils → (inici) → situació → reaccions → situació següent… → final.
@@ -8,7 +16,7 @@ import type { DecisionResult, EstatPartida, PartidaApi, ResumApi, SeguentApi } f
 export type Pantalla =
   | { nom: "perfils" }
   | { nom: "inici"; error?: string }
-  | { nom: "situacio"; seguent: SeguentApi; enviant: boolean; error?: string }
+  | { nom: "situacio"; seguent: SeguentApi; enviant: boolean; error?: string; invalidacio?: InvalidacioApi }
   | { nom: "reaccions"; seguent: SeguentApi; resposta: string; resultat: DecisionResult }
   | { nom: "final"; resum?: ResumApi; error?: string };
 
@@ -25,6 +33,9 @@ export type FlowAction =
   | { type: "enviar" }
   | { type: "resposta"; resposta: string; resultat: DecisionResult }
   | { type: "error"; message: string }
+  /** La proposta lliure no compta: es torna a la mateixa situació amb el pop-up. */
+  | { type: "invalidada"; resultat: PropostaInvalidada }
+  | { type: "tancaInvalidacio" }
   | { type: "seguent" }
   | { type: "resum"; resum: ResumApi }
   | { type: "errorResum"; message: string }
@@ -52,6 +63,15 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case "enviar":
       if (pantalla.nom !== "situacio" || pantalla.enviant) return state;
       return { ...state, pantalla: { nom: "situacio", seguent: pantalla.seguent, enviant: true } };
+    case "invalidada":
+      if (pantalla.nom !== "situacio" || !pantalla.enviant) return state;
+      return {
+        pantalla: { nom: "situacio", seguent: pantalla.seguent, enviant: false, invalidacio: action.resultat.invalidacio },
+        partida: action.resultat.partida,
+      };
+    case "tancaInvalidacio":
+      if (pantalla.nom !== "situacio" || !pantalla.invalidacio) return state;
+      return { ...state, pantalla: { nom: "situacio", seguent: pantalla.seguent, enviant: false } };
     case "error":
       if (pantalla.nom !== "situacio" || !pantalla.enviant) return state;
       return { ...state, pantalla: { ...pantalla, enviant: false, error: action.message } };

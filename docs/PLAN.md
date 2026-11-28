@@ -17,7 +17,7 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
   amb situacions a l'atzar d'entre les que tenen fitxa a l'arbre. L'arbre decideix els impactes segons el context,
   pot portar situacions més endavant (diferits) i al final mostra què hauria passat amb altres decisions
   (contrafactuals).
-- **No hi ha text lliure**: només les opcions de la biblioteca.
+- **Proposta lliure**: a més de les 3 opcions, la 4a targeta «✍️ La teva proposta». La IA la converteix en una opció nova, el codi la verifica i es juga com les altres (vegeu `DECISIONS.md`, punt 2).
 - **Perfils (5)**: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda
   ([`content/profiles.json`](../content/profiles.json)).
 - **Indicadors (0–100, comencen a 50)**: descans, accessibilitat, economia, vida social, espai cuidat i

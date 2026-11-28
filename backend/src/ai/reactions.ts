@@ -88,6 +88,7 @@ export async function completeWithTimeout(
   system: string,
   messages: LlmMessage[],
   timeoutMs: number,
+  temperature?: number,
 ): Promise<string> {
   const controller = new AbortController();
   let timer: NodeJS.Timeout | undefined;
@@ -96,7 +97,12 @@ export async function completeWithTimeout(
   });
   try {
     return await Promise.race([
-      provider.complete({ system, messages, signal: controller.signal }),
+      provider.complete({
+        system,
+        messages,
+        signal: controller.signal,
+        ...(temperature !== undefined ? { temperature } : {}),
+      }),
       timeout,
     ]);
   } finally {

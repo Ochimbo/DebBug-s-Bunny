@@ -3,12 +3,14 @@ import { postDecision, postIntroduccio, postPartida, postResum } from "../api/cl
 import type { Introduccio } from "../api/types";
 import { flowReducer, initialFlow } from "./flow";
 
-/** L'opció que tria la persona que juga. */
-export interface Decisio {
-  opcioId: string;
-  /** Text de l'opció, per mostrar-lo a la pantalla de reaccions. */
-  resposta: string;
-}
+/** L'opció que tria la persona que juga, o la seva proposta lliure. */
+export type Decisio =
+  | {
+      opcioId: string;
+      /** Text de l'opció, per mostrar-lo a la pantalla de reaccions. */
+      resposta: string;
+    }
+  | { freeText: string };
 
 const missatge = (error: unknown): string => (error instanceof Error ? error.message : "Error desconegut.");
 
@@ -71,11 +73,19 @@ export function useJoc() {
   }, [esperantResum, partida]);
 
   const decidir = useCallback(
-    async ({ resposta, opcioId }: Decisio) => {
+    async (decisio: Decisio) => {
       if (pantalla.nom !== "situacio" || pantalla.enviant || !partida) return;
       dispatch({ type: "enviar" });
       try {
-        const resultat = await postDecision({ partida, situacioId: pantalla.seguent.situacioId, opcioId });
+        const base = { partida, situacioId: pantalla.seguent.situacioId };
+        const resultat = await postDecision(
+          "opcioId" in decisio ? { ...base, opcioId: decisio.opcioId } : { ...base, freeText: decisio.freeText },
+        );
+        if ("invalidacio" in resultat) {
+          dispatch({ type: "invalidada", resultat });
+          return;
+        }
+        const resposta = "opcioId" in decisio ? decisio.resposta : (resultat.proposta?.text ?? decisio.freeText);
         dispatch({ type: "resposta", resposta, resultat });
       } catch (error) {
         dispatch({ type: "error", message: missatge(error) });
@@ -87,6 +97,7 @@ export function useJoc() {
   const comencar = useCallback(() => dispatch({ type: "comencar" }), []);
   const reiniciar = useCallback(() => dispatch({ type: "reiniciar" }), []);
   const seguent = useCallback(() => dispatch({ type: "seguent" }), []);
+  const tancaInvalidacio = useCallback(() => dispatch({ type: "tancaInvalidacio" }), []);
 
-  return { state, introduccio, comencar, decidir, seguent, reiniciar };
+  return { state, introduccio, comencar, decidir, seguent, reiniciar, tancaInvalidacio };
 }

@@ -43,6 +43,8 @@ export interface Jugada {
   opcio: string;
   /** Ajust de la IA (−1…+1) per perfil; buit si la resposta va ser de reserva. */
   ajustos: Readonly<Record<string, number>>;
+  /** Opció generada per la IA a partir de la proposta del jugador (opció «P»). */
+  proposta?: OpcioArbre;
 }
 
 export interface Partida {
@@ -97,7 +99,13 @@ export interface Simulacio {
 }
 
 export type Eleccio =
-  | { tipus: "opcio"; opcio: string; ajustos: Readonly<Record<string, number>> }
+  | {
+      tipus: "opcio";
+      opcio: string;
+      ajustos: Readonly<Record<string, number>>;
+      /** Si hi és, es juga aquesta opció en lloc de la de l'arbre (la proposta del jugador). */
+      opcioArbre?: OpcioArbre;
+    }
   | { tipus: "mitjana"; motiu: string }
   | { tipus: "atura" };
 
@@ -224,7 +232,7 @@ function juga(
   let regles: Regla[] = [];
   let opcio: OpcioArbre | undefined;
   if (eleccio.tipus === "opcio") {
-    opcio = situacio.opcions[eleccio.opcio];
+    opcio = eleccio.opcioArbre ?? situacio.opcions[eleccio.opcio];
     if (!opcio) {
       throw new ArbreError(`La situació ${seguent.situacio} no té l'opció «${eleccio.opcio}».`);
     }
@@ -311,7 +319,12 @@ export function reprodueix(base: Base, partida: Partida): Simulacio {
     if (jugada.situacio !== situacio) {
       throw new ArbreError(`Al torn ${torn} tocava la situació ${situacio}, no la ${jugada.situacio}.`);
     }
-    return { tipus: "opcio", opcio: jugada.opcio, ajustos: jugada.ajustos };
+    return {
+      tipus: "opcio",
+      opcio: jugada.opcio,
+      ajustos: jugada.ajustos,
+      ...(jugada.proposta ? { opcioArbre: jugada.proposta } : {}),
+    };
   });
 }
 
@@ -352,7 +365,14 @@ export function contrafactuals(base: Base, partida: Partida): Contrafactuals {
         const sim = simula(base, partida.llavor, (situacio): Eleccio => {
           if (situacio === jugada.situacio) return { tipus: "opcio", opcio, ajustos: {} };
           const r = reals.get(situacio);
-          if (r) return { tipus: "opcio", opcio: r.opcio, ajustos: r.ajustos };
+          if (r) {
+            return {
+              tipus: "opcio",
+              opcio: r.opcio,
+              ajustos: r.ajustos,
+              ...(r.proposta ? { opcioArbre: r.proposta } : {}),
+            };
+          }
           return {
             tipus: "mitjana",
             motiu: `La situació ${situacio} no es va jugar: es compta la mitjana de les seves opcions.`,

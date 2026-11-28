@@ -17,7 +17,12 @@ Cada punto lleva su estado:
 
 ## 2. Situaciones y partida
 
-- ✅ **No hay texto libre.** El jugador solo elige entre las opciones predefinidas de cada situación. Ni la app ni `POST /api/decision` deben ofrecer una propuesta escrita por el jugador. *Hecho: la app solo muestra las opciones y `POST /api/decision` responde 400 a una `resposta` escrita.*
+- ✅ **Hay una 4.ª opción: «✍️ La teva proposta».** El jugador escribe su solución (10–280 caracteres) y la IA genera una **opción nueva con el mismo formato que las de la biblioteca** (`text`, `etiquetes`, `impactesBase`, `consequencia`) más `interpretacio`, `valida`, `invalidacio`, `viabilitat`, `motiuViabilitat` y `justificacio` por indicador (prompt `content/prompts/proposta.md`, temperatura 0). Después se juega como cualquier otra: pasa por el árbol y por el motor, se guarda en el historial con sus etiquetas y sale en los «I si…?». *Detalles en [`IA.md`](IA.md), sección 7.*
+  - **Verificación en el código** (`backend/src/engine/proposta.ts`): las etiquetas que no están en [`content/actuacions.json`](../content/actuacions.json) se descartan; sin ninguna etiqueta válida, impactos a 0. Si la suma de impactos pasa de la mejor opción de referencia + 1 o no hay ningún negativo, **un** reintento («cap mesura és gratis: revisa qui hi perd»); si vuelve a fallar, el código recorta los positivos. Viabilidad baja: positivos a la mitad («Bona idea, però difícil d'aplicar: …»). Límite −2…+2.
+  - **Reglas y diferidos por etiqueta:** la propuesta hereda las reglas y los diferidos de las opciones de la misma situación con las que comparte alguna etiqueta.
+  - **Invalidación** (`invalidacio`: `ofensiva`, `manipulacio`, `delegacio`, `foraDeTema`). Una propuesta dura pero legítima (multas, prohibir una conducta) es **válida**. `ofensiva` y `manipulacio` bloquean la propuesta libre en esa situación; `delegacio` y `foraDeTema` dejan volver a intentarlo, y al 3.er intento inválido seguido se bloquea. Lo inválido no se juega, no queda en el historial ni sale en los «I si…?». El bloqueo lo controla el backend (por semilla de partida y situación) y `POST /api/decision` responde 409.
+  - **Prefiltro** (`backend/src/engine/prefiltre.ts`), sin llamar a la IA: menos de 4 palabras o frases de delegación habituales en catalán y castellano. Si algo es ofensivo lo decide la IA, no una lista.
+  - **Consistencia y seguridad:** caché por situación + texto normalizado (solo propuestas válidas: el texto ofensivo no se guarda ni se escribe en los registros); si la IA falla, no se inventa nada («No hem pogut analitzar la proposta…»); con `AI_MODE=reserva` la 4.ª tarjeta se desactiva; límite de 30 peticiones por minuto e IP en `/api/decision`.
 - ✅ **Las situaciones están en una biblioteca:** [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json), escrita por Eloi. Tiene 50 situaciones, con 3 opciones cada una.
   - Cada opción tiene un texto (`accio`), un impacto de −2 a +2 **por perfil** (`impactes`) y una consecuencia escrita (`consequencia`).
   - La IA no genera situaciones durante la partida.
@@ -131,7 +136,7 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 
 | `PLAN.md` | Ahora |
 | --- | --- |
-| Cada situación tiene 3 opciones o una propuesta libre | Solo opciones predefinidas; no hay texto libre |
+| Cada situación tiene 3 opciones o una propuesta libre | 3 opciones de la biblioteca y una 4.ª, «La teva proposta», que la IA convierte en una opción verificada por el código |
 | Dos situaciones: `soroll-placa` y `terrassa-vorera` | Biblioteca de 50 situaciones en 10 categorías; mandato de 4 turnos al azar entre las que tienen ficha en `arbre.json` |
 | La IA decide los impactos sobre los indicadores | Los decide el árbol según el contexto; la IA escribe el texto y los ajustes por perfil |
 | Situaciones independientes | Árbol: reglas de contexto, consecuencias diferidas y contrafactuales |

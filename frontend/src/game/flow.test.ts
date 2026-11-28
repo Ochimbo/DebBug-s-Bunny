@@ -86,6 +86,17 @@ describe("flowReducer", () => {
     assert.deepEqual(flowReducer(reiniciat, iniciada), initialFlow);
   });
 
+  it("una proposta invalidada torna a la mateixa situació amb el pop-up, i en tancar-lo desapareix", () => {
+    const invalidacio = { tipus: "ofensiva", titol: "Resposta invalidada", motiu: "M.", bloquejada: true, intentsRestants: 0 } as const;
+    const partida = { ...PARTIDA_0, propostes: { "situacio-2": { intentsInvalids: 1, bloquejada: true } } };
+
+    const state = run({ type: "comencar" }, iniciada, { type: "enviar" }, { type: "invalidada", resultat: { invalidacio, partida } });
+
+    assert.deepEqual(state.pantalla, { nom: "situacio", seguent: PRIMERA, enviant: false, invalidacio });
+    assert.deepEqual(state.partida, partida);
+    assert.deepEqual(flowReducer(state, { type: "tancaInvalidacio" }).pantalla, { nom: "situacio", seguent: PRIMERA, enviant: false });
+  });
+
   it("no envia dues vegades la mateixa decisió", () => {
     const enviant = run({ type: "comencar" }, iniciada, { type: "enviar" });
 

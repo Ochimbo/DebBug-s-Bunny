@@ -51,6 +51,8 @@ export interface GameContent {
   perfils: Profile[];
   indicadors: Indicator[];
   situacions: Scenario[];
+  /** Si el backend pot analitzar propostes lliures (cal la IA). */
+  propostes?: { disponible: boolean; motiu?: string };
 }
 
 // --- POST /api/decision ---
@@ -65,16 +67,32 @@ export interface GameState {
 
 // --- Partida amb l'arbre de decisions ---
 
+/** Opció generada a partir de la proposta lliure, tal com es desa a l'historial. */
+export interface PropostaGuardada {
+  original: string;
+  text: string;
+  etiquetes: string[];
+  impactesBase: Record<ImpactIndicatorId, number>;
+}
+
 export interface JugadaApi {
   situacioId: string;
   opcioId: string;
   ajustos: Record<string, number>;
+  proposta?: PropostaGuardada;
+}
+
+/** Estat de la proposta lliure en una situació. */
+export interface EstatProposta {
+  intentsInvalids: number;
+  bloquejada: boolean;
 }
 
 /** El que l'app guarda de la partida i envia a cada petició. */
 export interface PartidaApi {
   llavor: number;
   historial: JugadaApi[];
+  propostes?: Record<string, EstatProposta>;
 }
 
 export interface DiferitApi {
@@ -96,11 +114,39 @@ export interface EstatPartida {
   seguent: SeguentApi | null;
 }
 
-/** La situació i l'opció triada. No hi ha text lliure (DECISIONS.md). */
-export interface DecisionRequest {
+/** La situació i l'opció triada o la proposta lliure del jugador. */
+export type DecisionRequest = { partida: PartidaApi; situacioId: string } & (
+  | { opcioId: string }
+  | { freeText: string }
+);
+
+export interface PropostaApi {
+  original: string;
+  text: string;
+  interpretacio: string;
+  viabilitat: "alta" | "mitjana" | "baixa";
+  motiuViabilitat: string;
+  justificacio: Record<ImpactIndicatorId, string>;
+  etiquetes: string[];
+  avisos: string[];
+}
+
+export type TipusInvalidacio = "ofensiva" | "manipulacio" | "delegacio" | "foraDeTema";
+
+export interface InvalidacioApi {
+  tipus: TipusInvalidacio;
+  titol: string;
+  motiu: string;
+  pista?: string;
+  recordatori?: string;
+  bloquejada: boolean;
+  intentsRestants: number;
+}
+
+/** Proposta lliure que no compta: no s'ha jugat el torn. */
+export interface PropostaInvalidada {
+  invalidacio: InvalidacioApi;
   partida: PartidaApi;
-  situacioId: string;
-  opcioId: string;
 }
 
 export interface Introduccio {
@@ -193,4 +239,6 @@ export interface DecisionResult {
   partida: PartidaApi;
   /** La situació següent, o `null` si el mandat s'ha acabat. */
   seguent: SeguentApi | null;
+  /** Si la decisió era una proposta lliure. */
+  proposta?: PropostaApi;
 }
