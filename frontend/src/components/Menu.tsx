@@ -6,6 +6,7 @@ import type { Profile } from "../api/types";
 import { Intro } from "../screens/IniciScreen";
 import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
+import { useDisseny } from "../disseny";
 import { Boto } from "./Boto";
 import { LogoDebBug } from "./LogoDebBug";
 import { ProfileCard } from "./ProfileCard";
@@ -23,11 +24,18 @@ interface Props {
 /** Dona el menú a les pantalles del joc: `BotoMenu` l'obre des de qualsevol capçalera. */
 export function ProveidorMenu({ perfils, onReiniciar, children }: Props) {
   const [vista, setVista] = useState<Vista>("tancat");
+  const { esAmple } = useDisseny();
   const tanca = () => setVista("tancat");
   return (
     <MenuContext.Provider value={{ obre: () => setVista("menu") }}>
       {children}
-      <Modal visible={vista === "menu" || vista === "confirmar"} transparent animationType="slide" onRequestClose={tanca}>
+      <Modal
+        visible={vista === "menu" || vista === "confirmar"}
+        transparent
+        // Al mòbil puja des de baix; a l'ordinador és un panell lateral que apareix amb una fosa.
+        animationType={esAmple ? "fade" : "slide"}
+        onRequestClose={tanca}
+      >
         {vista === "confirmar" ? (
           <Confirmar
             onCancela={() => setVista("menu")}
@@ -114,11 +122,14 @@ function Opcio({ text, detall, onPress }: { text: string; detall: string; onPres
 function Panell({ onTria, onTanca }: { onTria: (vista: Vista) => void; onTanca: () => void }) {
   const estils = useEstils();
   const { colors, esFosc, setPreferencia } = useTema();
+  const { esAmple } = useDisseny();
   return (
-    <View style={estils.fonsModal}>
+    <View style={[estils.fonsModal, esAmple && estils.fonsLateral]}>
       <Pressable style={estils.tapa} onPress={onTanca} accessibilityRole="button" accessibilityLabel="Tanca el menú" />
-      <SafeAreaView edges={["bottom"]} style={estils.panell}>
-        <View style={estils.agafador} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+      <SafeAreaView edges={esAmple ? ["top", "bottom"] : ["bottom"]} style={[estils.panell, esAmple && estils.panellLateral]}>
+        {!esAmple && (
+          <View style={estils.agafador} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+        )}
         <Text style={estils.titolPanell} accessibilityRole="header">
           Menú
         </Text>
@@ -147,10 +158,11 @@ function Panell({ onTria, onTanca }: { onTria: (vista: Vista) => void; onTanca: 
 
 function Confirmar({ onCancela, onConfirma }: { onCancela: () => void; onConfirma: () => void }) {
   const estils = useEstils();
+  const { esAmple } = useDisseny();
   return (
-    <View style={estils.fonsModal}>
+    <View style={[estils.fonsModal, esAmple && estils.fonsLateral]}>
       <Pressable style={estils.tapa} onPress={onCancela} accessibilityRole="button" accessibilityLabel="Cancel·la" />
-      <SafeAreaView edges={["bottom"]} style={estils.panell}>
+      <SafeAreaView edges={esAmple ? ["top", "bottom"] : ["bottom"]} style={[estils.panell, esAmple && estils.panellLateral]}>
         <Text style={estils.titolPanell} accessibilityRole="header">
           Vols tornar a començar?
         </Text>
@@ -230,6 +242,17 @@ const useEstils = creaEstils((colors) => ({
     width: "100%",
     maxWidth: MAX_CONTENT_WIDTH,
     alignSelf: "center",
+  },
+  // A l'ordinador: panell a la dreta, de dalt a baix.
+  fonsLateral: { flexDirection: "row", justifyContent: "flex-end", alignItems: "stretch" },
+  panellLateral: {
+    width: 400,
+    maxWidth: "100%",
+    alignSelf: "stretch",
+    borderTopRightRadius: 0,
+    borderTopLeftRadius: radius.lg,
+    borderBottomLeftRadius: radius.lg,
+    paddingTop: spacing.lg,
   },
   agafador: { alignSelf: "center", width: 40, height: 5, borderRadius: 3, backgroundColor: colors.border },
   titolPanell: { ...tipus.titol2, color: colors.text, marginBottom: spacing.xs },

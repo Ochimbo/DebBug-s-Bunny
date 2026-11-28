@@ -12,6 +12,7 @@ import { PropostaLliure } from "../components/PropostaLliure";
 import type { Decisio } from "../game/useJoc";
 import { MAX_CONTENT_WIDTH, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
+import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 
 /** Com està la plaça abans de decidir (el darrer resultat, o els valors inicials). */
 export interface EstatPlaca {
@@ -66,16 +67,16 @@ export function SituacioScreen({
   onTancaInvalidacio = () => {},
 }: Props) {
   const styles = useStyles();
+  const { esAmple } = useDisseny();
   const [opcioId, setOpcioId] = useState<string | undefined>();
   const opcio = situacio.opcions.find((o) => o.id === opcioId);
   const { diferit } = seguent;
   const textDiferit = introduccio?.situacioId === situacio.id ? introduccio.text : diferit?.per;
 
-
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.contingut}>
+        <View style={[styles.contingut, esAmple && styles.contingutAmple]}>
           <View style={styles.capcalera}>
             <Text style={styles.marca}>La Plaça</Text>
             <View style={styles.capcaleraDreta}>
@@ -86,70 +87,77 @@ export function SituacioScreen({
             </View>
           </View>
 
-          <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
+          {/* A l'ordinador, dues columnes: la situació a l'esquerra i què hi fas a la dreta. */}
+          <View style={esAmple ? styles.columnes : styles.columna}>
+            <View style={[styles.columna, esAmple && styles.columnaAmple]}>
+              <BarraIndicadors indicadors={indicadors} valors={estat.indicadors} convivencia={estat.convivencia} />
 
-          <View style={styles.carta}>
-            <Text style={styles.categoria}>{situacio.categoria}</Text>
-            <Text style={styles.titol} accessibilityRole="header">
-              {situacio.titol}
-            </Text>
-            {diferit && (
-              <View style={styles.diferit}>
-                <Text style={styles.diferitTitol}>
-                  Per la teva decisió a «{diferit.origen.titol}»: {diferit.origen.opcio}
+              <View style={styles.carta}>
+                <Text style={styles.categoria}>{situacio.categoria}</Text>
+                <Text style={styles.titol} accessibilityRole="header">
+                  {situacio.titol}
                 </Text>
-                <Text style={styles.diferitText} accessibilityLiveRegion="polite">
-                  {textDiferit}
-                </Text>
-              </View>
-            )}
-            <Text style={styles.contextText}>{situacio.context}</Text>
-          </View>
-
-          <Text style={styles.pregunta}>Què hi fas?</Text>
-
-          <View style={styles.opcions} accessibilityRole="radiogroup">
-            {situacio.opcions.map((o, i) => {
-              const triada = o.id === opcioId;
-              return (
-                <Pressable
-                  key={o.id}
-                  onPress={() => setOpcioId(o.id)}
-                  disabled={enviant}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: triada, disabled: enviant }}
-                  accessibilityLabel={`Opció ${LLETRES[i] ?? i + 1}: ${o.text}`}
-                  style={({ pressed }) => [styles.opcio, triada && styles.opcioTriada, pressed && styles.premut]}
-                >
-                  <View style={[styles.lletra, triada && styles.lletraTriada]}>
-                    <Text style={[styles.lletraText, triada && styles.lletraTextTriada]}>{LLETRES[i] ?? i + 1}</Text>
+                {diferit && (
+                  <View style={styles.diferit}>
+                    <Text style={styles.diferitTitol}>
+                      Per la teva decisió a «{diferit.origen.titol}»: {diferit.origen.opcio}
+                    </Text>
+                    <Text style={styles.diferitText} accessibilityLiveRegion="polite">
+                      {textDiferit}
+                    </Text>
                   </View>
-                  <Text style={[styles.opcioText, triada && styles.opcioTextTriada]}>{o.text}</Text>
-                </Pressable>
-              );
-            })}
+                )}
+                <Text style={styles.contextText}>{situacio.context}</Text>
+              </View>
+            </View>
+
+            <View style={[styles.columna, esAmple && styles.columnaAmple]}>
+              <Text style={styles.pregunta}>Què hi fas?</Text>
+
+              <View style={styles.opcions} accessibilityRole="radiogroup">
+                {situacio.opcions.map((o, i) => {
+                  const triada = o.id === opcioId;
+                  return (
+                    <Pressable
+                      key={o.id}
+                      onPress={() => setOpcioId(o.id)}
+                      disabled={enviant}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: triada, disabled: enviant }}
+                      accessibilityLabel={`Opció ${LLETRES[i] ?? i + 1}: ${o.text}`}
+                      style={({ pressed }) => [styles.opcio, triada && styles.opcioTriada, pressed && styles.premut]}
+                    >
+                      <View style={[styles.lletra, triada && styles.lletraTriada]}>
+                        <Text style={[styles.lletraText, triada && styles.lletraTextTriada]}>{LLETRES[i] ?? i + 1}</Text>
+                      </View>
+                      <Text style={[styles.opcioText, triada && styles.opcioTextTriada]}>{o.text}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <PropostaLliure
+                disponible={propostes?.disponible ?? false}
+                motiuNoDisponible={propostes?.motiu}
+                bloquejada={propostaBloquejada}
+                enviant={enviant}
+                onProposar={(freeText) => onDecidir({ freeText })}
+              />
+
+              {error && (
+                <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
+                  {error}
+                </Text>
+              )}
+
+              <Boto
+                label="Decideix"
+                onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
+                disabled={!opcio}
+                accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
+              />
+            </View>
           </View>
-
-          <PropostaLliure
-            disponible={propostes?.disponible ?? false}
-            motiuNoDisponible={propostes?.motiu}
-            bloquejada={propostaBloquejada}
-            enviant={enviant}
-            onProposar={(freeText) => onDecidir({ freeText })}
-          />
-
-          {error && (
-            <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="polite">
-              {error}
-            </Text>
-          )}
-
-          <Boto
-            label="Decideix"
-            onPress={() => opcio && onDecidir({ opcioId: opcio.id, resposta: opcio.text })}
-            disabled={!opcio}
-            accessibilityHint="Envia la teva decisió i mostra com hi reacciona la plaça"
-          />
         </View>
         <Horitzo />
       </ScrollView>
@@ -175,6 +183,10 @@ const useStyles = creaEstils((colors) => ({
     width: "100%",
     alignSelf: "center",
   },
+  contingutAmple: { maxWidth: MAX_AMPLADA_ORDINADOR, padding: spacing.lg },
+  columna: { gap: spacing.md },
+  columnes: { flexDirection: "row", alignItems: "flex-start", gap: spacing.lg },
+  columnaAmple: { flex: 1 },
   capcalera: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   capcaleraDreta: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   marca: { ...tipus.titol2, color: colors.text },
