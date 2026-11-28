@@ -2,7 +2,12 @@
 
 ## En curso
 
-*Nada ahora mismo.*
+- **Árbol de decisiones** (decidido con Eudald: el árbol decide los impactos sobre los indicadores; la IA, el texto y los ajustes):
+  - `content/arbre.json` (nuevo): por cada opción, impactos base, reglas según el contexto, etiquetas y consecuencias diferidas; y el mandato (4 turnos, orden fijo por ahora, con un interruptor para el azar).
+  - `backend/src/engine/arbre.ts` (nuevo): condiciones, reglas, cola de diferidos, reconstrucción de la partida y contrafactuales.
+  - API de partida (`/api/partida`, `/api/decision`, `/api/introduccio`, `/api/resum`), prompt de introducción y pantallas: «Per què ha passat això» y pantalla final con el árbol.
+  - Archivos: `content/` (`arbre.json`, `prompts/`; se retira `partida.json`), `backend/src/` (`engine/`, `content/`, `ai/`, `app.ts`, `partida.ts`, `runtime.ts`), `backend/test/`, `frontend/src/`, `docs/DECISIONS.md`, `docs/IA.md`, `docs/PLAN.md`.
+  - **Kiara**: toca la capa de IA (prompt de reacciones y uno nuevo de introducción). Avísame antes de cambiar `backend/src/ai/` para no pisarnos.
 
 ## Hecho
 
