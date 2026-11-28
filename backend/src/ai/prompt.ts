@@ -1,5 +1,6 @@
 import { PROFILES_PLACEHOLDER } from "../content/loadContent.js";
 import type { Profile } from "../content/schemas.js";
+import { descriuSeleccioVei, type VeiPersonalitzat } from "../content/veiPersonalitzat.js";
 import type { Impacts } from "../engine/index.js";
 
 /** El que l'arbre ja ha decidit: la IA ho rep perquè el text hi quadri. */
@@ -9,22 +10,19 @@ export interface DecidedContext {
   motius: string[];
 }
 
+export interface ContextVei {
+  perfil: VeiPersonalitzat;
+  satisfaccioAnterior: number;
+  historial: string[];
+}
+
+const fitxaPerReaccions = (
+  { id, rol, nom, edat, descripcio, necessitats, molesties, horaris, toDeVeu, pesos }: Profile,
+) => ({ id, rol, nom, edat, descripcio, necessitats, molesties, horaris, toDeVeu, pesos });
+
 /** Omple el prompt de `content/prompts/reaccions.md` amb les fitxes dels perfils. */
 export function buildSystemPrompt(template: string, profiles: readonly Profile[]): string {
-  const fitxes = profiles.map(
-    ({ id, rol, nom, edat, descripcio, necessitats, molesties, horaris, toDeVeu, pesos }) => ({
-      id,
-      rol,
-      nom,
-      edat,
-      descripcio,
-      necessitats,
-      molesties,
-      horaris,
-      toDeVeu,
-      pesos,
-    }),
-  );
+  const fitxes = profiles.map(fitxaPerReaccions);
   // Amb una funció, els `$` del text no s'interpreten com a patrons de substitució.
   return template.replace(PROFILES_PLACEHOLDER, () => JSON.stringify(fitxes, null, 2));
 }
@@ -35,7 +33,7 @@ export function neutralizeDelimiters(text: string): string {
 }
 
 /** Missatge de l'usuari: la situació i la resposta, delimitades i tractades com a dades. */
-export function buildUserMessage(situacio: string, resposta: string, context?: DecidedContext): string {
+export function buildUserMessage(situacio: string, resposta: string, context?: DecidedContext, vei?: ContextVei): string {
   const decidit = context
     ? [
         "<impactes_decidits>",
@@ -50,6 +48,18 @@ export function buildUserMessage(situacio: string, resposta: string, context?: D
         "",
       ]
     : [];
+  const personalitzat = vei ? [
+    "<vei_personalitzat>",
+    neutralizeDelimiters(JSON.stringify({
+      ...fitxaPerReaccions(vei.perfil),
+      seleccio: descriuSeleccioVei(vei.perfil.personalitzat.seleccio),
+      detalls: vei.perfil.personalitzat.detalls,
+      satisfaccioAnterior: vei.satisfaccioAnterior,
+      decisionsAnteriors: vei.historial,
+    }, null, 2)),
+    "</vei_personalitzat>",
+    "",
+  ] : [];
   return [
     "<situacio>",
     neutralizeDelimiters(situacio),
@@ -60,6 +70,7 @@ export function buildUserMessage(situacio: string, resposta: string, context?: D
     "</resposta_usuari>",
     "",
     ...decidit,
+    ...personalitzat,
     "Valora la resposta seguint les regles i respon només amb l'objecte JSON.",
   ].join("\n");
 }

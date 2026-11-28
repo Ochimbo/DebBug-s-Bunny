@@ -1,12 +1,14 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import type { GameContent, ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
+import type { GameContent, ImpactIndicatorId, Indicator, IndicatorValues, VeiPersonalitzat } from "../api/types";
 import { ProveidorMenu } from "../components/Menu";
 import { Carregant, ErrorView } from "../components/StatusView";
 import { useJoc } from "../game/useJoc";
+import { useVeiPersonalitzat } from "../game/useVeiPersonalitzat";
 import { CamiScreen } from "./CamiScreen";
 import { PerfilsScreen } from "./PerfilsScreen";
 import { ReaccionsScreen } from "./ReaccionsScreen";
 import { type EstatPlaca, SituacioScreen } from "./SituacioScreen";
+import { VeiPersonalitzatScreen } from "./VeiPersonalitzatScreen";
 
 /** Valors inicials de la plaça, per a la barra d'indicadors del primer torn. */
 function estatInicial(indicadors: Indicator[]): EstatPlaca {
@@ -23,6 +25,18 @@ function estatInicial(indicadors: Indicator[]): EstatPlaca {
 export function Joc({ content }: { content: GameContent }) {
   const { state, introduccio, comencar, decidir, seguent, reiniciar, tancaInvalidacio } = useJoc();
   const { pantalla } = state;
+  const configVei = content.creacioVei;
+  const veinat = useVeiPersonalitzat(configVei?.opcions);
+  const [assistentObert, setAssistentObert] = useState(false);
+  const [incloureVei, setIncloureVei] = useState(true);
+  const veiSeleccionat = incloureVei ? veinat.vei : undefined;
+  const vei = pantalla.nom === "perfils" ? veiSeleccionat
+    : pantalla.nom === "inici" ? pantalla.vei
+    : state.partida?.vei;
+  const contingutPartida = useMemo(
+    () => vei ? { ...content, perfils: [...content.perfils, vei] } : content,
+    [content, vei],
+  );
 
   // Com està la plaça abans de cada decisió: el darrer resultat o, en començar, els valors inicials.
   const inicial = useMemo(() => estatInicial(content.indicadors), [content.indicadors]);
@@ -40,23 +54,52 @@ export function Joc({ content }: { content: GameContent }) {
 
   // Totes les pantalles del joc tenen el menú (torna a començar, personatges, com es juga, mode fosc…).
   const ambMenu = (pantallaJoc: ReactNode) => (
-    <ProveidorMenu perfils={content.perfils} onReiniciar={reiniciar}>
+    <ProveidorMenu perfils={contingutPartida.perfils} onReiniciar={reiniciar}>
       {pantallaJoc}
     </ProveidorMenu>
   );
 
   if (pantalla.nom === "perfils") {
-    return ambMenu(<PerfilsScreen perfils={content.perfils} onComencar={comencar} />);
+    if (assistentObert && configVei) {
+      const desaVei = async (fitxa: VeiPersonalitzat) => {
+        await veinat.desa(fitxa);
+        if (!veinat.vei) setIncloureVei(true);
+        setAssistentObert(false);
+      };
+      return (
+        <VeiPersonalitzatScreen
+          config={configVei}
+          vei={veinat.vei}
+          onDesa={desaVei}
+          onTanca={() => setAssistentObert(false)}
+        />
+      );
+    }
+    return ambMenu(
+      <PerfilsScreen
+        perfils={content.perfils}
+        onComencar={() => comencar(configVei ? veiSeleccionat : undefined)}
+        gestioVei={configVei && {
+          desat: veinat.vei,
+          inclos: incloureVei,
+          carregant: veinat.carregant,
+          error: veinat.error,
+          onObre: () => setAssistentObert(true),
+          onCanviaInclos: () => setIncloureVei((inclos) => !inclos),
+          onElimina: veinat.elimina,
+        }}
+      />
+    );
   }
   if (pantalla.nom === "inici") {
     return ambMenu(pantalla.error ? (
-      <ErrorView titol="No s'ha pogut començar la partida" missatge={pantalla.error} onRetry={comencar} />
+      <ErrorView titol="No s'ha pogut començar la partida" missatge={pantalla.error} onRetry={() => comencar(pantalla.vei)} />
     ) : (
       <Carregant missatge="Preparant el mandat…" />
     ));
   }
   if (pantalla.nom === "final") {
-    return ambMenu(<CamiScreen content={content} resum={pantalla.resum} error={pantalla.error} onReiniciar={reiniciar} />);
+    return ambMenu(<CamiScreen content={contingutPartida} resum={pantalla.resum} error={pantalla.error} onReiniciar={reiniciar} />);
   }
 
   const situacio = content.situacions.find((s) => s.id === pantalla.seguent.situacioId);
@@ -93,7 +136,7 @@ export function Joc({ content }: { content: GameContent }) {
 
   return ambMenu(
     <ReaccionsScreen
-      content={content}
+      content={contingutPartida}
       situacio={situacio}
       resposta={pantalla.resposta}
       resultat={pantalla.resultat}

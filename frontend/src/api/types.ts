@@ -23,6 +23,42 @@ export interface Profile {
   toDeVeu: string;
   pesos: Record<ImpactIndicatorId, number>;
   reaccioReserva: string;
+  personalitzat?: DadesVei;
+}
+
+export interface SeleccioVei {
+  nom: string;
+  edat: string;
+  ocupacio: string;
+  familia: string;
+  entorn?: string;
+  mobilitat: string[];
+  aficions: string[];
+  personalitat: string[];
+  prioritats: string[];
+  necessitats: string[];
+  avatar: string;
+}
+
+export interface DadesVei {
+  seleccio: SeleccioVei;
+  detalls: {
+    personalitat: string;
+    interessos: string[];
+    prioritats: { id: string; motiu: string }[];
+    espaiPublic: string;
+    conflictes: string[];
+  };
+}
+
+export type VeiPersonalitzat = Profile & { id: "personalitzat"; personalitzat: DadesVei };
+export type OpcioVei = { id: string; text: string };
+export type OpcionsVei = Record<Exclude<keyof SeleccioVei, "nom">, readonly OpcioVei[]>;
+
+export interface CreacioVei {
+  disponible: boolean;
+  opcions: OpcionsVei;
+  maxNom: number;
 }
 
 export interface Indicator {
@@ -53,6 +89,7 @@ export interface GameContent {
   situacions: Scenario[];
   /** Si el backend pot analitzar propostes lliures (cal la IA). */
   propostes?: { disponible: boolean; motiu?: string };
+  creacioVei?: CreacioVei;
 }
 
 // --- POST /api/decision ---
@@ -92,6 +129,7 @@ export interface EstatProposta {
 export interface PartidaApi {
   llavor: number;
   historial: JugadaApi[];
+  vei?: VeiPersonalitzat;
   propostes?: Record<string, EstatProposta>;
 }
 
@@ -168,6 +206,7 @@ export interface TornCami {
   titol: string;
   categoria: string;
   diferit?: DiferitApi;
+  canvisSatisfaccio?: Record<string, number>;
   opcions: OpcioCami[];
 }
 

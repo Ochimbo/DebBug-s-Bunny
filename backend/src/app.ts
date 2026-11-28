@@ -1,13 +1,15 @@
 import cors from "cors";
 import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import { z } from "zod";
+import type { VeiService } from "./ai/veiPersonalitzat.js";
 import { impactesBaseSchema } from "./content/arbre.js";
 import type { GameContent } from "./content/schemas.js";
+import { MAX_NOM_VEI, opcionsVei, seleccioVeiSchema, VEI_PERSONALITZAT_ID, veiPersonalitzatSchema } from "./content/veiPersonalitzat.js";
 import { MAX_PROPOSTA, MIN_PROPOSTA } from "./engine/proposta.js";
 import { PartidaError, type PartidaService } from "./partida.js";
 import type { AiStatus } from "./runtime.js";
 
-const JSON_BODY_LIMIT = "16kb";
+const JSON_BODY_LIMIT = "32kb";
 const MAX_ID_LENGTH = 100;
 const MAX_LLAVOR = 2 ** 32;
 
@@ -16,6 +18,7 @@ export interface AppDeps {
   corsOrigins: string[];
   ai: AiStatus;
   partida: PartidaService;
+  vei?: VeiService;
   /** Torns del mandat, per limitar la llargada de l'historial. */
   torns: number;
   /** Límit de peticions a `/api/decision` per adreça IP (per defecte, 30 per minut). */
@@ -23,6 +26,7 @@ export interface AppDeps {
 }
 
 const LIMIT_DECISIONS = { finestraMs: 60_000, max: 30 };
+const LIMIT_VEINS = { finestraMs: 60_000, max: 8 };
 
 /** Neteja el text del jugador: sense caràcters de control ni espais repetits, i com a molt 280 caràcters. */
 export function netejaTextLliure(text: string): string {
@@ -52,16 +56,13 @@ function limitPeticions({ finestraMs, max }: { finestraMs: number; max: number }
   };
 }
 
-/** Esquema de la partida que l'app envia a cada petició: `{ llavor, historial }`. */
+/** La fitxa del veí viatja amb la partida i permet reconstruir-la amb els mateixos pesos. */
 function partidaSchema(content: GameContent, torns: number) {
   const profileIds = new Set(content.perfils.map((p) => p.id));
-  const ajustos = z
-    .record(z.string(), z.number().int().min(-1).max(1))
-    .refine((value) => Object.keys(value).every((id) => profileIds.has(id)), {
-      message: "hi ha un perfil desconegut",
-    });
+  const ajustos = z.record(z.string(), z.number().int().min(-1).max(1));
   return z.object({
     llavor: z.number().int().min(0).max(MAX_LLAVOR),
+    vei: veiPersonalitzatSchema.optional(),
     historial: z
       .array(
         z.object({
@@ -85,6 +86,19 @@ function partidaSchema(content: GameContent, torns: number) {
         z.object({ intentsInvalids: z.number().int().min(0).max(10), bloquejada: z.boolean() }),
       )
       .optional(),
+  }).superRefine(({ vei, historial }, ctx) => {
+    if (vei && profileIds.has(vei.id)) {
+      ctx.addIssue({ code: "custom", path: ["vei"], message: "L'identificador del veí ja és al joc." });
+    }
+    historial.forEach(({ ajustos }, i) => {
+      if (Object.keys(ajustos).some((id) => !profileIds.has(id) && id !== vei?.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["historial", i, "ajustos"],
+          message: "Hi ha un perfil desconegut.",
+        });
+      }
+    });
   });
 }
 
@@ -133,6 +147,7 @@ export function createApp({
   corsOrigins,
   ai,
   partida,
+  vei,
   torns,
   limitDecisions = LIMIT_DECISIONS,
 }: AppDeps): express.Express {
@@ -144,6 +159,7 @@ export function createApp({
 
   const partidaBody = partidaSchema(content, torns);
   const ambPartida = z.object({ partida: partidaBody });
+  const admetVei = !content.perfils.some(({ id }) => id === VEI_PERSONALITZAT_ID);
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, aiMode: ai.mode, aiProvider: ai.provider, aiModel: ai.model });
@@ -152,16 +168,36 @@ export function createApp({
   app.get("/api/game", (_req, res) => {
     res.json({
       ...content,
+      creacioVei: { disponible: admetVei && (vei?.disponible ?? false), opcions: opcionsVei, maxNom: MAX_NOM_VEI },
       propostes: partida.propostesDisponibles
         ? { disponible: true }
         : { disponible: false, motiu: "Les propostes lliures necessiten la IA, i ara no està activada." },
     });
   });
 
-  /** Comença una partida (sense `partida`) o diu quina situació toca ara. */
+  app.post(
+    "/api/vei-personalitzat",
+    limitPeticions(LIMIT_VEINS),
+    handler(seleccioVeiSchema, async (seleccio) => {
+      if (!admetVei || !vei?.disponible) {
+        throw new PartidaError(503, "La creació del veí necessita la IA i ara no està disponible.");
+      }
+      const fitxa = await vei.request(seleccio);
+      if (!fitxa) throw new PartidaError(503, "No hem pogut generar el veí. Torna-ho a provar.");
+      return fitxa;
+    }),
+  );
+
+  /** Comença un mandat amb la fitxa opcional o reprèn la partida que envia l'app. */
   app.post(
     "/api/partida",
-    handler(z.object({ partida: partidaBody.optional() }), (b) => partida.estat(b.partida)),
+    handler(
+      z.object({ partida: partidaBody.optional(), vei: veiPersonalitzatSchema.optional() })
+        .refine((b) => !b.vei || (admetVei && !b.partida), {
+          message: "El veí es tria en començar una partida nova.",
+        }),
+      (b) => partida.estat(b.partida, b.vei),
+    ),
   );
 
   /** Decideix la situació que toca: una de les opcions (`opcioId`) o una proposta lliure (`freeText`). */

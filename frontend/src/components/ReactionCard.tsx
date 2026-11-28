@@ -27,7 +27,12 @@ export function ReactionCard({ reaccio, perfil, omple = false, gran = false }: P
       <View style={styles.header}>
         {/* El retrat és decoratiu: el nom ja és al costat. */}
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Retrat perfilId={reaccio.perfil} emoji={perfil?.emoji} mida={gran ? 96 : 56} />
+          <Retrat
+            perfilId={reaccio.perfil}
+            avatar={perfil?.personalitzat?.seleccio.avatar}
+            emoji={perfil?.emoji}
+            mida={gran ? 96 : 56}
+          />
         </View>
         <View style={styles.qui}>
           <View style={styles.filaNom}>

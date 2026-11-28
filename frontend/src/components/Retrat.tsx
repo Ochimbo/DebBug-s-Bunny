@@ -4,7 +4,7 @@ import { colorPerfil, ilustracio, paleta } from "../theme";
 import { creaEstils, useTema } from "../tema";
 
 /**
- * Retrats plans dels 5 perfils dins d'un arc romànic (viewBox 160×190).
+ * Retrats plans dels perfils dins d'un arc romànic (viewBox 160×190).
  * Mateix dibuix que el prototip «La Plaça — estil visual».
  */
 
@@ -180,6 +180,50 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
   },
 };
 
+const serrell = "M52 90 C48 61 62 49 83 49 C103 49 112 66 108 91 C104 80 100 71 94 66 C82 80 65 73 52 90 Z";
+const clenxa = "M51 91 C47 64 60 48 80 48 C102 48 113 65 109 91 C100 78 89 73 72 64 C70 78 57 79 51 91 Z";
+const rissos = "M53 90 C44 80 45 67 51 61 C47 50 57 40 69 43 C74 32 91 33 95 43 C108 41 117 53 111 64 C117 73 114 83 107 90 C102 73 96 64 80 64 C65 64 58 74 53 90 Z";
+
+function avatarVei(descripcio: string, fons: string, pell: string, roba: string, cabell: string, pentinat: string, detall: Forma[]) {
+  return {
+    descripcio,
+    fons,
+    formes: [
+      c(80, 72, 49, PEDRA, 0.35),
+      coll(pell),
+      p(ESPATLLES, roba),
+      p("M62 139 L80 154 L98 139 L92 136 L80 145 L68 136 Z", PEDRA, 0.8),
+      cap(pell),
+      p(pentinat, cabell),
+      ...ulls,
+      p("M73 104 C76 108 84 108 87 104 L85 103 C82 106 78 106 75 103 Z", I.rostre.boca),
+      ...detall,
+    ],
+  };
+}
+
+const AVATARS: Record<string, ReturnType<typeof avatarVei>> = {
+  olivera: avatarVei("Olivera", paleta.pedraFosca, PELL.mobilitatReduida, paleta.alzina, I.cabell.fosc, rissos, [
+    c(112, 153, 3, paleta.ocre), c(107, 159, 3, paleta.ocre), c(117, 159, 3, paleta.ocre),
+  ]),
+  teula: avatarVei("Teula", paleta.pedra, PELL.veina, paleta.teulaFosca, I.cabell.castany, serrell, [
+    c(55, 102, 3, paleta.ocre), c(105, 102, 3, paleta.ocre),
+  ]),
+  riu: avatarVei("Riu", I.roba.uniformeInfermera, PELL.comerciant, paleta.segre, I.cabell.fosc, clenxa, [
+    r(30, 170, 100, 5, PEDRA, 2, 0.65), r(22, 181, 116, 5, PEDRA, 2, 0.65),
+  ]),
+  espigol: avatarVei("Espígol", paleta.pedraClara, PELL.jove, I.roba.xal, I.cabell.fosc, clenxa, [
+    c(70, 90, 8, TINTA), c(90, 90, 8, TINTA), c(70, 90, 6, PELL.jove), c(90, 90, 6, PELL.jove),
+    r(77, 89, 6, 2, TINTA), ...ulls,
+  ]),
+  ocre: avatarVei("Ocre", paleta.pedraFosca, PELL.gran, paleta.ocre, I.cabell.castany, rissos, [
+    r(99, 156, 16, 11, paleta.pedraClara, 2),
+  ]),
+  rambla: avatarVei("Rambla", paleta.horta, PELL.mobilitatReduida, paleta.teula, I.cabell.blanc, serrell, [
+    p("M60 149 L97 186 L105 179 L72 143 Z", paleta.segre),
+  ]),
+};
+
 function Dibuix({ forma }: { forma: Forma }) {
   switch (forma.t) {
     case "r":
@@ -195,6 +239,7 @@ function Dibuix({ forma }: { forma: Forma }) {
 
 interface Props {
   perfilId: string;
+  avatar?: string;
   /** Amplada en punts; l'alçada manté la proporció 160×190. */
   mida?: number;
   /** Es fa servir si el perfil no té retrat dibuixat. */
@@ -202,15 +247,16 @@ interface Props {
 }
 
 /** Retrat del perfil dins d'un arc. És decoratiu si al costat ja hi ha el nom. */
-export function Retrat({ perfilId, mida = 120, emoji = "🙂" }: Props) {
+export function Retrat({ perfilId, avatar, mida = 120, emoji = "🙂" }: Props) {
   const styles = useStyles();
   const { colors } = useTema();
   const alcada = Math.round((mida * 190) / 160);
-  const retrat = RETRATS[perfilId];
+  const avatarTriat = avatar && Object.hasOwn(AVATARS, avatar) ? AVATARS[avatar] : undefined;
+  const retrat = avatarTriat ?? RETRATS[perfilId];
   const vora = mida >= 80 ? 2 : 1.5;
   return (
     <View
-      style={[styles.arc, { width: mida, height: alcada, borderTopLeftRadius: mida / 2, borderTopRightRadius: mida / 2, borderWidth: vora, backgroundColor: colorPerfil[perfilId] ?? colors.track }]}
+      style={[styles.arc, { width: mida, height: alcada, borderTopLeftRadius: mida / 2, borderTopRightRadius: mida / 2, borderWidth: vora, backgroundColor: avatarTriat?.fons ?? colorPerfil[perfilId] ?? colors.track }]}
       accessible={Boolean(retrat)}
       accessibilityRole="image"
       accessibilityLabel={retrat ? `Retrat: ${retrat.descripcio}` : undefined}

@@ -1,17 +1,27 @@
-import { FlatList, Text, View } from "react-native";
+import { useState } from "react";
+import { FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Profile } from "../api/types";
+import type { Profile, VeiPersonalitzat } from "../api/types";
 import { Boto } from "../components/Boto";
 import { BotoMenu } from "../components/Menu";
 import { Horitzo } from "../components/Horitzo";
 import { ProfileCard } from "../components/ProfileCard";
-import { MAX_CONTENT_WIDTH, spacing, tipus } from "../theme";
+import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, radius, spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
 import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 
 interface Props {
   perfils: Profile[];
   onComencar: () => void;
+  gestioVei?: {
+    desat?: VeiPersonalitzat;
+    inclos: boolean;
+    carregant: boolean;
+    error?: string;
+    onObre: () => void;
+    onCanviaInclos: () => void;
+    onElimina: () => Promise<void>;
+  };
 }
 
 function Capcalera() {
@@ -35,11 +45,73 @@ function Separador() {
 }
 
 /** Presentació dels perfils abans de començar a decidir. */
-export function PerfilsScreen({ perfils, onComencar }: Props) {
+export function PerfilsScreen({ perfils, gestioVei, onComencar }: Props) {
   const styles = useStyles();
   const { esAmple, amplada } = useDisseny();
   // Al mòbil, una columna; a l'ordinador, 2 columnes (o 3 si la pantalla és molt ampla).
   const columnes = !esAmple ? 1 : amplada >= 1300 ? 3 : 2;
+  const [confirmant, setConfirmant] = useState(false);
+  const [eliminant, setEliminant] = useState(false);
+  const [errorEliminant, setErrorEliminant] = useState<string>();
+  const desat = gestioVei?.desat;
+
+  async function elimina() {
+    if (!gestioVei || eliminant) return;
+    setEliminant(true);
+    setErrorEliminant(undefined);
+    try {
+      await gestioVei.onElimina();
+      setConfirmant(false);
+    } catch (error) {
+      setErrorEliminant(error instanceof Error ? error.message : "No s'ha pogut eliminar el veí.");
+    } finally {
+      setEliminant(false);
+    }
+  }
+
+  const gestio = gestioVei && (
+    <View style={styles.gestio}>
+      {gestioVei.carregant ? (
+        <Text style={styles.ajuda} accessibilityLiveRegion="polite">Recuperant el veí desat…</Text>
+      ) : desat ? (
+        <>
+          <Text style={styles.gestioTitol} accessibilityRole="header">El teu veí · {desat.nom}</Text>
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: gestioVei.inclos, disabled: eliminant }}
+            accessibilityLabel="Inclou el teu veí en aquesta partida"
+            onPress={gestioVei.onCanviaInclos}
+            disabled={eliminant}
+            style={styles.inclou}
+          >
+            <Text style={styles.marca}>{gestioVei.inclos ? "✓" : "○"}</Text>
+            <Text style={styles.inclouText}>Inclou el teu veí en aquesta partida</Text>
+          </Pressable>
+          {confirmant ? (
+            <>
+              <Text style={styles.ajuda}>Vols eliminar la fitxa de {desat.nom} d'aquest dispositiu?</Text>
+              {errorEliminant && <Text style={styles.error} accessibilityRole="alert">{errorEliminant}</Text>}
+              <View style={styles.accions}>
+                <Boto variant="secundari" label="Cancel·la" onPress={() => setConfirmant(false)} disabled={eliminant} />
+                <Boto label={eliminant ? "Eliminant…" : "Confirma l'eliminació"} onPress={elimina} disabled={eliminant} />
+              </View>
+            </>
+          ) : (
+            <View style={styles.accions}>
+              <Boto variant="secundari" label="Edita el veí" onPress={gestioVei.onObre} />
+              <Boto variant="secundari" label="Elimina el veí" onPress={() => {
+                setErrorEliminant(undefined);
+                setConfirmant(true);
+              }} />
+            </View>
+          )}
+        </>
+      ) : (
+        <Boto label="Crea el teu veí" variant="secundari" onPress={gestioVei.onObre} />
+      )}
+      {gestioVei.error && <Text style={styles.error} accessibilityRole="alert">{gestioVei.error}</Text>}
+    </View>
+  );
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
       <FlatList
@@ -47,19 +119,28 @@ export function PerfilsScreen({ perfils, onComencar }: Props) {
         key={`columnes-${columnes}`}
         numColumns={columnes}
         columnWrapperStyle={columnes > 1 ? styles.fila : undefined}
-        data={perfils}
+        data={desat ? [desat, ...perfils] : perfils}
         keyExtractor={(p) => p.id}
         renderItem={({ item }) => (
           <View style={columnes > 1 ? styles.cela : undefined}>
             <ProfileCard profile={item} omple={columnes > 1} gran={esAmple} />
           </View>
         )}
-        ListHeaderComponent={Capcalera}
+        ListHeaderComponent={
+          <>
+            <Capcalera />
+            {gestio}
+          </>
+        }
         ItemSeparatorComponent={Separador}
         ListFooterComponent={
           <View style={styles.peu}>
             <View style={esAmple && styles.botoAmple}>
-              <Boto label="Comença a decidir" onPress={onComencar} />
+              <Boto
+                label="Comença a decidir"
+                onPress={onComencar}
+                disabled={gestioVei?.carregant || eliminant}
+              />
             </View>
             <Horitzo />
           </View>
@@ -88,5 +169,16 @@ const useStyles = creaEstils((colors) => ({
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },
   titol: { ...tipus.display, color: colors.text },
   subtitol: { ...tipus.cosGran, color: colors.textMuted },
+  gestio: { marginBottom: spacing.md, gap: spacing.xs },
+  gestioTitol: { ...tipus.titol3, color: colors.text },
+  inclou: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: MIN_TOUCH_TARGET },
+  inclouText: { ...tipus.cosNegreta, color: colors.text, flexShrink: 1 },
+  marca: {
+    ...tipus.cosNegreta, color: colors.accent, minWidth: 28, textAlign: "center",
+    borderRadius: radius.sm, borderWidth: 1, borderColor: colors.accent,
+  },
+  accions: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
+  ajuda: { ...tipus.petit, color: colors.textMuted },
+  error: { ...tipus.cos, color: colors.error },
   peu: { marginTop: spacing.lg, gap: spacing.md },
 }));

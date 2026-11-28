@@ -1,5 +1,5 @@
 /**
- * Partida amb l'arbre de decisions. L'app guarda `{ llavor, historial }` i l'envia a cada petició;
+ * Partida amb l'arbre de decisions. L'app envia la llavor, l'historial i la fitxa del veí si n'hi ha;
  * el backend reconstrueix la partida (és determinista) i hi afegeix la decisió nova.
  * Els ids que fa servir l'API són els del joc («situacio-2», «a»); el motor treballa amb els de la
  * biblioteca (2, «A»).
@@ -11,6 +11,7 @@ import type { PropostaService } from "./ai/proposta.js";
 import type { ReactionsService } from "./ai/reactions.js";
 import { libraryIdFor, scenarioIdFor } from "./content/library.js";
 import type { GameContent, Scenario } from "./content/schemas.js";
+import type { VeiPersonalitzat } from "./content/veiPersonalitzat.js";
 import { buildReactions, describeScenario, type DecisionResult } from "./decision.js";
 import {
   ArbreError,
@@ -22,6 +23,7 @@ import {
   type Seguent,
   type Simulacio,
 } from "./engine/arbre.js";
+import { INITIAL_SATISFACTION } from "./engine/constants.js";
 import type { Impacts } from "./engine/index.js";
 import { prefiltra } from "./engine/prefiltre.js";
 import {
@@ -75,6 +77,7 @@ export interface EstatProposta {
 export interface PartidaApi {
   llavor: number;
   historial: JugadaApi[];
+  vei?: VeiPersonalitzat;
   /** Per situació: intents invàlids i si la proposta lliure està bloquejada. */
   propostes?: Record<string, EstatProposta>;
 }
@@ -157,13 +160,14 @@ export interface ResumApi {
     titol: string;
     categoria: string;
     diferit?: DiferitApi;
+    canvisSatisfaccio: Record<string, number>;
     opcions: OpcioCami[];
   }>;
   mediador: MediadorResult;
 }
 
 export interface PartidaService {
-  estat(partida?: PartidaApi): EstatPartidaApi;
+  estat(partida?: PartidaApi, vei?: VeiPersonalitzat): EstatPartidaApi;
   decidir(partida: PartidaApi, situacioId: string, eleccio: Eleccio): Promise<DecisioPartida | PropostaInvalidada>;
   /** Si hi ha IA per analitzar propostes lliures. */
   readonly propostesDisponibles: boolean;
@@ -272,9 +276,12 @@ export function createPartidaService(deps: {
     };
   };
 
-  const replay = (partida: Partida): Simulacio => {
+  const baseDe = (partida: PartidaApi): Base =>
+    partida.vei ? { ...base, perfils: [...base.perfils, partida.vei] } : base;
+
+  const replay = (partida: Partida, basePartida: Base): Simulacio => {
     try {
-      return reprodueix(base, partida);
+      return reprodueix(basePartida, partida);
     } catch (error) {
       if (error instanceof ArbreError) throw new PartidaError(400, error.message);
       throw error;
@@ -303,16 +310,17 @@ export function createPartidaService(deps: {
     };
 
   return {
-    estat(partida) {
-      const actual = partida ?? { llavor: novaLlavor(), historial: [] };
-      return { partida: actual, seguent: seguentApi(replay(toEngine(actual)).seguent) };
+    estat(partida, vei) {
+      const actual = partida ?? { llavor: novaLlavor(), historial: [], ...(vei ? { vei } : {}) };
+      return { partida: actual, seguent: seguentApi(replay(toEngine(actual), baseDe(actual)).seguent) };
     },
 
     propostesDisponibles: deps.propostes.disponible,
 
     async decidir(partida, situacioId, eleccio) {
       const engine = toEngine(partida);
-      const { seguent } = replay(engine);
+      const basePartida = baseDe(partida);
+      const { seguent, estat } = replay(engine, basePartida);
       if (!seguent) throw new PartidaError(409, "La partida ja s'ha acabat.");
       if (libraryIdFor(situacioId) !== seguent.situacio) {
         throw new PartidaError(409, `Ara toca la situació «${scenarioIdFor(seguent.situacio)}».`);
@@ -379,7 +387,11 @@ export function createPartidaService(deps: {
       }
 
       // Els impactes i les regles no depenen dels ajustos de la IA: es calculen abans de cridar-la.
-      const previsio = replay(toEngine({ ...partida, historial: [...partida.historial, jugada] })).torns.at(-1)!;
+      const previsio = replay(
+        toEngine({ ...partida, historial: [...partida.historial, jugada] }),
+        basePartida,
+      ).torns.at(-1)!;
+      const vei = partida.vei;
       const ai = await deps.reactions.request({
         situacio: describeScenario(scenario),
         resposta: opcioText,
@@ -387,6 +399,11 @@ export function createPartidaService(deps: {
           impactes: previsio.impactes,
           motius: [...previsio.regles.map((r) => r.per), ...motiusExtra],
         },
+        ...(vei ? { vei: {
+          perfil: vei,
+          satisfaccioAnterior: estat.satisfaccio[vei.id] ?? INITIAL_SATISFACTION,
+          historial: historialText(partida),
+        } } : {}),
       });
       // Una proposta sense cap actuació coneguda no canvia res: tampoc no compten els ajustos de la IA.
       const senseEfecte = jugada.proposta !== undefined && jugada.proposta.etiquetes.length === 0;
@@ -396,7 +413,7 @@ export function createPartidaService(deps: {
           : {};
 
       const nova: PartidaApi = { ...partida, historial: [...partida.historial, { ...jugada, ajustos }] };
-      const sim = replay(toEngine(nova));
+      const sim = replay(toEngine(nova), basePartida);
       const torn = sim.torns.at(-1)!;
       const { resultat } = torn;
 
@@ -405,9 +422,11 @@ export function createPartidaService(deps: {
         ...(ai.source === "reserva" ? { motiuReserva: ai.motiu } : {}),
         interpretacio: propostaApi?.interpretacio ?? ai.sortida.interpretacio,
         valida: true,
-        consequencia: consequenciaProposta ?? ai.sortida.consequencia,
+        consequencia: consequenciaProposta ?? (ai.source === "ia"
+          ? ai.sortida.consequencia
+          : "La decisió s'ha aplicat. Els indicadors mostren com ha afectat la plaça."),
         impactes: resultat.impactes,
-        reaccions: buildReactions(content.perfils, resultat.satisfaccio, ai.sortida),
+        reaccions: buildReactions(basePartida.perfils, resultat.satisfaccio, ai.sortida),
         indicadors: resultat.indicadors,
         convivencia: resultat.convivencia,
         estat: resultat.estat,
@@ -420,7 +439,7 @@ export function createPartidaService(deps: {
     },
 
     async introduccio(partida) {
-      const { seguent } = replay(toEngine(partida));
+      const { seguent } = replay(toEngine(partida), baseDe(partida));
       if (!seguent?.diferit) {
         throw new PartidaError(409, "La situació que toca no ve de cap decisió anterior.");
       }
@@ -436,9 +455,10 @@ export function createPartidaService(deps: {
 
     async resum(partida) {
       const engine = toEngine(partida);
-      const sim = replay(engine);
+      const basePartida = baseDe(partida);
+      const sim = replay(engine, basePartida);
       if (sim.seguent) throw new PartidaError(409, "La partida encara no s'ha acabat.");
-      const cf = contrafactuals(base, engine);
+      const cf = contrafactuals(basePartida, engine);
       const ambTitol = (motiu: string) =>
         motiu.replace(/situació (\d+)/, (_, id: string) => `situació «${scenarioFor(Number(id)).titol}»`);
 
@@ -452,6 +472,7 @@ export function createPartidaService(deps: {
             situacioId: scenario.id,
             titol: scenario.titol,
             categoria: scenario.categoria,
+            canvisSatisfaccio: Object.fromEntries(t.resultat.satisfaccio.map(({ perfil, canvi }) => [perfil, canvi])),
             ...(t.diferit ? { diferit: diferitApi(t.diferit) } : {}),
             opcions: [
               ...scenario.opcions.map((o): OpcioCami => {
@@ -478,7 +499,7 @@ export function createPartidaService(deps: {
         }),
       };
 
-      const mediador = await deps.mediador.request(baseResum as ResumApi);
+      const mediador = await deps.mediador.request(baseResum, basePartida.perfils);
       return { ...baseResum, mediador };
     },
   };

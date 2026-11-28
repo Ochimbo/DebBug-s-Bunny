@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import type { DecisionReaction } from "../api/types";
+import type { DecisionReaction, Profile } from "../api/types";
 import { canviLabel, tendencia } from "../game/format";
 import { spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
@@ -10,7 +10,7 @@ import { Retrat } from "./Retrat";
 const diferencia = (d: number) => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0");
 
 /** Un perfil: retrat gran, nom, rol i com li ha canviat la satisfacció. */
-function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
+function Perfil({ reaccio, perfil }: { reaccio: DecisionReaction; perfil?: Profile }) {
   const styles = useStyles();
   const { colors } = useTema();
   const { esAmple } = useDisseny();
@@ -23,7 +23,7 @@ function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
       accessible
       accessibilityLabel={`${reaccio.nom}, ${reaccio.rol}. ${canviLabel("Satisfacció", abans, despres)}`}
     >
-      <Retrat perfilId={reaccio.perfil} mida={104} />
+      <Retrat perfilId={reaccio.perfil} avatar={perfil?.personalitzat?.seleccio.avatar} emoji={perfil?.emoji} mida={104} />
       <Text style={styles.nom}>{reaccio.nom}</Text>
       <Text style={styles.rol} numberOfLines={2}>
         {reaccio.rol}
@@ -34,15 +34,15 @@ function Perfil({ reaccio }: { reaccio: DecisionReaction }) {
 }
 
 /**
- * Efecte de la decisió en cada perfil d'un cop d'ull: els 5 retrats en gran (3 a dalt i 2 a baix),
+ * Efecte de la decisió en cada perfil d'un cop d'ull, en una graella de retrats,
  * amb el nom, el rol i si la satisfacció puja o baixa. Els detalls són més avall, a «Què en diuen».
  */
-export function ResumPerfils({ reaccions }: { reaccions: DecisionReaction[] }) {
+export function ResumPerfils({ reaccions, perfils }: { reaccions: DecisionReaction[]; perfils: ReadonlyMap<string, Profile> }) {
   const styles = useStyles();
   return (
     <View style={styles.graella}>
       {reaccions.map((r) => (
-        <Perfil key={r.perfil} reaccio={r} />
+        <Perfil key={r.perfil} reaccio={r} perfil={perfils.get(r.perfil)} />
       ))}
     </View>
   );
@@ -56,7 +56,7 @@ const useStyles = creaEstils((colors) => ({
     rowGap: spacing.md,
   },
   // Un terç de l'amplada: 3 a la primera fila i els 2 restants centrats a la segona.
-  perfil: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
+  perfil: { width: "33.33%", minWidth: 112, alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
   // A l'ordinador, els 5 en una sola fila.
   perfilAmple: { width: "20%" },
   nom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },

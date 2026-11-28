@@ -7,6 +7,7 @@ import { buildSystemPrompt } from "./ai/prompt.js";
 import { createProvider } from "./ai/providers.js";
 import { createOrtografia } from "./ai/ortografia.js";
 import { createReactionsService } from "./ai/reactions.js";
+import { createVeiService, type VeiService } from "./ai/veiPersonalitzat.js";
 import { loadConfig, type Config } from "./config.js";
 import type { Arbre } from "./content/arbre.js";
 import {
@@ -15,6 +16,7 @@ import {
   loadMediadorPrompt,
   loadPropostaPrompt,
   loadReactionsPrompt,
+  loadVeiPrompt,
 } from "./content/loadContent.js";
 import type { GameContent } from "./content/schemas.js";
 import { createDecider, type Decide } from "./decision.js";
@@ -45,6 +47,7 @@ export interface Runtime {
   ai: AiStatus;
   /** Partida amb l'arbre de decisions (l'API del joc). */
   partida: PartidaService;
+  vei: VeiService;
   torns: number;
   /** Decisió aïllada, sense arbre: només per a `npm run provar`. */
   decide: Decide;
@@ -59,13 +62,14 @@ export async function createRuntime(
   const contentDir = config.contentDir
     ? path.resolve(BACKEND_DIR, config.contentDir)
     : DEFAULT_CONTENT_DIR;
-  const [{ content, arbre, actuacions }, reactionsPrompt, introPrompt, mediadorPrompt, propostaPrompt] =
+  const [{ content, arbre, actuacions }, reactionsPrompt, introPrompt, mediadorPrompt, propostaPrompt, veiPrompt] =
     await Promise.all([
     loadGame(contentDir),
     loadReactionsPrompt(contentDir),
     loadIntroPrompt(contentDir),
     loadMediadorPrompt(contentDir),
     loadPropostaPrompt(contentDir),
+    loadVeiPrompt(DEFAULT_CONTENT_DIR),
   ]);
 
   // El terminal pot fixar el primer torn per comparar opcions des del mateix estat.
@@ -124,6 +128,7 @@ export async function createRuntime(
     arbre: arbrePartida,
     ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
     partida: createPartidaService({ content, base, reactions, intro, mediador, propostes }),
+    vei: createVeiService({ provider, systemPrompt: veiPrompt, timeoutMs: config.ai.timeoutMs }),
     torns: arbre.mandat.torns,
     decide: createDecider({ content, reactions }),
   };

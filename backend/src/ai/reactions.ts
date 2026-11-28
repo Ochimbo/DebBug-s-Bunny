@@ -1,10 +1,11 @@
 import type { AiMode } from "../config.js";
 import type { Profile } from "../content/schemas.js";
+import { VEI_PERSONALITZAT_ID } from "../content/veiPersonalitzat.js";
 import { zeroImpacts } from "../engine/index.js";
-import { buildRetryMessage, buildUserMessage, type DecidedContext } from "./prompt.js";
+import { buildRetryMessage, buildUserMessage, type ContextVei, type DecidedContext } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
 import { createAiOutputSchema, parseAiOutput, type AiOutput } from "./schema.js";
-import type { Ortografia } from "./ortografia.js";
+import { paraulesDe, type Ortografia } from "./ortografia.js";
 import { netejaApostrof } from "./textCatala.js";
 
 /** Primer intent + un reintent si el JSON no és vàlid. */
@@ -28,6 +29,7 @@ export interface ReactionsRequest {
   resposta: string;
   /** Impactes i motius que ja ha decidit l'arbre (si n'hi ha). */
   context?: DecidedContext;
+  vei?: ContextVei;
 }
 
 export interface ReactionsService {
@@ -133,20 +135,20 @@ export const errorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
 export function createReactionsService(deps: ReactionsDeps): ReactionsService {
-  const schema = createAiOutputSchema(deps.profiles.map((p) => p.id));
+  const ids = deps.profiles.map((p) => p.id);
+  const schemaBase = createAiOutputSchema(ids);
+  const schemaAmbVei = createAiOutputSchema([...ids, VEI_PERSONALITZAT_ID]);
   const logger = deps.logger ?? console;
-  const fallback = (motiu: FallbackReason): ReactionsResult => ({
-    source: "reserva",
-    motiu,
-    sortida: buildFallbackOutput(deps.profiles),
-  });
+  type OutputSchema = ReturnType<typeof createAiOutputSchema>;
 
   type Intent =
     | { ok: true; sortida: AiOutput; raw: string }
     | { ok: false; motiu: FallbackReason; error?: string; raw?: string };
 
   /** Una crida a la IA i la validació del JSON. */
-  async function intenta(provider: LlmProvider, messages: LlmMessage[], intent: number): Promise<Intent> {
+  async function intenta(
+    provider: LlmProvider, messages: LlmMessage[], intent: number, schema: OutputSchema,
+  ): Promise<Intent> {
     let raw: string;
     try {
       raw = await completeWithTimeout(provider, deps.systemPrompt, messages, deps.timeoutMs, TEMPERATURA_OPINIONS);
@@ -176,14 +178,20 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
     messages: LlmMessage[],
     primera: { sortida: AiOutput; raw: string },
     intents: number,
+    schema: OutputSchema,
+    nomVei?: string,
   ): Promise<ReactionsResult> {
     const ortografia = deps.ortografia;
-    const dubtoses = ortografia ? await ortografia.paraulesDubtoses(textosDe(primera.sortida)) : [];
-    if (!ortografia || dubtoses.length === 0) return { source: "ia", sortida: primera.sortida, intents };
+    if (!ortografia) return { source: "ia", sortida: primera.sortida, intents };
+    const excepcions = new Set(nomVei ? paraulesDe(nomVei.toLowerCase()) : []);
+    const comprova = async (sortida: AiOutput) =>
+      (await ortografia.paraulesDubtoses(textosDe(sortida))).filter((p) => !excepcions.has(p.toLowerCase()));
+    const dubtoses = await comprova(primera.sortida);
+    if (dubtoses.length === 0) return { source: "ia", sortida: primera.sortida, intents };
 
     logger.warn(`[ortografia] reintent per paraules dubtoses: ${dubtoses.join(", ")}`);
-    const segona = await intenta(provider, amb(messages, primera.raw, buildCorreccioOrtografica(dubtoses)), intents + 1);
-    const encara = segona.ok ? await ortografia.paraulesDubtoses(textosDe(segona.sortida)) : dubtoses;
+    const segona = await intenta(provider, amb(messages, primera.raw, buildCorreccioOrtografica(dubtoses)), intents + 1, schema);
+    const encara = segona.ok ? await comprova(segona.sortida) : dubtoses;
     if (segona.ok && encara.length === 0) return { source: "ia", sortida: segona.sortida, intents: intents + 1 };
 
     const millor = segona.ok && encara.length <= dubtoses.length ? segona.sortida : primera.sortida;
@@ -193,17 +201,23 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
   }
 
   return {
-    async request({ situacio, resposta, context }) {
+    async request({ situacio, resposta, context, vei }) {
+      const schema = vei ? schemaAmbVei : schemaBase;
+      const fallback = (motiu: FallbackReason): ReactionsResult => ({
+        source: "reserva",
+        motiu,
+        sortida: buildFallbackOutput(vei ? [...deps.profiles, vei.perfil] : deps.profiles),
+      });
       if (deps.mode === "reserva") return fallback("mode-reserva");
       const provider = deps.provider;
       if (!provider) return fallback("sense-proveidor");
 
       let messages: LlmMessage[] = [
-        { role: "user", content: buildUserMessage(situacio, resposta, context) },
+        { role: "user", content: buildUserMessage(situacio, resposta, context, vei) },
       ];
       for (let intent = 1; intent <= MAX_ATTEMPTS; intent++) {
-        const resultat = await intenta(provider, messages, intent);
-        if (resultat.ok) return revisaOrtografia(provider, messages, resultat, intent);
+        const resultat = await intenta(provider, messages, intent, schema);
+        if (resultat.ok) return revisaOrtografia(provider, messages, resultat, intent, schema, vei?.perfil.nom);
         if (resultat.motiu !== "json-invalid") return fallback(resultat.motiu);
         messages = amb(messages, resultat.raw ?? "", buildRetryMessage(resultat.error ?? "JSON invàlid"));
       }

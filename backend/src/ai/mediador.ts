@@ -6,6 +6,7 @@
 import { z } from "zod";
 import type { AiMode } from "../config.js";
 import type { Profile } from "../content/schemas.js";
+import { VEI_PERSONALITZAT_ID } from "../content/veiPersonalitzat.js";
 import type { ResumApi } from "../partida.js";
 import { neutralizeDelimiters } from "./prompt.js";
 import type { LlmMessage, LlmProvider } from "./providers.js";
@@ -42,8 +43,10 @@ export type MediadorResult =
   | { source: "ia"; sortida: MediadorOutput }
   | { source: "reserva"; sortida: MediadorOutput };
 
+type DadesResum = Omit<ResumApi, "mediador">;
+
 export interface MediadorService {
-  request(resum: ResumApi): Promise<MediadorResult>;
+  request(resum: DadesResum, perfils?: readonly Profile[]): Promise<MediadorResult>;
 }
 
 function netejaSortidaMediador(sortida: MediadorOutput): MediadorOutput {
@@ -64,12 +67,13 @@ function formatSatisfaccio(
   profilesById: ReadonlyMap<string, Profile>,
 ): string {
   return Object.entries(satisfaccio)
-    .map(([id, valor]) => `${profilesById.get(id)?.nom ?? id}: ${valor}`)
+    .map(([id, valor]) => `${neutralizeDelimiters(profilesById.get(id)?.nom ?? id)}: ${valor}`)
     .join(", ");
 }
 
-export function buildMediadorMessage(resum: ResumApi, profiles: readonly Profile[]): string {
+export function buildMediadorMessage(resum: DadesResum, profiles: readonly Profile[]): string {
   const profilesById = new Map(profiles.map((p) => [p.id, p]));
+  const vei = profilesById.get(VEI_PERSONALITZAT_ID);
 
   const camiDetall = resum.cami.map((torn) => {
     const triada = torn.opcions.find((o) => o.triada);
@@ -78,6 +82,7 @@ export function buildMediadorMessage(resum: ResumApi, profiles: readonly Profile
       `Torn ${torn.torn} (${torn.categoria}) · ${neutralizeDelimiters(torn.titol)}`,
       ...(torn.diferit ? [`- Arriba per diferit: ${neutralizeDelimiters(torn.diferit.per)}`] : []),
       `- Opció triada: ${neutralizeDelimiters(triada?.text ?? "(cap)")}`,
+      `- Canvi de satisfacció: ${formatSatisfaccio(torn.canvisSatisfaccio, profilesById)}`,
     ];
 
     for (const op of noTriades) {
@@ -95,6 +100,7 @@ export function buildMediadorMessage(resum: ResumApi, profiles: readonly Profile
   });
 
   const resumBloc = [
+    ...(vei ? [`Veí addicional: ${neutralizeDelimiters(vei.nom)}.`] : []),
     `Convivència final: ${resum.real.convivencia}`,
     `Satisfacció final per perfil: ${formatSatisfaccio(resum.real.satisfaccio, profilesById)}`,
     "",
@@ -125,7 +131,7 @@ export function buildMediadorMessage(resum: ResumApi, profiles: readonly Profile
   ].join("\n");
 }
 
-export function buildFallbackMediador(resum: ResumApi, profiles: readonly Profile[]): MediadorOutput {
+export function buildFallbackMediador(resum: DadesResum, profiles: readonly Profile[]): MediadorOutput {
   const profilesById = new Map(profiles.map((p) => [p.id, p]));
   const ordenats = Object.entries(resum.real.satisfaccio).sort((a, b) => b[1] - a[1]);
   const millor = ordenats[0];
@@ -192,17 +198,17 @@ export function createMediadorService(deps: {
   const logger = deps.logger ?? console;
 
   return {
-    async request(resum) {
+    async request(resum, perfils = deps.profiles) {
       const fallback: MediadorResult = {
         source: "reserva",
-        sortida: buildFallbackMediador(resum, deps.profiles),
+        sortida: buildFallbackMediador(resum, perfils),
       };
 
       if (deps.mode === "reserva" || !deps.provider) return fallback;
 
       try {
         const messages: LlmMessage[] = [
-          { role: "user", content: buildMediadorMessage(resum, deps.profiles) },
+          { role: "user", content: buildMediadorMessage(resum, perfils) },
         ];
         const raw = await completeWithTimeout(
           deps.provider,

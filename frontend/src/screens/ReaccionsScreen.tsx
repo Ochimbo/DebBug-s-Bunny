@@ -91,7 +91,7 @@ function AvisReserva({ resultat }: { resultat: DecisionResult }) {
     <View style={styles.avis} accessibilityRole="alert">
       <Text style={styles.avisTitol}>Resposta de reserva</Text>
       <Text style={styles.avisText}>
-        {motiu} Les reaccions són genèriques i els números no canvien.
+        {motiu} La decisió compta amb els impactes previstos i les reaccions de reserva.
       </Text>
     </View>
   );
@@ -147,7 +147,7 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
           </View>
         ) : (
           // Al mòbil, primera vista: com afecta cada persona. Els detalls, baixant.
-          <ResumPerfils reaccions={resultat.reaccions} />
+          <ResumPerfils reaccions={resultat.reaccions} perfils={perfils} />
         )}
 
         <View style={styles.columna}>

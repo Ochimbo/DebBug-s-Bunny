@@ -6,6 +6,7 @@ import type {
   PropostaInvalidada,
   ResumApi,
   SeguentApi,
+  VeiPersonalitzat,
 } from "../api/types";
 
 /**
@@ -15,19 +16,19 @@ import type {
 
 export type Pantalla =
   | { nom: "perfils" }
-  | { nom: "inici"; error?: string }
+  | { nom: "inici"; vei?: VeiPersonalitzat; error?: string }
   | { nom: "situacio"; seguent: SeguentApi; enviant: boolean; error?: string; invalidacio?: InvalidacioApi }
   | { nom: "reaccions"; seguent: SeguentApi; resposta: string; resultat: DecisionResult }
   | { nom: "final"; resum?: ResumApi; error?: string };
 
 export interface FlowState {
   pantalla: Pantalla;
-  /** `{ llavor, historial }` que retorna el backend: s'envia amb cada petició. */
+  /** La partida que retorna el backend s'envia amb cada petició. */
   partida?: PartidaApi;
 }
 
 export type FlowAction =
-  | { type: "comencar" }
+  | { type: "comencar"; vei?: VeiPersonalitzat }
   | { type: "iniciada"; estat: EstatPartida }
   | { type: "errorInici"; message: string }
   | { type: "enviar" }
@@ -51,7 +52,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   const { pantalla } = state;
   switch (action.type) {
     case "comencar":
-      return { pantalla: { nom: "inici" } };
+      return { pantalla: { nom: "inici", ...(action.vei ? { vei: action.vei } : {}) } };
     case "reiniciar":
       return initialFlow;
     case "iniciada":
@@ -59,7 +60,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return { pantalla: continua(action.estat.seguent), partida: action.estat.partida };
     case "errorInici":
       if (pantalla.nom !== "inici") return state;
-      return { ...state, pantalla: { nom: "inici", error: action.message } };
+      return { ...state, pantalla: { ...pantalla, error: action.message } };
     case "enviar":
       if (pantalla.nom !== "situacio" || pantalla.enviant) return state;
       return { ...state, pantalla: { nom: "situacio", seguent: pantalla.seguent, enviant: true } };

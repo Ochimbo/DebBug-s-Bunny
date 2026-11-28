@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import type { Profile } from "../api/types";
 import { spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
 import { useDisseny } from "../disseny";
@@ -50,7 +51,7 @@ function Roseto({ senseMoviment }: { senseMoviment: boolean }) {
 }
 
 /** Un personatge que entra des de baix i es queda respirant suaument. */
-function Personatge({ perfilId, ordre, senseMoviment, mida }: { perfilId: string; ordre: number; senseMoviment: boolean; mida: number }) {
+function Personatge({ perfil, ordre, senseMoviment, mida }: { perfil: Profile; ordre: number; senseMoviment: boolean; mida: number }) {
   const entrada = useRef(new Animated.Value(senseMoviment ? 1 : 0)).current;
   const respira = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -83,7 +84,7 @@ function Personatge({ perfilId, ordre, senseMoviment, mida }: { perfilId: string
   );
   return (
     <Animated.View style={{ opacity: entrada, transform: [{ translateY }] }}>
-      <Retrat perfilId={perfilId} mida={mida} />
+      <Retrat perfilId={perfil.id} avatar={perfil.personalitzat?.seleccio.avatar} emoji={perfil.emoji} mida={mida} />
     </Animated.View>
   );
 }
@@ -93,7 +94,7 @@ interface Props {
   /** Frases que van canviant sota el títol. */
   frases: string[];
   /** Si hi són, els personatges van apareixent un darrere l'altre a la part de baix. */
-  personatges?: string[];
+  personatges?: Profile[];
 }
 
 /** Pantalla d'espera amb el rosetó girant, frases que canvien i, opcionalment, els personatges entrant. */
@@ -136,8 +137,8 @@ export function PantallaCarrega({ titol, frases, personatges }: Props) {
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {personatges && (
           <View style={[estils.personatges, esAmple && estils.personatgesAmple]}>
-            {personatges.map((id, i) => (
-              <Personatge key={id} perfilId={id} ordre={i} senseMoviment={senseMoviment} mida={midaRetrat} />
+            {personatges.map((perfil, i) => (
+              <Personatge key={perfil.id} perfil={perfil} ordre={i} senseMoviment={senseMoviment} mida={midaRetrat} />
             ))}
           </View>
         )}
@@ -152,6 +153,6 @@ const useEstils = creaEstils((colors) => ({
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg },
   titol: { ...tipus.titol1, color: colors.text, textAlign: "center", marginTop: spacing.sm },
   frase: { ...tipus.cosCursiva, color: colors.textMuted, textAlign: "center", minHeight: 52 },
-  personatges: { flexDirection: "row", justifyContent: "center", gap: spacing.sm, marginBottom: -spacing.sm },
+  personatges: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: spacing.sm, marginBottom: -spacing.sm },
   personatgesAmple: { gap: spacing.lg, paddingHorizontal: spacing.lg },
 }));

@@ -147,3 +147,9 @@ export async function loadMediadorPrompt(contentDir: string): Promise<string> {
   if (!text.trim()) throw new ContentError(file, "és buit");
   return text;
 }
+
+export async function loadVeiPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "veiPersonalitzat.md");
+  if (!text.trim()) throw new ContentError(file, "és buit");
+  return text;
+}

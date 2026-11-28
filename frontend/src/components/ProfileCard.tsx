@@ -12,14 +12,14 @@ interface Props {
   gran?: boolean;
 }
 
-function Llista({ titol, items }: { titol: string; items: string[] }) {
+function Llista({ titol, items, ordenada }: { titol: string; items: string[]; ordenada?: boolean }) {
   const styles = useStyles();
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{titol}</Text>
-      {items.map((item) => (
-        <Text key={item} style={styles.item}>
-          • {item}
+      {items.map((item, i) => (
+        <Text key={`${i}:${item}`} style={styles.item}>
+          {ordenada ? `${i + 1}.` : "•"} {item}
         </Text>
       ))}
     </View>
@@ -28,10 +28,11 @@ function Llista({ titol, items }: { titol: string; items: string[] }) {
 
 export function ProfileCard({ profile, omple = false, gran = false }: Props) {
   const styles = useStyles();
+  const personalitzat = profile.personalitzat;
   return (
     <View style={[styles.card, omple && styles.omple]}>
       <View style={styles.header}>
-        <Retrat perfilId={profile.id} emoji={profile.emoji} mida={96} />
+        <Retrat perfilId={profile.id} avatar={personalitzat?.seleccio.avatar} emoji={profile.emoji} mida={96} />
         <View style={styles.qui}>
           <Text style={[styles.nom, gran && styles.nomGran]} accessibilityRole="header">
             {profile.nom} · {profile.edat}
@@ -43,6 +44,15 @@ export function ProfileCard({ profile, omple = false, gran = false }: Props) {
       <Llista titol="Necessita" items={profile.necessitats} />
       <Llista titol="Li molesta" items={profile.molesties} />
       <Text style={styles.horaris}>{profile.horaris}</Text>
+      {personalitzat && (
+        <>
+          <Text style={styles.descripcio}>{personalitzat.detalls.personalitat}</Text>
+          <Llista titol="Interessos" items={personalitzat.detalls.interessos} />
+          <Llista titol="Prioritats" items={personalitzat.detalls.prioritats.map(({ motiu }) => motiu)} ordenada />
+          <Text style={styles.descripcio}>{personalitzat.detalls.espaiPublic}</Text>
+          <Llista titol="Interessos en tensió" items={personalitzat.detalls.conflictes} />
+        </>
+      )}
     </View>
   );
 }

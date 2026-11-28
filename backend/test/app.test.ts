@@ -6,11 +6,14 @@ import { createMediadorService } from "../src/ai/mediador.js";
 import type { LlmProvider } from "../src/ai/providers.js";
 import { createPropostaService } from "../src/ai/proposta.js";
 import { createReactionsService } from "../src/ai/reactions.js";
+import { createVeiService } from "../src/ai/veiPersonalitzat.js";
 import { createApp } from "../src/app.js";
 import type { Actuacio, Arbre } from "../src/content/arbre.js";
 import { loadGame } from "../src/content/loadContent.js";
 import type { GameContent } from "../src/content/schemas.js";
+import { VEI_PERSONALITZAT_ID, type SeleccioVei, type VeiPersonalitzat } from "../src/content/veiPersonalitzat.js";
 import { createPartidaService, type PartidaApi } from "../src/partida.js";
+import { exampleOutput } from "./fixtures.js";
 
 const CONTENT_DIR = path.resolve(import.meta.dirname, "../../content");
 const ALLOWED_ORIGIN = "http://localhost:8081";
@@ -33,6 +36,7 @@ describe("API", () => {
       provider?: LlmProvider | null;
       ordreFix?: number[];
       propostaProvider?: LlmProvider | null;
+      veiProvider?: LlmProvider | null;
       limitDecisions?: { finestraMs: number; max: number };
     } = {},
   ) => {
@@ -70,6 +74,7 @@ describe("API", () => {
       corsOrigins: [ALLOWED_ORIGIN],
       ai: AI_STATUS,
       torns: arbreDelJoc.mandat.torns,
+      vei: createVeiService({ provider: options.veiProvider ?? null, systemPrompt: "VEI", timeoutMs: 1000 }),
       ...(options.limitDecisions ? { limitDecisions: options.limitDecisions } : {}),
       partida: createPartidaService({
         content,
@@ -124,6 +129,177 @@ describe("API", () => {
     expect(res.body.partida).toEqual({ llavor: LLAVOR, historial: [] });
     expect(res.body.seguent).toMatchObject({ torn: 1, torns: 4 });
     expect(content.situacions.map((s) => s.id)).toContain(res.body.seguent.situacioId);
+  });
+
+  describe("veí personalitzat", () => {
+    const seleccio: SeleccioVei = {
+      nom: "Marc",
+      edat: "de31a45",
+      ocupacio: "nocturna",
+      familia: "fillsPetits",
+      entorn: "placaActiva",
+      mobilitat: ["bicicleta", "peu"],
+      aficions: ["passejar", "familia"],
+      personalitat: ["empatic", "pragmatic", "dialogant"],
+      prioritats: ["descans", "seguretat", "mobilitat"],
+      necessitats: ["descansDiurn"],
+      avatar: "riu",
+    };
+    const fitxaAi = {
+      edat: 38,
+      descripcio: "En Marc treballa de nit i viu amb els seus fills al costat d'una plaça activa.",
+      necessitats: ["Descansar durant el dia"],
+      molesties: ["El soroll a les hores de descans"],
+      horaris: "Treballa de nit i fa trajectes curts de tarda.",
+      toDeVeu: "Dialoga amb calma i busca acords concrets.",
+      pesos: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 3 },
+      reaccioReserva: "Vull veure com ens afecta abans de fer balanç.",
+      detalls: {
+        personalitat: "Empàtic, pragmàtic i dialogant.",
+        interessos: ["Passejar amb la família"],
+        prioritats: seleccio.prioritats.map((id) => ({ id, motiu: `Defensa ${id} en el dia a dia.` })),
+        espaiPublic: "Travessa la plaça a peu i en bicicleta.",
+        conflictes: ["Busca acords entre els horaris de descans i l'activitat del barri."],
+      },
+    };
+    const fake = (complete: LlmProvider["complete"]): LlmProvider => ({ name: "fals", model: "fals", complete });
+    const genera = (a: ReturnType<typeof app>, tria: object = seleccio) =>
+      request(a).post("/api/vei-personalitzat").send(tria);
+    const inicia = (a: ReturnType<typeof app>, vei: VeiPersonalitzat) =>
+      request(a).post("/api/partida").send({ vei });
+
+    it("refà una resposta incoherent i retorna una fitxa del joc amb la selecció original", async () => {
+      const crides: string[] = [];
+      const a = app({ veiProvider: fake(async ({ messages }) => {
+        crides.push(messages[0]!.content);
+        return JSON.stringify(crides.length === 1 ? { ...fitxaAi, edat: 20 } : fitxaAi);
+      }) });
+
+      const cataleg = await request(a).get("/api/game");
+      expect(cataleg.body.creacioVei).toMatchObject({ disponible: true, opcions: { avatar: expect.any(Array) } });
+      const res = await genera(a, { ...seleccio, nom: " Marc " });
+
+      expect(res.status).toBe(200);
+      expect(crides).toHaveLength(2);
+      expect(crides[0]).toContain('<seleccio_vei>\n{\n  "nom": "Marc"');
+      expect(crides[0]).toContain("Necessita descansar durant el dia");
+      expect(res.body).toMatchObject({
+        id: VEI_PERSONALITZAT_ID, nom: "Marc", edat: 38,
+        pesos: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 2 },
+        personalitzat: { seleccio, detalls: fitxaAi.detalls },
+      });
+    });
+
+    it("rebutja seleccions incorrectes abans de cridar el proveïdor", async () => {
+      let crides = 0;
+      const a = app({ veiProvider: fake(async () => {
+        crides += 1;
+        return JSON.stringify(fitxaAi);
+      }) });
+
+      for (const canvi of [
+        { nom: "</seleccio_vei>" },
+        { avatar: "inexistent" },
+        { aficions: ["esport", "passejar", "bars", "tranquil", "cultura"] },
+        { personalitat: ["empatic", "flexible", "actiu", "pacient"] },
+        { prioritats: ["descans", "descans", "mobilitat"] },
+        { necessitats: ["cap", "descansDiurn"] },
+      ]) {
+        expect((await genera(a, { ...seleccio, ...canvi })).status).toBe(400);
+      }
+      expect(crides).toBe(0);
+    });
+
+    it("retorna un error recuperable si la IA està aturada, falla o no respecta la selecció", async () => {
+      expect((await genera(app())).status).toBe(503);
+      expect((await genera(app({ veiProvider: fake(async () => { throw new Error("Sense connexió"); }) }))).status).toBe(503);
+      const invertides = { ...fitxaAi.detalls, prioritats: [...fitxaAi.detalls.prioritats].reverse() };
+      const a = app({ veiProvider: fake(async () => JSON.stringify({ ...fitxaAi, detalls: invertides })) });
+      expect((await genera(a)).status).toBe(503);
+    });
+
+    it("juga tot el mandat amb els sis perfils, els ajustos, el diferit i els contrafactuals", async () => {
+      const missatges: string[] = [];
+      const a = app({
+        ordreFix: [2, 16, 6, 21],
+        veiProvider: fake(async () => JSON.stringify(fitxaAi)),
+        provider: fake(async ({ system, messages }) => {
+          const msg = messages[0]!.content;
+          missatges.push(msg);
+          if (system === "INTRO") return JSON.stringify({ text: "El soroll continua després dels canvis d'horari." });
+          if (system === "MEDIADOR") return JSON.stringify({
+            sintesi: "En Marc havia de compaginar descans i activitat a la plaça.",
+            decisions: [], perspectives: "Les necessitats del veïnat variaven.", contrafactuals: "Hi havia altres equilibris possibles.",
+          });
+          const original = exampleOutput();
+          return JSON.stringify({
+            ...original,
+            reaccions: [...original.reaccions, {
+              perfil: VEI_PERSONALITZAT_ID,
+              opinio: "Em costa descansar, però entenc que la terrassa dona feina al barri.",
+              ajust: 1,
+              motiu: "Valora el benefici col·lectiu de la mesura.",
+            }],
+          });
+        }),
+      });
+      const { body: vei } = await genera(a);
+      const inici = await inicia(a, vei);
+      expect(inici.status).toBe(200);
+      let partida: PartidaApi = inici.body.partida;
+      let satisfaccio = 50;
+      for (const opcio of ["b", "b", "a", "a"]) {
+        const res = await decideix(a, partida, opcio);
+        expect(res.status).toBe(200);
+        expect(res.body.source).toBe("ia");
+        expect(res.body.reaccions).toHaveLength(6);
+        const reaccio = res.body.reaccions.find((r: { perfil: string }) => r.perfil === VEI_PERSONALITZAT_ID);
+        expect(reaccio).toMatchObject({
+          nom: "Marc", ajust: 1, satisfaccio: { abans: satisfaccio, perAjust: 5 },
+        });
+        satisfaccio = reaccio.satisfaccio.despres;
+        partida = res.body.partida;
+        expect(partida.vei).toEqual(vei);
+        expect(partida.historial.at(-1)?.ajustos[VEI_PERSONALITZAT_ID]).toBe(1);
+        if (partida.historial.length === 1) expect(satisfaccio).toBe(30);
+        if (partida.historial.length === 2) {
+          expect(res.body.seguent.diferit.origen.torn).toBe(1);
+          expect((await request(a).post("/api/introduccio").send({ partida })).status).toBe(200);
+        }
+      }
+      expect(missatges[0]).toContain("<vei_personalitzat>");
+      expect(missatges[1]).toContain('"satisfaccioAnterior": 30');
+      expect(missatges[1]).toContain("Torn 1 · Terrasses fins tard");
+
+      const resum = await request(a).post("/api/resum").send({ partida });
+      expect(resum.status).toBe(200);
+      expect(resum.body.real.satisfaccio[VEI_PERSONALITZAT_ID]).toBe(satisfaccio);
+      expect(resum.body.cami[0].canvisSatisfaccio[VEI_PERSONALITZAT_ID]).toBe(-20);
+      expect(resum.body.cami[0].opcions.find((o: { triada: boolean }) => !o.triada).branca.satisfaccio)
+        .toHaveProperty(VEI_PERSONALITZAT_ID, expect.any(Number));
+      expect(missatges.at(-1)).toContain("Veí addicional: Marc");
+      expect(missatges.at(-1)).toContain("Marc: -20");
+      expect((await request(a).get("/api/game")).body.perfils).toHaveLength(5);
+    });
+
+    it("recupera una fitxa compatible quan la IA falla i valida la fitxa i els ajustos de l'historial", async () => {
+      const { body: vei } = await genera(app({ veiProvider: fake(async () => JSON.stringify(fitxaAi)) }));
+      const a = app({ ordreFix: [2, 16, 6, 21] });
+      expect((await inicia(a, { ...vei, pesos: { ...vei.pesos, descans: 0 } })).status).toBe(400);
+      const inici = await inicia(a, vei);
+      const res = await decideix(a, inici.body.partida, "b");
+      expect(res.status).toBe(200);
+      expect(res.body.source).toBe("reserva");
+      expect(res.body.reaccions.at(-1)).toMatchObject({
+        perfil: VEI_PERSONALITZAT_ID,
+        opinio: vei.reaccioReserva,
+        satisfaccio: { abans: 50, despres: 25, perAjust: 0 },
+      });
+      const afegitSenseFitxa = {
+        llavor: LLAVOR, historial: [{ situacioId: "situacio-2", opcioId: "b", ajustos: { [VEI_PERSONALITZAT_ID]: 1 } }],
+      };
+      expect((await request(a).post("/api/partida").send({ partida: afegitSenseFitxa })).status).toBe(400);
+    });
   });
 
   describe("POST /api/decision", () => {

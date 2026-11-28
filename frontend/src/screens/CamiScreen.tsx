@@ -86,7 +86,12 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
               accessible
               accessibilityLabel={`${p.nom}, ${p.rol}: acaba amb una satisfacció de ${valor} de 100`}
             >
-              <Retrat perfilId={p.id} emoji={p.emoji} mida={esAmple ? 160 : 104} />
+              <Retrat
+                perfilId={p.id}
+                avatar={p.personalitzat?.seleccio.avatar}
+                emoji={p.emoji}
+                mida={esAmple ? 160 : 104}
+              />
               <Text style={styles.perfilFinalNom}>{p.nom}</Text>
               <Text style={styles.perfilFinalRol} numberOfLines={2}>
                 {p.rol}
@@ -202,7 +207,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
       <PantallaCarrega
         titol="La plaça fa balanç…"
         frases={FRASES_BALANC}
-        personatges={content.perfils.map((p) => p.id)}
+        personatges={content.perfils}
       />
     );
   }
@@ -296,7 +301,7 @@ const useStyles = creaEstils((colors) => ({
   perfils: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", rowGap: spacing.md },
   // A l'ordinador, retrats grans de 2 en 2 (2, 2 i 1, centrat).
   perfilFinalAmple: { width: "50%" },
-  perfilFinal: { width: "33.33%", alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
+  perfilFinal: { width: "33.33%", minWidth: 112, alignItems: "center", gap: 2, paddingHorizontal: spacing.xs },
   perfilFinalNom: { ...tipus.titol3, color: colors.text, marginTop: spacing.xs, textAlign: "center" },
   perfilFinalRol: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
   perfilFinalValor: { ...tipus.xifra, color: colors.text, fontVariant: ["tabular-nums"] },

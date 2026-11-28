@@ -1,5 +1,6 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
+import { esVeiPersonalitzat } from "../game/veiPersonalitzat";
 import { resolveApiUrl } from "./resolveApiUrl";
 import type {
   DecisionRequest,
@@ -12,6 +13,8 @@ import type {
   PartidaApi,
   PropostaInvalidada,
   ResumApi,
+  SeleccioVei,
+  VeiPersonalitzat,
 } from "./types";
 
 const GAME_TIMEOUT_MS = 8000;
@@ -146,8 +149,12 @@ function checked<T>(data: unknown, guard: (d: unknown) => d is T): T {
 }
 
 /** Comença una partida (sense `partida`) o diu quina situació toca. */
-export async function postPartida(partida?: PartidaApi): Promise<EstatPartida> {
-  return checked(await postJson("/api/partida", partida ? { partida } : {}, GAME_TIMEOUT_MS), isEstatPartida);
+export async function postPartida(body: { partida?: PartidaApi; vei?: VeiPersonalitzat } = {}): Promise<EstatPartida> {
+  return checked(await postJson("/api/partida", body, GAME_TIMEOUT_MS), isEstatPartida);
+}
+
+export async function postVeiPersonalitzat(seleccio: SeleccioVei): Promise<VeiPersonalitzat> {
+  return checked(await postJson("/api/vei-personalitzat", seleccio, DECISION_TIMEOUT_MS), esVeiPersonalitzat);
 }
 
 export async function postIntroduccio(partida: PartidaApi): Promise<Introduccio> {

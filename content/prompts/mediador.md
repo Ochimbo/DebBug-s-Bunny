@@ -27,7 +27,8 @@ que juga a entendre la convivència construïda durant la partida:
    regles activades.
 3. `perspectives`: en 2 o 3 frases, resumeix com han quedat les diferents sensibilitats o
    perfils (per exemple, veïnat, joventut, comerços, persones grans o amb mobilitat reduïda) i
-   per què no hi ha un resultat igual per a tothom.
+   per què no hi ha un resultat igual per a tothom. Si hi ha un veí addicional, inclou com li
+   han afectat les decisions segons els canvis de satisfacció registrats.
 4. `contrafactuals`: en 1 o 2 frases, assenyala quina diferència rellevant haurien pogut marcar
    altres opcions o quin compromís alternatiu s'entreveu a partir de les dades rebudes (sense
    inventar dades que no hi siguin).

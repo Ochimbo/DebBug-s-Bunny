@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { postDecision, postIntroduccio, postPartida, postResum } from "../api/client";
-import type { Introduccio } from "../api/types";
+import type { Introduccio, VeiPersonalitzat } from "../api/types";
 import { flowReducer, initialFlow } from "./flow";
 
 /** L'opció que tria la persona que juga, o la seva proposta lliure. */
@@ -22,10 +22,11 @@ export function useJoc() {
 
   // Començar la partida: el backend en tria la llavor i la primera situació.
   const esperantInici = pantalla.nom === "inici" && !pantalla.error;
+  const veiInici = pantalla.nom === "inici" ? pantalla.vei : undefined;
   useEffect(() => {
     if (!esperantInici) return;
     let cancelled = false;
-    postPartida()
+    postPartida(veiInici ? { vei: veiInici } : {})
       .then((estat) => {
         if (!cancelled) dispatch({ type: "iniciada", estat });
       })
@@ -35,7 +36,7 @@ export function useJoc() {
     return () => {
       cancelled = true;
     };
-  }, [esperantInici]);
+  }, [esperantInici, veiInici]);
 
   // Introducció de la situació, si arriba per una decisió antiga.
   const diferitPendent =
@@ -94,7 +95,7 @@ export function useJoc() {
     [pantalla, partida],
   );
 
-  const comencar = useCallback(() => dispatch({ type: "comencar" }), []);
+  const comencar = useCallback((vei?: VeiPersonalitzat) => dispatch({ type: "comencar", vei }), []);
   const reiniciar = useCallback(() => dispatch({ type: "reiniciar" }), []);
   const seguent = useCallback(() => dispatch({ type: "seguent" }), []);
   const tancaInvalidacio = useCallback(() => dispatch({ type: "tancaInvalidacio" }), []);
