@@ -4,169 +4,145 @@ HackEPS 2026 · Repte de La Paeria: *Convivència en joc*.
 Requisits mínims de la demo (del PDF del repte): 2 situacions, 3+ perfils, decisions de l'usuari,
 conseqüències diferenciades per perfil o indicador, ús real d'IA.
 
-> ⚠️ **Aquest pla és anterior a algunes decisions de l'equip.** On no coincideixin, mana
-> [`DECISIONS.md`](DECISIONS.md): **no hi ha proposta lliure** (només opcions predefinides), les situacions
-> surten de la biblioteca `content/hackeps_50_situacions.json` (50 situacions en 10 categories), hi ha
-> 5 indicadors més la convivència, i s'afegirà un pressupost amb cost per opció.
+> Les decisions del joc són a [`DECISIONS.md`](DECISIONS.md): si aquest pla i les decisions no
+> coincideixen, manen les decisions. La capa d'IA, amb el que falta, és a [`IA.md`](IA.md).
 
 ## 1. Què fem
 
-- **Bucle de joc**: situació → l'usuari tria una de les 3 opcions → els 5 perfils
-  reaccionen amb la seva veu → canvien els indicadors → situació següent → el mediador IA analitza la partida.
-- **Situacions**: biblioteca `content/hackeps_50_situacions.json` (50 situacions, 10 categories);
-  `content/partida.json` diu quines es juguen.
-- **Perfils (5)**: veïna, jove, comerciant, persona gran, persona amb mobilitat reduïda.
-- **Indicadors (0–100, inici 50)**: descans, accessibilitat, economia, convivència.
-- **App**: Expo (React Native + TypeScript) a `frontend/`, provada amb Expo Go al mòbil i amb Expo web a
-  l'ordinador. Sense codi natiu ni Android SDK. URL del backend a `EXPO_PUBLIC_API_URL`.
-- **Backend**: Node + Express + TypeScript a `backend/`. Sense estat, sense BD, sense login.
-- **Contingut**: JSON i prompts `.md` a `content/`, validats pel backend en arrencar.
-- **Interfície**: en català, pensada per a mòbil primer.
+- **Bucle de joc**: perfils → situació → la persona que juga tria una de les 3 opcions → què passa a la
+  plaça i com hi reacciona cada perfil → indicadors i convivència → situació següent.
+- **Situacions**: biblioteca de l'Eloi, [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json)
+  (50 situacions, 10 categories, 3 opcions cadascuna). [`content/partida.json`](../content/partida.json) diu
+  quines es juguen i en quin ordre: ara la 2 («Terrasses fins tard») i la 16 («Terrasses que ocupen voreres»).
+- **No hi ha text lliure**: només les opcions de la biblioteca.
+- **Perfils (5)**: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda
+  ([`content/profiles.json`](../content/profiles.json)).
+- **Indicadors (0–100, comencen a 50)**: descans, accessibilitat, economia, vida social, espai cuidat i
+  convivència, que calcula el codi.
+- **App**: Expo (React Native + TypeScript) a `frontend/`, provada amb Expo Go al mòbil i amb Expo web.
+- **Backend**: Node + Express + TypeScript a `backend/`, sense estat, sense BD i sense login.
+- **Interfície**: en català, pensada primer per a mòbil.
 
-## 2. Decisions de disseny
+## 2. Disseny
 
-### 2.1 IA: el codi mana, la IA ajusta
+### 2.1 El codi mana sobre els números; la IA, sobre el text i els matisos
 
-| Què | Qui ho decideix |
-| --- | --- |
-| Impactes sobre descans, accessibilitat, economia | IA, valor discret −2…+2 per indicador. En opcions predefinides, limitat a ±1 de l'impacte de referència del JSON. |
-| Punts a l'indicador | Codi: impacte × 5, indicador limitat a 0–100. |
-| **Satisfacció base** de cada perfil | **Codi**: Σ (pes de sensibilitat del perfil × impacte), arrodonit i limitat a −3…+3. |
-| Satisfacció final | Base + **ajust de la IA de −1, 0 o +1**, amb justificació obligatòria; limitada a −3…+3. |
-| Text de la reacció | IA, en la veu del perfil, coherent amb la satisfacció final. |
-| **Convivència** | **Codi**: puja amb la satisfacció mitjana i es penalitza si algun perfil queda a −3 o si la diferència entre perfils és gran. La IA no la toca. |
+| Què | Qui | On |
+| --- | --- | --- |
+| Situacions i opcions | Biblioteca | `content/hackeps_50_situacions.json` |
+| Impacte a cada indicador (−2…+2) | IA | `backend/src/ai/` |
+| Ajust per perfil (−1, 0, +1) i el seu motiu | IA | `backend/src/ai/` |
+| Què passa a la plaça i l'opinió de cada personatge | IA | prompt [`content/prompts/reaccions.md`](../content/prompts/reaccions.md) |
+| Punts a cada indicador: impacte × 5, entre 0 i 100 | Codi | `backend/src/engine/` |
+| Satisfacció de cada perfil (0–100, comença a 50): Σ(pes × impacte) × 5 + ajust × 5 | Codi | `backend/src/engine/` |
+| Convivència: mitjana − ½ desviació típica − 10 per perfil per sota de 25 | Codi | `backend/src/engine/` |
+| Si la IA falla o triga més de 12 s | Resposta de reserva (`source: "reserva"`) | `backend/src/ai/reactions.ts` |
 
-Les constants exactes (normalització de la suma, penalitzacions) es fixen a la fase 1 amb tests i
-es calibren amb `npm run eval`.
+Totes les constants són a [`backend/src/engine/constants.ts`](../backend/src/engine/constants.ts).
 
-### 2.2 Fitxa de perfil (`content/profiles.json`)
+### 2.2 Fitxa de perfil
 
-Cada perfil té: `id`, `nom`, `emoji`, `descripcio`, `necessitats[]`, `molesties[]`, `horaris`,
-`toDeVeu` i `pesos` (sensibilitat −2…+2 per a `descans`, `accessibilitat`, `economia`).
-Un pes negatiu vol dir que aquell perfil hi perd quan l'indicador puja (p. ex. el jove amb el descans:
-més descans nocturn implica menys vida a la plaça).
+`id`, `rol`, `nom`, `edat`, `emoji`, `descripcio`, `necessitats[]`, `molesties[]`, `horaris`, `toDeVeu`,
+`pesos` (de 0 a 3 per a cada indicador) i `reaccioReserva` (el que diu quan la IA no respon).
 
-### 2.3 Calibratge
-
-- `content/calibration/exemples.json`: decisions concretes amb, per perfil, la satisfacció i la
-  reacció esperades (més els impactes esperats).
-- El prompt de reaccions n'inclou uns quants com a exemples (few-shot).
-- `npm run eval` (backend): passa tots els exemples per la IA real i mostra una taula de diferències
-  (impactes i satisfacció per perfil, error mitjà, casos amb |diferència| ≥ 2) i el text generat al costat
-  de l'esperat.
-
-### 2.4 Proveïdor d'IA intercanviable
-
-- Interfície `LlmProvider` (prompt de sistema + missatge → text JSON).
-- Adaptadors: el proveïdor triat per l'equip *(pendent de confirmar)* i, si sobra temps, un
-  adaptador compatible amb l'API d'OpenAI (OpenAI, Groq, OpenRouter, Mistral, Ollama).
-- Configuració a `backend/.env`: `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL`,
-  `AI_TIMEOUT_MS`, `AI_MODE=reserva` (força les respostes de reserva, per assajar o si cau la Wi‑Fi).
-- Una sola crida per decisió per als 5 perfils; una crida per al mediador final.
-- Validació amb `zod` → si falla, 1 reintent amb l'error → si torna a fallar, resposta de reserva.
-- Cada resposta porta `source: "ia" | "reserva"` i l'app ho mostra.
-
-### 2.5 Seguretat
-
-- La clau només a `backend/.env` (ignorat per git); `backend/.env.example` sense valors.
-- Sortida de la IA sempre validada; impactes i ajustos sempre limitats pel codi.
-- Límit de peticions a `/api/*`; CORS només per als orígens configurats (Expo web).
-
-### 2.6 API
+### 2.3 API
 
 | Mètode | Ruta | Entrada | Sortida |
 | --- | --- | --- | --- |
-| GET | `/api/health` | — | `ok`, mode IA |
-| GET | `/api/game` | — | perfils, indicadors, situacions |
-| POST | `/api/decision` | `situacioId`, `opcioId`, estat, historial | reaccions, impactes, indicadors nous, `source` |
-| POST | `/api/summary` | historial i estat final | anàlisi del mediador, `source` |
+| GET | `/api/health` | — | `ok`, mode de la IA, proveïdor i model |
+| GET | `/api/game` | — | perfils, indicadors i les situacions de la partida (només el text de cada opció) |
+| POST | `/api/decision` | `situacioId`, `opcioId` i, opcionalment, `estat` | interpretació, conseqüència, reaccions, indicadors i convivència abans i després, nou `estat`, `source` |
+
+`POST /api/decision` respon 400 si li arriba una `resposta` escrita (no hi ha text lliure).
+
+### 2.4 Seguretat
+
+- La clau de la IA només és a `backend/.env`, que git ignora. `backend/.env.example` no té valors.
+- La sortida de la IA sempre es valida amb zod, i el codi limita els impactes i els ajustos.
+- El text de la situació i de l'opció va delimitat dins del prompt i es tracta com a dades.
+- CORS només per als orígens configurats (Expo web).
 
 ## 3. Fases
 
-### Fase 0 — Esquelet i connexió
+### ✅ Fase 0 — Esquelet i connexió
 
-1. Esborrar el backend Python; moure `.env.example` a `backend/.env.example`; ampliar `.gitignore`.
-2. Backend Express + TS: `/api/health`, `/api/game` (llegeix i valida `content/` amb `zod`), CORS
-   configurable, escolta a `0.0.0.0` perquè el mòbil hi arribi per la xarxa local.
-3. `content/profiles.json` amb les 5 fitxes completes; `content/indicators.json`.
-4. App Expo (plantilla `blank-typescript`) que llegeix `EXPO_PUBLIC_API_URL` i mostra els 5 perfils
-   amb estats de càrrega i d'error.
-5. Tests (vitest) de la càrrega de contingut i de les rutes.
+Backend Express amb `/api/health` i `/api/game`, contingut validat amb zod, app Expo que mostra els 5
+perfils i troba sola el backend.
 
-**Demo**: el mòbil amb Expo Go mostra els 5 perfils servits pel backend.
+### ✅ Fase 1 — Nucli del joc i app jugable
 
-### Fase 1 — Una situació de cap a cap amb IA real
+- Motor amb tests (`backend/src/engine/`).
+- Capa d'IA (`backend/src/ai/`):
+  - proveïdor configurable (`anthropic` o compatible amb OpenAI);
+  - un reintent si el JSON no és vàlid;
+  - resposta de reserva.
+- `POST /api/decision` i `npm run provar`.
+- Pantalles de situació (opcions) i de reaccions, amb el flux entre situacions.
+- Biblioteca de situacions amb convertidor (`backend/src/content/library.ts`) i `content/partida.json`.
 
-1. Contingut complet de `soroll-placa`: context, 3 opcions, impactes de referència, reaccions de reserva.
-2. Motor (`backend/src/engine/`): impactes → indicadors, satisfacció base per pesos, ajust ±1, convivència.
-   Tests unitaris.
-3. Capa d'IA (`backend/src/ai/`): proveïdor, prompt `content/prompts/reaccions.md`, esquemes, reintent,
-   reserva.
-4. `content/calibration/exemples.json` (primers exemples) + `npm run eval`.
-5. `POST /api/decision`.
-6. Pantalles: Situació (targetes d'opció), Reaccions (targeta per perfil, indicadors amb
-   número i fletxa, insígnia «Resposta de reserva», estat de càrrega).
+### Fase 2 — IA real i mediador
 
-**Demo**: triar una opció o escriure'n una → 5 reaccions reals en català → indicadors que canvien;
-sense clau → resposta de reserva identificada.
+Detall a [`IA.md`](IA.md), secció 6.
 
-### Fase 2 — Segona situació i mediador (completa els mínims)
-
-1. Contingut de `terrassa-vorera` + exemples de calibratge.
-2. Flux entre situacions; l'historial s'envia a la IA (la situació 2 pot recordar la 1).
-3. `POST /api/summary` + prompt `mediador.md` + reserva.
-4. Pantalla de resum: indicadors finals, satisfacció per perfil, anàlisi del mediador, tornar a jugar.
+1. Provar-ho amb una IA real i ajustar el prompt.
+2. ⏳ Decidir com es fan servir els impactes i les conseqüències de la biblioteca: com a referència per a
+   la IA, a la reserva o com a límit.
+3. Mediador final: `POST /api/summary`, prompt `mediador.md` i pantalla de resum.
+4. Calibratge: exemples esperats i `npm run eval`.
 
 ### Fase 3 — Preparar la demo
 
-- Repàs mòbil i web, accessibilitat (contrast, etiquetes d'accessibilitat, no dependre només del color).
-- Límit de peticions, límit de text, assaig amb `AI_MODE=reserva`, guió de demo, README actualitzat.
-- Tests de la capa d'IA amb un proveïdor fals (JSON invàlid → reintent → reserva).
+- Repàs al mòbil i a la web, i accessibilitat.
+- Límit de peticions a `POST /api/decision`.
+- Assaig amb `AI_MODE=reserva` i guió de la demo.
+- ⏳ Costos (pressupost i cost per opció, `DECISIONS.md` punt 6).
 
 ### Fase 4 — Extres si sobra temps
 
-- La IA varia el context (hora, barri, festa major).
-- Perfil extra: dona que travessa la plaça de nit (perspectiva de gènere, citada al repte).
-- Segon adaptador de proveïdor; desplegament; il·lustracions i animacions.
+- Situacions encadenades (una opció decideix la següent).
+- Il·lustracions i animacions.
+- Desplegament del backend.
 
 ## 4. Què es pot retallar (de primer a últim)
 
 1. Extres de la fase 4.
 2. Animacions i il·lustracions (n'hi ha prou amb emojis).
-3. Segon adaptador de proveïdor.
-4. Límit de peticions i guió de demo.
-5. `npm run eval` → revisió manual dels exemples (el fitxer d'exemples es manté per al prompt).
-6. Reintent quan el JSON és invàlid → directament reserva.
-7. Historial entre situacions.
+3. `npm run eval` → revisió manual dels exemples.
+4. Límit de peticions i guió de la demo.
+5. Mediador final → un resum fet pel codi (qui hi ha guanyat i qui hi ha perdut).
 
-**No es retalla**: 2 situacions, 5 perfils, decisió, conseqüències per perfil, IA real, resposta de reserva.
+**No es retalla**: 2 situacions, 5 perfils, decisió, conseqüències per perfil, IA real i resposta de reserva.
 
 ## 5. Riscos
 
 | Risc | Prob. | Mitigació |
 | --- | --- | --- |
-| La Wi‑Fi de l'esdeveniment aïlla els dispositius (el mòbil no veu el portàtil) | Mitjana | Compartir connexió des del mòbil al portàtil, o túnel per al backend; Expo web com a pla B |
-| Versió d'Expo Go diferent de la SDK del projecte | Baixa | Projecte creat amb la SDK més recent (la que porta Expo Go de la botiga) |
-| Latència de la IA a l'escenari | Alta | Una crida per decisió, temps límit, estat de càrrega, reserva |
-| JSON invàlid o català fluix | Mitjana | `zod`, reintent, exemples few-shot, `npm run eval` |
-| Prompt injection o text ofensiu | Mitjana | Delimitadors, límit de longitud, indicador de validesa, sortida validada |
-| Números desequilibrats | Mitjana | Impactes de referència amb costos, pesos per perfil, calibratge |
+| La wifi de l'esdeveniment aïlla els dispositius | Mitjana | Compartir connexió des del mòbil, túnel per al backend, Expo web com a pla B |
+| Versió d'Expo Go diferent de la SDK del projecte | Mitjana | Fer servir la SDK que porta l'Expo Go de la botiga |
+| Latència de la IA a l'escenari | Alta | Una crida per decisió, 12 s de límit, missatge d'espera, reserva, model més ràpid |
+| JSON invàlid o català fluix | Mitjana | zod, reintent, exemples al prompt, calibratge |
+| Impactes de la biblioteca massa positius | Mitjana | Equilibrar-los amb l'Eloi abans de fer-los servir |
 | Filtrar la clau | Baixa | Només al backend, `.env` ignorat |
 
 ## 6. Tests
 
-Durant la hackató es cobreix el nucli: càrrega i validació de contingut, rutes, motor d'indicadors i
-satisfacció, i el flux de reserva de la IA. No es persegueix el 80 % de cobertura a l'app.
+```bash
+npm test            # backend (vitest) i app (node --test)
+npm run typecheck   # backend i app
+```
 
-## 7. Arrencar en local (fase 0)
+Cobreixen el motor, la capa d'IA (amb proveïdors falsos: JSON invàlid → reintent → reserva, temps
+esgotat), la càrrega i validació del contingut i de la biblioteca, l'API i el flux de l'app.
 
-Requisits: Node 20.12+ i l'app **Expo Go** al mòbil (mateixa xarxa Wi‑Fi que el portàtil).
+## 7. Arrencar en local
+
+Requisits: Node 20.12+ i l'app **Expo Go** al mòbil, a la mateixa wifi que el portàtil.
 
 ```bash
 # 1. Backend (terminal 1)
 cd backend
 npm install
-cp .env.example .env          # la clau de la IA s'hi posarà a la fase 1
+cp .env.example .env          # sense clau, el joc funciona amb respostes de reserva
 npm run dev                   # escolta al port 3001 i mostra la IP del portàtil
 
 # 2. App (terminal 2)
@@ -175,17 +151,18 @@ npm install
 npx expo start                # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
 
-L'app troba el backend sola: agafa la IP amb què Expo Go s'ha connectat al portàtil i hi posa el
-port 3001 (a la versió web, `localhost:3001`). Per això continua funcionant si canvies de Wi‑Fi.
-`EXPO_PUBLIC_API_URL` a `frontend/.env` és **opcional**: només cal per forçar una altra adreça, per
-exemple en mode túnel (`--tunnel`), que no exposa el backend. Si la canvies, reinicia amb `npx expo start -c`.
+Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test`,
+`npm run typecheck` i `npm run provar -- situacio-2 "Mantenir l'horari actual"`.
 
-Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`.
+L'app troba el backend sola: agafa la IP amb què Expo Go s'ha connectat al portàtil i hi posa el port
+3001 (a la versió web, `localhost:3001`). `EXPO_PUBLIC_API_URL` a `frontend/.env` només cal per forçar una
+altra adreça, per exemple en mode túnel. Si la canvies, reinicia amb `npx expo start -c`.
 
 Si el mòbil no arriba al backend: comprova que el portàtil i el mòbil són a la mateixa xarxa, que el
-tallafoc deixa passar el port 3001 (`sudo ufw allow 3001/tcp`), i prova `http://<IP>:3001/api/health`
-al navegador del mòbil.
+tallafoc deixa passar el port 3001 (`sudo ufw allow 3001/tcp`) i prova `http://<IP>:3001/api/health` al
+navegador del mòbil.
 
-## 8. Pendent de confirmar
+## 8. Pendent de decidir
 
-- Proveïdor d'IA i model concret (necessari per a la fase 1).
+Vegeu la secció 7 de [`DECISIONS.md`](DECISIONS.md). Els punts que afecten la IA són dos: com es fan servir
+els impactes de la biblioteca, i el proveïdor i el model de la demo.

@@ -24,7 +24,7 @@ L'objectiu és **reflexionar, aprendre i conscienciar** sobre convivència i civ
 
 | Requisit | Com el cobrim |
 | --- | --- |
-| Mínim 2 situacions | Biblioteca de 50 situacions en 10 categories ([`content/hackeps_50_situacions.json`](content/hackeps_50_situacions.json)) |
+| Mínim 2 situacions | Biblioteca de 50 situacions en 10 categories ([`content/hackeps_50_situacions.json`](content/hackeps_50_situacions.json)); la partida en juga les que diu [`content/partida.json`](content/partida.json) (ara, 2) |
 | Mínim 3 perfils | 5 perfils: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda ([`content/profiles.json`](content/profiles.json)) |
 | Decisions de l'usuari | 3 opcions per situació |
 | Conseqüències diferenciades | Satisfacció per perfil i 5 indicadors, calculats pel motor ([`backend/src/engine/`](backend/src/engine/)) |
@@ -39,6 +39,8 @@ La IA no és decorativa: forma part del bucle de joc.
 - **El codi mana sobre els números**: la sortida de la IA es valida i es limita, i les fórmules de satisfacció i convivència són fixes. Així els números són coherents encara que la IA s'equivoqui.
 
 El prompt és a [`content/prompts/reaccions.md`](content/prompts/reaccions.md). Si la IA falla o triga més de 12 s, el joc fa servir una **resposta de reserva** i ho indica a la pantalla, perquè la demo funcioni sense connexió.
+
+Com funciona la capa d'IA, com provar-la i què hi falta: [`docs/IA.md`](docs/IA.md).
 
 ## 🏗️ Arquitectura
 
@@ -65,14 +67,17 @@ app Expo (mòbil i web)  ──►  backend Node + Express  ──►  IA (Anthr
 │   └── src/
 │       ├── engine/           # impactes → indicadors, satisfacció i convivència
 │       ├── ai/               # proveïdor d'IA, prompt, validació i reserva
-│       ├── content/          # lectura i validació de content/
+│       ├── content/          # lectura i validació de content/ i conversor de la biblioteca
+│       ├── scripts/          # npm run provar
+│       ├── decision.ts       # nucli: IA + motor per a cada decisió
 │       └── app.ts            # rutes de l'API
 ├── content/
 │   ├── profiles.json         # els 5 perfils
 │   ├── indicators.json       # els indicadors
 │   ├── hackeps_50_situacions.json  # biblioteca de situacions
+│   ├── partida.json          # quines situacions es juguen i en quin ordre
 │   └── prompts/              # prompts de la IA
-└── docs/                     # pla, decisions, estat de l'equip i el PDF del repte
+└── docs/                     # pla, decisions, IA, estat de l'equip i el PDF del repte
 ```
 
 ## 🚀 Com arrencar-ho
@@ -92,11 +97,12 @@ npm install
 npx expo start           # escaneja el QR amb Expo Go, o prem "w" per obrir-la al navegador
 ```
 
-Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
+Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Per provar la IA sense l'app: `npm run provar -- situacio-2 "Mantenir l'horari actual"`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
 
 ## ✍️ Afegir contingut
 
 - **Nova situació**: afegeix-la a `content/hackeps_50_situacions.json`, amb la categoria, el context, 3 opcions i l'impacte de cada opció per perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`).
+- **Triar quines situacions es juguen**: posa'n els ids, en ordre, a `content/partida.json`.
 - **Canviar un perfil**: edita'l a `content/profiles.json`.
 - **Canviar el comportament de la IA**: edita `content/prompts/reaccions.md`.
 
@@ -106,7 +112,12 @@ Abans de programar, llegiu [`docs/DECISIONS.md`](docs/DECISIONS.md) (què s'ha d
 
 | Nom | Rol |
 | --- | --- |
-| *Pendent* | *Pendent* |
+| Ferran | *Pendent* |
+| Eloi | *Pendent* |
+| Eudald | *Pendent* |
+| Kiara | *Pendent* |
+
+Què fa cadascú, a [`docs/equip/`](docs/equip/).
 
 ---
 

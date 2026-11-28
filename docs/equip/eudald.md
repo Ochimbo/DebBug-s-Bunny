@@ -25,7 +25,7 @@
   - Tests con vitest (`npm test` en `backend/`).
 - **Pantallas de situación y de reacciones** en la app, conectadas a `POST /api/decision` (`frontend/src/screens/`, `components/`, `game/`).
   - Flujo: perfiles → situación → reacciones → situación siguiente → volver a empezar. El estado que devuelve el backend se envía con la decisión siguiente.
-  - Situación: opciones (si la situación las tiene) o propuesta libre de 280 caracteres como máximo. Se puede apagar con `PERMET_TEXT_LLIURE` en `game/config.ts`.
+  - Situación: la categoría y las 3 opciones de la biblioteca, sin texto libre.
   - Reacciones: qué pasa en la plaza, una tarjeta por personaje con la opinión y el cambio de satisfacción, los indicadores y la convivencia antes y después, y avisos de «Resposta de reserva» y de propuesta no válida. Los cambios llevan signo y flecha, no solo color.
   - El flujo es un reducer puro (`game/flow.ts`) con tests; `postDecision` espera hasta 35 s para que quepan la IA y el reintento.
   - Backend: un JSON mal formado ahora da 400 (antes 500) y los errores de validación llegan como texto limpio.
@@ -33,17 +33,23 @@
   - `content/partida.json` dice qué situaciones se juegan y en qué orden. Ahora: la 2 («Terrasses fins tard») y la 16 («Terrasses que ocupen voreres»), las equivalentes a las dos que teníamos. Se retira `content/scenarios/`.
   - Sin texto libre, como dice `DECISIONS.md`: `POST /api/decision` solo acepta `opcioId` (el servidor pone el texto de la opción) y responde 400 a una `resposta` escrita. La app muestra la categoría y las 3 opciones, sin campo de texto. `npm run provar` sigue aceptando texto porque es una herramienta de desarrollo.
   - `/api/game` solo envía el texto de cada opción: los impactos y las consecuencias de la biblioteca no llegan a la app.
+- **Documentación al día con el código**, para que Kiara siga con la IA:
+  - [`docs/IA.md`](../IA.md) (nuevo): cómo funciona la capa de IA, cómo configurarla y probarla, y qué falta, por orden de prioridad.
+  - [`docs/PLAN.md`](../PLAN.md) reescrito con el estado real y las fases hechas.
+  - Datos actualizados en `README.md` y `docs/DECISIONS.md` (lo que ya está hecho y dónde mirar), sin cambiar ninguna decisión.
+  - En el prompt, el jugador «tria una de les mesures» en lugar de «respon amb una mesura».
 
 ## Archivos y carpetas que toco
 
 - `backend/`
 - `frontend/`
-- `content/profiles.json`, `content/indicators.json`, `content/scenarios/`, `content/prompts/`
+- `content/profiles.json`, `content/indicators.json`, `content/partida.json`, `content/prompts/`
 - `.gitignore`, `package.json` de la raíz
-- `docs/PLAN.md`
+- `docs/PLAN.md`, `docs/IA.md`
 
 ## Necesito de otros
 
+- **Kiara**: sigue con la IA. Está todo en [`docs/IA.md`](../IA.md); lo primero es probarla con una clave real (sección 6).
 - **Eloi**: en `hackeps_50_situacions.json`, de 750 impactos por perfil, 498 son positivos y solo 61 negativos. ¿Los equilibramos para que cada decisión tenga ganadores y perdedores? Por ahora el juego no usa esos impactos ni las consecuencias (está ⏳ en `DECISIONS.md`).
 - **Todo el equipo**:
   - ¿Qué proveedor de IA usamos y quién tiene la clave? Hasta entonces, el juego responde con la reserva.

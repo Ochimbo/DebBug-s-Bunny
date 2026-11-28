@@ -17,11 +17,11 @@ Cada punto lleva su estado:
 
 ## 2. Situaciones y partida
 
-- ✅ **No hay texto libre.** El jugador solo elige entre las opciones predefinidas de cada situación. Ni la app ni `POST /api/decision` deben ofrecer una propuesta escrita por el jugador.
+- ✅ **No hay texto libre.** El jugador solo elige entre las opciones predefinidas de cada situación. Ni la app ni `POST /api/decision` deben ofrecer una propuesta escrita por el jugador. *Hecho: la app solo muestra las opciones y `POST /api/decision` responde 400 a una `resposta` escrita.*
 - ✅ **Las situaciones están en una biblioteca:** [`content/hackeps_50_situacions.json`](../content/hackeps_50_situacions.json), escrita por Eloi. Tiene 50 situaciones, con 3 opciones cada una.
   - Cada opción tiene un texto (`accio`), un impacto de −2 a +2 **por perfil** (`impactes`) y una consecuencia escrita (`consequencia`).
   - La IA no genera situaciones durante la partida.
-- ✅ **El backend lee la biblioteca con un conversor** que la traduce al formato del motor. `content/partida.json` dice qué situaciones se juegan. Lo está haciendo Eudald (ver [`docs/equip/eudald.md`](equip/eudald.md)), y sustituye a `content/scenarios/`.
+- ✅ **El backend lee la biblioteca con un conversor** que la traduce al formato del motor. `content/partida.json` dice qué situaciones se juegan. *Hecho:* [`backend/src/content/library.ts`](../backend/src/content/library.ts). Sustituye a `content/scenarios/`, que ya no existe. Ahora se juegan la 2 y la 16.
 - ✅ **Las situaciones se clasifican por categorías.** La biblioteca tiene 10, con 5 situaciones cada una:
   - Soroll i descans
   - Neteja i medi ambient
@@ -59,8 +59,8 @@ Cada punto lleva su estado:
 | Qué pasa en la plaza y la opinión de cada personaje | IA, con la voz del perfil |
 | Respuesta si la IA falla o tarda más de 12 s | Reserva (`source: "reserva"`) |
 
-- La IA se configura en `backend/.env`. Se puede usar Anthropic o cualquier API compatible con OpenAI: Gemini, Groq, OpenRouter u Ollama. Las instrucciones están en `backend/.env.example`.
-- ⏳ **Cómo usa la IA los impactos por perfil de la biblioteca:** si son solo una referencia, si limitan lo que puede decidir la IA o si los traduce el conversor. Depende del conversor de Eudald.
+- La IA se configura en `backend/.env`. Se puede usar Anthropic o cualquier API compatible con OpenAI: Gemini, Groq, OpenRouter u Ollama. Las instrucciones están en `backend/.env.example`, y cómo funciona la capa de IA y qué falta, en [`IA.md`](IA.md).
+- ⏳ **Cómo usa la IA los impactos por perfil de la biblioteca:** si son solo una referencia, si limitan lo que puede decidir la IA o si se usan en la respuesta de reserva. El conversor ya está hecho: valida los impactos y las consecuencias, pero todavía no los usa. Las opciones están en [`IA.md`](IA.md), sección 6.
 - ⏳ **Proveedor y modelo que usaremos en la demo, y quién pone la clave.**
 
 ## 5. Números
