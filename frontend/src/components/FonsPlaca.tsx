@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
-import { AccessibilityInfo, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Svg, { Circle, Ellipse, G, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { escenaPlaca, ilustracio, paleta, tipus, VEL_FONS, type ColorsEscena } from "../theme";
 import { useTema } from "../tema";
 import { useDisseny } from "../disseny";
 import { type EstatAnim, estatAnim, SATISFACCIO_INICIAL } from "../game/format";
+import { useSenseMoviment } from "../senseMoviment";
 
 /**
  * Fons animat de la Plaça de Sant Joan: la plaça vista des de dalt amb la perspectiva de la foto de referència i
@@ -735,22 +736,6 @@ function pecaPassejant(p: Passejant, temps: number, ombra: number, estat: EstatA
   };
 }
 
-/** True si el sistema demana reduir el moviment: llavors els personatges es queden quiets. */
-function useSenseMoviment(): boolean {
-  const [reduir, setReduir] = useState(false);
-  useEffect(() => {
-    let viu = true;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((v) => viu && setReduir(v))
-      .catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduir);
-    return () => {
-      viu = false;
-      sub.remove();
-    };
-  }, []);
-  return reduir;
-}
 
 /** Cada quant es mouen els personatges (uns 20 fotogrames per segon: prou suau i lleuger al mòbil). */
 const CADA_FOTOGRAMA = 50;

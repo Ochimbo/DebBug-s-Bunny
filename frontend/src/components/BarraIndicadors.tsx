@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { AccessibilityInfo, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
 import { LLINDAR_ALERTA, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
 import { useDisseny } from "../disseny";
 import { IconaIndicador } from "./IconaIndicador";
+import { useSenseMoviment } from "../senseMoviment";
 
 /** Noms curts perquè càpiguen sota la icona. */
 const NOM_CURT: Partial<Record<string, string>> = {
@@ -24,22 +24,6 @@ interface Props {
   abans?: { valors: IndicatorValues; convivencia: number };
 }
 
-/** True si la persona té activada l'opció del sistema de reduir el moviment. */
-function useSenseMoviment(): boolean {
-  const [reduir, setReduir] = useState(false);
-  useEffect(() => {
-    let viu = true;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((valor) => viu && setReduir(valor))
-      .catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduir);
-    return () => {
-      viu = false;
-      sub.remove();
-    };
-  }, []);
-  return reduir;
-}
 
 function etiqueta(nom: string, valor: number, abans?: number): string {
   const alerta = valor <= LLINDAR_ALERTA ? ", en alerta" : "";
