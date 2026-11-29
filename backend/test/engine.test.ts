@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ajustCoherent,
   applyImpacts,
   applySatisfaction,
   computeConvivencia,
@@ -317,5 +318,19 @@ describe("referència: el que es podia haver fet", () => {
     for (const [i, s] of amb.satisfaccio.entries()) {
       expect(s.perPesos).toBe(Math.round(sense.satisfaccio[i]!.perPesos / 2) + 0);
     }
+  });
+});
+
+describe("ajustCoherent: l'ajust de la IA no contradiu el canvi calculat", () => {
+  it("descarta un ajust contrari que deixaria un canvi clar a la zona neutra o a l'altre costat", () => {
+    expect(ajustCoherent(-7, 1)).toBe(0);
+    expect(ajustCoherent(8, -1)).toBe(0);
+  });
+
+  it("deixa l'ajust si va en el mateix sentit, si el canvi és neutre o si encara queda clar", () => {
+    expect(ajustCoherent(-7, -1)).toBe(-1);
+    expect(ajustCoherent(3, -1)).toBe(-1);
+    expect(ajustCoherent(-20, 1)).toBe(1);
+    expect(ajustCoherent(12, 0)).toBe(0);
   });
 });

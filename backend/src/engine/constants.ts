@@ -17,6 +17,13 @@ export const POINTS_PER_IMPACT = 5;
 export const POINTS_PER_AJUST = 5;
 
 /**
+ * Un canvi de satisfacció més petit que això (en valor absolut) el perfil el viu com «gairebé no em
+ * canvia res». La IA i la reserva parlen d'acord amb aquest llindar, i l'ajust de la IA no pot fer
+ * passar un canvi clar a l'altre costat.
+ */
+export const NEUTRAL_CHANGE = 5;
+
+/**
  * Impacte directe de la biblioteca (`impactes` per perfil, −2…+2): només en compta la part relativa,
  * la diferència respecte de la mitjana dels perfils en aquella opció. Així diu qui hi surt més ben
  * parat i qui menys, sense fer que tot agradi a tothom (la biblioteca té molts més positius que

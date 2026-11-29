@@ -51,7 +51,12 @@ Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/s
 
 1. La app envía `POST /api/decision` con `situacioId`, `opcioId` y el `estat` de la decisión anterior.
    No hay texto libre: una `resposta` escrita da 400.
-2. El backend busca la situación y el texto de la opción, y llama a la IA.
+2. El backend busca la situación y el texto de la opción, y calcula **antes de llamar a la IA** el
+   cambio de satisfacción de cada perfil (sin el ajuste de la IA) y por qué
+   (`motiuDelCanvi`, en `backend/src/ai/reserva.ts`). Se lo pasa en `<efecte_per_perfil>`
+   («- comerciant: −8 · les altres opcions li anaven millor»), y el prompt le pide que la opinión vaya
+   en el mismo sentido. Después, `ajustCoherent` descarta el ajuste de la IA si dejaría un cambio claro
+   (±5 o más) en la zona neutra o al otro lado.
 3. Si la respuesta es un JSON válido → `source: "ia"`. Si no lo es → un reintento, en el que se le
    reenvía su respuesta junto con el error. Si falla otra vez, o hay un error del proveedor o pasan
    12 s → reserva.

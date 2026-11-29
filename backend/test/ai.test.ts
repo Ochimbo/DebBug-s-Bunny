@@ -87,6 +87,25 @@ describe("prompt", () => {
     expect(message.match(/<\/resposta_usuari>/g)).toHaveLength(1);
     expect(message).toContain("‹/resposta_usuari›");
   });
+
+  it("passa a la IA el canvi de satisfacció ja calculat de cada perfil i el seu motiu", () => {
+    const message = buildUserMessage("Soroll", "Mantenir l'horari", {
+      impactes: zeroImpacts(),
+      motius: [],
+      efectes: [
+        { perfil: "veina", canvi: 12, motiu: "hi guanya el descans" },
+        { perfil: "comerciant", canvi: -8, motiu: "les altres opcions li anaven millor" },
+        { perfil: "gran", canvi: 0, motiu: "gairebé no li canvia res" },
+      ],
+    });
+
+    expect(message).toContain(
+      "<efecte_per_perfil>\n- veina: +12 · hi guanya el descans\n" +
+        "- comerciant: −8 · les altres opcions li anaven millor\n- gran: 0 · gairebé no li canvia res\n" +
+        "</efecte_per_perfil>",
+    );
+    expect(buildUserMessage("Soroll", "Res", { impactes: zeroImpacts(), motius: [] })).not.toContain("efecte_per_perfil");
+  });
 });
 
 /** Proveïdor fals que respon, per ordre, el que li diem. */

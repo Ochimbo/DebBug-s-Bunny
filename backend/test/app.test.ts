@@ -267,33 +267,36 @@ describe("API", () => {
         expect(res.body.source).toBe("ia");
         expect(res.body.reaccions).toHaveLength(6);
         const reaccio = res.body.reaccions.find((r: { perfil: string }) => r.perfil === VEI_PERSONALITZAT_ID);
-        expect(reaccio).toMatchObject({
-          nom: "Marc", ajust: 1, satisfaccio: { abans: satisfaccio, perAjust: 5 },
-        });
+        expect(reaccio).toMatchObject({ nom: "Marc", satisfaccio: { abans: satisfaccio } });
+        // La IA falsa posa sempre +1; només es descarta si contradiria un canvi clar (ajustCoherent).
+        expect([0, 1]).toContain(reaccio.ajust);
+        if (partida.historial.length === 0) expect(reaccio.ajust).toBe(0);
         satisfaccio = reaccio.satisfaccio.despres;
         partida = res.body.partida;
         expect(partida.vei).toEqual(vei);
-        expect(partida.historial.at(-1)?.ajustos[VEI_PERSONALITZAT_ID]).toBe(1);
-        // Terrasses B: perd descans, però hi guanya seguretat (la seva 2a prioritat) i les altres opcions
-        // també en treien; amb l'ajust +1 de la IA queda a 48.
-        if (partida.historial.length === 1) expect(satisfaccio).toBe(48);
+        expect(partida.historial.at(-1)?.ajustos[VEI_PERSONALITZAT_ID]).toBe(reaccio.ajust);
+        // Terrasses B: perd descans (−7). El +1 de la IA el deixaria a −2, «gairebé no em canvia res»,
+        // i l'opinió s'ha escrit en el sentit del −7: l'ajust es descarta i queda a 43.
+        if (partida.historial.length === 1) expect(satisfaccio).toBe(43);
         if (partida.historial.length === 2) {
           expect(res.body.seguent.diferit.origen.torn).toBe(1);
           expect((await request(a).post("/api/introduccio").send({ partida })).status).toBe(200);
         }
       }
       expect(missatges[0]).toContain("<vei_personalitzat>");
-      expect(missatges[1]).toContain('"satisfaccioAnterior": 48');
+      expect(missatges[0]).toContain("<efecte_per_perfil>");
+      expect(missatges[0]).toMatch(/- personalitzat: −7 · /);
+      expect(missatges[1]).toContain('"satisfaccioAnterior": 43');
       expect(missatges[1]).toContain("Torn 1 · Terrasses fins tard");
 
       const resum = await request(a).post("/api/resum").send({ partida });
       expect(resum.status).toBe(200);
       expect(resum.body.real.satisfaccio[VEI_PERSONALITZAT_ID]).toBe(satisfaccio);
-      expect(resum.body.cami[0].canvisSatisfaccio[VEI_PERSONALITZAT_ID]).toBe(-2);
+      expect(resum.body.cami[0].canvisSatisfaccio[VEI_PERSONALITZAT_ID]).toBe(-7);
       expect(resum.body.cami[0].opcions.find((o: { triada: boolean }) => !o.triada).branca.satisfaccio)
         .toHaveProperty(VEI_PERSONALITZAT_ID, expect.any(Number));
       expect(missatges.at(-1)).toContain("Veí addicional: Marc");
-      expect(missatges.at(-1)).toContain("Marc: -2");
+      expect(missatges.at(-1)).toContain("Marc: -7");
       expect((await request(a).get("/api/game")).body.perfils).toHaveLength(5);
     });
 

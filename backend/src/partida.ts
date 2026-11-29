@@ -9,7 +9,7 @@ import type { IntroResult, IntroService } from "./ai/introduccio.js";
 import type { MediadorResult, MediadorService } from "./ai/mediador.js";
 import type { PropostaService } from "./ai/proposta.js";
 import type { ReactionsService } from "./ai/reactions.js";
-import { reaccionsDeReserva } from "./ai/reserva.js";
+import { motiuDelCanvi, reaccionsDeReserva } from "./ai/reserva.js";
 import { libraryIdFor, scenarioIdFor } from "./content/library.js";
 import type { GameContent, Scenario } from "./content/schemas.js";
 import type { VeiPersonalitzat } from "./content/veiPersonalitzat.js";
@@ -25,7 +25,7 @@ import {
   type Simulacio,
 } from "./engine/arbre.js";
 import { INITIAL_SATISFACTION } from "./engine/constants.js";
-import type { Impacts } from "./engine/index.js";
+import { ajustCoherent, type Impacts } from "./engine/index.js";
 import { prefiltra } from "./engine/prefiltre.js";
 import {
   opcioDeProposta,
@@ -393,12 +393,21 @@ export function createPartidaService(deps: {
         basePartida,
       ).torns.at(-1)!;
       const vei = partida.vei;
+      // Primer el número, després les paraules: el canvi de cada perfil (sense l'ajust de la IA) ja es
+      // pot calcular, i la IA l'ha de seguir perquè l'opinió i la satisfacció diguin el mateix.
+      const perfilsPerId = new Map(basePartida.perfils.map((p) => [p.id, p]));
+      const previstos = new Map(previsio.resultat.satisfaccio.map((s) => [s.perfil, s.total]));
+      const efectes = previsio.resultat.satisfaccio.flatMap((s) => {
+        const perfil = perfilsPerId.get(s.perfil);
+        return perfil ? [{ perfil: s.perfil, canvi: s.total, motiu: motiuDelCanvi(perfil, s, previsio.impactes) }] : [];
+      });
       const ai = await deps.reactions.request({
         situacio: describeScenario(scenario),
         resposta: opcioText,
         context: {
           impactes: previsio.impactes,
           motius: [...previsio.regles.map((r) => r.per), ...motiusExtra],
+          efectes,
         },
         ...(vei ? { vei: {
           perfil: vei,
@@ -408,9 +417,12 @@ export function createPartidaService(deps: {
       });
       // Una proposta sense cap actuació coneguda no canvia res: tampoc no compten els ajustos de la IA.
       const senseEfecte = jugada.proposta !== undefined && jugada.proposta.etiquetes.length === 0;
+      // L'ajust de la IA és un matís: no pot fer passar un canvi clar a l'altre costat.
       const ajustos =
         ai.source === "ia" && !senseEfecte
-          ? Object.fromEntries(ai.sortida.reaccions.map((r) => [r.perfil, r.ajust]))
+          ? Object.fromEntries(
+              ai.sortida.reaccions.map((r) => [r.perfil, ajustCoherent(previstos.get(r.perfil) ?? 0, r.ajust)]),
+            )
           : {};
 
       const nova: PartidaApi = { ...partida, historial: [...partida.historial, { ...jugada, ajustos }] };

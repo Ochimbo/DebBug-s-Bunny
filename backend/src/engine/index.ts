@@ -15,6 +15,7 @@ import {
   MAX_IMPACT,
   MAX_VALUE,
   MIN_VALUE,
+  NEUTRAL_CHANGE,
   PENALTY_PER_DEVIATION_POINT,
   PENALTY_PER_UNHAPPY,
   POINTS_PER_AJUST,
@@ -170,6 +171,19 @@ export function satisfactionDelta(
   const perDirecte = round(finiteOrZero(impacteRelatiu) * POINTS_PER_RELATIVE_IMPACT);
   const perAjust = clamp(round(finiteOrZero(ajust)), -MAX_AJUST, MAX_AJUST) * POINTS_PER_AJUST + 0;
   return { perPesos, perDirecte, perAjust, total: perPesos + perDirecte + perAjust };
+}
+
+/**
+ * Ajust de la IA que no contradiu el canvi que el joc ja ha calculat: si el canvi previst és clar
+ * (|previst| ≥ 5) i l'ajust, de signe contrari, el deixaria a la zona neutra o a l'altre costat, es
+ * descarta. Així l'opinió (escrita en el sentit del canvi previst) i el número final quadren.
+ */
+export function ajustCoherent(previst: number, ajust: number): number {
+  const a = clamp(round(finiteOrZero(ajust)), -MAX_AJUST, MAX_AJUST);
+  if (a === 0 || Math.abs(previst) < NEUTRAL_CHANGE || Math.sign(a) === Math.sign(previst)) return a;
+  return Math.abs(previst + a * POINTS_PER_AJUST) < NEUTRAL_CHANGE || Math.sign(previst + a * POINTS_PER_AJUST) !== Math.sign(previst)
+    ? 0
+    : a;
 }
 
 export function applySatisfaction(current: number, delta: number): number {

@@ -8,7 +8,21 @@ export interface DecidedContext {
   impactes: Impacts;
   /** Frases `per` de les regles de context que s'han activat. */
   motius: string[];
+  /**
+   * Canvi de satisfacció que el joc ja ha calculat per a cada perfil (sense l'ajust de la IA) i per
+   * què. La IA ha d'escriure les opinions en el mateix sentit.
+   */
+  efectes?: EfectePerfil[];
 }
+
+export interface EfectePerfil {
+  perfil: string;
+  canvi: number;
+  motiu: string;
+}
+
+/** «+12», «−8», «0»: com surt el canvi al bloc `<efecte_per_perfil>`. */
+const ambSigne = (canvi: number): string => (canvi > 0 ? `+${canvi}` : canvi < 0 ? `−${-canvi}` : "0");
 
 export interface ContextVei {
   perfil: VeiPersonalitzat;
@@ -46,6 +60,14 @@ export function buildUserMessage(situacio: string, resposta: string, context?: D
         ...(context.motius.length > 0 ? context.motius.map((m) => `- ${neutralizeDelimiters(m)}`) : ["(cap)"]),
         "</motius>",
         "",
+        ...(context.efectes && context.efectes.length > 0
+          ? [
+              "<efecte_per_perfil>",
+              ...context.efectes.map((e) => `- ${e.perfil}: ${ambSigne(e.canvi)} · ${neutralizeDelimiters(e.motiu)}`),
+              "</efecte_per_perfil>",
+              "",
+            ]
+          : []),
       ]
     : [];
   const personalitzat = vei ? [

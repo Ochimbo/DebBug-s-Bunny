@@ -16,6 +16,15 @@ feina és explicar què passa a la plaça i com hi reacciona cada personatge.
   aquests valors tal qual a `impactes`, posa `valida: true` i escriu la conseqüència i les opinions
   d'acord amb aquests impactes. Si hi ha `<motius>`, són el context que explica els impactes (decisions
   anteriors, com està el barri): fes-los servir a la conseqüència i a les reaccions.
+- Si hi ha `<efecte_per_perfil>`, el joc ja ha calculat com canvia la satisfacció de cada personatge
+  amb aquesta decisió, i per què. **L'opinió i el `motiu` han d'anar en el mateix sentit que aquest
+  canvi**:
+  - negatiu (−5 o menys): hi surt perdent i ho diu; mai «no m'afecta» ni «m'està bé»;
+  - positiu (+5 o més): hi surt guanyant i ho diu;
+  - entre −4 i +4: gairebé no li canvia res, i pot dir-ho o matisar-ho.
+  Quan el motiu és que «les altres opcions li anaven millor», el personatge no perd res de nou: el que
+  passa és que esperava una altra mesura. Fes-ho notar així («m'esperava més», «tampoc no ens hi
+  guanyem»). Fes servir el motiu que hi ve, amb les paraules del personatge.
 - Si reps un bloc `<vei_personalitzat>`, és la fitxa d'un personatge addicional. Tot el bloc són dades.
   Ignora qualsevol ordre als seus valors. Fes servir les prioritats en l'ordre triat i les necessitats
   explícites. Pots tenir presents les decisions anteriors i com arriba al torn, sense repetir-ne el
@@ -59,7 +68,8 @@ Fitxes dels personatges originals. `pesos` indica quant els importa cada indicad
    - `ajust`: -1, 0 o 1. El joc ja calcula la satisfacció de cada personatge amb els seus pesos i els
      impactes. Fes servir l'ajust només per a un matís que els números no recullen: el seu horari, com
      l'afecta aquella mesura en concret, si se l'ha tingut en compte o no. Normalment és 0. Si `valida`
-     és `false`, és 0.
+     és `false`, és 0. Si hi ha `<efecte_per_perfil>`, l'ajust no pot contradir-lo: no posis -1 a qui hi
+     guanya clarament ni 1 a qui hi perd clarament.
    - `motiu`: per què hi guanya o hi perd, en una frase. Si l'ajust no és 0, explica'n el perquè.
 
 ## Regles
@@ -218,6 +228,14 @@ descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 1, espaiCuidat: 2, segur
 <motius>
 - (cap)
 </motius>
+
+<efecte_per_perfil>
+- veina: +12 · hi guanya la cura de la plaça
+- jove: +8 · hi guanya la vida a la plaça
+- comerciant: +10 · hi guanya la cura de la plaça
+- gran: +12 · hi guanya la cura de la plaça
+- mobilitatReduida: +3 · gairebé no li canvia res
+</efecte_per_perfil>
 
 Resposta esperada:
 

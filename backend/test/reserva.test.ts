@@ -4,6 +4,7 @@ import {
   LLINDAR_NEUTRE,
   MOTIU_RESERVA,
   indicadorDecisiu,
+  motiuDelCanvi,
   opinioDeReserva,
   reaccionsDeReserva,
 } from "../src/ai/reserva.js";
@@ -66,5 +67,26 @@ describe("reserva viva: opinió sense IA", () => {
     expect(reaccions.map((r) => r.perfil)).toEqual(PROFILES.map((p) => p.id));
     expect(reaccions.every((r) => r.ajust === 0 && r.motiu === MOTIU_RESERVA)).toBe(true);
     expect(new Set(reaccions.map((r) => r.opinio)).size).toBeGreaterThan(1);
+  });
+});
+
+describe("motiuDelCanvi: per què canvia la satisfacció, perquè la IA parli en el mateix sentit", () => {
+  it("diu l'indicador decisiu quan els indicadors expliquen el canvi", () => {
+    expect(motiuDelCanvi(veina, outcome({ total: -30, perPesos: -30 }), { ...zeroImpacts(), descans: -2 })).toBe(
+      `hi perd ${INDICADOR_EN_FRASE.descans}`,
+    );
+  });
+
+  it("si la mesura no li treu res però baixa, és que les altres opcions li anaven millor", () => {
+    expect(motiuDelCanvi(veina, outcome({ total: -8, perPesos: -8 }), zeroImpacts())).toBe(
+      "les altres opcions li anaven millor",
+    );
+  });
+
+  it("parla de l'impacte directe quan pesa més, i del canvi petit com a neutre", () => {
+    expect(motiuDelCanvi(veina, outcome({ total: 15, perPesos: 5, perDirecte: 10 }), zeroImpacts())).toBe(
+      "la mesura el beneficia directament",
+    );
+    expect(motiuDelCanvi(veina, outcome({ total: 3, perPesos: 3 }), zeroImpacts())).toBe("gairebé no li canvia res");
   });
 });

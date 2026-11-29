@@ -11,6 +11,7 @@
   - Satisfacción respecto a «lo que se podía haber hecho» (media de las opciones) e impacto directo de la biblioteca relativo entre perfiles. En 2.000 partidas al azar, la convivencia final baja de 89 a 62 y los perfiles ya no acaban todos contentos. Actualizada la calibración de `backend/test/arbre.test.ts`.
   - Reserva viva (`backend/src/ai/reserva.ts`): consecuencia de la biblioteca y una frase por perfil según su cambio. Los veïns personalitzats guardados antes reciben el peso de `seguretat` a partir de sus prioridades.
   - No se ha tocado la biblioteca de Eloi ni los triggers de Ferran.
+- **Opiniones coherentes con la satisfacción**: en 2.000 partidas al azar, en un 28 % de reacciones la IA no podía saber si el perfil ganaba o perdía (solo veía los impactos). Ahora el backend calcula el cambio de cada perfil antes de llamar a la IA y se lo pasa con su motivo (`<efecte_per_perfil>`); el ajuste de la IA no puede contradecirlo (`ajustCoherent`). La reserva usa el mismo motivo. Pendiente de decidir: la tarjeta sigue mostrando el cambio con el olvido incluido.
 
 - Plan de implementación por fases en [`docs/PLAN.md`](../PLAN.md) (en catalán): mecánica, uso de la IA, calibración de perfiles, fases, qué se puede recortar y cómo arrancar en local.
 - **Fase 0**: esqueleto conectado.

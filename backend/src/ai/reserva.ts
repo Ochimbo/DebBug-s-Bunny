@@ -6,11 +6,12 @@
  */
 import type { ImpactIndicatorId, Profile } from "../content/schemas.js";
 import { IMPACT_INDICATOR_IDS } from "../content/schemas.js";
+import { NEUTRAL_CHANGE, POINTS_PER_IMPACT } from "../engine/constants.js";
 import type { Impacts, ProfileOutcome } from "../engine/index.js";
 import type { AiOutput } from "./schema.js";
 
 /** Per sota d'aquest canvi (en valor absolut), el perfil ho viu com «ni fu ni fa». */
-export const LLINDAR_NEUTRE = 5;
+export const LLINDAR_NEUTRE = NEUTRAL_CHANGE;
 /** A partir d'aquest canvi, la reacció és forta. */
 export const LLINDAR_FORT = 15;
 
@@ -46,19 +47,48 @@ export function indicadorDecisiu(
   return millor;
 }
 
+/**
+ * Per què canvia la satisfacció d'un perfil, en poques paraules, perquè la IA (o la reserva) parli en
+ * el mateix sentit que el número: l'indicador decisiu, l'impacte directe de la mesura o, si els
+ * indicadors no el mouen en aquest sentit, que les altres opcions li anaven millor (o pitjor).
+ */
+export function motiuDelCanvi(profile: Profile, outcome: ProfileOutcome, impactes: Impacts): string {
+  const { total, perPesos, perDirecte } = outcome;
+  if (Math.abs(total) < LLINDAR_NEUTRE) return "gairebé no li canvia res";
+  const signe = total > 0 ? 1 : -1;
+  if (Math.abs(perDirecte) > Math.abs(perPesos)) {
+    return signe > 0 ? "la mesura el beneficia directament" : "la mesura el perjudica directament";
+  }
+  // Sense la referència (la mitjana de les opcions), què li farien els indicadors?
+  const absolut = IMPACT_INDICATOR_IDS.reduce((s, id) => s + profile.pesos[id] * impactes[id], 0) * POINTS_PER_IMPACT;
+  const indicador = indicadorDecisiu(profile.pesos, impactes, signe);
+  if (!indicador || Math.sign(absolut) !== signe || Math.abs(absolut) < LLINDAR_NEUTRE) {
+    return signe > 0 ? "li va millor que les altres opcions" : "les altres opcions li anaven millor";
+  }
+  return `${signe > 0 ? "hi guanya" : "hi perd"} ${INDICADOR_EN_FRASE[indicador]}`;
+}
+
 /** Frase de reserva d'un perfil: el sentit i la força surten del canvi; el motiu, de l'indicador. */
 export function opinioDeReserva(profile: Profile, outcome: ProfileOutcome, impactes: Impacts): string {
   const { total, perPesos, perDirecte } = outcome;
   if (Math.abs(total) < LLINDAR_NEUTRE) return "Ni fu ni fa: per a mi, això no canvia gaire res.";
 
   const signe = total > 0 ? 1 : -1;
-  const pesaMesElDirecte = Math.abs(perDirecte) > Math.abs(perPesos);
-  const indicador = indicadorDecisiu(profile.pesos, impactes, signe);
-  if (pesaMesElDirecte || !indicador) {
+  // El mateix motiu que rep la IA (motiuDelCanvi), perquè la reserva i la IA expliquin igual el canvi.
+  const motiu = motiuDelCanvi(profile, outcome, impactes);
+  if (Math.abs(perDirecte) > Math.abs(perPesos)) {
     return signe > 0
       ? "Aquesta mesura sí que pensa en gent com jo."
       : "Aquesta mesura no pensa gaire en gent com jo.";
   }
+  if (motiu === "les altres opcions li anaven millor") {
+    return "M'esperava una altra mesura: alguna de les altres em convenia més.";
+  }
+  if (motiu === "li va millor que les altres opcions") {
+    return "De les opcions que hi havia, aquesta és la que més em convé.";
+  }
+  const indicador = indicadorDecisiu(profile.pesos, impactes, signe);
+  if (!indicador) return "Aquesta mesura no pensa gaire en gent com jo.";
 
   const que = INDICADOR_EN_FRASE[indicador];
   const fort = Math.abs(total) >= LLINDAR_FORT;
