@@ -43,7 +43,15 @@ export interface DecisionReaction {
   motiu: string;
   /** Ajust de la IA que s'ha aplicat (−1, 0 o +1). */
   ajust: number;
-  satisfaccio: { abans: number; despres: number; canvi: number; perPesos: number; perAjust: number };
+  satisfaccio: {
+    abans: number;
+    despres: number;
+    canvi: number;
+    perPesos: number;
+    /** Part que surt de l'impacte directe de la mesura sobre aquest perfil (biblioteca). */
+    perDirecte: number;
+    perAjust: number;
+  };
 }
 
 export interface DecisionResult {
@@ -85,7 +93,7 @@ export function buildReactions(
 ): DecisionReaction[] {
   const profilesById = new Map(perfils.map((p) => [p.id, p]));
   const aiReactions = new Map(sortida.reaccions.map((r) => [r.perfil, r]));
-  return satisfaccio.map(({ perfil, abans, despres, canvi, perPesos, perAjust }) => {
+  return satisfaccio.map(({ perfil, abans, despres, canvi, perPesos, perDirecte, perAjust }) => {
     const profile = profilesById.get(perfil);
     const reaction = aiReactions.get(perfil);
     return {
@@ -95,7 +103,7 @@ export function buildReactions(
       opinio: reaction?.opinio ?? "",
       motiu: reaction?.motiu ?? "",
       ajust: perAjust / POINTS_PER_AJUST + 0,
-      satisfaccio: { abans, despres, canvi, perPesos, perAjust },
+      satisfaccio: { abans, despres, canvi, perPesos, perDirecte, perAjust },
     };
   });
 }

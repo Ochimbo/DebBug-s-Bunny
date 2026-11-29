@@ -16,7 +16,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["horari-terrasses-mantingut"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "economia", "menorQue": 40 },
@@ -27,7 +27,7 @@
         },
         "B": {
           "etiquetes": ["terrasses-cada-dia"],
-          "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "vorera-lliure" },
@@ -46,7 +46,7 @@
         },
         "C": {
           "etiquetes": ["terrasses-cap-de-setmana"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "totes": [{ "historialInclou": "musica-pactada" }, { "indicador": "convivencia", "majorQue": 55 }] },
@@ -62,7 +62,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["vorera-lliure"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -73,7 +73,7 @@
         },
         "B": {
           "etiquetes": ["vorera-lliure", "terrassa-a-la-calcada"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "alguna": [{ "historialInclou": "terrasses-cada-dia" }, { "historialInclou": "terrasses-cap-de-setmana" }] },
@@ -84,7 +84,7 @@
         },
         "C": {
           "etiquetes": ["vorera-lliure"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 40 },
@@ -100,7 +100,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["musica-apagada"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -111,7 +111,7 @@
         },
         "B": {
           "etiquetes": ["musica-pactada"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 1 },
           "regles": [
             {
               "si": { "totes": [{ "historialInclou": "terrasses-cada-dia" }, { "indicador": "descans", "menorQue": 45 }] },
@@ -122,7 +122,7 @@
         },
         "C": {
           "etiquetes": ["espai-juvenil"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": -1 },
           "regles": [
             {
               "si": { "indicador": "vidaSocial", "majorQue": 55 },
@@ -138,7 +138,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["mes-recollida"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -149,7 +149,7 @@
         },
         "B": {
           "etiquetes": ["campanya-civisme"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "totes": [{ "situacioPrevia": 1 }, { "indicador": "convivencia", "majorQue": 50 }] },
@@ -160,7 +160,7 @@
         },
         "C": {
           "etiquetes": ["picnic-limitat"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "vidaSocial", "menorQue": 45 },
@@ -176,7 +176,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["cami-il-luminat"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -187,7 +187,7 @@
         },
         "B": {
           "etiquetes": ["ruta-alternativa"],
-          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },
@@ -198,7 +198,7 @@
         },
         "C": {
           "etiquetes": ["personal-proximitat"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -214,7 +214,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["concert-fins-mitjanit"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "musica-pactada" },
@@ -225,7 +225,7 @@
         },
         "B": {
           "etiquetes": ["concert-de-matinada"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -244,7 +244,7 @@
         },
         "C": {
           "etiquetes": ["concert-amb-transport"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -2, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -2, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": -1 },
           "regles": [
             {
               "si": { "alguna": [{ "historialInclou": "carril-bus-fix" }, { "historialInclou": "bus-amb-prioritat-semaforica" }] },
@@ -260,7 +260,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["obra-inici-endarrerit"],
-          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "economia", "menorQue": 45 },
@@ -271,7 +271,7 @@
         },
         "B": {
           "etiquetes": ["obra-matinera-avisada"],
-          "impactesBase": { "descans": -2, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -2, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -282,7 +282,7 @@
         },
         "C": {
           "etiquetes": ["obra-per-franges"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "repartiment-hora-tranquil-la" },
@@ -298,7 +298,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["skate-diurn"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "espai-juvenil" },
@@ -309,7 +309,7 @@
         },
         "B": {
           "etiquetes": ["pista-de-skate"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -328,7 +328,7 @@
         },
         "C": {
           "etiquetes": ["skate-amb-senyals"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "descans", "menorQue": 45 },
@@ -344,7 +344,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["bosses-per-a-gossos"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "mes-recollida" },
@@ -355,7 +355,7 @@
         },
         "B": {
           "etiquetes": ["sancions-per-excrements"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zona-canina-tancada" },
@@ -366,7 +366,7 @@
         },
         "C": {
           "etiquetes": ["area-canina-amb-controls"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "espaiCuidat", "menorQue": 45 },
@@ -389,7 +389,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["recollida-de-voluminosos"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -400,7 +400,7 @@
         },
         "B": {
           "etiquetes": ["controls-de-voluminosos"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },
@@ -411,7 +411,7 @@
         },
         "C": {
           "etiquetes": ["punts-de-voluminosos"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 2, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "carrega-i-bici" },
@@ -427,7 +427,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["informacio-sobre-coloms"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "campanya-civisme" },
@@ -438,7 +438,7 @@
         },
         "B": {
           "etiquetes": ["neteja-reforcada-de-coloms"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -449,7 +449,7 @@
         },
         "C": {
           "etiquetes": ["gestio-no-lesiva-de-coloms"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "espaiCuidat", "menorQue": 50 },
@@ -465,7 +465,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["gots-amb-diposit"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "festa-cultural-conjunta" },
@@ -476,7 +476,7 @@
         },
         "B": {
           "etiquetes": ["recollida-de-gots-dun-sol-us"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "mes-recollida" },
@@ -495,7 +495,7 @@
         },
         "C": {
           "etiquetes": ["recarrega-i-got-propi"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "vidaSocial", "majorQue": 55 },
@@ -519,7 +519,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["patinets-fora-de-zona-de-vianants"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "itineraris-amb-bici-protegida" },
@@ -530,7 +530,7 @@
         },
         "B": {
           "etiquetes": ["itinerari-separat-per-a-patinets"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "vorera-lliure" },
@@ -541,7 +541,7 @@
         },
         "C": {
           "etiquetes": ["patinets-per-ruta-alternativa"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "carrega-i-bici" },
@@ -557,7 +557,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["itineraris-amb-bici-protegida"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "repartiment-amb-carros" },
@@ -568,7 +568,7 @@
         },
         "B": {
           "etiquetes": ["bici-desviada"],
-          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
@@ -587,7 +587,7 @@
         },
         "C": {
           "etiquetes": ["carrega-i-bici"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "repartiment-hora-tranquil-la" },
@@ -603,7 +603,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["escola-sense-transit-en-hora-punta"],
-          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "repartiment-hora-tranquil-la" },
@@ -614,7 +614,7 @@
         },
         "B": {
           "etiquetes": ["escola-parada-allunyada"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "semafor-vianants-mes-llarg" },
@@ -625,7 +625,7 @@
         },
         "C": {
           "etiquetes": ["escola-passos-amb-suport"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": -1, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
@@ -649,7 +649,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["repartiment-hora-tranquil-la"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "carrega-i-bici" },
@@ -660,7 +660,7 @@
         },
         "B": {
           "etiquetes": ["repartiment-amb-carros"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "vorera-lliure" },
@@ -671,7 +671,7 @@
         },
         "C": {
           "etiquetes": ["repartiment-amb-acces-controlat"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
@@ -695,7 +695,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["carril-bus-fix"],
-          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "carrega-i-bici" },
@@ -706,7 +706,7 @@
         },
         "B": {
           "etiquetes": ["carril-bus-en-hora-punta"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -717,7 +717,7 @@
         },
         "C": {
           "etiquetes": ["bus-amb-prioritat-semaforica"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "semafor-vianants-mes-llarg" },
@@ -740,7 +740,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["semafor-vianants-mes-llarg"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "carril-bus-fix" },
@@ -751,7 +751,7 @@
         },
         "B": {
           "etiquetes": ["semafor-amb-detectors"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -762,7 +762,7 @@
         },
         "C": {
           "etiquetes": ["semafor-amb-refugi-central"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "obra-per-franges" },
@@ -778,7 +778,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["mercat-amb-menys-parades"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-culturals-rotatius" },
@@ -789,7 +789,7 @@
         },
         "B": {
           "etiquetes": ["mercat-per-itinerari-ample"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -808,7 +808,7 @@
         },
         "C": {
           "etiquetes": ["mercat-amb-parades-per-torns"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
@@ -824,7 +824,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["ascensor-a-la-biblioteca"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "obra-per-franges" },
@@ -835,7 +835,7 @@
         },
         "B": {
           "etiquetes": ["biblioteca-amb-activitats-a-baix"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "sales-de-silenci-i-conversa" },
@@ -846,7 +846,7 @@
         },
         "C": {
           "etiquetes": ["biblioteca-amb-seu-provisional"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-amb-suport-presencial" },
@@ -862,7 +862,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["parc-de-disseny-inclusiu"],
-          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zones-de-joc-i-descans" },
@@ -873,7 +873,7 @@
         },
         "B": {
           "etiquetes": ["parc-amb-adaptacio-gradual"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },
@@ -884,7 +884,7 @@
         },
         "C": {
           "etiquetes": ["parc-amb-segon-espai-inclusiu"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -908,7 +908,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["punt-datencio-a-la-festa"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
@@ -919,7 +919,7 @@
         },
         "B": {
           "etiquetes": ["seguretat-formada-contra-lassetjament"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -930,7 +930,7 @@
         },
         "C": {
           "etiquetes": ["equip-itinerant-de-suport"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "festa-cultural-en-diversos-espais" },
@@ -946,7 +946,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["cameres-amb-garanties"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -957,7 +957,7 @@
         },
         "B": {
           "etiquetes": ["placa-mes-visible"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "enllumenat-en-punts-foscos" },
@@ -968,7 +968,7 @@
         },
         "C": {
           "etiquetes": ["patrulles-amb-mediacio"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "limits-de-joc-acordats" },
@@ -984,7 +984,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["parada-mes-visible"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "cami-il-luminat" },
@@ -995,7 +995,7 @@
         },
         "B": {
           "etiquetes": ["parada-al-carrer-actiu"],
-          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cap-de-setmana" },
@@ -1014,7 +1014,7 @@
         },
         "C": {
           "etiquetes": ["baixada-a-demanda"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -1030,7 +1030,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["reforma-del-tunel"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "repartiment-hora-tranquil-la" },
@@ -1041,7 +1041,7 @@
         },
         "B": {
           "etiquetes": ["pas-segur-en-superficie"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "carril-bus-fix" },
@@ -1052,7 +1052,7 @@
         },
         "C": {
           "etiquetes": ["neteja-i-llum-al-tunel"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
@@ -1076,7 +1076,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["zones-de-joc-i-descans"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "bancs-en-zones-diferenciades" },
@@ -1087,7 +1087,7 @@
         },
         "B": {
           "etiquetes": ["futbol-per-franges"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-a-la-pista" },
@@ -1098,7 +1098,7 @@
         },
         "C": {
           "etiquetes": ["futbol-traslladat-a-la-pista"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-i-franges-lliures" },
@@ -1121,7 +1121,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["zona-canina-tancada"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "bosses-per-a-gossos" },
@@ -1132,7 +1132,7 @@
         },
         "B": {
           "etiquetes": ["gossos-lligats-al-parc"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -1143,7 +1143,7 @@
         },
         "C": {
           "etiquetes": ["zona-canina-amb-franges"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "parc-amb-segon-espai-inclusiu" },
@@ -1159,7 +1159,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["torns-a-la-pista"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "limits-de-joc-acordats" },
@@ -1170,7 +1170,7 @@
         },
         "B": {
           "etiquetes": ["reserva-i-franges-lliures"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-telefonica" },
@@ -1181,7 +1181,7 @@
         },
         "C": {
           "etiquetes": ["pista-amb-joc-compartit"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1197,7 +1197,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["bancs-accessibles-nous"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "bancs-al-sol-i-a-lombra" },
@@ -1215,7 +1215,7 @@
         },
         "B": {
           "etiquetes": ["mediacio-per-compartir-bancs"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1226,7 +1226,7 @@
         },
         "C": {
           "etiquetes": ["bancs-en-zones-diferenciades"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zones-de-joc-i-descans" },
@@ -1242,7 +1242,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["hort-amb-acces-regulat"],
-          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-amb-suport-presencial" },
@@ -1260,7 +1260,7 @@
         },
         "B": {
           "etiquetes": ["solar-com-a-parc-obert"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "ombra-per-als-bancs" },
@@ -1271,7 +1271,7 @@
         },
         "C": {
           "etiquetes": ["solar-amb-hort-i-parc"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "vegetacio-adaptada" },
@@ -1287,7 +1287,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["torns-culturals-rotatius"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
@@ -1298,7 +1298,7 @@
         },
         "B": {
           "etiquetes": ["festa-cultural-conjunta"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 2, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 2, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "punt-datencio-a-la-festa" },
@@ -1317,7 +1317,7 @@
         },
         "C": {
           "etiquetes": ["festa-cultural-en-diversos-espais"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cami-il-luminat" },
@@ -1333,7 +1333,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["informacio-amb-pictogrames"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zones-de-joc-i-descans" },
@@ -1344,7 +1344,7 @@
         },
         "B": {
           "etiquetes": ["instruccions-traduides"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "festa-cultural-conjunta" },
@@ -1355,7 +1355,7 @@
         },
         "C": {
           "etiquetes": ["cartells-planers-amb-suport-digital"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-amb-suport-presencial" },
@@ -1371,7 +1371,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["reserva-telefonica"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "instruccions-traduides" },
@@ -1382,7 +1382,7 @@
         },
         "B": {
           "etiquetes": ["reserva-amb-suport-presencial"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },
@@ -1393,7 +1393,7 @@
         },
         "C": {
           "etiquetes": ["reserva-digital-i-acces-lliure"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-a-la-pista" },
@@ -1417,7 +1417,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["allotjament-voluntari-amb-suport"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "lavabos-publics-permanents" },
@@ -1428,7 +1428,7 @@
         },
         "B": {
           "etiquetes": ["lavabos-i-atencio-de-proximitat"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "lavabos-temporals-en-punta" },
@@ -1439,7 +1439,7 @@
         },
         "C": {
           "etiquetes": ["mediacio-i-serveis-socials"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "limits-de-joc-acordats" },
@@ -1455,7 +1455,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["festa-amb-franja-tranquil-la"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
@@ -1466,7 +1466,7 @@
         },
         "B": {
           "etiquetes": ["festa-sense-estimuls-intensos"],
-          "impactesBase": { "descans": 2, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "sessions-intergeneracionals" },
@@ -1477,7 +1477,7 @@
         },
         "C": {
           "etiquetes": ["festa-amb-zona-tranquil-la"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "parc-amb-segon-espai-inclusiu" },
@@ -1493,7 +1493,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["local-compartit-per-horaris"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-telefonica" },
@@ -1504,7 +1504,7 @@
         },
         "B": {
           "etiquetes": ["local-per-a-joves-amb-alternativa"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
@@ -1523,7 +1523,7 @@
         },
         "C": {
           "etiquetes": ["sessions-intergeneracionals"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1539,7 +1539,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["zona-de-cal-listenia"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zones-de-joc-i-descans" },
@@ -1550,7 +1550,7 @@
         },
         "B": {
           "etiquetes": ["pistes-de-petanca"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "bancs-accessibles-nous" },
@@ -1561,7 +1561,7 @@
         },
         "C": {
           "etiquetes": ["parc-esportiu-mixt"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-a-la-pista" },
@@ -1585,7 +1585,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["ombra-per-als-bancs"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reg-prioritari-per-a-arbres" },
@@ -1596,7 +1596,7 @@
         },
         "B": {
           "etiquetes": ["bancs-al-sol-i-a-lombra"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "bancs-accessibles-nous" },
@@ -1607,7 +1607,7 @@
         },
         "C": {
           "etiquetes": ["ombra-estacional-regulable"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "espaiCuidat", "menorQue": 45 },
@@ -1623,7 +1623,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["sales-de-silenci-i-conversa"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "biblioteca-amb-activitats-a-baix" },
@@ -1634,7 +1634,7 @@
         },
         "B": {
           "etiquetes": ["mobils-amb-auriculars"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -1645,7 +1645,7 @@
         },
         "C": {
           "etiquetes": ["sales-amb-franges-digitals"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-telefonica" },
@@ -1661,11 +1661,11 @@
       "opcions": {
         "A": {
           "etiquetes": ["esport-al-mati"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 }
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 }
         },
         "B": {
           "etiquetes": ["esport-a-la-tarda"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cami-il-luminat" },
@@ -1676,7 +1676,7 @@
         },
         "C": {
           "etiquetes": ["esport-amb-horari-altern"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cartells-planers-amb-suport-digital" },
@@ -1692,7 +1692,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["limits-de-joc-acordats"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "futbol-per-franges" },
@@ -1703,7 +1703,7 @@
         },
         "B": {
           "etiquetes": ["joc-separat-de-terrasses"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrassa-a-la-calcada" },
@@ -1721,7 +1721,7 @@
         },
         "C": {
           "etiquetes": ["supervisio-del-joc"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1737,7 +1737,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["torn-daparcament-acordat"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1748,7 +1748,7 @@
         },
         "B": {
           "etiquetes": ["servei-de-proximitat-avisat"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "patrulles-amb-mediacio" },
@@ -1759,7 +1759,7 @@
         },
         "C": {
           "etiquetes": ["pas-alliberat-en-conflicte"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "carrega-i-bici" },
@@ -1775,7 +1775,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["mur-legal-per-a-grafits"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "espai-juvenil" },
@@ -1786,7 +1786,7 @@
         },
         "B": {
           "etiquetes": ["mural-participatiu"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1797,7 +1797,7 @@
         },
         "C": {
           "etiquetes": ["mur-net-i-protegit"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "local-per-a-joves-amb-alternativa" },
@@ -1813,7 +1813,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["assaig-i-estudi-per-franges"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-digital-i-acces-lliure" },
@@ -1824,7 +1824,7 @@
         },
         "B": {
           "etiquetes": ["sala-dassaig-insonoritzada"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "obra-matinera-avisada" },
@@ -1835,7 +1835,7 @@
         },
         "C": {
           "etiquetes": ["assajos-en-un-altre-equipament"],
-          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -1859,7 +1859,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["prioritat-per-beure"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -1870,7 +1870,7 @@
         },
         "B": {
           "etiquetes": ["segona-sortida-daigua"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "recarrega-i-got-propi" },
@@ -1881,7 +1881,7 @@
         },
         "C": {
           "etiquetes": ["torns-alterns-a-la-font"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -1905,7 +1905,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["refugi-obert-mes-hores"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "lavabos-publics-permanents" },
@@ -1916,7 +1916,7 @@
         },
         "B": {
           "etiquetes": ["refugi-en-hores-de-calor"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reg-prioritari-per-a-arbres" },
@@ -1935,7 +1935,7 @@
         },
         "C": {
           "etiquetes": ["xarxa-de-refugis-climatics"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },
@@ -1951,7 +1951,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["reg-prioritari-per-a-arbres"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "ombra-per-als-bancs" },
@@ -1962,7 +1962,7 @@
         },
         "B": {
           "etiquetes": ["vegetacio-adaptada"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 2, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "espaiCuidat", "menorQue": 45 },
@@ -1973,7 +1973,7 @@
         },
         "C": {
           "etiquetes": ["reg-minim-amb-proteccio"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "solar-com-a-parc-obert" },
@@ -1997,7 +1997,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["fira-amb-sol-protegit"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 1, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 1, "espaiCuidat": -1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "gots-amb-diposit" },
@@ -2008,7 +2008,7 @@
         },
         "B": {
           "etiquetes": ["fira-en-superficie-pavimentada"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "carril-bus-fix" },
@@ -2019,7 +2019,7 @@
         },
         "C": {
           "etiquetes": ["fira-mes-breu-i-petita"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "indicador": "economia", "menorQue": 45 },
@@ -2043,7 +2043,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["lavabos-publics-permanents"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "mes-recollida" },
@@ -2054,7 +2054,7 @@
         },
         "B": {
           "etiquetes": ["lavabos-accessibles-als-bars"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -2073,7 +2073,7 @@
         },
         "C": {
           "etiquetes": ["lavabos-temporals-en-punta"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "torns-culturals-rotatius" },
@@ -2089,7 +2089,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["enllumenat-en-punts-foscos"],
-          "impactesBase": { "descans": -1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "placa-mes-visible" },
@@ -2100,7 +2100,7 @@
         },
         "B": {
           "etiquetes": ["pista-amb-disseny-inclusiu"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 2, "espaiCuidat": 0, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-a-la-pista" },
@@ -2111,7 +2111,7 @@
         },
         "C": {
           "etiquetes": ["rutes-sense-barreres"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1, "seguretat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "mercat-per-itinerari-ample" },
@@ -2126,13 +2126,13 @@
       "situacio": 51,
       "opcions": {
         "A": {
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 }
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0, "seguretat": 0 }
         },
         "B": {
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 }
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 }
         },
         "C": {
-          "impactesBase": { "descans": -1, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": -1 }
+          "impactesBase": { "descans": -1, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": -1, "seguretat": -1 }
         }
       }
     },
@@ -2140,13 +2140,13 @@
       "situacio": 52,
       "opcions": {
         "A": {
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 2, "espaiCuidat": -2 }
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 2, "espaiCuidat": -2, "seguretat": 0 }
         },
         "B": {
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 2 }
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 2, "seguretat": 1 }
         },
         "C": {
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 }
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1, "seguretat": 0 }
         }
       }
     }

@@ -222,6 +222,19 @@ function situacioArbre(base: Base, situacio: number): SituacioArbre {
   return found;
 }
 
+/** Mitjana per perfil de l'impacte directe de les opcions que en tenen (per als torns aproximats). */
+function mitjanaImpactesPerfil(opcions: readonly OpcioArbre[]): Record<string, number> | undefined {
+  const amb = opcions.map((o) => o.impactesPerfil).filter((i): i is Record<string, number> => i !== undefined);
+  if (amb.length === 0) return undefined;
+  const perfils = [...new Set(amb.flatMap((i) => Object.keys(i)))];
+  return Object.fromEntries(
+    perfils.map((p) => {
+      const valors = amb.map((i) => i[p]).filter((v): v is number => typeof v === "number");
+      return [p, valors.reduce((s, v) => s + v, 0) / valors.length];
+    }),
+  );
+}
+
 /** Aplica la decisió d'un torn i retorna com queda la partida (sense modificar `cursa`). */
 function juga(
   base: Base,
@@ -231,8 +244,13 @@ function juga(
 ): Cursa {
   const situacio = situacioArbre(base, seguent.situacio);
   const ctx = contextDe(cursa);
+  // El que es podia haver fet: la mitjana de les opcions de l'arbre, amb les regles d'aquest context.
+  const opcionsArbre = Object.values(situacio.opcions);
+  const totes = opcionsArbre.map((o) => impactesOpcio(o, ctx).impactes);
+  const referencia = perIndicador((id) => totes.reduce((sum, i) => sum + i[id], 0) / totes.length);
 
   let impactes: Impacts;
+  let impactesPerfil: Record<string, number> | undefined;
   let regles: Regla[] = [];
   let opcio: OpcioArbre | undefined;
   if (eleccio.tipus === "opcio") {
@@ -241,13 +259,18 @@ function juga(
       throw new ArbreError(`La situació ${seguent.situacio} no té l'opció «${eleccio.opcio}».`);
     }
     ({ impactes, regles } = impactesOpcio(opcio, ctx));
+    impactesPerfil = opcio.impactesPerfil;
   } else {
-    const totes = Object.values(situacio.opcions).map((o) => impactesOpcio(o, ctx).impactes);
-    impactes = perIndicador((id) => totes.reduce((sum, i) => sum + i[id], 0) / totes.length);
+    impactes = referencia;
+    impactesPerfil = mitjanaImpactesPerfil(opcionsArbre);
   }
 
   const ajustos = eleccio.tipus === "opcio" ? eleccio.ajustos : {};
-  const resultat = resolveTurn(cursa.estat, { valida: true, impactes, ajustos }, base.perfils);
+  const resultat = resolveTurn(
+    cursa.estat,
+    { valida: true, impactes, ajustos, referencia, ...(impactesPerfil ? { impactesPerfil } : {}) },
+    base.perfils,
+  );
   const opcioId = eleccio.tipus === "opcio" ? eleccio.opcio : null;
   const tornJugat: TornJugat = {
     torn: seguent.torn,

@@ -7,7 +7,8 @@ export type ImpactIndicatorId =
   | "accessibilitat"
   | "economia"
   | "vidaSocial"
-  | "espaiCuidat";
+  | "espaiCuidat"
+  | "seguretat";
 export type IndicatorId = ImpactIndicatorId | "convivencia";
 
 export interface Profile {
@@ -250,7 +251,15 @@ export interface DecisionReaction {
   opinio: string;
   motiu: string;
   ajust: number;
-  satisfaccio: { abans: number; despres: number; canvi: number; perPesos: number; perAjust: number };
+  satisfaccio: {
+    abans: number;
+    despres: number;
+    canvi: number;
+    perPesos: number;
+    /** Part que surt de l'impacte directe de la mesura sobre el perfil. */
+    perDirecte?: number;
+    perAjust: number;
+  };
 }
 
 export type FallbackReason =

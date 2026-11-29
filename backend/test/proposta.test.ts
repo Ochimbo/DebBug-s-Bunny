@@ -13,7 +13,7 @@ import {
 import { prefiltra } from "../src/engine/prefiltre.js";
 import { createPropostaService } from "../src/ai/proposta.js";
 
-const ZERO = { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0 };
+const ZERO = { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0, seguretat: 0 };
 const opcio = (impactesBase: Partial<typeof ZERO>, extra: Partial<OpcioArbre> = {}): OpcioArbre => ({
   etiquetes: [],
   impactesBase: { ...ZERO, ...impactesBase },
@@ -52,13 +52,14 @@ const JUSTIFICACIO = {
   economia: "Els bars perden una hora.",
   vidaSocial: "La plaça es buida abans.",
   espaiCuidat: "No hi afecta.",
+  seguretat: "No hi afecta.",
 };
 
 function proposta(overrides: Partial<PropostaIa> = {}): PropostaIa {
   return {
     text: "Tancar a les 24 h amb un mediador nocturn",
     etiquetes: ["mediacio-nocturna"],
-    impactesBase: { descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0 },
+    impactesBase: { descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0 },
     consequencia: "Les terrasses tanquen abans i el veïnat té a qui trucar.",
     interpretacio: "Proposa avançar el tancament i posar un mediador.",
     valida: true,
@@ -114,12 +115,13 @@ describe("escala", () => {
   });
 
   it("retalla els positius, començant pel més gran, fins que la suma no passa de la millor + 1", () => {
-    expect(retallaEscala({ descans: 2, accessibilitat: 2, economia: -1, vidaSocial: 1, espaiCuidat: 0 }, 1)).toEqual({
+    expect(retallaEscala({ descans: 2, accessibilitat: 2, economia: -1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0 }, 1)).toEqual({
       descans: 1,
       accessibilitat: 1,
       economia: -1,
       vidaSocial: 1,
       espaiCuidat: 0,
+      seguretat: 0,
     });
   });
 
@@ -133,8 +135,8 @@ describe("escala", () => {
 describe("viabilitat baixa", () => {
   it("redueix els positius a la meitat, arrodonint cap a zero, i no toca els negatius", () => {
     expect(
-      redueixPerViabilitat({ descans: 2, accessibilitat: 1, economia: -2, vidaSocial: -1, espaiCuidat: 0 }),
-    ).toEqual({ descans: 1, accessibilitat: 0, economia: -2, vidaSocial: -1, espaiCuidat: 0 });
+      redueixPerViabilitat({ descans: 2, accessibilitat: 1, economia: -2, vidaSocial: -1, espaiCuidat: 0, seguretat: 0 }),
+    ).toEqual({ descans: 1, accessibilitat: 0, economia: -2, vidaSocial: -1, espaiCuidat: 0, seguretat: 0 });
   });
 });
 
@@ -173,7 +175,7 @@ describe("verificaProposta", () => {
 
   it("retalla l'escala si encara no compleix la regla", () => {
     const v = verifica(
-      proposta({ impactesBase: { descans: 2, accessibilitat: 2, economia: 2, vidaSocial: 2, espaiCuidat: -1 } }),
+      proposta({ impactesBase: { descans: 2, accessibilitat: 2, economia: 2, vidaSocial: 2, espaiCuidat: -1, seguretat: 0 } }),
     );
 
     expect(Object.values(v.impactesBase).reduce((a: number, b: number) => a + b, 0)).toBeLessThanOrEqual(2);
@@ -183,7 +185,7 @@ describe("verificaProposta", () => {
   it("amb viabilitat baixa, redueix els positius i ho diu amb el motiu", () => {
     const v = verifica(proposta({ viabilitat: "baixa", motiuViabilitat: "costa massa diners" }));
 
-    expect(v.impactesBase).toEqual({ descans: 0, accessibilitat: 0, economia: -1, vidaSocial: 0, espaiCuidat: 0 });
+    expect(v.impactesBase).toEqual({ descans: 0, accessibilitat: 0, economia: -1, vidaSocial: 0, espaiCuidat: 0, seguretat: 0 });
     expect(v.avisos).toEqual(["Bona idea, però difícil d'aplicar: costa massa diners"]);
   });
 });
@@ -271,7 +273,7 @@ describe("servei de propostes (proveïdor fals)", () => {
     return { service, calls, temperatura: () => temperatura };
   }
 
-  const gratis = proposta({ impactesBase: { descans: 2, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 0 } });
+  const gratis = proposta({ impactesBase: { descans: 2, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0 } });
 
   it("demana temperatura 0", async () => {
     const f = fals(proposta());

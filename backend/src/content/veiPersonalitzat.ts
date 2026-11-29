@@ -142,15 +142,25 @@ export type SeleccioVei = z.infer<typeof seleccioVeiSchema>;
 
 const text = (max: number) => z.string().trim().min(1).max(max).regex(/^[^\p{Cc}]+$/u);
 const llistaText = (max: number) => llistaUnica(text(140), max, 1);
+/** Pes de seguretat si no n'hi ha (fitxes d'abans de l'indicador); `limitaPesos` l'ajusta a la selecció. */
+const PES_SEGURETAT_PER_DEFECTE = 1;
+const esObjecte = (valor: unknown): valor is Record<string, unknown> =>
+  typeof valor === "object" && valor !== null && !Array.isArray(valor);
+const ambSeguretat = (pesos: unknown): unknown =>
+  esObjecte(pesos) && !("seguretat" in pesos) ? { ...pesos, seguretat: PES_SEGURETAT_PER_DEFECTE } : pesos;
+
 const campsAi = profileSchema.pick({ edat: true }).extend({
   descripcio: text(420),
   necessitats: llistaText(opcionsVei.necessitats.length - 1),
   molesties: llistaText(4),
   horaris: text(180),
   toDeVeu: text(160),
-  pesos: profileSchema.shape.pesos.refine((pesos) => Object.values(pesos).every(Number.isInteger), {
-    message: "Els pesos han de ser enters entre 0 i 3.",
-  }),
+  pesos: z.preprocess(
+    ambSeguretat,
+    profileSchema.shape.pesos.refine((pesos) => Object.values(pesos).every(Number.isInteger), {
+      message: "Els pesos han de ser enters entre 0 i 3.",
+    }),
+  ),
   reaccioReserva: text(220),
 });
 
@@ -168,7 +178,7 @@ export const veiGeneratSchema = campsAi.extend({ detalls: detallsVei });
 const indicadorPrioritat: Partial<Record<SeleccioVei["prioritats"][number], ImpactIndicatorId>> = {
   descans: "descans",
   accessibilitat: "accessibilitat",
-  seguretat: "espaiCuidat",
+  seguretat: "seguretat",
   oci: "vidaSocial",
   economia: "economia",
   mediAmbient: "espaiCuidat",
@@ -228,7 +238,19 @@ export function descriuSeleccioVei(seleccio: SeleccioVei) {
   };
 }
 
-export const veiPersonalitzatSchema = profileSchema.extend({
+/**
+ * Un veí desat a l'app abans de l'indicador de seguretat no en té pes: es dedueix de la seva
+ * selecció amb `limitaPesos`, igual que la resta, perquè la fitxa continuï sent vàlida.
+ */
+function ambSeguretatDeLaSeleccio(valor: unknown): unknown {
+  if (!esObjecte(valor) || !esObjecte(valor.pesos) || "seguretat" in valor.pesos) return valor;
+  const seleccio = seleccioVeiSchema.safeParse(esObjecte(valor.personalitzat) ? valor.personalitzat.seleccio : undefined);
+  const pesos = ambSeguretat(valor.pesos) as Weights;
+  if (!seleccio.success) return { ...valor, pesos };
+  return { ...valor, pesos: { ...pesos, seguretat: limitaPesos(seleccio.data, pesos).seguretat } };
+}
+
+export const veiPersonalitzatSchema = z.preprocess(ambSeguretatDeLaSeleccio, profileSchema.extend({
   ...campsAi.shape,
   id: z.literal(VEI_PERSONALITZAT_ID),
   nom: nomVei,
@@ -254,6 +276,6 @@ export const veiPersonalitzatSchema = profileSchema.extend({
   if (IMPACT_INDICATOR_IDS.some((id) => pesos[id] !== vei.pesos[id])) {
     ctx.addIssue({ code: "custom", path: ["pesos"], message: "Els pesos no concorden amb la selecció." });
   }
-});
+}));
 
 export type VeiPersonalitzat = z.infer<typeof veiPersonalitzatSchema>;

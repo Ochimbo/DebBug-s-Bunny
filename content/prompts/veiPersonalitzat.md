@@ -17,7 +17,7 @@ cap persona real.
 - Fes que cada pes sigui un enter del 0 al 3, amb 3 reservat a la prioritat principal quan correspongui.
   `descans` recull el soroll i el descans. `accessibilitat`, el pas i la mobilitat. `economia`, el
   comerç local. `vidaSocial`, les activitats i la trobada entre persones. `espaiCuidat`, la cura,
-  la neteja, el verd i la seguretat de l'espai. El joc usa aquests pesos, i els matisos de les
+  la neteja i el verd. `seguretat`, sentir-se segur a l'espai públic a qualsevol hora, també de nit. El joc usa aquests pesos, i els matisos de les
   altres prioritats s'han de poder apreciar en les opinions sobre cada decisió.
 
 Retorna només un objecte JSON amb tots aquests camps. Els valors següents indiquen el format.
@@ -30,7 +30,7 @@ Retorna només un objecte JSON amb tots aquests camps. Els valors següents indi
   "molesties": ["Una a quatre preocupacions concretes, de fins a 140 caràcters cadascuna"],
   "horaris": "Rutina breu que concorda amb la selecció, fins a 180 caràcters.",
   "toDeVeu": "Com s'expressa a partir de la personalitat triada, fins a 160 caràcters.",
-  "pesos": { "descans": 2, "accessibilitat": 0, "economia": 2, "vidaSocial": 1, "espaiCuidat": 0 },
+  "pesos": { "descans": 2, "accessibilitat": 0, "economia": 2, "vidaSocial": 1, "espaiCuidat": 0, "seguretat": 1 },
   "reaccioReserva": "Una frase neutra en primera persona, fins a 220 caràcters.",
   "detalls": {
     "personalitat": "Descripció breu del caràcter, fins a 240 caràcters.",

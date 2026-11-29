@@ -68,6 +68,13 @@ const opcioSchema = z.strictObject({
   impactesBase: impactesBaseSchema,
   regles: z.array(reglaSchema).default([]),
   diferits: z.array(diferitSchema).default([]),
+  /**
+   * Impacte directe de la mesura sobre cada perfil (−2…+2). No s'escriu a `arbre.json`: el backend
+   * el copia de la biblioteca en carregar-la (`impactes` de cada opció).
+   */
+  impactesPerfil: z.record(z.string(), impact).optional(),
+  /** Conseqüència escrita de la biblioteca, per a la resposta de reserva. També es copia en carregar. */
+  consequencia: text.optional(),
 });
 
 const situacioArbreSchema = z.strictObject({

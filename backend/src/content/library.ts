@@ -14,9 +14,12 @@ const text = z.string().trim().min(1);
 const libraryOptionSchema = z.object({
   id: z.string().regex(/^[A-Za-z0-9]+$/, "ha de ser una lletra o un número (A, B, C…)"),
   accio: text,
-  /** Impacte de referència per perfil (−2…+2). Encara no el fa servir el joc. */
+  /**
+   * Impacte directe de la mesura sobre cada perfil (−2…+2). El motor en fa servir la part relativa
+   * (respecte de la mitjana de l'opció) per diferenciar els perfils: `engine/index.ts`.
+   */
   impactes: z.record(z.string(), z.number().int().min(-2).max(2)),
-  /** Conseqüència escrita a mà. Encara no la fa servir el joc. */
+  /** Conseqüència escrita a mà. La mostra la resposta de reserva quan la IA no respon. */
   consequencia: text,
 });
 

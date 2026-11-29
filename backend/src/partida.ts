@@ -9,6 +9,7 @@ import type { IntroResult, IntroService } from "./ai/introduccio.js";
 import type { MediadorResult, MediadorService } from "./ai/mediador.js";
 import type { PropostaService } from "./ai/proposta.js";
 import type { ReactionsService } from "./ai/reactions.js";
+import { reaccionsDeReserva } from "./ai/reserva.js";
 import { libraryIdFor, scenarioIdFor } from "./content/library.js";
 import type { GameContent, Scenario } from "./content/schemas.js";
 import type { VeiPersonalitzat } from "./content/veiPersonalitzat.js";
@@ -416,17 +417,30 @@ export function createPartidaService(deps: {
       const sim = replay(toEngine(nova), basePartida);
       const torn = sim.torns.at(-1)!;
       const { resultat } = torn;
+      // Sense IA, la reserva continua viva: la conseqüència escrita de la biblioteca i una opinió per
+      // perfil calculada amb el que li ha passat de veritat (ai/reserva.ts).
+      const deReserva = ai.source === "reserva";
+      const consequenciaBiblioteca = "opcioId" in eleccio
+        ? situacioArbre(seguent.situacio).opcions[eleccio.opcioId.toUpperCase()]?.consequencia
+        : undefined;
+      const sortida = deReserva
+        ? {
+            ...ai.sortida,
+            interpretacio: `S'aplica la mesura: «${opcioText}».`,
+            reaccions: reaccionsDeReserva(basePartida.perfils, resultat.satisfaccio, resultat.impactes),
+          }
+        : ai.sortida;
 
       return {
         source: ai.source,
-        ...(ai.source === "reserva" ? { motiuReserva: ai.motiu } : {}),
-        interpretacio: propostaApi?.interpretacio ?? ai.sortida.interpretacio,
+        ...(deReserva ? { motiuReserva: ai.motiu } : {}),
+        interpretacio: propostaApi?.interpretacio ?? sortida.interpretacio,
         valida: true,
-        consequencia: consequenciaProposta ?? (ai.source === "ia"
-          ? ai.sortida.consequencia
-          : "La decisió s'ha aplicat. Els indicadors mostren com ha afectat la plaça."),
+        consequencia: consequenciaProposta ?? (deReserva
+          ? (consequenciaBiblioteca ?? "La decisió s'ha aplicat. Els indicadors mostren com ha afectat la plaça.")
+          : sortida.consequencia),
         impactes: resultat.impactes,
-        reaccions: buildReactions(basePartida.perfils, resultat.satisfaccio, ai.sortida),
+        reaccions: buildReactions(basePartida.perfils, resultat.satisfaccio, sortida),
         indicadors: resultat.indicadors,
         convivencia: resultat.convivencia,
         estat: resultat.estat,

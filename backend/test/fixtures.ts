@@ -2,13 +2,16 @@ import type { AiOutput } from "../src/ai/schema.js";
 import type { Indicator, Profile, Weights } from "../src/content/schemas.js";
 import type { Impacts } from "../src/engine/index.js";
 
-/** Pesos de l'especificació (descans, accessibilitat, economia, vidaSocial, espaiCuidat). */
+/**
+ * Pesos de l'especificació (descans, accessibilitat, economia, vidaSocial, espaiCuidat). La seguretat
+ * hi és a 0 perquè els càlculs dels exemples no canviïn; els pesos reals són a `content/profiles.json`.
+ */
 export const PESOS = {
-  veina: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 2 },
-  jove: { descans: 1, accessibilitat: 1, economia: 1, vidaSocial: 3, espaiCuidat: 1 },
-  comerciant: { descans: 1, accessibilitat: 1, economia: 3, vidaSocial: 2, espaiCuidat: 2 },
-  gran: { descans: 3, accessibilitat: 2, economia: 0, vidaSocial: 1, espaiCuidat: 2 },
-  mobilitatReduida: { descans: 1, accessibilitat: 3, economia: 0, vidaSocial: 1, espaiCuidat: 2 },
+  veina: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 2, seguretat: 0 },
+  jove: { descans: 1, accessibilitat: 1, economia: 1, vidaSocial: 3, espaiCuidat: 1, seguretat: 0 },
+  comerciant: { descans: 1, accessibilitat: 1, economia: 3, vidaSocial: 2, espaiCuidat: 2, seguretat: 0 },
+  gran: { descans: 3, accessibilitat: 2, economia: 0, vidaSocial: 1, espaiCuidat: 2, seguretat: 0 },
+  mobilitatReduida: { descans: 1, accessibilitat: 3, economia: 0, vidaSocial: 1, espaiCuidat: 2, seguretat: 0 },
 } satisfies Record<string, Weights>;
 
 export type ProfileId = keyof typeof PESOS;
@@ -57,6 +60,7 @@ export const EXAMPLE_IMPACTS: Impacts = {
   economia: -2,
   vidaSocial: -2,
   espaiCuidat: 1,
+  seguretat: 0,
 };
 
 /** Ajustos de l'exemple 1: la comerciant hi perd un matís (−1) i la persona gran hi guanya (+1). */

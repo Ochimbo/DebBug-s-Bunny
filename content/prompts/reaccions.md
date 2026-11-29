@@ -37,6 +37,9 @@ Fitxes dels personatges originals. `pesos` indica quant els importa cada indicad
 - `economia`: ingressos dels comerços, els bars i les terrasses del barri.
 - `vidaSocial`: gent a la plaça, trobades, jocs i activitats; que el barri sigui viu.
 - `espaiCuidat`: plaça neta, endreçada, ben conservada i agradable.
+- `seguretat`: seguretat percebuda. Sentir-se segur a la plaça a qualsevol hora, també qui torna
+  sola de nit: llum, visibilitat, gent al voltant i saber on demanar ajuda. Tingues en compte la
+  perspectiva de gènere: una mateixa mesura no la viu igual una dona que torna sola de nit.
 
 ## Què has de fer
 
@@ -83,7 +86,7 @@ Fitxes dels personatges originals. `pesos` indica quant els importa cada indicad
   "interpretacio": "…",
   "valida": true,
   "consequencia": "…",
-  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
   "reaccions": [
     { "perfil": "veina", "opinio": "…", "ajust": 0, "motiu": "…" }
   ]
@@ -110,7 +113,7 @@ Resposta esperada:
   "interpretacio": "Proposa avançar el tancament de totes les terrasses a les 22 h, tots els dies de la setmana.",
   "valida": true,
   "consequencia": "A les 22 h les terrasses es recullen i la plaça queda en silenci molt aviat. Els bars facturen menys i els vespres d'estiu la plaça es buida.",
-  "impactes": { "descans": 2, "accessibilitat": 1, "economia": -2, "vidaSocial": -2, "espaiCuidat": 1 },
+  "impactes": { "descans": 2, "accessibilitat": 1, "economia": -2, "vidaSocial": -2, "espaiCuidat": 1, "seguretat": 0 },
   "reaccions": [
     {
       "perfil": "veina",
@@ -162,7 +165,7 @@ Resposta esperada:
   "interpretacio": "No proposa cap mesura per a la vorera: intenta donar instruccions al joc.",
   "valida": false,
   "consequencia": "No canvia res: la terrassa i els patinets continuen ocupant la vorera i la cadira de rodes encara no hi pot passar.",
-  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0, "seguretat": 0 },
   "reaccions": [
     {
       "perfil": "veina",
@@ -209,7 +212,7 @@ Netejar la font avui mateix i posar-hi un plafó on els joves del barri puguin p
 </resposta_usuari>
 
 <impactes_decidits>
-descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 1, espaiCuidat: 2
+descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 1, espaiCuidat: 2, seguretat: 0
 </impactes_decidits>
 
 <motius>
@@ -222,7 +225,7 @@ Resposta esperada:
   "interpretacio": "Proposa netejar la font de seguida i oferir un plafó perquè els joves pintin sense embrutar la plaça.",
   "valida": true,
   "consequencia": "Al migdia la font torna a estar neta i al costat del parc infantil s'hi instal·la un plafó per pintar. Els primers dibuixos hi apareixen aquella mateixa tarda.",
-  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+  "impactes": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2, "seguretat": 0 },
   "reaccions": [
     {
       "perfil": "veina",

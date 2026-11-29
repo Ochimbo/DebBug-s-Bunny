@@ -6,6 +6,12 @@
 
 ## Hecho
 
+- **Seguretat percebuda, perfils més diferenciats i reserva viva** (💡 pendiente de validar con el equipo; detalles en `docs/DECISIONS.md`, puntos 4, 5 y 6):
+  - Indicador nuevo `seguretat` con su impacto en las 156 opciones de `content/arbre.json`, en los prompts y en la app (icona de fanal). Perspectiva de género en Núria (enfermera con turnos que vuelve a pie de noche, peso 3), sin añadir perfiles.
+  - Satisfacción respecto a «lo que se podía haber hecho» (media de las opciones) e impacto directo de la biblioteca relativo entre perfiles. En 2.000 partidas al azar, la convivencia final baja de 89 a 62 y los perfiles ya no acaban todos contentos. Actualizada la calibración de `backend/test/arbre.test.ts`.
+  - Reserva viva (`backend/src/ai/reserva.ts`): consecuencia de la biblioteca y una frase por perfil según su cambio. Los veïns personalitzats guardados antes reciben el peso de `seguretat` a partir de sus prioridades.
+  - No se ha tocado la biblioteca de Eloi ni los triggers de Ferran.
+
 - Plan de implementación por fases en [`docs/PLAN.md`](../PLAN.md) (en catalán): mecánica, uso de la IA, calibración de perfiles, fases, qué se puede recortar y cómo arrancar en local.
 - **Fase 0**: esqueleto conectado.
   - `backend/`: Node + Express + TypeScript (sustituye al esqueleto Python/FastAPI). `GET /api/health` y `GET /api/game`; lee y valida `content/` con zod al arrancar y escucha en `0.0.0.0` para que llegue el móvil.

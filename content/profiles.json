@@ -5,21 +5,23 @@
     "nom": "Núria",
     "edat": 44,
     "emoji": "🏠",
-    "descripcio": "Veïna de 44 anys. Viu en un primer pis que dona a la plaça, treballa d'infermera i té dos fills petits.",
+    "descripcio": "Veïna de 44 anys. Viu en un primer pis que dona a la plaça, treballa d'infermera amb torns i té dos fills petits. Les setmanes de tarda torna a peu passades les 23 h.",
     "necessitats": [
       "Dormir sense interrupcions entre setmana",
       "Que els fills puguin jugar a la plaça amb seguretat",
+      "Tornar a casa de nit per carrers il·luminats i amb gent, sense haver de canviar de ruta",
       "Una plaça neta al matí",
       "Que viure al barri continuï sent assumible per a la família"
     ],
     "molesties": [
       "Crits i música després de les 23 h",
       "Gots i brutícia a la porta de casa",
-      "Sentir que ningú l'escolta quan es queixa"
+      "Sentir que ningú l'escolta quan es queixa",
+      "Racons foscos i comentaris quan torna sola del torn de tarda"
     ],
-    "horaris": "Es lleva a les 6:30 per anar a l'hospital; intenta dormir a partir de les 23 h.",
+    "horaris": "Fa torns a l'hospital: unes setmanes es lleva a les 6:30, i d'altres plega a les 23 h i torna a peu per la plaça.",
     "toDeVeu": "Directa i cansada, però dialogant. Parla des de l'experiència de cada nit.",
-    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 2 },
+    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 2, "seguretat": 3 },
     "reaccioReserva": "Ara mateix no sé com m'afectarà; ja us ho diré després d'unes quantes nits."
   },
   {
@@ -43,7 +45,7 @@
     ],
     "horaris": "Surt a la plaça cap a les 20 h i s'hi està fins tard, sobretot de dijous a dissabte.",
     "toDeVeu": "Informal i espontani, una mica irònic; defensa el dret a ser a l'espai públic.",
-    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 1, "vidaSocial": 3, "espaiCuidat": 1 },
+    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 1, "vidaSocial": 3, "espaiCuidat": 1, "seguretat": 1 },
     "reaccioReserva": "Doncs ja veurem què vol dir això per a nosaltres. De moment m'espero a veure-ho."
   },
   {
@@ -65,7 +67,7 @@
     ],
     "horaris": "Obre a les 8 h i tanca la terrassa entre les 0 h i l'1 h segons el dia.",
     "toDeVeu": "Pràctica i parla amb números; vol solucions que pugui aplicar demà mateix.",
-    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 3, "vidaSocial": 2, "espaiCuidat": 2 },
+    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 3, "vidaSocial": 2, "espaiCuidat": 2, "seguretat": 1 },
     "reaccioReserva": "Abans d'opinar vull fer números. Digueu-me com quedarà la terrassa i en parlem."
   },
   {
@@ -88,7 +90,7 @@
     ],
     "horaris": "Surt a comprar a les 9 h i a passejar a la tarda; se'n va a dormir a les 22 h.",
     "toDeVeu": "Amable i pausada, amb records de com era abans la plaça; no li agrada el conflicte.",
-    "pesos": { "descans": 2, "accessibilitat": 2, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2 },
+    "pesos": { "descans": 2, "accessibilitat": 2, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2, "seguretat": 2 },
     "reaccioReserva": "Encara no sé què dir-ne. Ja m'ho explicaran les veïnes i en parlarem amb calma."
   },
   {
@@ -111,7 +113,7 @@
     ],
     "horaris": "Passa per la plaça a les 8 h i a les 18 h; algun vespre queda a la terrassa amb amics.",
     "toDeVeu": "Serè i molt concret; reivindica drets, no favors.",
-    "pesos": { "descans": 1, "accessibilitat": 3, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2 },
+    "pesos": { "descans": 1, "accessibilitat": 3, "economia": 1, "vidaSocial": 2, "espaiCuidat": 2, "seguretat": 2 },
     "reaccioReserva": "Abans de dir res, vull comprovar si el pas de la vorera queda lliure de veritat."
   }
 ]

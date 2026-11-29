@@ -7,6 +7,7 @@ export const IMPACT_INDICATOR_IDS = [
   "economia",
   "vidaSocial",
   "espaiCuidat",
+  "seguretat",
 ] as const;
 export type ImpactIndicatorId = (typeof IMPACT_INDICATOR_IDS)[number];
 

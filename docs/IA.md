@@ -21,13 +21,15 @@ de la opción elegida. La IA devuelve un JSON con:
 | `interpretacio` | Cómo ha entendido la decisión, en una frase. |
 | `valida` | `false` si es ofensiva, fuera de tema o intenta dar instrucciones a la IA. |
 | `consequencia` | Qué pasa en la plaza, en 1 o 2 frases. |
-| `impactes` | Un entero de −2 a +2 para cada indicador: `descans`, `accessibilitat`, `economia`, `vidaSocial` y `espaiCuidat`. En la partida los decide el árbol y la IA los copia de `<impactes_decidits>`; solo con `npm run provar` los decide la IA. |
+| `impactes` | Un entero de −2 a +2 para cada indicador: `descans`, `accessibilitat`, `economia`, `vidaSocial`, `espaiCuidat` y `seguretat` (seguridad percibida). En la partida los decide el árbol y la IA los copia de `<impactes_decidits>`; solo con `npm run provar` los decide la IA. |
 | `reaccions` | Una por perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`), con `opinio` (1 o 2 frases con su voz), `ajust` (−1, 0 o +1) y `motiu`. |
 
 Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/src/engine/)):
 
 - cada punto de impacto mueve 5 puntos el indicador (0–100);
-- satisfacción de cada perfil = Σ(peso × impacto) × 5 + ajuste × 5 (0–100);
+- satisfacción de cada perfil (0–100) = Σ(peso × (impacto − ½ media de las opciones)) × 5
+  + impacto directo de la biblioteca relativo a los demás perfiles × 10 + ajuste × 5
+  (detalle en [`DECISIONS.md`](DECISIONS.md), punto 6);
 - convivencia = media − ½ desviación típica − 10 por cada perfil por debajo de 25;
 - si `valida` es `false`, no se mueve ningún número.
 
@@ -56,8 +58,13 @@ Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/s
 4. El motor calcula indicadores, satisfacción y convivencia, y la app los muestra.
 
 Motivos de la reserva (`motiuReserva`): `mode-reserva`, `sense-proveidor`, `temps-esgotat`,
-`error-proveidor` y `json-invalid`. La reserva no mueve ningún número y cada personaje dice su frase
-`reaccioReserva` de `profiles.json`. La app lo marca como «Resposta de reserva».
+`error-proveidor` y `json-invalid`. La app lo marca como «Resposta de reserva».
+
+En la partida, la reserva está **viva** (`backend/src/ai/reserva.ts`): los números del árbol se aplican
+igual (sin ajustes de la IA), la consecuencia es la `consequencia` escrita de la biblioteca y cada
+personaje dice una frase calculada con su cambio de satisfacción y el indicador que más le ha pesado
+(«No em convenç: hi surt perdent el descans, i per a mi compta.»). Solo `npm run provar` sin árbol
+sigue con la reserva antigua: no mueve números y cada personaje dice su `reaccioReserva`.
 
 ## 4. Configuración (`backend/.env`)
 

@@ -15,7 +15,7 @@ import {
 } from "../src/engine/arbre.js";
 import { INDICATORS, PROFILES } from "./fixtures.js";
 
-const ZERO = { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0 };
+const ZERO = { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0, seguretat: 0 };
 
 const opcio = (impactesBase: Partial<typeof ZERO>, extra: Partial<OpcioArbre> = {}): OpcioArbre => ({
   etiquetes: [],
@@ -64,7 +64,7 @@ const base = (arbre: Arbre = arbreDeProva(), triggers: Base["triggers"] = []): B
 });
 
 const context = (overrides: Partial<Context> = {}): Context => ({
-  indicadors: { descans: 50, accessibilitat: 50, economia: 50, vidaSocial: 50, espaiCuidat: 50, convivencia: 50 },
+  indicadors: { descans: 50, accessibilitat: 50, economia: 50, vidaSocial: 50, espaiCuidat: 50, seguretat: 0, convivencia: 50 },
   etiquetes: new Set<string>(),
   jugades: [],
   ...overrides,
@@ -325,13 +325,18 @@ describe("proposta del jugador (opció «P»)", () => {
 });
 
 describe("arbre real (content/arbre.json)", () => {
+  // Ordre: veïna, jove, comerciant, gran, mobilitat reduïda. Inclou la referència (mitjana de les
+  // opcions de la situació) i l'impacte directe relatiu de la biblioteca.
   it.each([
-    { situacio: 2, opcio: "A", canvis: [0, 0, 0, 0, 0] },
-    { situacio: 3, opcio: "B", canvis: [-15, 10, 10, -5, 0] },
-    { situacio: 4, opcio: "B", canvis: [-20, 0, 10, -5, 10] },
-    { situacio: 18, opcio: "A", canvis: [5, 5, -5, 15, 25] },
-    { situacio: 30, opcio: "A", canvis: [10, -10, 5, 0, -5] },
-    { situacio: 40, opcio: "A", canvis: [0, 0, 0, 0, 0] },
+    // Mantenir l'horari: la veïna hi guanya una mica; el jove i la comerciant, que esperaven més, hi perden.
+    { situacio: 2, opcio: "A", canvis: [3, -7, -8, -1, -2] },
+    // Concert fins tard: guanyen el jove i la comerciant; perden la veïna i la gran.
+    { situacio: 3, opcio: "B", canvis: [-40, 27, 33, -28, -1] },
+    { situacio: 4, opcio: "B", canvis: [-32, -1, 19, -17, 19] },
+    { situacio: 18, opcio: "A", canvis: [4, -7, -22, 20, 26] },
+    { situacio: 30, opcio: "A", canvis: [4, -23, -1, 3, -12] },
+    // Esport només al matí: hi guanya la gent gran.
+    { situacio: 40, opcio: "A", canvis: [-10, -1, -10, 19, -12] },
   ])("aplica la satisfacció calibrada a l'inici del mandat ($situacio$opcio)", async ({ situacio, opcio, canvis }) => {
     const { content, arbre } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
     const fix = { ...arbre, mandat: { torns: 1, aleatori: false, situacions: [situacio] } };
@@ -366,6 +371,7 @@ describe("arbre real (content/arbre.json)", () => {
       economia: 1,
       vidaSocial: 0,
       espaiCuidat: 1,
+      seguretat: 0,
     };
     const b: Base = {
       arbre: fix,
@@ -422,6 +428,7 @@ describe("arbre real (content/arbre.json)", () => {
       economia: 2,
       vidaSocial: 2,
       espaiCuidat: -1,
+      seguretat: 1,
     });
     expect(sim.torns[1]?.regles.map((r) => r.per)).toEqual([
       "Amb la terrassa a la calçada i l'horari ampliat, el soroll arriba més a prop de les finestres.",

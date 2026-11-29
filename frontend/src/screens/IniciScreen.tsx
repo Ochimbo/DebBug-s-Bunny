@@ -23,6 +23,7 @@ const INDICADORS_EXEMPLE: { id: IndicatorId; valor: number }[] = [
   { id: "economia", valor: 55 },
   { id: "vidaSocial", valor: 80 },
   { id: "espaiCuidat", valor: 30 },
+  { id: "seguretat", valor: 45 },
   { id: "convivencia", valor: 60 },
 ];
 
@@ -32,6 +33,11 @@ const INDICADORS_INTRO: { id: IndicatorId; nom: string; descripcio: string }[] =
   { id: "economia", nom: "Economia", descripcio: "La vida dels comerços i del barri." },
   { id: "vidaSocial", nom: "Vida social", descripcio: "Trobar-se i compartir els espais comuns." },
   { id: "espaiCuidat", nom: "Espai cuidat", descripcio: "Espais nets, verds i ben cuidats." },
+  {
+    id: "seguretat",
+    nom: "Seguretat percebuda",
+    descripcio: "Sentir-se segur a qualsevol hora, també qui torna sola de nit.",
+  },
   { id: "convivencia", nom: "Convivència", descripcio: "L'equilibri entre tothom." },
 ];
 

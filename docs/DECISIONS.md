@@ -73,6 +73,7 @@ Cada punto lleva su estado:
 
 - ✅ **Los identificadores de los perfiles son los de [`content/profiles.json`](../content/profiles.json):** `veina`, `jove`, `comerciant`, `gran` y `mobilitatReduida`. Todo el contenido (biblioteca, prompts, ejemplos) usa estos mismos identificadores.
 - Cada perfil tiene un peso de 0 a 3 para cada indicador: cuánto le importa.
+- 💡 **Perspectiva de género en un perfil existente** (propuesta de Eudald, implementada): seguimos con 5 perfiles. Núria, la vecina, es enfermera con turnos y las semanas de tarde vuelve a pie pasadas las 23 h por la plaza. Tiene peso 3 en `descans` y en `seguretat`, así que una medida que llena la plaza de noche le quita descanso pero le da seguridad. Pesos de `seguretat` del resto: jove 1, comerciant 1, gran 2, mobilitatReduida 2.
 
 ## 5. Papel de la IA
 
@@ -89,7 +90,9 @@ Cada punto lleva su estado:
 | Respuesta si la IA falla o tarda más de 12 s | Reserva (`source: "reserva"`) |
 
 - La IA se configura en `backend/.env`. Se puede usar Anthropic o cualquier API compatible con OpenAI: Gemini, Groq, OpenRouter u Ollama. Las instrucciones están en `backend/.env.example`, y cómo funciona la capa de IA y qué falta, en [`IA.md`](IA.md).
-- ⏳ **Si se usan los impactos por perfil y las consecuencias escritas de la biblioteca** (por ejemplo, en la respuesta de reserva). Los impactos sobre los indicadores ya salen del árbol; los de la biblioteca se validan pero no se usan.
+- 💡 **Se usan los impactos por perfil y las consecuencias escritas de la biblioteca** (propuesta de Eudald, implementada):
+  - **Impacto directo relativo:** de los `impactes` por perfil de cada opción solo cuenta la diferencia con la media de los perfiles en esa opción (×10 puntos por unidad, `POINTS_PER_RELATIVE_IMPACT`). Dice a quién le toca más de cerca la medida sin que todo guste a todo el mundo (la biblioteca tiene 498 positivos y 61 negativos). El veí personalitzat y las propuestas libres no tienen dato: cuentan 0.
+  - **Reserva viva:** si la IA falla, la partida aplica igualmente los números del árbol, muestra la `consequencia` escrita de la opción y cada perfil dice una frase calculada con su cambio de satisfacción y el indicador que más le ha pesado (`backend/src/ai/reserva.ts`). Ya no sale la frase fija `reaccioReserva` en la partida.
 - ⏳ **Proveedor y modelo que usaremos en la demo, y quién pone la clave.**
 
 ## 6. Números
@@ -97,11 +100,18 @@ Cada punto lleva su estado:
 Están implementados en [`backend/src/engine/`](../backend/src/engine/). Todas las constantes están en [`constants.ts`](../backend/src/engine/constants.ts) para poder calibrarlas.
 
 - ✅ **Indicadores:** `descans`, `accessibilitat`, `economia`, `vidaSocial` y `espaiCuidat`, más la `convivencia`, que calcula el código. Van de 0 a 100 y empiezan en 50. Cada punto de impacto mueve 5 puntos el indicador.
-- ✅ **Satisfacción de cada perfil:** va de 0 a 100 y empieza en 50. En cada decisión cambia:
+- 💡 **Indicador `seguretat` (seguridad percibida)** (propuesta de Eudald, implementada), como pide el reto: sentirse seguro a cualquier hora, también quien vuelve sola de noche (luz, visibilidad, gente alrededor, dónde pedir ayuda). Cada opción de `content/arbre.json` tiene su impacto: positivo en las de alumbrado, rutas, puntos de atención o paradas a demanda; negativo si vacía la plaza de noche o manda la actividad lejos.
+- 💡 **Satisfacción de cada perfil** (propuesta de Eudald, implementada; antes era solo el primer término): va de 0 a 100 y empieza en 50. En cada decisión cambia:
 
 ```text
-Δsatisfacció = Σ(pes × impacte) × 5 + ajust de la IA × 5
+Δsatisfacció = Σ(pes × (impacte − ½ × mitjana de les opcions)) × 5
+             + (impacte directe del perfil − mitjana dels perfils) × 10
+             + ajust de la IA × 5
 ```
+
+  - **«Lo que se podía haber hecho»** (`SATISFACTION_REFERENCE_WEIGHT = 0,5`): cada perfil compara la opción elegida con la media de las opciones de la situación. Los indicadores se mueven con el impacto entero; solo cambia cómo lo vive cada perfil. Antes casi todas las opciones sumaban en positivo y, en 2.000 partidas al azar, todos los perfiles acababan entre 86 y 94, con convivencia 89. Ahora acaban entre 57 (comerciant) y 83 (mobilitat reduïda), con convivencia 62, y en un 15 % de partidas alguien queda por debajo de 25.
+  - **Impacto directo relativo** de la biblioteca: punto 5.
+  - Una sola decisión puede mover mucho a un perfil (el concierto hasta tarde: Núria −40). Si se ve demasiado brusco, se baja `POINTS_PER_RELATIVE_IMPACT`.
 
 - ✅ **Convivencia:** la fórmula de Eudald.
 
@@ -125,7 +135,7 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 ## 8. Pendiente de decidir
 
 - ⏳ Cómo se usan las categorías en la partida (punto 2).
-- ⏳ Si se usan los impactos por perfil y las consecuencias de la biblioteca (punto 5).
+- 💡 Validar con el equipo: impactos por perfil y reserva viva (punto 5), indicador `seguretat` y Núria (puntos 4 y 6), y la referencia en la satisfacción (punto 6).
 - ⏳ Acumulación estricta o con olvido (punto 6).
 - ⏳ Unidades y presupuesto inicial de los costes (punto 7).
 - ⏳ Proveedor y modelo de IA para la demo, y quién pone la clave.

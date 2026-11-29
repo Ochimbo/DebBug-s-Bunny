@@ -25,6 +25,10 @@ export const ICONES: Record<IndicatorId, string> = {
     "M22 42 C22 30 26 25 32 25 C38 25 42 30 42 42 Z",
   /** Pi. */
   espaiCuidat: "M24 4 L34 18 L14 18 Z M24 12 L38 30 L10 30 Z M24 22 L42 40 L6 40 Z M21.5 40 H26.5 V44 H21.5 Z",
+  /** Fanal: la seguretat percebuda, sobretot de nit. */
+  seguretat:
+    "M22 4 H26 V7 H22 Z M16 7 H32 L36 16 H12 Z M15 17 H33 L29 24 H19 Z M22.5 24 H25.5 V40 H22.5 Z " +
+    "M17 40 H31 V44 H17 Z",
   /** Rosetó de la Seu Vella. */
   convivencia:
     "M24 4 A20 20 0 1 1 23.99 4 Z M35.5 19.5 A4.5 4.5 0 1 0 35.51 19.5 Z M29.75 29.46 A4.5 4.5 0 1 0 29.76 29.46 Z " +

@@ -19,6 +19,8 @@ import {
   PENALTY_PER_UNHAPPY,
   POINTS_PER_AJUST,
   POINTS_PER_IMPACT,
+  POINTS_PER_RELATIVE_IMPACT,
+  SATISFACTION_REFERENCE_WEIGHT,
   SATISFACTION_RETENTION,
   UNHAPPY_THRESHOLD,
 } from "./constants.js";
@@ -38,11 +40,20 @@ export interface TurnInput {
   impactes: Impacts;
   /** Ajust de la IA (−1…+1) per id de perfil. */
   ajustos: Readonly<Record<string, number>>;
+  /** Impacte directe de la mesura per id de perfil (−2…+2), de la biblioteca. Opcional. */
+  impactesPerfil?: Readonly<Record<string, number>>;
+  /**
+   * Mitjana dels impactes de les opcions de la situació: la satisfacció es compara amb el que es
+   * podia haver fet (vegeu `SATISFACTION_REFERENCE_WEIGHT`). Opcional: sense, no hi ha referència.
+   */
+  referencia?: Impacts;
 }
 
 export interface SatisfactionDelta {
   /** Punts que surten dels pesos del perfil i dels impactes. */
   perPesos: number;
+  /** Punts que surten de l'impacte directe de la biblioteca, relatiu a la resta de perfils. */
+  perDirecte: number;
   /** Punts que surten de l'ajust de la IA. */
   perAjust: number;
   total: number;
@@ -113,12 +124,52 @@ export function applyImpacts(values: IndicatorValues, impacts: Impacts): Indicat
   );
 }
 
-/** Satisfacció = Σ(pes × impacte) × 5 + ajust de la IA (−1…+1) × 5. */
-export function satisfactionDelta(pesos: Weights, impacts: Impacts, ajust: number): SatisfactionDelta {
+/**
+ * Part relativa de l'impacte directe: per a cada perfil, el seu impacte menys la mitjana dels
+ * perfils que en tenen. Un perfil sense dada (el veí personalitzat, o una proposta de la IA) val 0.
+ */
+export function relativeImpacts(
+  impactesPerfil: Readonly<Record<string, number>> | undefined,
+  profiles: readonly Profile[],
+): Record<string, number> {
+  const ambDada = profiles
+    .map((p) => impactesPerfil?.[p.id])
+    .filter((v): v is number => typeof v === "number" && Number.isFinite(v))
+    .map((v) => clamp(v, -MAX_IMPACT, MAX_IMPACT));
+  const mitjana = mean(ambDada);
+  return Object.fromEntries(
+    profiles.map((p) => {
+      const valor = impactesPerfil?.[p.id];
+      const dada = typeof valor === "number" && Number.isFinite(valor);
+      return [p.id, dada ? clamp(valor, -MAX_IMPACT, MAX_IMPACT) - mitjana : 0];
+    }),
+  );
+}
+
+/**
+ * Impactes tal com els viuen els perfils: l'impacte real menys la part de la mitjana de les opcions
+ * de la situació que diu `SATISFACTION_REFERENCE_WEIGHT`. Sense referència, l'impacte real.
+ */
+export function perceivedImpacts(impacts: Impacts, referencia: Impacts | undefined): Impacts {
+  if (!referencia) return impacts;
+  return perIndicator((id) => impacts[id] - finiteOrZero(referencia[id]) * SATISFACTION_REFERENCE_WEIGHT);
+}
+
+/**
+ * Satisfacció = Σ(pes × impacte percebut) × 5 + impacte directe relatiu × 10 + ajust de la IA (−1…+1) × 5.
+ * L'impacte percebut és el real menys la mitjana de les opcions de la situació (`perceivedImpacts`).
+ */
+export function satisfactionDelta(
+  pesos: Weights,
+  impacts: Impacts,
+  ajust: number,
+  impacteRelatiu = 0,
+): SatisfactionDelta {
   const weightedSum = IMPACT_INDICATOR_IDS.reduce((sum, id) => sum + pesos[id] * impacts[id], 0);
   const perPesos = round(weightedSum * POINTS_PER_IMPACT);
+  const perDirecte = round(finiteOrZero(impacteRelatiu) * POINTS_PER_RELATIVE_IMPACT);
   const perAjust = clamp(round(finiteOrZero(ajust)), -MAX_AJUST, MAX_AJUST) * POINTS_PER_AJUST + 0;
-  return { perPesos, perAjust, total: perPesos + perAjust };
+  return { perPesos, perDirecte, perAjust, total: perPesos + perDirecte + perAjust };
 }
 
 export function applySatisfaction(current: number, delta: number): number {
@@ -173,13 +224,16 @@ export function resolveTurn(
 ): TurnResult {
   const impactes = effectiveImpacts(input.impactes, input.valida);
   const indicadors = applyImpacts(state.indicadors, impactes);
+  const relatius = relativeImpacts(input.impactesPerfil, profiles);
+  const percebuts = perceivedImpacts(impactes, input.referencia);
 
   const satisfaccio = profiles.map((profile): ProfileOutcome => {
     const abans = state.satisfaccio[profile.id] ?? INITIAL_SATISFACTION;
-    // Una resposta no vàlida no mou cap número: ni l'ajust ni l'oblit.
+    // Una resposta no vàlida no mou cap número: ni l'ajust, ni l'impacte directe, ni l'oblit.
     const ajust = input.valida ? (input.ajustos[profile.id] ?? 0) : 0;
+    const relatiu = input.valida ? (relatius[profile.id] ?? 0) : 0;
     const base = input.valida ? forgetSatisfaction(abans) : abans;
-    const delta = satisfactionDelta(profile.pesos, impactes, ajust);
+    const delta = satisfactionDelta(profile.pesos, percebuts, ajust, relatiu);
     const despres = applySatisfaction(base, delta.total);
     return {
       perfil: profile.id,

@@ -57,20 +57,27 @@ describe("loadContent amb el contingut real", () => {
     const pesos = Object.fromEntries(
       content.perfils.map((p) => [
         p.id,
-        [p.pesos.descans, p.pesos.accessibilitat, p.pesos.economia, p.pesos.vidaSocial, p.pesos.espaiCuidat],
+        [
+          p.pesos.descans,
+          p.pesos.accessibilitat,
+          p.pesos.economia,
+          p.pesos.vidaSocial,
+          p.pesos.espaiCuidat,
+          p.pesos.seguretat,
+        ],
       ]),
     );
 
     expect(pesos).toEqual({
-      veina: [3, 1, 1, 1, 2],
-      jove: [1, 1, 1, 3, 1],
-      comerciant: [1, 1, 3, 2, 2],
-      gran: [2, 2, 1, 2, 2],
-      mobilitatReduida: [1, 3, 1, 2, 2],
+      veina: [3, 1, 1, 1, 2, 3],
+      jove: [1, 1, 1, 3, 1, 1],
+      comerciant: [1, 1, 3, 2, 2, 1],
+      gran: [2, 2, 1, 2, 2, 2],
+      mobilitatReduida: [1, 3, 1, 2, 2, 2],
     });
   });
 
-  it("carrega els 6 indicadors i marca la convivència com a calculada", async () => {
+  it("carrega els 7 indicadors, amb la seguretat percebuda, i marca la convivència com a calculada", async () => {
     const content = await loadContent(REAL_CONTENT_DIR);
 
     expect(content.indicadors.map((i) => i.id)).toEqual([
@@ -79,6 +86,7 @@ describe("loadContent amb el contingut real", () => {
       "economia",
       "vidaSocial",
       "espaiCuidat",
+      "seguretat",
       "convivencia",
     ]);
     expect(content.indicadors.find((i) => i.id === "convivencia")?.origen).toBe("calculat");

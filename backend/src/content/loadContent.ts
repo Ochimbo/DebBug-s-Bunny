@@ -11,7 +11,7 @@ import {
   type Actuacio,
   type Arbre,
 } from "./arbre.js";
-import { LIBRARY_FILE, libraryProblems, librarySchema, toScenario } from "./library.js";
+import { LIBRARY_FILE, libraryProblems, librarySchema, toScenario, type LibrarySituation } from "./library.js";
 import { indicatorsSchema, profilesSchema, type GameContent, type Scenario } from "./schemas.js";
 import { triggerFileSchema, triggerProblems, TRIGGERS_FILE, type Trigger } from "./triggers.js";
 
@@ -46,6 +46,36 @@ async function parseFile<T>(file: string, schema: z.ZodType<T>): Promise<T> {
     throw new ContentError(file, z.prettifyError(result.error));
   }
   return result.data;
+}
+
+/**
+ * Copia a cada opció de l'arbre l'impacte directe per perfil i la conseqüència escrita de la
+ * biblioteca. Retorna un arbre nou; no modifica el que s'ha llegit.
+ */
+export function ambDadesDeBiblioteca(arbre: Arbre, biblioteca: ReadonlyMap<number, LibrarySituation>): Arbre {
+  return {
+    ...arbre,
+    situacions: arbre.situacions.map((situacio) => {
+      const opcionsBiblioteca = biblioteca.get(situacio.situacio)?.opcions ?? [];
+      return {
+        ...situacio,
+        opcions: Object.fromEntries(
+          Object.entries(situacio.opcions).map(([id, opcio]) => {
+            const deBiblioteca = opcionsBiblioteca.find((o) => o.id === id);
+            if (!deBiblioteca) return [id, opcio];
+            return [
+              id,
+              {
+                ...opcio,
+                impactesPerfil: opcio.impactesPerfil ?? deBiblioteca.impactes,
+                consequencia: opcio.consequencia ?? deBiblioteca.consequencia,
+              },
+            ];
+          }),
+        ),
+      };
+    }),
+  };
 }
 
 /** Situacions que es poden jugar (les que tenen fitxa a l'arbre) i l'arbre, validats contra la biblioteca. */
@@ -83,7 +113,7 @@ async function loadScenarios(
   const byId = new Map(allSituations.map((s) => [s.id, s]));
   return {
     situacions: arbre.situacions.map((s) => toScenario(byId.get(s.situacio)!)),
-    arbre,
+    arbre: ambDadesDeBiblioteca(arbre, byId),
     actuacions,
     triggers,
   };

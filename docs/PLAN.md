@@ -20,8 +20,9 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
 - **Proposta lliure**: a més de les 3 opcions, la 4a targeta «✍️ La teva proposta». La IA la converteix en una opció nova, el codi la verifica i es juga com les altres (vegeu `DECISIONS.md`, punt 2).
 - **Perfils (5)**: veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda
   ([`content/profiles.json`](../content/profiles.json)).
-- **Indicadors (0–100, comencen a 50)**: descans, accessibilitat, economia, vida social, espai cuidat i
-  convivència, que calcula el codi.
+- **Indicadors (0–100, comencen a 50)**: descans, accessibilitat, economia, vida social, espai cuidat,
+  seguretat percebuda i convivència, que calcula el codi. La perspectiva de gènere la porta la Núria
+  (veïna, infermera amb torns, torna a peu de nit): pes 3 a descans i a seguretat.
 - **App**: Expo (React Native + TypeScript) a `frontend/`, provada amb Expo Go al mòbil i amb Expo web.
 - **Backend**: Node + Express + TypeScript a `backend/`, sense estat, sense BD i sense login.
 - **Interfície**: en català, pensada primer per a mòbil.
@@ -38,9 +39,9 @@ conseqüències diferenciades per perfil o indicador, ús real d'IA.
 | Ajust per perfil (−1, 0, +1) i el seu motiu | IA | `backend/src/ai/` |
 | Què passa a la plaça i l'opinió de cada personatge | IA | prompt [`content/prompts/reaccions.md`](../content/prompts/reaccions.md) |
 | Punts a cada indicador: impacte × 5, entre 0 i 100 | Codi | `backend/src/engine/` |
-| Satisfacció de cada perfil (0–100, comença a 50): Σ(pes × impacte) × 5 + ajust × 5 | Codi | `backend/src/engine/` |
+| Satisfacció de cada perfil (0–100, comença a 50): Σ(pes × (impacte − ½ mitjana de les opcions)) × 5 + impacte directe relatiu × 10 + ajust × 5 | Codi | `backend/src/engine/` |
 | Convivència: mitjana − ½ desviació típica − 10 per perfil per sota de 25 | Codi | `backend/src/engine/` |
-| Si la IA falla o triga més de 12 s | Resposta de reserva (`source: "reserva"`) | `backend/src/ai/reactions.ts` |
+| Si la IA falla o triga més de 12 s | Reserva viva (`source: "reserva"`): números de l'arbre, conseqüència de la biblioteca i una frase per perfil segons el seu canvi | `backend/src/ai/reactions.ts`, `backend/src/ai/reserva.ts` |
 
 Totes les constants són a [`backend/src/engine/constants.ts`](../backend/src/engine/constants.ts).
 
@@ -102,7 +103,7 @@ perfils i troba sola el backend.
 Detall a [`IA.md`](IA.md), secció 6.
 
 1. Provar-ho amb una IA real i ajustar el prompt.
-2. ⏳ Decidir si es fan servir els impactes per perfil i les conseqüències de la biblioteca (per exemple, a la reserva).
+2. 💡 Impactes per perfil i conseqüències de la biblioteca: fets servir (impacte directe relatiu i reserva viva), pendents de validar amb l'equip (`DECISIONS.md`, punt 5).
 3. ✅ Mediador final: `POST /api/resum`, prompt `mediador.md` i pantalla de resum (`CamiScreen`).
 4. Calibratge: exemples esperats i `npm run eval`.
 

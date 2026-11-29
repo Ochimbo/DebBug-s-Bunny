@@ -6,6 +6,7 @@ import { createMediadorService } from "../src/ai/mediador.js";
 import type { LlmProvider } from "../src/ai/providers.js";
 import { createPropostaService } from "../src/ai/proposta.js";
 import { createReactionsService } from "../src/ai/reactions.js";
+import { MOTIU_RESERVA } from "../src/ai/reserva.js";
 import { createVeiService } from "../src/ai/veiPersonalitzat.js";
 import { createApp } from "../src/app.js";
 import type { Actuacio, Arbre } from "../src/content/arbre.js";
@@ -127,7 +128,7 @@ describe("API", () => {
 
     expect(res.status).toBe(200);
     expect(res.body.perfils).toHaveLength(5);
-    expect(res.body.indicadors).toHaveLength(6);
+    expect(res.body.indicadors).toHaveLength(7);
     expect(res.body.situacions).toEqual(content.situacions);
     expect(JSON.stringify(res.body)).not.toMatch(/impactesBase|regles|diferits/);
   });
@@ -195,7 +196,9 @@ describe("API", () => {
       expect(crides[0]).toContain("Necessita descansar durant el dia");
       expect(res.body).toMatchObject({
         id: VEI_PERSONALITZAT_ID, nom: "Marc", edat: 38,
-        pesos: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 2 },
+        // La seguretat és la 2a prioritat: pes 2, encara que la IA no l'hagi posat. L'espai cuidat ja no
+        // n'és cap, i queda a 1 encara que la IA hi posi 3.
+        pesos: { descans: 3, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 1, seguretat: 2 },
         personalitzat: { seleccio, detalls: fitxaAi.detalls },
       });
     });
@@ -271,24 +274,26 @@ describe("API", () => {
         partida = res.body.partida;
         expect(partida.vei).toEqual(vei);
         expect(partida.historial.at(-1)?.ajustos[VEI_PERSONALITZAT_ID]).toBe(1);
-        if (partida.historial.length === 1) expect(satisfaccio).toBe(30);
+        // Terrasses B: perd descans, però hi guanya seguretat (la seva 2a prioritat) i les altres opcions
+        // també en treien; amb l'ajust +1 de la IA queda a 48.
+        if (partida.historial.length === 1) expect(satisfaccio).toBe(48);
         if (partida.historial.length === 2) {
           expect(res.body.seguent.diferit.origen.torn).toBe(1);
           expect((await request(a).post("/api/introduccio").send({ partida })).status).toBe(200);
         }
       }
       expect(missatges[0]).toContain("<vei_personalitzat>");
-      expect(missatges[1]).toContain('"satisfaccioAnterior": 30');
+      expect(missatges[1]).toContain('"satisfaccioAnterior": 48');
       expect(missatges[1]).toContain("Torn 1 · Terrasses fins tard");
 
       const resum = await request(a).post("/api/resum").send({ partida });
       expect(resum.status).toBe(200);
       expect(resum.body.real.satisfaccio[VEI_PERSONALITZAT_ID]).toBe(satisfaccio);
-      expect(resum.body.cami[0].canvisSatisfaccio[VEI_PERSONALITZAT_ID]).toBe(-20);
+      expect(resum.body.cami[0].canvisSatisfaccio[VEI_PERSONALITZAT_ID]).toBe(-2);
       expect(resum.body.cami[0].opcions.find((o: { triada: boolean }) => !o.triada).branca.satisfaccio)
         .toHaveProperty(VEI_PERSONALITZAT_ID, expect.any(Number));
       expect(missatges.at(-1)).toContain("Veí addicional: Marc");
-      expect(missatges.at(-1)).toContain("Marc: -20");
+      expect(missatges.at(-1)).toContain("Marc: -2");
       expect((await request(a).get("/api/game")).body.perfils).toHaveLength(5);
     });
 
@@ -296,15 +301,22 @@ describe("API", () => {
       const { body: vei } = await genera(app({ veiProvider: fake(async () => JSON.stringify(fitxaAi)) }));
       const a = app({ ordreFix: [2, 16, 6, 21] });
       expect((await inicia(a, { ...vei, pesos: { ...vei.pesos, descans: 0 } })).status).toBe(400);
+      // Un veí desat a l'app abans de l'indicador de seguretat: el pes es dedueix de les prioritats.
+      const { seguretat: _seguretat, ...pesosAntics } = vei.pesos;
+      const antic = await inicia(a, { ...vei, pesos: pesosAntics } as VeiPersonalitzat);
+      expect(antic.status).toBe(200);
+      expect(antic.body.partida.vei.pesos.seguretat).toBe(2);
       const inici = await inicia(a, vei);
       const res = await decideix(a, inici.body.partida, "b");
       expect(res.status).toBe(200);
       expect(res.body.source).toBe("reserva");
+      // La reserva és viva: l'opinió surt del que li ha passat, no és la frase fixa de la fitxa.
       expect(res.body.reaccions.at(-1)).toMatchObject({
         perfil: VEI_PERSONALITZAT_ID,
-        opinio: vei.reaccioReserva,
-        satisfaccio: { abans: 50, despres: 25, perAjust: 0 },
+        motiu: MOTIU_RESERVA,
+        satisfaccio: { abans: 50, perAjust: 0 },
       });
+      expect(res.body.reaccions.at(-1).opinio).not.toBe(vei.reaccioReserva);
       const afegitSenseFitxa = {
         llavor: LLAVOR, historial: [{ situacioId: "situacio-2", opcioId: "b", ajustos: { [VEI_PERSONALITZAT_ID]: 1 } }],
       };
@@ -347,7 +359,15 @@ describe("API", () => {
       expect(res.status).toBe(200);
       expect(res.body).toMatchObject({ source: "reserva", motiuReserva: "sense-proveidor", valida: true });
       expect(res.body.reaccions).toHaveLength(5);
-      expect(res.body.impactes).toEqual({ descans: -1, accessibilitat: 0, economia: 1, vidaSocial: 1, espaiCuidat: 0 });
+      expect(res.body.impactes).toEqual({
+        descans: -1, accessibilitat: 0, economia: 1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0,
+      });
+      // Reserva viva: la conseqüència escrita de la biblioteca i una opinió per perfil segons el seu canvi.
+      const opcioC = arbre.situacions.find((s) => s.situacio === 2)!.opcions.C!;
+      expect(opcioC.consequencia).toEqual(expect.any(String));
+      expect(res.body.consequencia).toBe(opcioC.consequencia);
+      expect(new Set(res.body.reaccions.map((r: { opinio: string }) => r.opinio)).size).toBeGreaterThan(1);
+      for (const r of res.body.reaccions) expect(r.motiu).toBe(MOTIU_RESERVA);
       expect(res.body.partida.historial).toEqual([
         { situacioId: "situacio-2", opcioId: "c", ajustos: {} },
       ]);
@@ -366,7 +386,7 @@ describe("API", () => {
             interpretacio: "Entesa.",
             valida: true,
             consequencia: "Passa una cosa.",
-            impactes: { descans: 2, accessibilitat: 2, economia: 2, vidaSocial: 2, espaiCuidat: 2 },
+            impactes: { descans: 2, accessibilitat: 2, economia: 2, vidaSocial: 2, espaiCuidat: 2, seguretat: 2 },
             reaccions: content.perfils.map((p, i) => ({
               perfil: p.id,
               opinio: "Opinió.",
@@ -386,7 +406,9 @@ describe("API", () => {
         "<impactes_decidits>\ndescans: -2, accessibilitat: -1, economia: 2, vidaSocial: 2, espaiCuidat: -1",
       );
       // Els impactes són els de l'arbre, no els que ha proposat la IA.
-      expect(res.body.impactes).toEqual({ descans: -2, accessibilitat: -1, economia: 2, vidaSocial: 2, espaiCuidat: -1 });
+      expect(res.body.impactes).toEqual({
+        descans: -2, accessibilitat: -1, economia: 2, vidaSocial: 2, espaiCuidat: -1, seguretat: 1,
+      });
       expect(res.body.partida.historial[0].ajustos).toMatchObject({ veina: 1, jove: 0 });
     });
 
@@ -519,11 +541,11 @@ describe("API", () => {
   });
 
   describe("proposta lliure (freeText)", () => {
-    const JUST = { descans: "D.", accessibilitat: "A.", economia: "E.", vidaSocial: "V.", espaiCuidat: "C." };
+    const JUST = { descans: "D.", accessibilitat: "A.", economia: "E.", vidaSocial: "V.", espaiCuidat: "C.", seguretat: "S." };
     const valida = (extra: Record<string, unknown> = {}) => ({
       text: "Tancar a les 24 h entre setmana amb un mediador nocturn",
       etiquetes: ["terrasses-cap-de-setmana", "etiqueta-inventada"],
-      impactesBase: { descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0 },
+      impactesBase: { descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0 },
       consequencia: "La plaça calla abans i el veïnat té a qui trucar.",
       interpretacio: "Proposa tancar a mitjanit amb mediació.",
       valida: true,
@@ -537,7 +559,7 @@ describe("API", () => {
       valida({
         valida: false,
         etiquetes: [],
-        impactesBase: { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0 },
+        impactesBase: { descans: 0, accessibilitat: 0, economia: 0, vidaSocial: 0, espaiCuidat: 0, seguretat: 0 },
         invalidacio: { tipus, motiu: `Motiu ${tipus}.` },
       });
 
@@ -568,7 +590,9 @@ describe("API", () => {
 
       expect(res.status).toBe(200);
       expect(res.body.proposta).toMatchObject({ interpretacio: "Proposa tancar a mitjanit amb mediació.", justificacio: JUST });
-      expect(res.body.impactes).toEqual({ descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0 });
+      expect(res.body.impactes).toEqual({
+        descans: 1, accessibilitat: 0, economia: -1, vidaSocial: 1, espaiCuidat: 0, seguretat: 0,
+      });
       expect(res.body.partida.historial[0]).toMatchObject({
         opcioId: "p",
         proposta: { etiquetes: ["terrasses-cap-de-setmana"] },

@@ -5,6 +5,8 @@ import {
   computeConvivencia,
   effectiveImpacts,
   initialState,
+  perceivedImpacts,
+  relativeImpacts,
   resolveTurn,
   satisfactionDelta,
   zeroImpacts,
@@ -26,6 +28,7 @@ const AT_50: IndicatorValues = {
   economia: 50,
   vidaSocial: 50,
   espaiCuidat: 50,
+  seguretat: 50,
 };
 
 describe("effectiveImpacts", () => {
@@ -34,7 +37,7 @@ describe("effectiveImpacts", () => {
   });
 
   it("arrodoneix i limita els impactes a −2…+2", () => {
-    const impacts = { descans: 3, accessibilitat: -5, economia: 1.4, vidaSocial: -0.4, espaiCuidat: -1 };
+    const impacts = { descans: 3, accessibilitat: -5, economia: 1.4, vidaSocial: -0.4, espaiCuidat: -1, seguretat: 0 };
 
     expect(effectiveImpacts(impacts, true)).toEqual({
       descans: 2,
@@ -42,6 +45,7 @@ describe("effectiveImpacts", () => {
       economia: 1,
       vidaSocial: 0,
       espaiCuidat: -1,
+      seguretat: 0,
     });
   });
 
@@ -60,6 +64,7 @@ describe("applyImpacts", () => {
       economia: 40,
       vidaSocial: 40,
       espaiCuidat: 55,
+      seguretat: 50,
     });
   });
 
@@ -86,6 +91,7 @@ describe("satisfactionDelta", () => {
     // veïna: 3·2 + 1·1 + 1·(−2) + 1·(−2) + 2·1 = 5 → 25 punts
     expect(satisfactionDelta(PESOS.veina, EXAMPLE_IMPACTS, 0)).toEqual({
       perPesos: 25,
+      perDirecte: 0,
       perAjust: 0,
       total: 25,
     });
@@ -96,6 +102,7 @@ describe("satisfactionDelta", () => {
   it("afegeix l'ajust de la IA ×5 punts", () => {
     expect(satisfactionDelta(PESOS.veina, EXAMPLE_IMPACTS, 1)).toEqual({
       perPesos: 25,
+      perDirecte: 0,
       perAjust: 5,
       total: 30,
     });
@@ -175,6 +182,7 @@ describe("resolveTurn", () => {
       economia: 40,
       vidaSocial: 40,
       espaiCuidat: 55,
+      seguretat: 50,
     });
     expect(result.satisfaccio.map((s) => [s.perfil, s.abans, s.despres, s.canvi])).toEqual([
       ["veina", 50, 75, 25],
@@ -238,5 +246,76 @@ describe("resolveTurn", () => {
     const result = resolveTurn(start(), exampleTurn, PROFILES);
 
     expect(result.satisfaccio.map((s) => s.perfil)).toEqual(PROFILE_IDS);
+  });
+});
+
+describe("impacte directe relatiu (biblioteca)", () => {
+  it("resta la mitjana dels perfils que en tenen: diu qui hi surt més i menys ben parat", () => {
+    const relatius = relativeImpacts({ veina: 2, jove: -1, comerciant: 2, gran: 1, mobilitatReduida: 1 }, PROFILES);
+
+    expect(relatius).toEqual({ veina: 1, jove: -2, comerciant: 1, gran: 0, mobilitatReduida: 0 });
+  });
+
+  it("un perfil sense dada val 0 i no compta per a la mitjana", () => {
+    const relatius = relativeImpacts({ veina: 2, jove: 0 }, PROFILES);
+
+    expect(relatius).toEqual({ veina: 1, jove: -1, comerciant: 0, gran: 0, mobilitatReduida: 0 });
+    expect(relativeImpacts(undefined, PROFILES)).toEqual({ veina: 0, jove: 0, comerciant: 0, gran: 0, mobilitatReduida: 0 });
+  });
+
+  it("si tothom hi guanya igual, l'impacte directe no diferencia ningú", () => {
+    const result = resolveTurn(
+      initialState(INDICATORS, PROFILES),
+      { valida: true, impactes: zeroImpacts(), ajustos: {}, impactesPerfil: { veina: 2, jove: 2, comerciant: 2, gran: 2, mobilitatReduida: 2 } },
+      PROFILES,
+    );
+
+    expect(result.satisfaccio.every((s) => s.perDirecte === 0)).toBe(true);
+  });
+
+  it("mou 10 punts per punt per sobre o per sota de la mitjana", () => {
+    const result = resolveTurn(
+      initialState(INDICATORS, PROFILES),
+      { valida: true, impactes: zeroImpacts(), ajustos: {}, impactesPerfil: { veina: 2, jove: -2, comerciant: 0, gran: 0, mobilitatReduida: 0 } },
+      PROFILES,
+    );
+
+    expect(result.satisfaccio.find((s) => s.perfil === "veina")).toMatchObject({ perDirecte: 20, canvi: 20 });
+    expect(result.satisfaccio.find((s) => s.perfil === "jove")).toMatchObject({ perDirecte: -20, canvi: -20 });
+  });
+
+  it("una resposta no vàlida tampoc no mou l'impacte directe", () => {
+    const result = resolveTurn(
+      initialState(INDICATORS, PROFILES),
+      { valida: false, impactes: zeroImpacts(), ajustos: {}, impactesPerfil: { veina: 2, jove: -2 } },
+      PROFILES,
+    );
+
+    expect(result.satisfaccio.every((s) => s.perDirecte === 0 && s.canvi === 0)).toBe(true);
+  });
+});
+
+describe("referència: el que es podia haver fet", () => {
+  it("resta la meitat de la mitjana de les opcions a l'impacte que viuen els perfils", () => {
+    const referencia = { ...zeroImpacts(), descans: 2, economia: -1 };
+
+    expect(perceivedImpacts({ ...zeroImpacts(), descans: 2, economia: 1 }, referencia)).toMatchObject({
+      descans: 1,
+      economia: 1.5,
+      vidaSocial: 0,
+    });
+    expect(perceivedImpacts(EXAMPLE_IMPACTS, undefined)).toEqual(EXAMPLE_IMPACTS);
+  });
+
+  it("els indicadors es mouen amb l'impacte sencer; només canvia la satisfacció", () => {
+    const start = initialState(INDICATORS, PROFILES);
+    const sense = resolveTurn(start, { valida: true, impactes: EXAMPLE_IMPACTS, ajustos: {} }, PROFILES);
+    const amb = resolveTurn(start, { valida: true, impactes: EXAMPLE_IMPACTS, ajustos: {}, referencia: EXAMPLE_IMPACTS }, PROFILES);
+
+    expect(amb.indicadors.despres).toEqual(sense.indicadors.despres);
+    // Triar just la mitjana: la satisfacció es mou la meitat.
+    for (const [i, s] of amb.satisfaccio.entries()) {
+      expect(s.perPesos).toBe(Math.round(sense.satisfaccio[i]!.perPesos / 2) + 0);
+    }
   });
 });

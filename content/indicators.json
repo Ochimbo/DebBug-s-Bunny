@@ -35,7 +35,15 @@
     "id": "espaiCuidat",
     "nom": "Espai cuidat",
     "emoji": "🧹",
-    "descripcio": "Si la plaça està neta, endreçada i ben conservada, i s'hi pot estar amb seguretat.",
+    "descripcio": "Si la plaça està neta, endreçada i ben conservada.",
+    "valorInicial": 50,
+    "origen": "impactes"
+  },
+  {
+    "id": "seguretat",
+    "nom": "Seguretat percebuda",
+    "emoji": "🔦",
+    "descripcio": "Si tothom s'hi sent segur a qualsevol hora, també qui torna sola de nit: llum, visibilitat, gent al voltant i on demanar ajuda.",
     "valorInicial": 50,
     "origen": "impactes"
   },

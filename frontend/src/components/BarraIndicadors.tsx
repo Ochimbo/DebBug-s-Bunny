@@ -9,6 +9,7 @@ import { IconaIndicador } from "./IconaIndicador";
 const NOM_CURT: Partial<Record<string, string>> = {
   accessibilitat: "Accés",
   espaiCuidat: "Espai",
+  seguretat: "Seguretat",
 };
 
 /** Retard entre un indicador i el següent, perquè s'omplin un darrere l'altre. */

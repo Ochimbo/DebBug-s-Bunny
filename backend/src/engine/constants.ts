@@ -16,6 +16,25 @@ export const POINTS_PER_IMPACT = 5;
 /** Cada punt d'ajust mou 5 punts la satisfacció del perfil. */
 export const POINTS_PER_AJUST = 5;
 
+/**
+ * Impacte directe de la biblioteca (`impactes` per perfil, −2…+2): només en compta la part relativa,
+ * la diferència respecte de la mitjana dels perfils en aquella opció. Així diu qui hi surt més ben
+ * parat i qui menys, sense fer que tot agradi a tothom (la biblioteca té molts més positius que
+ * negatius). Cada punt per sobre o per sota de la mitjana mou 10 punts la satisfacció.
+ */
+export const POINTS_PER_RELATIVE_IMPACT = 10;
+
+/**
+ * La satisfacció es mesura respecte del que es podia haver fet: de l'impacte de l'opció triada se'n
+ * resta aquesta fracció de la mitjana de les opcions de la situació. Els indicadors es mouen amb
+ * l'impacte sencer. 0 = sense referència (abans, tota mesura positiva agradava a tothom);
+ * 1 = respecte de la mitjana sencera.
+ *
+ * Calibrat amb 2.000 partides a l'atzar: amb 0 la convivència final era 89 i cap perfil no baixava
+ * de 25; amb 0,5 (i l'impacte directe a 10) és 62, i en un 15 % de partides algú hi queda per sota.
+ */
+export const SATISFACTION_REFERENCE_WEIGHT = 0.5;
+
 /** Satisfacció de cada perfil a l'inici de la partida. */
 export const INITIAL_SATISFACTION = 50;
 
