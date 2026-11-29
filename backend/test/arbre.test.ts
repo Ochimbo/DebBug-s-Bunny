@@ -56,7 +56,12 @@ function arbreDeProva(overrides: Partial<Arbre["mandat"]> = {}, diferits10A?: Op
   };
 }
 
-const base = (arbre: Arbre = arbreDeProva()): Base => ({ arbre, perfils: PROFILES, indicadors: INDICATORS });
+const base = (arbre: Arbre = arbreDeProva(), triggers: Base["triggers"] = []): Base => ({
+  arbre,
+  perfils: PROFILES,
+  indicadors: INDICATORS,
+  triggers,
+});
 
 const context = (overrides: Partial<Context> = {}): Context => ({
   indicadors: { descans: 50, accessibilitat: 50, economia: 50, vidaSocial: 50, espaiCuidat: 50, convivencia: 50 },
@@ -208,6 +213,33 @@ describe("simula i la cua de diferits", () => {
     expect(() => reprodueix(base(), { llavor: 1, historial: [jugada(20, "A")] })).toThrow(ArbreError);
     expect(() => reprodueix(base(), { llavor: 1, historial: [jugada(10, "Z")] })).toThrow(/opció/);
   });
+
+  it("activa els triggers amb l'estat posterior a la decisió i no repeteix la situació", () => {
+    const arbre = arbreDeProva({ torns: 5, aleatori: false, situacions: [10, 20, 30, 50, 60] });
+    arbre.situacions.push(
+      { situacio: 50, opcions: { A: opcio({}), B: opcio({}) } },
+      { situacio: 60, opcions: { A: opcio({}), B: opcio({}) } },
+    );
+    arbre.situacions[0]!.opcions.A = opcio(
+      { economia: -2 },
+      { etiquetes: ["soroll"], diferits: [{ despres: 2, situacio: 40, per: "Ve de 10A." }] },
+    );
+    const trigger = {
+      si: { indicador: "economia", menorQue: 45 },
+      per: "L'economia ha baixat.",
+      situacio: 40,
+    } as const;
+    const b = base(arbre, [trigger]);
+
+    const sim = reprodueix(b, {
+      llavor: 1,
+      historial: [jugada(10, "A"), jugada(40, "A"), jugada(20, "A"), jugada(30, "A"), jugada(50, "A")],
+    });
+
+    expect(sim.torns.map((t) => t.situacio)).toEqual([10, 40, 20, 30, 50]);
+    expect(sim.torns.filter((t) => t.situacio === 40)).toHaveLength(1);
+    expect(sim.seguent).toBeNull();
+  });
 });
 
 describe("mandat a l'atzar", () => {
@@ -320,6 +352,61 @@ describe("arbre real (content/arbre.json)", () => {
     expect(senseVoreraLliure).toMatchObject({ impactes: { accessibilitat: -1, descans: -2 }, regles: [] });
     expect(ambVoreraLliure.impactes).toMatchObject({ accessibilitat: 0, descans: -2 });
     expect(ambVoreraLliure.regles).toHaveLength(1);
+  });
+
+  it("activa la festa amb convivència alta i les opcions canvien convivència, economia i espai", async () => {
+    const { content, arbre, triggers } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
+    const fix = {
+      ...arbre,
+      mandat: { ...arbre.mandat, torns: 2, aleatori: false, situacions: [2, 16] },
+    };
+    fix.situacions.find((s) => s.situacio === 2)!.opcions.A!.impactesBase = {
+      descans: 1,
+      accessibilitat: 0,
+      economia: 1,
+      vidaSocial: 0,
+      espaiCuidat: 1,
+    };
+    const b: Base = {
+      arbre: fix,
+      perfils: content.perfils,
+      indicadors: content.indicadors,
+      triggers: triggers.map(({ si, per, situacio }) => ({ si, per, situacio: situacio.id })),
+    };
+    const inici = reprodueix(b, { llavor: 1, historial: [jugada(2, "A")] });
+
+    expect(inici.convivencia).toBeGreaterThan(60);
+    expect(inici.seguent).toMatchObject({ situacio: 52 });
+
+    const resultats = ["A", "B", "C"].map((opcio) =>
+      reprodueix(b, { llavor: 1, historial: [jugada(2, "A"), jugada(52, opcio)] }).torns[1]!,
+    );
+    expect(new Set(resultats.map((torn) => torn.resultat.convivencia.despres.valor)).size).toBeGreaterThan(1);
+    expect(new Set(resultats.map((torn) => torn.resultat.indicadors.despres.economia)).size).toBeGreaterThan(1);
+    expect(new Set(resultats.map((torn) => torn.resultat.indicadors.despres.espaiCuidat)).size).toBeGreaterThan(1);
+  });
+
+  it("activa la situació dels impostos quan l'economia baixa de 40", async () => {
+    const { content, arbre, triggers } = await loadGame(path.resolve(import.meta.dirname, "../../content"));
+    const fix = { ...arbre, mandat: { ...arbre.mandat, aleatori: false, situacions: [16, 2, 6, 21] } };
+    const indicadors = content.indicadors.map((indicador) =>
+      indicador.id === "economia" ? { ...indicador, valorInicial: 45 } : indicador,
+    );
+    const b: Base = {
+      arbre: fix,
+      perfils: content.perfils,
+      indicadors,
+      triggers: triggers.map(({ si, per, situacio }) => ({ si, per, situacio: situacio.id })),
+    };
+
+    const sim = reprodueix(b, { llavor: 1, historial: [jugada(16, "A")] });
+
+    expect(sim.estat.indicadors.economia).toBe(35);
+    expect(sim.seguent).toMatchObject({
+      torn: 2,
+      situacio: 51,
+      diferit: { per: "La despesa de la nova actuació ha fet baixar l'economia del barri. Ara cal decidir com es finança." },
+    });
   });
 
   it("«Terrasses fins tard» B posa a la cua «Música nocturna» dos torns després", async () => {

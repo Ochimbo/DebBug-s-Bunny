@@ -9,6 +9,7 @@ import { createReactionsService } from "../src/ai/reactions.js";
 import { createVeiService } from "../src/ai/veiPersonalitzat.js";
 import { createApp } from "../src/app.js";
 import type { Actuacio, Arbre } from "../src/content/arbre.js";
+import type { TriggerRule } from "../src/content/triggers.js";
 import { loadGame } from "../src/content/loadContent.js";
 import type { GameContent } from "../src/content/schemas.js";
 import { VEI_PERSONALITZAT_ID, type SeleccioVei, type VeiPersonalitzat } from "../src/content/veiPersonalitzat.js";
@@ -25,9 +26,12 @@ describe("API", () => {
   let content: GameContent;
   let arbre: Arbre;
   let actuacions: Actuacio[];
+  let triggers: TriggerRule[];
 
   beforeAll(async () => {
-    ({ content, arbre, actuacions } = await loadGame(CONTENT_DIR));
+    const loaded = await loadGame(CONTENT_DIR);
+    ({ content, arbre, actuacions } = loaded);
+    triggers = loaded.triggers.map(({ si, per, situacio }) => ({ si, per, situacio: situacio.id }));
   });
 
   /** App amb el joc de veritat. Sense proveïdor, la IA respon amb la reserva. */
@@ -38,6 +42,7 @@ describe("API", () => {
       propostaProvider?: LlmProvider | null;
       veiProvider?: LlmProvider | null;
       limitDecisions?: { finestraMs: number; max: number };
+      triggers?: TriggerRule[];
     } = {},
   ) => {
     const provider = options.provider ?? null;
@@ -73,12 +78,17 @@ describe("API", () => {
       content,
       corsOrigins: [ALLOWED_ORIGIN],
       ai: AI_STATUS,
-      torns: arbreDelJoc.mandat.torns,
+      torns: arbreDelJoc.mandat.torns + (options.triggers?.length ?? 0),
       vei: createVeiService({ provider: options.veiProvider ?? null, systemPrompt: "VEI", timeoutMs: 1000 }),
       ...(options.limitDecisions ? { limitDecisions: options.limitDecisions } : {}),
       partida: createPartidaService({
         content,
-        base: { arbre: arbreDelJoc, perfils: content.perfils, indicadors: content.indicadors },
+        base: {
+          arbre: arbreDelJoc,
+          perfils: content.perfils,
+          indicadors: content.indicadors,
+          triggers: options.triggers,
+        },
         reactions,
         intro,
         mediador,
@@ -303,6 +313,31 @@ describe("API", () => {
   });
 
   describe("POST /api/decision", () => {
+    it("mostra el trigger de la festa quan s'activa al final del mandat i accepta el torn extra", async () => {
+      const festa = triggers.find((trigger) => trigger.situacio === 52)!;
+      const a = app({ ordreFix: [20, 48, 35, 49], triggers: [festa] });
+      let partida: PartidaApi = { llavor: LLAVOR, historial: [] };
+
+      for (const opcioId of ["c", "c", "a", "a"]) {
+        const res = await decideix(a, partida, opcioId);
+        expect(res.status).toBe(200);
+        partida = res.body.partida;
+      }
+
+      const finalOrdinari = await request(a).post("/api/partida").send({ partida });
+      expect(finalOrdinari.body.seguent).toMatchObject({
+        torn: 5,
+        torns: 5,
+        situacioId: "situacio-52",
+        diferit: { per: "La convivència al barri és bona i hi ha ganes de celebrar-ho plegats." },
+      });
+
+      const festaJugable = await decideix(a, partida, "b");
+      expect(festaJugable.status).toBe(200);
+      expect(festaJugable.body.partida.historial).toHaveLength(5);
+      expect(festaJugable.body.seguent).toBeNull();
+    });
+
     it("aplica els impactes de l'arbre i avança la partida, encara que la IA sigui de reserva", async () => {
       const a = app({ ordreFix: [2, 16, 6, 21] });
       const inici = (await request(a).post("/api/partida").send({})).body;

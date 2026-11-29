@@ -2121,6 +2121,34 @@
           ]
         }
       }
+    },
+    {
+      "situacio": 51,
+      "opcions": {
+        "A": {
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": -1, "espaiCuidat": 0 }
+        },
+        "B": {
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 }
+        },
+        "C": {
+          "impactesBase": { "descans": -1, "accessibilitat": -1, "economia": 1, "vidaSocial": -1, "espaiCuidat": -1 }
+        }
+      }
+    },
+    {
+      "situacio": 52,
+      "opcions": {
+        "A": {
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 2, "espaiCuidat": -2 }
+        },
+        "B": {
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": -1, "vidaSocial": 1, "espaiCuidat": 2 }
+        },
+        "C": {
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 }
+        }
+      }
     }
   ]
 }

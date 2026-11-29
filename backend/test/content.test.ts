@@ -18,6 +18,7 @@ const FIXTURE_FILES = {
   library: "hackeps_50_situacions.json",
   arbre: "arbre.json",
   actuacions: "actuacions.json",
+  triggers: "situacions_triggers.json",
 } as const;
 
 /** Copia el contingut real a una carpeta temporal, aplicant-hi canvis per fitxer. */
@@ -92,10 +93,10 @@ describe("loadContent amb el contingut real", () => {
 
   it("inclou tota la biblioteca al mandat i carrega el text de cada situació i opció", async () => {
     const library = librarySchema.parse(await readRealJson(FIXTURE_FILES.library));
-    const { content, arbre } = await loadGame(REAL_CONTENT_DIR);
+    const { content, arbre, triggers } = await loadGame(REAL_CONTENT_DIR);
 
     expect(new Set(arbre.mandat.situacions)).toEqual(new Set(library.map((s) => s.id)));
-    expect(content.situacions).toHaveLength(library.length);
+    expect(content.situacions).toHaveLength(library.length + 2);
     const byId = new Map(content.situacions.map((s) => [s.id, s]));
     for (const s of library) {
       expect(byId.get(`situacio-${s.id}`)).toMatchObject({
@@ -105,6 +106,21 @@ describe("loadContent amb el contingut real", () => {
         opcions: s.opcions.map((o) => ({ id: o.id.toLowerCase(), text: o.accio })),
       });
     }
+    expect(content.situacions.find((s) => s.id === "situacio-51")?.titol).toBe("Com finançar la nova actuació?");
+    expect(content.situacions.find((s) => s.id === "situacio-52")?.titol).toBe(
+      "Una festa per celebrar la convivència",
+    );
+    expect(triggers).toHaveLength(2);
+    expect(triggers[0]).toMatchObject({
+      id: "economia-per-sota-del-llindar",
+      si: { indicador: "economia", menorQue: 40 },
+      situacio: { id: 51 },
+    });
+    expect(triggers[1]).toMatchObject({
+      id: "festa-amb-bona-convivencia",
+      si: { indicador: "convivencia", majorQue: 60 },
+      situacio: { id: 52 },
+    });
   });
 });
 
@@ -193,6 +209,27 @@ describe("loadContent amb contingut invàlid", () => {
     await expect(loadContent(dir)).rejects.toThrow(/perfil desconegut «turista»/);
   });
 
+  it("rebutja una situació activada per trigger amb dades incompletes", async () => {
+    const triggers = (await readRealJson(FIXTURE_FILES.triggers)) as {
+      triggers: Array<Record<string, unknown>>;
+    };
+    const situation = triggers.triggers[0]!.situacio as Record<string, unknown>;
+    delete situation.perfils;
+    await writeFixture(dir, { triggers });
+
+    await expect(loadGame(dir)).rejects.toThrow(/situacions_triggers\.json/);
+  });
+
+  it("rebutja una situació de trigger que no té fitxa a l'arbre", async () => {
+    const triggers = (await readRealJson(FIXTURE_FILES.triggers)) as {
+      triggers: Array<{ situacio: { id: number } }>;
+    };
+    triggers.triggers[0]!.situacio.id = 999;
+    await writeFixture(dir, { triggers });
+
+    await expect(loadGame(dir)).rejects.toThrow(/situacions_triggers\.json[\s\S]*no és a l'arbre/);
+  });
+
   it("rebutja un arbre amb una etiqueta que no és a actuacions.json", async () => {
     const actuacions = (await readRealJson(FIXTURE_FILES.actuacions)) as { actuacions: Array<{ id: string }> };
     actuacions.actuacions = actuacions.actuacions.filter((a) => a.id !== "terrasses-cada-dia");
@@ -206,5 +243,12 @@ describe("loadContent amb contingut invàlid", () => {
     await writeFile(path.join(dir, "profiles.json"), "{ això no és json");
 
     await expect(loadContent(dir)).rejects.toThrow(/profiles\.json/);
+  });
+
+  it("rebutja el JSON mal format del fitxer de triggers", async () => {
+    await writeFixture(dir);
+    await writeFile(path.join(dir, FIXTURE_FILES.triggers), "{ això no és json");
+
+    await expect(loadGame(dir)).rejects.toThrow(/situacions_triggers\.json/);
   });
 });

@@ -62,7 +62,14 @@ export async function createRuntime(
   const contentDir = config.contentDir
     ? path.resolve(BACKEND_DIR, config.contentDir)
     : DEFAULT_CONTENT_DIR;
-  const [{ content, arbre, actuacions }, reactionsPrompt, introPrompt, mediadorPrompt, propostaPrompt, veiPrompt] =
+  const [
+    { content, arbre, actuacions, triggers },
+    reactionsPrompt,
+    introPrompt,
+    mediadorPrompt,
+    propostaPrompt,
+    veiPrompt,
+  ] =
     await Promise.all([
     loadGame(contentDir),
     loadReactionsPrompt(contentDir),
@@ -120,7 +127,17 @@ export async function createRuntime(
     timeoutMs: config.ai.timeoutMs,
   });
 
-  const base: Base = { arbre: arbrePartida, perfils: content.perfils, indicadors: content.indicadors };
+  const base: Base = {
+    arbre: arbrePartida,
+    perfils: content.perfils,
+    indicadors: content.indicadors,
+    triggers: triggers.map(({ si, per, situacio }) => ({ si, per, situacio: situacio.id })),
+  };
+  const diferitsPossibles = arbrePartida.situacions.reduce(
+    (total, situacio) =>
+      total + Object.values(situacio.opcions).reduce((sum, opcio) => sum + (opcio.diferits?.length ?? 0), 0),
+    0,
+  );
 
   return {
     config,
@@ -129,7 +146,7 @@ export async function createRuntime(
     ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
     partida: createPartidaService({ content, base, reactions, intro, mediador, propostes }),
     vei: createVeiService({ provider, systemPrompt: veiPrompt, timeoutMs: config.ai.timeoutMs }),
-    torns: arbre.mandat.torns,
+    torns: arbrePartida.mandat.torns + triggers.length + diferitsPossibles,
     decide: createDecider({ content, reactions }),
   };
 }

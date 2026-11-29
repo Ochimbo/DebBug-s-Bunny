@@ -1,0 +1,122 @@
+{
+  "triggers": [
+    {
+      "id": "economia-per-sota-del-llindar",
+      "si": {
+        "indicador": "economia",
+        "menorQue": 40
+      },
+      "per": "La despesa de la nova actuació ha fet baixar l'economia del barri. Ara cal decidir com es finança.",
+      "situacio": {
+        "id": 51,
+        "categoria": "Gestió urbana i sostenibilitat",
+        "titol": "Com finançar la nova actuació?",
+        "situacio": "El cost de la novetat ha reduït els recursos municipals. Cal decidir si s'apugen els impostos, es fa l'actuació per fases o es retallen altres serveis.",
+        "perfils": [
+          { "id": "veina", "nom": "Veïna" },
+          { "id": "jove", "nom": "Jove" },
+          { "id": "comerciant", "nom": "Comerciant" },
+          { "id": "gran", "nom": "Persona gran" },
+          { "id": "mobilitatReduida", "nom": "Persona amb mobilitat reduïda" }
+        ],
+        "opcions": [
+          {
+            "id": "A",
+            "accio": "Apujar temporalment els impostos municipals per finançar la novetat",
+            "impactes": {
+              "veina": -1,
+              "jove": -2,
+              "comerciant": -2,
+              "gran": -1,
+              "mobilitatReduida": -1
+            },
+            "consequencia": "S'obtenen recursos per mantenir la novetat, però les llars i els negocis assumeixen més càrrega fiscal."
+          },
+          {
+            "id": "B",
+            "accio": "Fer la novetat per fases i repartir-ne la despesa en diversos anys",
+            "impactes": {
+              "veina": 0,
+              "jove": 0,
+              "comerciant": 0,
+              "gran": 0,
+              "mobilitatReduida": 0
+            },
+            "consequencia": "La despesa es reparteix i es redueix la pressió immediata, però alguns beneficis de la novetat trigaran més a arribar."
+          },
+          {
+            "id": "C",
+            "accio": "Retallar el manteniment d'altres serveis per assumir la despesa",
+            "impactes": {
+              "veina": -1,
+              "jove": -1,
+              "comerciant": -1,
+              "gran": -2,
+              "mobilitatReduida": -2
+            },
+            "consequencia": "No s'apugen els impostos, però altres serveis del barri poden empitjorar mentre es paga la novetat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "festa-amb-bona-convivencia",
+      "si": {
+        "indicador": "convivencia",
+        "majorQue": 60
+      },
+      "per": "La convivència al barri és bona i hi ha ganes de celebrar-ho plegats.",
+      "situacio": {
+        "id": 52,
+        "categoria": "Ús de l'espai públic",
+        "titol": "Una festa per celebrar la convivència",
+        "situacio": "La bona convivència al barri convida a organitzar una festa. Cal decidir quin format tindrà i com es cuidaran l'economia local i l'espai públic.",
+        "perfils": [
+          { "id": "veina", "nom": "Veïna" },
+          { "id": "jove", "nom": "Jove" },
+          { "id": "comerciant", "nom": "Comerciant" },
+          { "id": "gran", "nom": "Persona gran" },
+          { "id": "mobilitatReduida", "nom": "Persona amb mobilitat reduïda" }
+        ],
+        "opcions": [
+          {
+            "id": "A",
+            "accio": "Organitzar una gran festa amb paradetes locals, música i activitats fins tard",
+            "impactes": {
+              "veina": -1,
+              "jove": 2,
+              "comerciant": 2,
+              "gran": -2,
+              "mobilitatReduida": 1
+            },
+            "consequencia": "Les paradetes i l'afluència poden afavorir l'economia local i la festa compartida, però la música fins tard i l'ús intensiu de la plaça poden generar molèsties i deixar brutícia."
+          },
+          {
+            "id": "B",
+            "accio": "Fer una festa de petit format, amb productes del barri, horari acotat i neteja compartida",
+            "impactes": {
+              "veina": 1,
+              "jove": 1,
+              "comerciant": 1,
+              "gran": 2,
+              "mobilitatReduida": 2
+            },
+            "consequencia": "L'horari i la cura compartida ajuden a mantenir la plaça en bon estat i faciliten que tothom hi participi; el format més petit limita l'impuls econòmic de la festa."
+          },
+          {
+            "id": "C",
+            "accio": "Fer una festa gratuïta i inclusiva amb tallers, sense música amplificada",
+            "impactes": {
+              "veina": 2,
+              "jove": 2,
+              "comerciant": -1,
+              "gran": 2,
+              "mobilitatReduida": 2
+            },
+            "consequencia": "Els tallers gratuïts faciliten la participació i redueixen el soroll i l'impacte sobre la plaça, però l'activitat pot generar menys ingressos als comerços."
+          }
+        ]
+      }
+    }
+  ]
+}

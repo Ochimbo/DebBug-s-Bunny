@@ -304,7 +304,7 @@ export function createPartidaService(deps: {
   const seguentApi = (seguent: Seguent | null): SeguentApi | null =>
     seguent && {
       torn: seguent.torn,
-      torns,
+      torns: Math.max(torns, seguent.torn),
       situacioId: scenarioIdFor(seguent.situacio),
       ...(seguent.diferit ? { diferit: diferitApi(seguent.diferit) } : {}),
     };
