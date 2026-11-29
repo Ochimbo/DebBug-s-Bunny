@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Plaça · Convivència en joc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  /* Colors de l'app (frontend/src/theme.ts). */
+  :root {
+    --tinta: #2B2420; --tinta-suau: #5E5148; --pedra: #F1E7D3; --pedra-clara: #FBF6EA;
+    --teula: #B4553C; --teula-fosca: #8E3A28; --ocre: #C8913F; --segre: #34586A; --alzina: #3F6B5A; --horta: #7A8A3E;
+    --titol: "Alegreya SC", Cambria, Georgia, serif;
+    --text: "Alegreya Sans", Calibri, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--tinta); overflow: hidden; }
+  body { font-family: var(--text); color: var(--tinta); }
+
+  /* Escenari de 1280 × 720 escalat a la finestra. */
+  .escenari { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center; }
+  .diapo { position: absolute; inset: 0; overflow: hidden; background: var(--pedra); visibility: hidden; opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), clip-path .8s cubic-bezier(.6,0,.2,1), visibility 0s linear .8s; }
+  .diapo.fosca { background: var(--tinta); color: var(--pedra-clara); }
+  .diapo.actiu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; z-index: 2; }
+  /* Transicions d'entrada, com les del PowerPoint. */
+  .diapo[data-t="push"] { transform: translateY(60px); }
+  .diapo[data-t="cover"] { transform: translateX(120px); }
+  .diapo[data-t="wipe"] { clip-path: inset(0 100% 0 0); opacity: 1; }
+  .diapo[data-t="wipe"].actiu { clip-path: inset(0 0 0 0); }
+  .diapo.actiu[data-t] { transform: none; }
+
+  /* Entrades animades escalonades: --i és l'ordre dins la diapositiva. */
+  .a { opacity: 0; }
+  .actiu .a { animation: puja .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.25s + var(--i, 0) * .32s); }
+  .actiu .a.esvaeix { animation-name: esvaeix; }
+  .actiu .a.creix { animation-name: creix; animation-timing-function: cubic-bezier(.3,1.4,.5,1); }
+  @keyframes puja { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes esvaeix { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes creix { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+  .titol { position: absolute; left: 58px; right: 58px; top: 34px; margin: 0; font-family: var(--titol); font-weight: 700; font-size: 44px; line-height: 1.1; text-align: center; }
+  .peu { position: absolute; left: 58px; right: 58px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: var(--tinta-suau); }
+  .fosca .peu { color: var(--pedra); }
+  .targeta { position: absolute; background: var(--pedra-clara); border-radius: 14px; box-shadow: 0 4px 14px rgba(43,36,32,.16); }
+  .fosca .targeta { background: var(--tinta-suau); box-shadow: none; }
+  .cercle { display: grid; place-items: center; border-radius: 50%; flex: none; }
+  .cercle img { width: 56%; height: 56%; }
+  h3 { margin: 0; font-family: var(--titol); font-size: 22px; line-height: 1.15; }
+  p { margin: 0; }
+
+  /* 1. Portada */
+  .portada { background: var(--tinta); color: var(--pedra-clara); }
+  .portada .foto { position: absolute; right: 0; top: 0; width: 52%; height: 100%; object-fit: cover; }
+  /* Fundit d'entrada i, després, un zoom lent continu (les dues animacions alhora). */
+  .actiu .a.kenburns { animation: esvaeix .9s ease .25s both, kenburns 16s ease-in-out 1.1s infinite alternate; }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.5%, 1%); } }
+  .portada .contingut { position: absolute; left: 70px; top: 100px; width: 520px; }
+  .portada .icona-app { width: 118px; height: 118px; border-radius: 26px; }
+  .portada h1 { margin: 26px 0 0; font-family: var(--titol); font-size: 92px; line-height: 1; }
+  .portada .sub { margin-top: 12px; font-family: var(--titol); font-size: 36px; color: var(--ocre); }
+  .portada .lema { margin-top: 22px; font-size: 23px; line-height: 1.35; color: var(--pedra); }
+  .portada .equip { position: absolute; left: 70px; bottom: 50px; display: flex; align-items: center; gap: 14px; font-size: 17px; color: var(--pedra); }
+  .portada .equip img { width: 60px; height: 60px; }
+
+  /* 2. El repte */
+  .conflicte { left: 58px; width: 600px; height: 128px; display: flex; align-items: center; gap: 22px; padding: 0 26px; }
+  .conflicte .cercle { width: 80px; height: 80px; }
+  .conflicte p { margin-top: 6px; font-size: 18px; color: var(--tinta-suau); }
+  .resposta { left: 700px; top: 150px; width: 522px; height: 432px; background: var(--tinta) !important; color: var(--pedra-clara); padding: 30px 32px; }
+  .resposta .etiqueta { font-weight: 700; font-size: 18px; color: var(--ocre); }
+  .resposta .gran { margin-top: 10px; font-family: var(--titol); font-weight: 700; font-size: 31px; line-height: 1.2; }
+  .veins { position: absolute; left: 32px; right: 32px; bottom: 60px; display: flex; justify-content: space-between; }
+  .veins figure { margin: 0; width: 84px; text-align: center; font-size: 14px; color: var(--pedra); }
+  .veins img { width: 84px; display: block; }
+  .veins figcaption { margin-top: 6px; }
+  .resposta .nota { position: absolute; left: 32px; right: 32px; bottom: 22px; font-size: 14px; color: var(--pedra); }
+
+  /* 3. Com es juga */
+  .passos { position: absolute; left: 58px; right: 58px; top: 160px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; text-align: center; }
+  .pas { position: relative; }
+  .pas .cercle { width: 104px; height: 104px; margin: 0 auto 18px; }
+  .pas h3 { font-size: 24px; }
+  .pas p { margin-top: 8px; font-size: 17px; line-height: 1.3; color: var(--tinta-suau); }
+  .pas + .pas::before { content: ""; position: absolute; top: 52px; right: calc(50% + 62px); width: calc(100% - 98px); border-top: 3px dashed var(--tinta-suau); opacity: .6; }
+  .xifres { position: absolute; left: 58px; right: 58px; bottom: 74px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .xifra { position: static; background: var(--tinta) !important; color: var(--pedra-clara); display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+  .xifra b { font-family: var(--titol); font-size: 58px; line-height: 1; color: var(--ocre); }
+  .xifra span { font-size: 21px; }
+
+  /* 4. La IA */
+  .papers { position: absolute; left: 58px; top: 150px; width: 820px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .paper { position: static; display: flex; gap: 20px; padding: 24px; min-height: 176px; }
+  .paper .cercle { width: 78px; height: 78px; }
+  .paper p { margin-top: 8px; font-size: 17px; line-height: 1.35; color: var(--pedra); }
+  .codi { left: 902px; top: 150px; width: 320px; height: 374px; background: var(--teula-fosca) !important; text-align: center; padding: 30px 26px; }
+  .codi .cercle { width: 104px; height: 104px; margin: 0 auto 22px; background: var(--tinta); }
+  .codi p { margin-top: 12px; font-size: 17px; line-height: 1.35; color: var(--pedra); }
+  .linia { position: absolute; display: flex; align-items: center; gap: 16px; font-size: 18px; color: var(--pedra); }
+  .linia .cercle { width: 54px; height: 54px; }
+
+  /* 5. Plaça viva */
+  .captura { position: absolute; left: 58px; top: 150px; width: 620px; border-radius: 12px; box-shadow: 0 6px 20px rgba(43,36,32,.2); }
+  .disseny { position: absolute; left: 58px; top: 520px; width: 620px; font-size: 19px; font-style: italic; color: var(--teula-fosca); }
+  .punts { position: absolute; left: 730px; top: 150px; width: 492px; display: grid; gap: 24px; }
+  .punt { display: flex; gap: 20px; align-items: flex-start; }
+  .punt .cercle { width: 72px; height: 72px; }
+  .punt p { margin-top: 5px; font-size: 18px; line-height: 1.35; color: var(--tinta-suau); }
+
+  /* 6. Gràcies */
+  .final { background: var(--tinta); color: var(--pedra-clara); text-align: center; }
+  .final .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .final .vel { position: absolute; inset: 0; background: rgba(43,36,32,.6); }
+  .final .contingut { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .final .icona-app { width: 112px; height: 112px; border-radius: 26px; }
+  .final h2 { margin: 22px 0 0; font-family: var(--titol); font-size: 104px; line-height: 1; }
+  .final .lema { margin-top: 14px; font-family: var(--titol); font-size: 40px; color: var(--ocre); }
+  .final .logo { width: 78px; margin-top: 34px; }
+  .final .equip { margin-top: 10px; font-size: 20px; color: var(--pedra); }
+
+  /* Controls: barra de progrés, comptador, cronòmetre i notes. */
+  /* Els controls s'amaguen sols al cap d'una estona sense moure el ratolí. */
+  body.quiet .estat, body.quiet .ajuda { opacity: 0 !important; pointer-events: none; }
+  .estat, .ajuda { transition: opacity .4s ease; }
+  .progres { position: fixed; left: 0; bottom: 0; height: 5px; background: var(--ocre); transition: width .5s ease; z-index: 10; }
+  .estat { position: fixed; right: 16px; bottom: 14px; display: flex; gap: 12px; align-items: center; font: 14px var(--text); color: var(--pedra); opacity: .55; z-index: 10; }
+  .estat:hover, .estat:focus-within { opacity: 1; }
+  .estat button { font: inherit; color: inherit; background: rgba(251,246,234,.12); border: 1px solid rgba(251,246,234,.3); border-radius: 8px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+  .estat .temps.passat { color: var(--ocre); font-weight: 700; }
+  .notes { position: fixed; left: 16px; right: 16px; bottom: 56px; max-width: 900px; margin: 0 auto; padding: 16px 20px; border-radius: 12px; background: rgba(43,36,32,.94); color: var(--pedra-clara); font-size: 18px; line-height: 1.45; z-index: 11; display: none; }
+  .notes.visible { display: block; }
+  .ajuda { position: fixed; left: 16px; bottom: 14px; font: 13px var(--text); color: var(--pedra); opacity: .45; z-index: 10; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diapo, .progres { transition: none !important; }
+    .a, .actiu .a { animation: none !important; opacity: 1 !important; }
+    .actiu .a.kenburns { animation: none; }
+    .diapo[data-t] { transform: none; clip-path: none; }
+  }
+</style>
+</head>
+<body>
+<main class="escenari" id="escenari" aria-roledescription="presentació" aria-label="La Plaça · Convivència en joc">
+
+  <!-- 1. Portada (0:00–0:15) -->
+  <section class="diapo portada" data-t="fade" aria-label="Portada" data-notes="[0:00–0:15] Som DebBug's Bunny i us presentem La Plaça, per al repte de La Paeria «Convivència en joc». Mentre parlem, a la pantalla del costat anirem jugant una partida en directe.">
+    <img class="foto kenburns a esvaeix" style="--i:0" src="img/placa-dia.jpg" alt="La plaça de Sant Joan de Lleida dibuixada, amb els veïns passejant">
+    <div class="contingut">
+      <img class="icona-app a creix" style="--i:1" src="img/icona-app.png" alt="Icona de La Plaça: el rosetó de la convivència">
+      <h1 class="a" style="--i:2">La Plaça</h1>
+      <p class="sub a" style="--i:3">Convivència en joc</p>
+      <p class="lema a" style="--i:4">Un joc per decidir com es comparteix l'espai públic de Lleida, i veure com ho viu cada veí.</p>
+    </div>
+    <div class="equip a esvaeix" style="--i:5"><img src="img/logo.png" alt="Logo de DebBug's Bunny">DebBug's Bunny · HackEPS 2026 · Repte de La Paeria</div>
+  </section>
+
+  <!-- 2. El repte i la resposta (0:15–0:45) -->
+  <section class="diapo" data-t="push" aria-label="El repte" data-notes="[0:15–0:45] A la plaça hi conviu gent amb necessitats molt diferents, i el que va bé a uns molesta uns altres. La Plaça et posa a decidir, i cinc veïns reaccionen a cada decisió: la Núria, infermera que vol dormir; l'Arnau, jove; la Carme, que té el bar; la Rosa, gran; i en Jordi, en cadira de rodes. També pots crear el teu propi veí. (Demo: pantalla dels veïns.)">
+    <h2 class="titol">Una mateixa decisió no afecta tothom igual</h2>
+    <div class="targeta conflicte a" style="--i:0; top:150px"><div class="cercle" style="background:var(--segre)"><img src="img/ic-ind-descans.png" alt=""></div><div><h3>Música a la plaça a les 23 h</h3><p>El veïnat vol dormir; el jovent, un lloc on trobar-se.</p></div></div>
+    <div class="targeta conflicte a" style="--i:1; top:302px"><div class="cercle" style="background:var(--ocre)"><img src="img/ic-ind-economia.png" alt=""></div><div><h3>Terrasses que ocupen la vorera</h3><p>El bar hi guanya; qui va en cadira de rodes no hi passa.</p></div></div>
+    <div class="targeta conflicte a" style="--i:2; top:454px"><div class="cercle" style="background:var(--alzina)"><img src="img/ic-ind-accessibilitat.png" alt=""></div><div><h3>Obres a primera hora</h3><p>Arreglen el carrer, però desperten tot el barri.</p></div></div>
+    <div class="targeta resposta a creix" style="--i:3">
+      <p class="etiqueta">La nostra resposta</p>
+      <p class="gran">Tu decideixes com es comparteix la plaça, i cada veí et diu com ho viu.</p>
+      <div class="veins">
+        <figure class="a" style="--i:4"><img src="img/retrat-veina.png" alt="Retrat de la Núria"><figcaption>Núria</figcaption></figure>
+        <figure class="a" style="--i:5"><img src="img/retrat-jove.png" alt="Retrat de l'Arnau"><figcaption>Arnau</figcaption></figure>
+        <figure class="a" style="--i:6"><img src="img/retrat-comerciant.png" alt="Retrat de la Carme"><figcaption>Carme</figcaption></figure>
+        <figure class="a" style="--i:7"><img src="img/retrat-gran.png" alt="Retrat de la Rosa"><figcaption>Rosa</figcaption></figure>
+        <figure class="a" style="--i:8"><img src="img/retrat-mobilitatReduida.png" alt="Retrat d'en Jordi"><figcaption>Jordi</figcaption></figure>
+      </div>
+      <p class="nota a esvaeix" style="--i:9">Veïna, jove, comerciant, persona gran i persona amb mobilitat reduïda, i el veí que creïs tu.</p>
+    </div>
+    <div class="peu"><span>La Plaça · DebBug's Bunny · HackEPS 2026</span><span>2</span></div>
+  </section>
+
+  <!-- 3. Com es juga (0:45–1:20) -->
+  <section class="diapo" data-t="push" aria-label="Com es juga" data-notes="[0:45–1:20] Cada partida té quatre torns. Arriba una situació, tries una de les tres opcions o escrius la teva proposta, i la plaça reacciona: cada veí opina i els indicadors canvien. La convivència baixa si algú queda massa enrere. Al final veus el camí de la partida i què hauria passat amb altres decisions. Hi ha 50 situacions en 10 categories. (Demo: decidir una situació.)">
+    <h2 class="titol">Una partida: quatre torns i un camí</h2>
+    <div class="passos">
+      <div class="pas a" style="--i:0"><div class="cercle" style="background:var(--segre)"><img src="img/ic-situacio.png" alt=""></div><h3>Situació</h3><p>Un conflicte real de la plaça.</p></div>
+      <div class="pas a" style="--i:1"><div class="cercle" style="background:var(--teula)"><img src="img/ic-toc.png" alt=""></div><h3>Decisió</h3><p>Tries una opció o escrius la teva proposta.</p></div>
+      <div class="pas a" style="--i:2"><div class="cercle" style="background:var(--ocre)"><img src="img/ic-ia.png" alt=""></div><h3>Reaccions</h3><p>Cada veí opina amb la seva veu.</p></div>
+      <div class="pas a" style="--i:3"><div class="cercle" style="background:var(--alzina)"><img src="img/ic-grafic.png" alt=""></div><h3>Indicadors</h3><p>Descans, accessibilitat, economia, vida social, espai, seguretat.</p></div>
+      <div class="pas a" style="--i:4"><div class="cercle" style="background:var(--teula-fosca)"><img src="img/ic-arbre.png" alt=""></div><h3>El camí final</h3><p>La teva partida i què hauria passat amb altres opcions.</p></div>
+    </div>
+    <div class="xifres">
+      <div class="targeta xifra a creix" style="--i:5"><b>50</b><span>situacions</span></div>
+      <div class="targeta xifra a creix" style="--i:6"><b>10</b><span>categories</span></div>
+      <div class="targeta xifra a creix" style="--i:7"><b>7</b><span>indicadors</span></div>
+      <div class="targeta xifra a creix" style="--i:8"><b>4</b><span>torns</span></div>
+    </div>
+    <div class="peu"><span>La Plaça · DebBug's Bunny · HackEPS 2026</span><span>3</span></div>
+  </section>
+
+  <!-- 4. La IA (1:20–1:55) -->
+  <section class="diapo fosca" data-t="fade" aria-label="La IA" data-notes="[1:20–1:55] La IA no és decorativa. Interpreta cada decisió en el seu context, dona veu a cada veí, valida les propostes que escrius i, al final, fa de mediadora i ho relaciona amb el Pacte per la Convivència. Però els números els fixa el codi: la sortida de la IA es valida i es limita. Si falla, el joc continua amb una resposta de reserva. (Demo: les reaccions dels veïns.)">
+    <h2 class="titol">La IA juga dins el bucle, no al marge</h2>
+    <div class="papers">
+      <div class="targeta paper a" style="--i:0"><div class="cercle" style="background:var(--ocre)"><img src="img/ic-ia.png" alt=""></div><div><h3>Interpreta la decisió</h3><p>La llegeix en el seu context i hi afegeix un matís per a cada veí.</p></div></div>
+      <div class="targeta paper a" style="--i:1"><div class="cercle" style="background:var(--teula)"><img src="img/ic-veu.png" alt=""></div><div><h3>Dona veu als veïns</h3><p>Cada personatge respon amb la seva manera de parlar i els seus arguments.</p></div></div>
+      <div class="targeta paper a" style="--i:2"><div class="cercle" style="background:var(--alzina)"><img src="img/ic-proposta.png" alt=""></div><div><h3>Valida propostes</h3><p>Si escrius la teva solució, comprova que té sentit i la converteix en una opció.</p></div></div>
+      <div class="targeta paper a" style="--i:3"><div class="cercle" style="background:var(--segre)"><img src="img/ic-mediador.png" alt=""></div><div><h3>Fa de mediadora</h3><p>Al final llegeix la partida i la relaciona amb el Pacte per la Convivència.</p></div></div>
+    </div>
+    <div class="targeta codi a" style="--i:4"><div class="cercle"><img src="img/ic-escut.png" alt=""></div><h3>El codi mana sobre els números</h3><p>La sortida de la IA es valida i es limita; les fórmules de satisfacció i convivència són fixes.</p></div>
+    <div class="linia a esvaeix" style="--i:5; left:58px; top:572px; width:800px"><div class="cercle" style="background:var(--ocre)"><img src="img/ic-temps.png" alt=""></div>Si la IA falla o triga més de 12 s, el joc continua amb una resposta de reserva i ho diu a la pantalla.</div>
+    <div class="linia a esvaeix" style="--i:6; left:902px; top:572px; width:320px"><div class="cercle" style="background:var(--teula)"><img src="img/ic-lab.png" alt=""></div>I un laboratori d'idees per provar solucions pròpies.</div>
+    <div class="peu"><span>La Plaça · DebBug's Bunny · HackEPS 2026</span><span>4</span></div>
+  </section>
+
+  <!-- 5. Una plaça viva i per a tothom (1:55–2:35) -->
+  <section class="diapo" data-t="cover" aria-label="Una plaça viva, pensada per a tothom" data-notes="[1:55–2:35] Hem volgut que la plaça es noti viva: és la plaça de Sant Joan, amb els veïns passejant, i les cares canvien segons com estan. Al mòbil, les reaccions arriben com una conversa. I és per a tothom: funciona amb lector de pantalla, respecta qui vol menys moviment, té el contrast comprovat i va a l'ordinador, al mòbil i com a APK. (Demo: mode fosc i la versió de mòbil.)">
+    <h2 class="titol">Una plaça viva, pensada per a tothom</h2>
+    <img class="captura a esvaeix" style="--i:0" src="img/reaccions.jpg" alt="Reaccions dels veïns: targetes a l'ordinador i conversa amb bafarades al mòbil">
+    <p class="disseny a esvaeix" style="--i:1">Disseny amb ànima de Lleida: colors de la Seu Vella, la Plana i el Segre, i retrats dins arcs romànics.</p>
+    <div class="punts">
+      <div class="punt a" style="--i:2"><div class="cercle" style="background:var(--segre)"><img src="img/ic-animacio.png" alt=""></div><div><h3>La plaça de Sant Joan, animada</h3><p>Els veïns hi passegen i posen cara segons com estan.</p></div></div>
+      <div class="punt a" style="--i:3"><div class="cercle" style="background:var(--teula)"><img src="img/ic-conversa.png" alt=""></div><div><h3>Una conversa al mòbil</h3><p>Les reaccions arriben com bafarades, per torns.</p></div></div>
+      <div class="punt a" style="--i:4"><div class="cercle" style="background:var(--alzina)"><img src="img/ic-accessible.png" alt=""></div><div><h3>Accessible</h3><p>Lector de pantalla, menys moviment, contrast comprovat i botons grans.</p></div></div>
+      <div class="punt a" style="--i:5"><div class="cercle" style="background:var(--ocre)"><img src="img/ic-dispositius.png" alt=""></div><div><h3>A tot arreu</h3><p>Ordinador, mòbil i APK d'Android, amb mode clar i fosc.</p></div></div>
+    </div>
+    <div class="peu"><span>La Plaça · DebBug's Bunny · HackEPS 2026</span><span>5</span></div>
+  </section>
+
+  <!-- 6. Gràcies (2:35–3:00) -->
+  <section class="diapo final" data-t="fade" aria-label="Gràcies" data-notes="[2:35–3:00] Això és La Plaça: decidir pensant en tothom. Som Ferran, Eloi, Eudald i Kiara, de DebBug's Bunny. Gràcies!">
+    <img class="foto kenburns a esvaeix" style="--i:0" src="img/placa-nit.jpg" alt="La plaça de Sant Joan de nit">
+    <div class="vel"></div>
+    <div class="contingut">
+      <img class="icona-app a creix" style="--i:1" src="img/icona-app.png" alt="Icona de La Plaça">
+      <h2 class="a" style="--i:2">Gràcies!</h2>
+      <p class="lema a" style="--i:3">La plaça és de tothom.</p>
+      <img class="logo a esvaeix" style="--i:4" src="img/logo.png" alt="Logo de DebBug's Bunny">
+      <p class="equip a esvaeix" style="--i:5">Ferran · Eloi · Eudald · Kiara — DebBug's Bunny · HackEPS 2026</p>
+    </div>
+  </section>
+</main>
+
+<div class="progres" id="progres" aria-hidden="true"></div>
+<div class="notes" id="notes" role="note" aria-live="polite"></div>
+<p class="ajuda" aria-hidden="true">← → per passar · N notes · F pantalla completa</p>
+<div class="estat">
+  <span class="temps" id="temps" title="Temps des de la primera diapositiva (objectiu: 3:00)">0:00 / 3:00</span>
+  <span id="comptador">1 / 6</span>
+  <button type="button" id="botoNotes" aria-pressed="false">Notes</button>
+  <button type="button" id="botoAnterior" aria-label="Diapositiva anterior">←</button>
+  <button type="button" id="botoSeguent" aria-label="Diapositiva següent">→</button>
+</div>
+<p class="sr" id="anunci" aria-live="polite"></p>
+
+<script>
+  const diapos = [...document.querySelectorAll(".diapo")];
+  const escenari = document.getElementById("escenari");
+  const notes = document.getElementById("notes");
+  const botoNotes = document.getElementById("botoNotes");
+  let actual = 0;
+  let inici = null;
+
+  // L'escenari de 1280 × 720 s'ajusta a la finestra sense deformar-se.
+  function escala() {
+    const f = Math.min(innerWidth / 1280, innerHeight / 720);
+    escenari.style.transform = `translate(-50%, -50%) scale(${f})`;
+  }
+
+  function mostra(n) {
+    actual = Math.max(0, Math.min(diapos.length - 1, n));
+    diapos.forEach((d, i) => {
+      const activa = i === actual;
+      d.classList.toggle("actiu", activa);
+      d.setAttribute("aria-hidden", String(!activa));
+      d.inert = !activa;
+    });
+    document.getElementById("progres").style.width = `${((actual + 1) / diapos.length) * 100}%`;
+    document.getElementById("comptador").textContent = `${actual + 1} / ${diapos.length}`;
+    notes.textContent = diapos[actual].dataset.notes || "";
+    document.getElementById("anunci").textContent = `Diapositiva ${actual + 1} de ${diapos.length}: ${diapos[actual].getAttribute("aria-label")}`;
+    history.replaceState(null, "", `#${actual + 1}`);
+    if (actual > 0 && inici === null) inici = Date.now();
+  }
+
+  // Cronòmetre: comença en passar de la portada; es posa en color si passa de 3 minuts.
+  setInterval(() => {
+    const s = inici === null ? 0 : Math.floor((Date.now() - inici) / 1000);
+    const el = document.getElementById("temps");
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} / 3:00`;
+    el.classList.toggle("passat", s > 180);
+  }, 500);
+
+  const alternaNotes = () => {
+    const visible = notes.classList.toggle("visible");
+    botoNotes.setAttribute("aria-pressed", String(visible));
+  };
+
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key) && e.target.tagName !== "BUTTON") { e.preventDefault(); mostra(actual + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); mostra(actual - 1); }
+    else if (e.key === "Home") mostra(0);
+    else if (e.key === "End") mostra(diapos.length - 1);
+    else if (e.key.toLowerCase() === "n") alternaNotes();
+    else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  });
+  escenari.addEventListener("click", (e) => mostra(actual + (e.clientX > innerWidth / 3 ? 1 : -1)));
+  document.getElementById("botoSeguent").addEventListener("click", () => mostra(actual + 1));
+  document.getElementById("botoAnterior").addEventListener("click", () => mostra(actual - 1));
+  botoNotes.addEventListener("click", alternaNotes);
+  addEventListener("resize", escala);
+  let repos;
+  const desperta = () => {
+    document.body.classList.remove("quiet");
+    clearTimeout(repos);
+    repos = setTimeout(() => { if (!document.querySelector(".estat:focus-within")) document.body.classList.add("quiet"); }, 2500);
+  };
+  ["mousemove", "touchstart", "focusin"].forEach((ev) => addEventListener(ev, desperta));
+  desperta();
+
+  escala();
+  mostra((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
