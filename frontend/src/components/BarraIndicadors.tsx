@@ -3,6 +3,7 @@ import { AccessibilityInfo, Text, View } from "react-native";
 import type { ImpactIndicatorId, Indicator, IndicatorValues } from "../api/types";
 import { LLINDAR_ALERTA, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
+import { useDisseny } from "../disseny";
 import { IconaIndicador } from "./IconaIndicador";
 
 /** Noms curts perquè càpiguen sota la icona. */
@@ -58,7 +59,7 @@ function Tendencia({ abans, valor }: { abans: number; valor: number }) {
   return <Text style={[styles.tendencia, { color }]}>{text}</Text>;
 }
 
-function Item({ id, nom, valor, abans, retard, senseMoviment, ample = 1 }: {
+function Item({ id, nom, valor, abans, retard, senseMoviment, ample = 1, mostrarNom }: {
   id: Indicator["id"];
   nom: string;
   valor: number;
@@ -67,14 +68,17 @@ function Item({ id, nom, valor, abans, retard, senseMoviment, ample = 1 }: {
   senseMoviment: boolean;
   /** Proporció d'amplada respecte de les altres icones (la convivència en necessita més per al nom). */
   ample?: number;
+  mostrarNom: boolean;
 }) {
   const styles = useStyles();
   return (
     <View style={[styles.item, { flex: ample }]} accessible accessibilityLabel={etiqueta(nom, valor, abans)}>
       <IconaIndicador id={id} valor={valor} valorAbans={abans} retard={retard} senseMoviment={senseMoviment} />
-      <Text style={styles.nom} numberOfLines={2}>
-        {NOM_CURT[id] ?? nom}
-      </Text>
+      {mostrarNom && (
+        <Text style={styles.nom} numberOfLines={2}>
+          {NOM_CURT[id] ?? nom}
+        </Text>
+      )}
       <Text style={styles.percentatge}>{Math.round(valor)}%</Text>
       {abans !== undefined && <Tendencia abans={abans} valor={valor} />}
     </View>
@@ -88,6 +92,7 @@ function Item({ id, nom, valor, abans, retard, senseMoviment, ample = 1 }: {
 export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Props) {
   const styles = useStyles();
   const senseMoviment = useSenseMoviment();
+  const { esAmple } = useDisseny();
   const impactes = indicadors.filter((i) => i.origen === "impactes");
   const conv = indicadors.find((i) => i.id === "convivencia");
   return (
@@ -103,6 +108,7 @@ export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Prop
             abans={abans?.valors[id]}
             retard={index * ESGLAO}
             senseMoviment={senseMoviment}
+            mostrarNom={esAmple}
           />
         );
       })}
@@ -117,6 +123,7 @@ export function BarraIndicadors({ indicadors, valors, convivencia, abans }: Prop
             retard={impactes.length * ESGLAO}
             ample={1.4}
             senseMoviment={senseMoviment}
+            mostrarNom={esAmple}
           />
         </>
       )}

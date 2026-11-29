@@ -1,5 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, FlatList, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  AccessibilityInfo,
+  Animated,
+  FlatList,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { IndicatorId } from "../api/types";
 import { Boto } from "../components/Boto";
@@ -45,7 +55,7 @@ interface Pagina {
   titol: string;
   text: string;
   /** Es crida en pintar la pàgina, amb els estils del tema actiu. */
-  visual: (estils: ReturnType<typeof useEstils>, esAmple: boolean) => ReactNode;
+  visual: (estils: ReturnType<typeof useEstils>, esAmple: boolean, compacte: boolean) => ReactNode;
 }
 
 const PAGINES: Pagina[] = [
@@ -93,14 +103,20 @@ const PAGINES: Pagina[] = [
   {
     titol: "Els indicadors",
     text: "Cada icona s'omple segons com van les coses. Si baixa de 25, es posa vermella: alerta!",
-    visual: (estils, esAmple) => (
+    visual: (estils, esAmple, compacte) => (
       <View style={estils.graella}>
         {INDICADORS_INTRO.map((i) => (
-          <View key={i.id} style={[estils.cela, esAmple && estils.celaAmple]}>
-            <View style={estils.targetaIndicador} accessible accessibilityLabel={`${i.nom}: ${i.descripcio}`}>
-              <IconaIndicador id={i.id} valor={100} mida={esAmple ? 64 : 44} />
-              <Text style={[estils.indicadorNom, esAmple && estils.indicadorNomAmple]}>{i.nom}</Text>
-              <Text style={[estils.indicadorDescripcio, esAmple && estils.indicadorDescripcioAmple]}>{i.descripcio}</Text>
+          <View key={i.id} style={[estils.cela, esAmple && estils.celaAmple, compacte && estils.celaIndicadorCompacte]}>
+            <View
+              style={[estils.targetaIndicador, compacte && estils.targetaIndicadorCompacte]}
+              accessible
+              accessibilityLabel={`${i.nom}: ${i.descripcio}`}
+            >
+              <IconaIndicador id={i.id} valor={100} mida={compacte ? 40 : esAmple ? 44 : 48} />
+              <View style={estils.textIndicador}>
+                <Text style={estils.indicadorNom}>{i.nom}</Text>
+                <Text style={estils.indicadorDescripcio}>{i.descripcio}</Text>
+              </View>
             </View>
           </View>
         ))}
@@ -199,11 +215,13 @@ function Credits({ onSeguent }: { onSeguent: () => void }) {
 export function Intro({ onAcabar }: { onAcabar: () => void }) {
   const estils = useEstils();
   const { esAmple } = useDisseny();
+  const { height: altFinestra } = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const [ample, setAmple] = useState(0);
   const [alt, setAlt] = useState(0);
   const carrusel = useRef<FlatList<Pagina>>(null);
   const esUltima = index === PAGINES.length - 1;
+  const compacte = !esAmple && altFinestra < 700;
 
   const ves = (nou: number) => {
     if (nou < 0 || nou >= PAGINES.length) return;
@@ -212,7 +230,14 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
   };
 
   return (
-    <View style={[estils.intro, esAmple && estils.introAmple]}>
+    <View
+      style={[
+        estils.intro,
+        esAmple && estils.introAmple,
+        index === 3 && !esAmple && estils.introIndicadors,
+        index === 3 && compacte && estils.introIndicadorsCompacte,
+      ]}
+    >
       <View style={estils.introCap}>
         <Text style={estils.introPas}>
           {index + 1} de {PAGINES.length}
@@ -249,19 +274,48 @@ export function Intro({ onAcabar }: { onAcabar: () => void }) {
               if (actual !== index && actual >= 0 && actual < PAGINES.length) setIndex(actual);
             }}
             renderItem={({ item }) => (
-              <ScrollView
-                // Cada pàgina ocupa tot el carrusel, i el contingut queda centrat verticalment.
-                style={{ width: ample, height: alt }}
-                contentContainerStyle={estils.introCos}
-                showsVerticalScrollIndicator={false}
-                nestedScrollEnabled
-              >
-                <View style={estils.visual}>{item.visual(estils, esAmple)}</View>
-                <Text style={[estils.introTitol, esAmple && estils.introTitolAmple]} accessibilityRole="header">
-                  {item.titol}
-                </Text>
-                <Text style={[estils.introText, esAmple && estils.introTextAmple]}>{item.text}</Text>
-              </ScrollView>
+              <View style={{ width: ample, height: alt }}>
+                <ScrollView
+                  // Cada pàgina ocupa tot el carrusel, i el contingut queda centrat verticalment.
+                  style={{ flex: 1 }}
+                  contentContainerStyle={[
+                    estils.introCos,
+                    index === 3 && !esAmple && estils.introCosIndicadors,
+                    index === 3 && compacte && estils.introCosIndicadorsCompacte,
+                  ]}
+                  showsVerticalScrollIndicator={false}
+                  nestedScrollEnabled
+                >
+                  <View
+                    style={[
+                      estils.visual,
+                      index === 3 && estils.visualIndicadors,
+                      index === 3 && compacte && estils.visualIndicadorsCompacte,
+                    ]}
+                  >
+                    {item.visual(estils, esAmple, index === 3 && compacte)}
+                  </View>
+                  <Text
+                    style={[
+                      estils.introTitol,
+                      esAmple && estils.introTitolAmple,
+                      index === 3 && compacte && estils.introTitolIndicadorsCompacte,
+                    ]}
+                    accessibilityRole="header"
+                  >
+                    {item.titol}
+                  </Text>
+                  <Text
+                    style={[
+                      estils.introText,
+                      esAmple && estils.introTextAmple,
+                      index === 3 && compacte && estils.introTextIndicadorsCompacte,
+                    ]}
+                  >
+                    {item.text}
+                  </Text>
+                </ScrollView>
+              </View>
             )}
           />
         )}
@@ -320,6 +374,8 @@ const useEstils = creaEstils((colors) => ({
     width: "100%",
     alignSelf: "center",
   },
+  introIndicadors: { gap: spacing.sm },
+  introIndicadorsCompacte: { gap: spacing.xs },
   // A l'ordinador, la intro és més ampla i amb més aire.
   introAmple: { maxWidth: 920, padding: spacing.lg },
   introCap: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
@@ -331,27 +387,41 @@ const useEstils = creaEstils((colors) => ({
   botoEnrere: { flex: 1 },
   botoEndavant: { flex: 2 },
   introCos: { flexGrow: 1, justifyContent: "center", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.sm },
-  graella: { alignSelf: "stretch", flexDirection: "row", flexWrap: "wrap", marginHorizontal: -spacing.xs },
-  cela: { width: "50%", padding: spacing.xs },
+  introCosIndicadors: { gap: spacing.sm, paddingHorizontal: 0 },
+  introCosIndicadorsCompacte: { gap: spacing.xs },
+  graella: {
+    alignSelf: "stretch",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    marginHorizontal: -spacing.xs,
+  },
+  cela: { width: "100%", padding: spacing.xs },
   celaAmple: { width: "33.33%" },
+  celaIndicadorCompacte: { paddingVertical: 0 },
   targetaIndicador: {
     flex: 1,
+    flexDirection: "row",
     alignItems: "center",
     gap: spacing.xs,
     backgroundColor: colors.card,
     borderRadius: radius.md,
     borderWidth: 2,
     borderColor: colors.ink,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.xs,
     paddingHorizontal: spacing.sm,
   },
-  indicadorNom: { ...tipus.etiquetaForta, color: colors.text, textAlign: "center" },
-  indicadorDescripcio: { ...tipus.minim, color: colors.textMuted, textAlign: "center" },
-  indicadorNomAmple: { ...tipus.titol3 },
-  indicadorDescripcioAmple: { ...tipus.petit },
+  targetaIndicadorCompacte: { paddingVertical: 0, paddingHorizontal: spacing.xs },
+  textIndicador: { flex: 1, gap: 2 },
+  indicadorNom: { ...tipus.minimNegreta, color: colors.text },
+  indicadorDescripcio: { ...tipus.minim, color: colors.textMuted },
   visual: { alignItems: "center", marginBottom: spacing.md },
+  visualIndicadors: { marginBottom: spacing.xs },
+  visualIndicadorsCompacte: { marginBottom: 0 },
   introTitol: { ...tipus.titol1, color: colors.text, textAlign: "center" },
+  introTitolIndicadorsCompacte: { ...tipus.titol2 },
   introText: { ...tipus.cosGran, color: colors.text, textAlign: "center" },
+  introTextIndicadorsCompacte: { ...tipus.petit },
   // A l'ordinador, el títol i el text de cada pàgina, més grans.
   introTitolAmple: { ...tipus.display },
   introTextAmple: { ...tipus.cosMoltGran, maxWidth: 720 },
