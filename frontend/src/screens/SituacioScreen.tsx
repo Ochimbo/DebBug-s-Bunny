@@ -18,6 +18,8 @@ import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 export interface EstatPlaca {
   indicadors: IndicatorValues;
   convivencia: number;
+  /** Satisfacció de cada perfil després de la darrera decisió (abans de la primera, buit: la inicial). */
+  satisfaccio?: Record<string, number>;
 }
 
 interface Props {
@@ -168,7 +170,7 @@ export function SituacioScreen({
       {/* Per sobre de la pantalla, sense desmuntar-la: es conserven l'opció triada i el text de la proposta. */}
       {enviant && (
         <View style={styles.carrega}>
-          <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} />
+          <PantallaCarrega titol="La plaça està decidint…" frases={FRASES_DECISIO} satisfaccio={estat.satisfaccio} />
         </View>
       )}
     </SafeAreaView>

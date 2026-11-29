@@ -18,7 +18,8 @@ function estatInicial(indicadors: Indicator[]): EstatPlaca {
     if (i.origen === "impactes") valors[i.id as ImpactIndicatorId] = i.valorInicial;
     else if (i.id === "convivencia") convivencia = i.valorInicial;
   }
-  return { indicadors: valors, convivencia };
+  // Abans de la primera decisió tothom té la satisfacció inicial.
+  return { indicadors: valors, convivencia, satisfaccio: {} };
 }
 
 /** Tria quina pantalla es veu segons el punt de la partida. */
@@ -46,6 +47,7 @@ export function Joc({ content }: { content: GameContent }) {
       setEstat({
         indicadors: pantalla.resultat.indicadors.despres,
         convivencia: pantalla.resultat.convivencia.despres.valor,
+        satisfaccio: pantalla.resultat.estat.satisfaccio,
       });
     } else if (pantalla.nom === "perfils" || pantalla.nom === "inici") {
       setEstat(inicial);
@@ -54,7 +56,7 @@ export function Joc({ content }: { content: GameContent }) {
 
   // Totes les pantalles del joc tenen el menú (torna a començar, personatges, com es juga, mode fosc…).
   const ambMenu = (pantallaJoc: ReactNode) => (
-    <ProveidorMenu perfils={contingutPartida.perfils} onReiniciar={reiniciar}>
+    <ProveidorMenu perfils={contingutPartida.perfils} satisfaccio={estat.satisfaccio} onReiniciar={reiniciar}>
       {pantallaJoc}
     </ProveidorMenu>
   );
@@ -99,7 +101,13 @@ export function Joc({ content }: { content: GameContent }) {
     ));
   }
   if (pantalla.nom === "final") {
-    return ambMenu(<CamiScreen content={contingutPartida} resum={pantalla.resum} error={pantalla.error} onReiniciar={reiniciar} />);
+    return ambMenu(<CamiScreen
+        content={contingutPartida}
+        resum={pantalla.resum}
+        error={pantalla.error}
+        onReiniciar={reiniciar}
+        satisfaccio={estat.satisfaccio}
+      />);
   }
 
   const situacio = content.situacions.find((s) => s.id === pantalla.seguent.situacioId);

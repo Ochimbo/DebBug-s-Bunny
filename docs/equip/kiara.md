@@ -6,6 +6,19 @@
 
 ## Hecho
 
+- **Fondo animado de la Plaça de Sant Joan** (`frontend/src/components/FonsPlaca.tsx`):
+  - qué se ve: la plaza vista desde arriba con la perspectiva de la foto de referencia, el cartel del bar de la Carme bajo la escalera y los cinco personajes paseando;
+  - dónde sale: solo en la intro (portada, créditos y carrusel), en el tutorial «Com es juga» del menú y en las pantallas de carga (`PantallaCarrega` y `Carregant`), con el envoltorio `AmbPlaca`. El resto de pantallas mantienen el fondo liso y la silueta `Horitzo`;
+  - legibilidad: un velo del color de fondo al 72 % (`VEL_FONS`) mantiene legible el texto;
+  - colores: tiene versión de día y de noche, y todos sus colores están en `theme.ts` (`escenaPlaca`);
+  - accesibilidad: si el sistema pide reducir el movimiento, los personajes se quedan quietos;
+  - qué se quita: la silueta `Horitzo` de la portada y de las pantallas de carga, porque ya está la plaza.
+- **Cara de los personajes según su satisfacción** (`estatAnim` en `frontend/src/game/format.ts`):
+  - estados: por debajo de 40, boca hacia abajo; de 40 a 59, boca recta; de 60 hacia arriba, sonrisa;
+  - dónde se ve: en todos los retratos (fichas, menú «Els personatges», reacciones, resumen, carga del balance y pantalla final) y en los personajes que pasean por la plaza;
+  - de dónde sale: `Joc` guarda la satisfacción de la última decisión en `EstatPlaca.satisfaccio`.
+- **Ficha del vecino creado** (`ProfileCard`): muestra lo mismo que la de los demás vecinos (descripción corta, hasta 4 necesidades y 4 molestias, y horario). El resto va en un desplegable «Més sobre…»: el final de la descripción, personalidad, intereses, prioridades, espacio público y conflictos.
+
 - Estructura inicial de carpetas del repositorio (`frontend/`, `backend/`, `content/`, `docs/`).
 - `README.md` del proyecto, en catalán.
 - Carpeta `docs/equip/` para coordinar al equipo, y `AGENTS.md` / `CLAUDE.md` para que las IAs la lean antes de programar.

@@ -8,7 +8,7 @@ import { BotoMenu } from "../components/Menu";
 import { IconaIndicador } from "../components/IconaIndicador";
 import { PantallaCarrega } from "../components/PantallaCarrega";
 import { Retrat } from "../components/Retrat";
-import { comparaBranca, fraseBranca } from "../game/format";
+import { comparaBranca, estatAnim, fraseBranca } from "../game/format";
 import { LLINDAR_ALERTA, MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
 import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
@@ -18,6 +18,8 @@ interface Props {
   resum?: ResumApi;
   error?: string;
   onReiniciar: () => void;
+  /** Satisfacció de cada perfil abans del balanç, per a la cara dels personatges mentre es carrega. */
+  satisfaccio?: Record<string, number>;
 }
 
 /** Què hauria passat amb una opció no triada: convivència i com hauria acabat cada perfil. */
@@ -91,6 +93,7 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
                 avatar={p.personalitzat?.seleccio.avatar}
                 emoji={p.emoji}
                 mida={esAmple ? 160 : 104}
+                estat={estatAnim(valor)}
               />
               <Text style={styles.perfilFinalNom}>{p.nom}</Text>
               <Text style={styles.perfilFinalRol} numberOfLines={2}>
@@ -194,7 +197,7 @@ function Fila({
 }
 
 /** Pantalla final: el camí de la partida com un arbre, lectura del mediador i contrafactuals. */
-export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
+export function CamiScreen({ content, resum, error, onReiniciar, satisfaccio }: Props) {
   const styles = useStyles();
   const { esAmple } = useDisseny();
   const [seleccio, setSeleccio] = useState<{ torn: number; opcioId: string } | undefined>();
@@ -208,6 +211,7 @@ export function CamiScreen({ content, resum, error, onReiniciar }: Props) {
         titol="La plaça fa balanç…"
         frases={FRASES_BALANC}
         personatges={content.perfils}
+        satisfaccio={satisfaccio}
       />
     );
   }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
-import { canviLabel, canviText, comparaBranca, fraseBranca, signed, tendencia } from "./format.ts";
+import { canviLabel, canviText, comparaBranca, estatAnim, fraseBranca, parteixDescripcio, signed, tendencia } from "./format.ts";
 
 describe("format dels canvis", () => {
   it("posa signe als números positius", () => {
@@ -41,5 +41,38 @@ describe("comparació de branques", () => {
       fraseBranca("Ampliar-lo només divendres i dissabte", 48, 18),
       "Si haguessis triat «Ampliar-lo només divendres i dissabte»: convivència 48 en lloc de 18",
     );
+  });
+});
+
+describe("estat d'ànim", () => {
+  it("passa de descontent a content segons la satisfacció", () => {
+    assert.deepEqual([estatAnim(0), estatAnim(39), estatAnim(40), estatAnim(50), estatAnim(59), estatAnim(60), estatAnim(100)], [
+      "trist",
+      "trist",
+      "neutre",
+      "neutre",
+      "neutre",
+      "content",
+      "content",
+    ]);
+  });
+});
+
+describe("descripció de la fitxa", () => {
+  it("no parteix les descripcions curtes", () => {
+    assert.deepEqual(parteixDescripcio("Veïna de 44 anys."), { visible: "Veïna de 44 anys.", resta: "" });
+  });
+
+  it("deixa a la vista les frases que hi caben i la resta per a «Més detalls»", () => {
+    const text = "Primera frase curta. Segona frase també curta. " + "Una tercera frase molt llarga que ja no hi cap. ".repeat(3);
+    const { visible, resta } = parteixDescripcio(text, 60);
+    assert.equal(visible, "Primera frase curta. Segona frase també curta.");
+    assert.ok(resta.startsWith("Una tercera frase"));
+  });
+
+  it("talla per una paraula si la primera frase ja és massa llarga", () => {
+    const { visible, resta } = parteixDescripcio("paraula ".repeat(40), 30);
+    assert.ok(visible.endsWith("…") && visible.length <= 31);
+    assert.ok(resta.startsWith("…"));
   });
 });

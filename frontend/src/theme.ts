@@ -196,6 +196,144 @@ export const tipus = {
   xifra: { fontFamily: fonts.textNegreta, fontSize: 18, lineHeight: 24 },
 } as const;
 
+/** Colors del fons animat de la Plaça de Sant Joan (FonsPlaca), de dia i de nit. */
+export interface ColorsEscena {
+  cel: string;
+  celHoritzo: string;
+  terra: string;
+  terraLinia: string;
+  pedraClara: string;
+  pedra: string;
+  pedraMitja: string;
+  pedraFosca: string;
+  pedraMoltFosca: string;
+  esglesia: string;
+  esglesiaOmbra: string;
+  esglesiaMotllura: string;
+  fusta: string;
+  vidre: string;
+  vidreEnces: string;
+  rosassa: string;
+  beix: string;
+  beixCostat: string;
+  groc: string;
+  grocCostat: string;
+  mao: string;
+  maoCostat: string;
+  blanc: string;
+  blancCostat: string;
+  teula: string;
+  tendal: string;
+  ferro: string;
+  carrero: string;
+  carpa: string;
+  carpaOmbra: string;
+  arbreClar: string;
+  arbreFosc: string;
+  tronc: string;
+  pergola: string;
+  pergolaMarc: string;
+  moble: string;
+  mobleFosc: string;
+  retolFons: string;
+  retolVora: string;
+  retolText: string;
+  /** Opacitat de l'ombra dels personatges a terra. */
+  ombraOpacitat: number;
+}
+
+export const escenaPlaca: { clar: ColorsEscena; fosc: ColorsEscena } = {
+  clar: {
+    cel: "#5E8FA6",
+    celHoritzo: "#87AFC1",
+    terra: paleta.pedra,
+    terraLinia: "#D7C6A5",
+    pedraClara: paleta.pedraClara,
+    pedra: paleta.pedra,
+    pedraMitja: paleta.pedraFosca,
+    pedraFosca: "#C7B594",
+    pedraMoltFosca: "#9C896D",
+    esglesia: "#E8D3AD",
+    esglesiaOmbra: "#C8AE82",
+    esglesiaMotllura: "#F3E4C6",
+    fusta: "#6B432E",
+    vidre: "#2E3A42",
+    vidreEnces: "#42525C",
+    rosassa: "#313C44",
+    beix: "#E4D3B6",
+    beixCostat: "#C8B596",
+    groc: "#DFB86B",
+    grocCostat: "#C09649",
+    mao: paleta.teula,
+    maoCostat: paleta.teulaFosca,
+    blanc: paleta.pedraClara,
+    blancCostat: "#DDD4C2",
+    teula: paleta.teula,
+    tendal: paleta.alerta,
+    ferro: paleta.tinta,
+    carrero: paleta.tinta,
+    carpa: paleta.pedraClara,
+    carpaOmbra: "#DFD7C5",
+    arbreClar: paleta.horta,
+    arbreFosc: paleta.alzina,
+    tronc: paleta.tintaSuau,
+    pergola: "#465863",
+    pergolaMarc: paleta.tinta,
+    moble: "#7B7772",
+    mobleFosc: "#55514D",
+    retolFons: "#3A302A",
+    retolVora: paleta.ocre,
+    retolText: paleta.pedraClara,
+    ombraOpacitat: 0.16,
+  },
+  fosc: {
+    cel: "#1E272E",
+    celHoritzo: "#26323B",
+    terra: "#3D352E",
+    terraLinia: "#4D433B",
+    pedraClara: "#6E6052",
+    pedra: "#5A4E42",
+    pedraMitja: "#4A4036",
+    pedraFosca: "#3B322B",
+    pedraMoltFosca: "#2A231E",
+    esglesia: "#695846",
+    esglesiaOmbra: "#4D4033",
+    esglesiaMotllura: "#7D6A54",
+    fusta: "#3D261A",
+    vidre: "#F6D58C",
+    vidreEnces: "#E8B65A",
+    rosassa: "#F6D58C",
+    beix: "#5E5144",
+    beixCostat: "#493F35",
+    groc: "#6E5839",
+    grocCostat: "#54432B",
+    mao: "#6D3528",
+    maoCostat: "#4E241B",
+    blanc: "#6D665C",
+    blancCostat: "#534D45",
+    teula: "#5C2E24",
+    tendal: "#7A3224",
+    ferro: "#231D19",
+    carrero: "#181412",
+    carpa: "#8F8575",
+    carpaOmbra: "#6B6357",
+    arbreClar: "#344A39",
+    arbreFosc: "#243628",
+    tronc: paleta.tinta,
+    pergola: "#394852",
+    pergolaMarc: "#231D19",
+    moble: "#544F4A",
+    mobleFosc: "#383430",
+    retolFons: "#261F1B",
+    retolVora: "#F6D58C",
+    retolText: "#F6D58C",
+    ombraOpacitat: 0.32,
+  },
+};
+
+/** Opacitat del vel del color de fons de l'app sobre el fons animat, perquè el text es llegeixi bé. */
+export const VEL_FONS = 0.72;
+
 /** Color de fons del retrat de cada perfil. */
 export const colorPerfil: Record<string, string> = {
   veina: paleta.segre,
