@@ -19,7 +19,8 @@ import type {
   VeiPersonalitzat,
 } from "./types";
 
-const GAME_TIMEOUT_MS = 8000;
+/** Deixa marge perquè Render desperti el servei gratuït després d'inactivitat. */
+const GAME_TIMEOUT_MS = 90_000;
 /** La IA té 12 s per crida i pot reintentar una vegada: cal marge per a totes dues. */
 const DECISION_TIMEOUT_MS = 35_000;
 /** Una sola crida a la IA (12 s) més marge. */

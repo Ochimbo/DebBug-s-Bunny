@@ -2,10 +2,11 @@
 
 ## En curso
 
-*Nada ahora mismo.*
+- Pendent desplegar el backend a Render i obtenir-ne la URL HTTPS per poder generar l’APK des de GitHub Actions.
 
 ## Hecho
 
+- Preparada la infraestructura mòbil: Blueprint de Render (`Dockerfile`, `.dockerignore`, `render.yaml`), identificador Android a `frontend/app.json`, espera per a l’arrencada en fred a `frontend/src/api/client.ts` i workflow `Exportar APK Android` a `.github/workflows/build-apk.yml`. Documentat el procés al `README.md`; no s’hi inclou cap clau.
 - Retirada del comentari d’aproximacions a la pantalla final del camí (`frontend/src/screens/CamiScreen.tsx`).
 - Perfils amb els pesos reequilibrats i petits canvis a les necessitats i molèsties (`content/profiles.json`, commit `675dabc`).
 - Correcció de la càrrega de la IA: `backend/src/runtime.ts` ignora les variables de `backend/.env` que estan buides, perquè no tapin la configuració (commit `1946d37`).

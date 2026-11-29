@@ -101,6 +101,15 @@ Les dependències són als `package.json` de `backend/` i `frontend/`, amb les v
 
 Des de l'arrel també es pot fer `npm run dev:backend`, `npm run dev:app`, `npm test` i `npm run typecheck`. Per provar la IA sense l'app: `npm run provar -- situacio-2 "Mantenir l'horari actual"`. Més detalls (i què fer si el mòbil no arriba al backend) a la secció 7 de [`docs/PLAN.md`](docs/PLAN.md).
 
+## 📱 APK Android
+
+L'APK inclou l'app i conserva les funcionalitats que necessiten el backend i la IA; per això cal internet i un backend públic. El pla gratuït de Render pot adormir el servei: la primera càrrega després d'inactivitat pot trigar fins a un minut.
+
+1. Puja aquests canvis a GitHub i, a Render, crea un desplegament des del Blueprint [`render.yaml`](render.yaml). Introdueix-hi la configuració i les claus de la IA directament a Render; no les copiïs al repositori ni a l'APK. El `.dockerignore` exclou els fitxers `.env` del context de construcció.
+2. Quan Render mostri la URL HTTPS del servei, afegeix-la a la configuració del repositori GitHub com a variable `EXPO_PUBLIC_API_URL` (no és un secret).
+3. A GitHub, obre **Actions → Exportar APK Android → Run workflow**. Descarrega l'artefacte `la-placa-apk` quan acabi la compilació.
+4. Instal·la `app-release.apk` al mòbil Android. Si cal, autoritza la instal·lació des del navegador o gestor de fitxers.
+
 ## ✍️ Afegir contingut
 
 - **Nova situació**: afegeix-la a `content/hackeps_50_situacions.json`, amb la categoria, el context, 3 opcions i l'impacte de cada opció per perfil (`veina`, `jove`, `comerciant`, `gran`, `mobilitatReduida`).

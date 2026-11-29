@@ -1,0 +1,62 @@
+name: Exportar APK Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar APK
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+    steps:
+      - name: Descarregar el codi
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instal·lar Android API 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Validar URL del backend
+        run: |
+          if [[ "$EXPO_PUBLIC_API_URL" != https://* ]]; then
+            echo "::error::Defineix la variable de repositori EXPO_PUBLIC_API_URL amb la URL HTTPS pública del backend."
+            exit 1
+          fi
+
+      - name: Instal·lar dependències de l'app
+        working-directory: frontend
+        run: npm ci
+
+      - name: Generar el projecte Android
+        working-directory: frontend
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Compilar l'APK
+        working-directory: frontend/android
+        run: ./gradlew assembleRelease
+
+      - name: Publicar l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: la-placa-apk
+          path: frontend/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
