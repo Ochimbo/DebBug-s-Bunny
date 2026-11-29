@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
-import { canviLabel, tendencia } from "../game/format";
+import { canviLabel, estatAnim, tendencia } from "../game/format";
 import { spacing, tipus } from "../theme";
 import { creaEstils, useTema } from "../tema";
 import { useDisseny } from "../disseny";
@@ -23,7 +23,7 @@ function Perfil({ reaccio, perfil }: { reaccio: DecisionReaction; perfil?: Profi
       accessible
       accessibilityLabel={`${reaccio.nom}, ${reaccio.rol}. ${canviLabel("Satisfacció", abans, despres)}`}
     >
-      <Retrat perfilId={reaccio.perfil} avatar={perfil?.personalitzat?.seleccio.avatar} emoji={perfil?.emoji} mida={104} />
+      <Retrat perfilId={reaccio.perfil} avatar={perfil?.personalitzat?.seleccio.avatar} emoji={perfil?.emoji} mida={104} estat={estatAnim(despres)} />
       <Text style={styles.nom}>{reaccio.nom}</Text>
       <Text style={styles.rol} numberOfLines={2}>
         {reaccio.rol}

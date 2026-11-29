@@ -5,7 +5,8 @@ import type { Profile } from "../api/types";
 import { spacing, tipus } from "../theme";
 import { creaEstils } from "../tema";
 import { useDisseny } from "../disseny";
-import { Horitzo } from "./Horitzo";
+import { estatAnim, SATISFACCIO_INICIAL } from "../game/format";
+import { AmbPlaca } from "./FonsPlaca";
 import { IconaIndicador } from "./IconaIndicador";
 import { Retrat } from "./Retrat";
 
@@ -51,7 +52,19 @@ function Roseto({ senseMoviment }: { senseMoviment: boolean }) {
 }
 
 /** Un personatge que entra des de baix i es queda respirant suaument. */
-function Personatge({ perfil, ordre, senseMoviment, mida }: { perfil: Profile; ordre: number; senseMoviment: boolean; mida: number }) {
+function Personatge({
+  perfil,
+  ordre,
+  senseMoviment,
+  mida,
+  satisfaccio,
+}: {
+  perfil: Profile;
+  ordre: number;
+  senseMoviment: boolean;
+  mida: number;
+  satisfaccio?: number;
+}) {
   const entrada = useRef(new Animated.Value(senseMoviment ? 1 : 0)).current;
   const respira = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -84,7 +97,13 @@ function Personatge({ perfil, ordre, senseMoviment, mida }: { perfil: Profile; o
   );
   return (
     <Animated.View style={{ opacity: entrada, transform: [{ translateY }] }}>
-      <Retrat perfilId={perfil.id} avatar={perfil.personalitzat?.seleccio.avatar} emoji={perfil.emoji} mida={mida} />
+      <Retrat
+        perfilId={perfil.id}
+        avatar={perfil.personalitzat?.seleccio.avatar}
+        emoji={perfil.emoji}
+        mida={mida}
+        estat={estatAnim(satisfaccio ?? SATISFACCIO_INICIAL)}
+      />
     </Animated.View>
   );
 }
@@ -95,10 +114,12 @@ interface Props {
   frases: string[];
   /** Si hi són, els personatges van apareixent un darrere l'altre a la part de baix. */
   personatges?: Profile[];
+  /** Satisfacció actual de cada perfil: es veu a la cara dels personatges. */
+  satisfaccio?: Record<string, number>;
 }
 
 /** Pantalla d'espera amb el rosetó girant, frases que canvien i, opcionalment, els personatges entrant. */
-export function PantallaCarrega({ titol, frases, personatges }: Props) {
+export function PantallaCarrega({ titol, frases, personatges, satisfaccio }: Props) {
   const estils = useEstils();
   const senseMoviment = useSenseMoviment();
   const { esAmple, amplada } = useDisseny();
@@ -122,34 +143,42 @@ export function PantallaCarrega({ titol, frases, personatges }: Props) {
   }, [frases.length, opacitat]);
 
   return (
-    <SafeAreaView style={estils.pantalla} edges={["top", "left", "right", "bottom"]}>
-      <View
-        style={estils.centre}
-        accessible
-        accessibilityRole="progressbar"
-        accessibilityLabel={titol}
-        accessibilityLiveRegion="polite"
-      >
-        <Roseto senseMoviment={senseMoviment} />
-        <Text style={estils.titol}>{titol}</Text>
-        <Animated.Text style={[estils.frase, { opacity: opacitat }]}>{frases[index]}</Animated.Text>
-      </View>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {personatges && (
-          <View style={[estils.personatges, esAmple && estils.personatgesAmple]}>
-            {personatges.map((perfil, i) => (
-              <Personatge key={perfil.id} perfil={perfil} ordre={i} senseMoviment={senseMoviment} mida={midaRetrat} />
-            ))}
-          </View>
-        )}
-        <Horitzo alcada={70} />
-      </View>
-    </SafeAreaView>
+    <AmbPlaca satisfaccio={satisfaccio}>
+      <SafeAreaView style={estils.pantalla} edges={["top", "left", "right", "bottom"]}>
+        <View
+          style={estils.centre}
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={titol}
+          accessibilityLiveRegion="polite"
+        >
+          <Roseto senseMoviment={senseMoviment} />
+          <Text style={estils.titol}>{titol}</Text>
+          <Animated.Text style={[estils.frase, { opacity: opacitat }]}>{frases[index]}</Animated.Text>
+        </View>
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {personatges && (
+            <View style={[estils.personatges, esAmple && estils.personatgesAmple]}>
+              {personatges.map((perfil, i) => (
+                <Personatge
+                  key={perfil.id}
+                  perfil={perfil}
+                  ordre={i}
+                  senseMoviment={senseMoviment}
+                  mida={midaRetrat}
+                  satisfaccio={satisfaccio?.[perfil.id]}
+                />
+              ))}
+            </View>
+          )}
+        </View>
+      </SafeAreaView>
+    </AmbPlaca>
   );
 }
 
 const useEstils = creaEstils((colors) => ({
-  pantalla: { flex: 1, backgroundColor: colors.background, justifyContent: "space-between" },
+  pantalla: { flex: 1, justifyContent: "space-between" },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg },
   titol: { ...tipus.titol1, color: colors.text, textAlign: "center", marginTop: spacing.sm },
   frase: { ...tipus.cosCursiva, color: colors.textMuted, textAlign: "center", minHeight: 52 },

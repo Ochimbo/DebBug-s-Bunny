@@ -8,6 +8,7 @@ import { MAX_CONTENT_WIDTH, MIN_TOUCH_TARGET, paleta, radius, spacing, tipus } f
 import { creaEstils, useTema } from "../tema";
 import { useDisseny } from "../disseny";
 import { Boto } from "./Boto";
+import { AmbPlaca } from "./FonsPlaca";
 import { LogoDebBug } from "./LogoDebBug";
 import { ProfileCard } from "./ProfileCard";
 
@@ -17,12 +18,14 @@ const MenuContext = createContext<{ obre: () => void } | null>(null);
 
 interface Props {
   perfils: Profile[];
+  /** Satisfacció actual de cada perfil, per a la cara dels retrats. */
+  satisfaccio?: Record<string, number>;
   onReiniciar: () => void;
   children: ReactNode;
 }
 
 /** Dona el menú a les pantalles del joc: `BotoMenu` l'obre des de qualsevol capçalera. */
-export function ProveidorMenu({ perfils, onReiniciar, children }: Props) {
+export function ProveidorMenu({ perfils, satisfaccio = {}, onReiniciar, children }: Props) {
   const [vista, setVista] = useState<Vista>("tancat");
   const { esAmple } = useDisseny();
   const tanca = () => setVista("tancat");
@@ -50,11 +53,11 @@ export function ProveidorMenu({ perfils, onReiniciar, children }: Props) {
       </Modal>
       <Modal visible={vista === "personatges"} animationType="slide" onRequestClose={tanca}>
         <PantallaMenu titol="Els personatges" onTanca={tanca}>
-          <Personatges perfils={perfils} />
+          <Personatges perfils={perfils} satisfaccio={satisfaccio} />
         </PantallaMenu>
       </Modal>
       <Modal visible={vista === "intro"} animationType="slide" onRequestClose={tanca}>
-        <PantallaMenu titol="Com es juga" onTanca={tanca}>
+        <PantallaMenu titol="Com es juga" onTanca={tanca} ambPlaca>
           <Intro onAcabar={tanca} />
         </PantallaMenu>
       </Modal>
@@ -175,10 +178,21 @@ function Confirmar({ onCancela, onConfirma }: { onCancela: () => void; onConfirm
 }
 
 /** Pantalla completa dins del menú, amb el títol i un botó per tancar-la. */
-function PantallaMenu({ titol, onTanca, children }: { titol: string; onTanca: () => void; children: ReactNode }) {
+/** Pantalla d'una opció del menú. `ambPlaca`: amb la plaça animada al fons (el tutorial). */
+function PantallaMenu({
+  titol,
+  onTanca,
+  ambPlaca = false,
+  children,
+}: {
+  titol: string;
+  onTanca: () => void;
+  ambPlaca?: boolean;
+  children: ReactNode;
+}) {
   const estils = useEstils();
-  return (
-    <SafeAreaView style={estils.pantalla} edges={["top", "left", "right", "bottom"]}>
+  const pantalla = (
+    <SafeAreaView style={ambPlaca ? estils.pantallaPlaca : estils.pantalla} edges={["top", "left", "right", "bottom"]}>
       <View style={estils.capcalera}>
         <Text style={estils.titolPantalla} accessibilityRole="header">
           {titol}
@@ -195,15 +209,16 @@ function PantallaMenu({ titol, onTanca, children }: { titol: string; onTanca: ()
       <View style={estils.cos}>{children}</View>
     </SafeAreaView>
   );
+  return ambPlaca ? <AmbPlaca>{pantalla}</AmbPlaca> : pantalla;
 }
 
-function Personatges({ perfils }: { perfils: Profile[] }) {
+function Personatges({ perfils, satisfaccio }: { perfils: Profile[]; satisfaccio: Record<string, number> }) {
   const estils = useEstils();
   return (
     <FlatList
       data={perfils}
       keyExtractor={(p) => p.id}
-      renderItem={({ item }) => <ProfileCard profile={item} />}
+      renderItem={({ item }) => <ProfileCard profile={item} satisfaccio={satisfaccio[item.id]} />}
       ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
       contentContainerStyle={estils.llista}
     />
@@ -273,6 +288,7 @@ const useEstils = creaEstils((colors) => ({
   text: { ...tipus.cos, color: colors.text, textAlign: "center" },
   textSuau: { ...tipus.petit, color: colors.textMuted, textAlign: "center" },
   pantalla: { flex: 1, backgroundColor: colors.background },
+  pantallaPlaca: { flex: 1 },
   capcalera: {
     flexDirection: "row",
     justifyContent: "space-between",

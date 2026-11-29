@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
 import { radius, spacing, tipus } from "../theme";
-import { canviLabel, tendencia } from "../game/format";
+import { canviLabel, estatAnim, tendencia } from "../game/format";
 import { creaEstils, useTema } from "../tema";
 import { Canvi } from "./Canvi";
 import { Retrat } from "./Retrat";
@@ -32,6 +32,7 @@ export function ReactionCard({ reaccio, perfil, omple = false, gran = false }: P
             avatar={perfil?.personalitzat?.seleccio.avatar}
             emoji={perfil?.emoji}
             mida={gran ? 96 : 56}
+            estat={estatAnim(despres)}
           />
         </View>
         <View style={styles.qui}>
