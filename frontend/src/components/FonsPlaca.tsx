@@ -680,6 +680,10 @@ function Figura({ id, pas, estat }: { id: Passejant["id"]; pas: number; estat: E
         <Rect x={-12} y={-70} width={24} height={38} rx={9} fill={paleta.tinta} />
         <Path d="M-9 -60 L9 -60 L11 -32 L-11 -32 Z" fill={paleta.pedra} />
         <Circle cx={0} cy={-84} r={12.5} fill={ilustracio.pell.comerciant} />
+        <Path
+          d="M-13.5 -80 C-16 -94 -9 -101 0 -101 C9 -101 16 -94 13.5 -80 H11 C11 -88 8 -93 3 -94 C0 -91 -6 -92 -10 -87 L-11 -80 Z"
+          fill={ilustracio.cabell.castany}
+        />
         <Cara cx={0} cy={-84} estat={estat} />
         <Rect x={10} y={-56} width={9} height={10} rx={2} fill={paleta.tinta} />
         <Rect x={11.5} y={-54.5} width={6} height={7} rx={1} fill={paleta.pedraClara} />
