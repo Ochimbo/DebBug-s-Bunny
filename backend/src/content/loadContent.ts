@@ -183,6 +183,15 @@ export async function loadPropostaPrompt(contentDir: string): Promise<string> {
 /** Lloc del prompt de proposta on va la llista tancada d'actuacions. */
 export const ACTUACIONS_PLACEHOLDER = "{{ACTUACIONS}}";
 
+/** Llegeix `prompts/simulador.md` (s'afegeix al de la proposta) i comprova el lloc per a les categories. */
+export async function loadSimuladorPrompt(contentDir: string): Promise<string> {
+  const { file, text } = await readPrompt(contentDir, "simulador.md");
+  if (text.split("{{CATEGORIES}}").length !== 2) {
+    throw new ContentError(file, "ha de contenir {{CATEGORIES}} exactament una vegada");
+  }
+  return text;
+}
+
 /** Llegeix `prompts/introduccio.md` (introducció de les conseqüències diferides). */
 export async function loadIntroPrompt(contentDir: string): Promise<string> {
   const { file, text } = await readPrompt(contentDir, "introduccio.md");

@@ -4,6 +4,7 @@
  * Si la IA falla, no s'inventa cap resultat. El text del jugador no s'escriu mai als registres, i a la
  * memòria cau només hi van les propostes vàlides.
  */
+import type { z } from "zod";
 import type { AiMode } from "../config.js";
 import type { Actuacio, SituacioArbre } from "../content/arbre.js";
 import { ACTUACIONS_PLACEHOLDER, PROFILES_PLACEHOLDER } from "../content/loadContent.js";
@@ -151,44 +152,81 @@ export function createPropostaService(deps: {
       const guardada = memoria.get(key);
       if (guardada) return { ok: true, proposta: guardada, desDeMemoria: true };
 
-      const maxRef = sumaMaximaReferencia(input.situacioArbre);
-      let messages: LlmMessage[] = [{ role: "user", content: buildPropostaMessage(input) }];
-      for (let intent = 1; intent <= MAX_ATTEMPTS_PROPOSTA; intent++) {
-        let raw: string;
-        try {
-          raw = await completeWithTimeout(provider, deps.systemPrompt, messages, deps.timeoutMs, TEMPERATURA);
-        } catch (error) {
-          logger.warn(`[ia] proposta: error del proveïdor (intent ${intent}): ${errorMessage(error)}`);
-          return { ok: false, motiu: "error-ia" };
-        }
-
-        const json = extractJson(raw);
-        const parsed = json.ok ? propostaIaSchema.safeParse(json.value) : undefined;
-        let ia: PropostaIa | undefined;
-        let correccio: string | null;
-        if (!parsed?.success) {
-          correccio = buildRetryMessage(json.ok ? (parsed?.error.message ?? "JSON invàlid") : json.error);
-        } else {
-          ia = neteja(parsed.data);
-          const comptable = ia.valida && !ia.invalidacio && ia.etiquetes.some((e) => actuacions.has(e));
-          const escala = comptable ? problemaEscala(ia.impactesBase, maxRef) : null;
-          correccio = escala ? `${escala}\nTorna a escriure l'objecte JSON sencer amb els impactes revisats.` : null;
-        }
-
-        // L'escala que encara no quadra després del reintent la retalla verificaProposta.
-        if (ia && (!correccio || intent === MAX_ATTEMPTS_PROPOSTA)) {
-          const proposta = verificaProposta(ia, { actuacions, maxRef });
-          desa(key, proposta);
-          return { ok: true, proposta, desDeMemoria: false };
-        }
-        logger.warn(`[ia] proposta: cal reintentar (intent ${intent})`);
-        messages = [
-          ...messages,
-          ...(raw.trim() ? [{ role: "assistant" as const, content: raw }] : []),
-          { role: "user", content: correccio ?? buildRetryMessage("Resposta no vàlida.") },
-        ];
-      }
-      return { ok: false, motiu: "error-ia" };
+      const resultat = await analitzaAmbReintent({
+        provider,
+        systemPrompt: deps.systemPrompt,
+        missatge: buildPropostaMessage(input),
+        schema: propostaIaSchema,
+        actuacions,
+        maxRef: sumaMaximaReferencia(input.situacioArbre),
+        timeoutMs: deps.timeoutMs,
+        logger,
+        nom: "proposta",
+      });
+      if (!resultat.ok) return { ok: false, motiu: "error-ia" };
+      desa(key, resultat.proposta);
+      return { ok: true, proposta: resultat.proposta, desDeMemoria: false };
     },
   };
+}
+
+/**
+ * El procés de la proposta lliure, compartit amb el simulador: crida la IA (temperatura 0), valida
+ * l'esquema i l'escala, fa un sol reintent si cal i verifica el resultat amb `verificaProposta`.
+ * Si el proveïdor falla o el JSON no és vàlid dues vegades, `ok: false`: no s'inventa res.
+ */
+export async function analitzaAmbReintent<T extends PropostaIa>(opts: {
+  provider: LlmProvider;
+  systemPrompt: string;
+  missatge: string;
+  schema: z.ZodType<T>;
+  actuacions: ReadonlySet<string>;
+  maxRef: number;
+  timeoutMs: number;
+  logger: { warn(message: string): void };
+  /** Per als registres: «proposta» o «simulador». */
+  nom: string;
+  requereixEtiquetes?: boolean;
+}): Promise<{ ok: true; ia: T; proposta: PropostaVerificada } | { ok: false }> {
+  let messages: LlmMessage[] = [{ role: "user", content: opts.missatge }];
+  for (let intent = 1; intent <= MAX_ATTEMPTS_PROPOSTA; intent++) {
+    let raw: string;
+    try {
+      raw = await completeWithTimeout(opts.provider, opts.systemPrompt, messages, opts.timeoutMs, TEMPERATURA);
+    } catch (error) {
+      opts.logger.warn(`[ia] ${opts.nom}: error del proveïdor (intent ${intent}): ${errorMessage(error)}`);
+      return { ok: false };
+    }
+
+    const json = extractJson(raw);
+    const parsed = json.ok ? opts.schema.safeParse(json.value) : undefined;
+    let ia: T | undefined;
+    let correccio: string | null;
+    if (!parsed?.success) {
+      correccio = buildRetryMessage(json.ok ? (parsed?.error.message ?? "JSON invàlid") : json.error);
+    } else {
+      ia = { ...parsed.data, ...neteja(parsed.data) };
+      const etiquetada = opts.requereixEtiquetes === false || ia.etiquetes.some((e) => opts.actuacions.has(e));
+      const comptable = ia.valida && !ia.invalidacio && etiquetada;
+      const escala = comptable ? problemaEscala(ia.impactesBase, opts.maxRef) : null;
+      correccio = escala ? `${escala}\nTorna a escriure l'objecte JSON sencer amb els impactes revisats.` : null;
+    }
+
+    // L'escala que encara no quadra després del reintent la retalla verificaProposta.
+    if (ia && (!correccio || intent === MAX_ATTEMPTS_PROPOSTA)) {
+      const proposta = verificaProposta(ia, {
+        actuacions: opts.actuacions,
+        maxRef: opts.maxRef,
+        ...(opts.requereixEtiquetes !== undefined ? { requereixEtiquetes: opts.requereixEtiquetes } : {}),
+      });
+      return { ok: true, ia, proposta };
+    }
+    opts.logger.warn(`[ia] ${opts.nom}: cal reintentar (intent ${intent})`);
+    messages = [
+      ...messages,
+      ...(raw.trim() ? [{ role: "assistant" as const, content: raw }] : []),
+      { role: "user", content: correccio ?? buildRetryMessage("Resposta no vàlida.") },
+    ];
+  }
+  return { ok: false };
 }

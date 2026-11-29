@@ -25,7 +25,7 @@ import {
   type Simulacio,
 } from "./engine/arbre.js";
 import { INITIAL_SATISFACTION } from "./engine/constants.js";
-import { ajustCoherent, type Impacts } from "./engine/index.js";
+import type { Impacts } from "./engine/index.js";
 import { prefiltra } from "./engine/prefiltre.js";
 import {
   opcioDeProposta,
@@ -39,6 +39,22 @@ export const MAX_INTENTS_INVALIDS = 3;
 const PISTA = "Pensa què faries tu: un horari, una norma, un acord…";
 const RECORDATORI_PACTE =
   "A la plaça hi cabem tots. El Pacte per la Convivència i el Civisme demana respecte per a totes les persones.";
+
+/** Títol i text d'ajuda del pop-up d'invalidació. Els comparteixen la proposta lliure i el simulador. */
+export function textosInvalidacio(tipus: TipusInvalidacio): {
+  greu: boolean;
+  titol: string;
+  pista?: string;
+  recordatori?: string;
+} {
+  const greu = tipus === "ofensiva" || tipus === "manipulacio";
+  const titol = greu
+    ? "Resposta invalidada"
+    : tipus === "delegacio"
+      ? "La proposta ha de ser teva"
+      : "Aquesta proposta no respon a la situació";
+  return { greu, titol, ...(greu ? { recordatori: RECORDATORI_PACTE } : { pista: PISTA }) };
+}
 
 const MAX_LLAVOR = 2 ** 31;
 
@@ -141,6 +157,11 @@ export interface DecisioPartida extends DecisionResult {
   seguent: SeguentApi | null;
   /** Si la decisió era una proposta lliure: com l'ha entesa la IA, justificacions i avisos. */
   proposta?: PropostaApi;
+  /**
+   * Si la situació següent arriba per una decisió antiga, la seva introducció, demanada en paral·lel
+   * amb les reaccions perquè l'app no hagi de fer una altra crida.
+   */
+  introduccioSeguent?: IntroResult & { situacioId: string };
 }
 
 export interface OpcioCami {
@@ -256,20 +277,15 @@ export function createPartidaService(deps: {
     motiu: string,
   ): PropostaInvalidada => {
     const abans = estatProposta(partida, situacioId);
-    const greu = tipus === "ofensiva" || tipus === "manipulacio";
+    const { greu, ...textos } = textosInvalidacio(tipus);
     const intentsInvalids = abans.intentsInvalids + 1;
     const bloquejada = greu || intentsInvalids >= MAX_INTENTS_INVALIDS;
-    const titol = greu
-      ? "Resposta invalidada"
-      : tipus === "delegacio"
-        ? "La proposta ha de ser teva"
-        : "Aquesta proposta no respon a la situació";
     return {
       invalidacio: {
         tipus,
-        titol,
+        titol: textos.titol,
         motiu,
-        ...(greu ? { recordatori: RECORDATORI_PACTE } : { pista: PISTA }),
+        ...(textos.recordatori ? { recordatori: textos.recordatori } : { pista: textos.pista! }),
         bloquejada,
         intentsRestants: bloquejada ? 0 : MAX_INTENTS_INVALIDS - intentsInvalids,
       },
@@ -300,6 +316,20 @@ export function createPartidaService(deps: {
         opcio: optionText(scenario, origen.opcio),
       },
     };
+  };
+
+  /** Introducció d'una situació que arriba per una decisió antiga (IA, o la frase `per` si falla). */
+  const demanaIntroduccio = async (seguent: Seguent): Promise<IntroResult & { situacioId: string }> => {
+    const { diferit } = seguent;
+    if (!diferit) throw new PartidaError(409, "La situació que toca no ve de cap decisió anterior.");
+    const origen = scenarioFor(diferit.origen.situacio);
+    const scenario = scenarioFor(seguent.situacio);
+    const result = await deps.intro.request({
+      decisioAnterior: `${origen.titol}: ${optionText(origen, diferit.origen.opcio)}`,
+      per: diferit.per,
+      situacio: describeScenario(scenario),
+    });
+    return { ...result, situacioId: scenario.id };
   };
 
   const seguentApi = (seguent: Seguent | null): SeguentApi | null =>
@@ -387,48 +417,39 @@ export function createPartidaService(deps: {
         };
       }
 
-      // Els impactes i les regles no depenen dels ajustos de la IA: es calculen abans de cridar-la.
-      const previsio = replay(
-        toEngine({ ...partida, historial: [...partida.historial, jugada] }),
-        basePartida,
-      ).torns.at(-1)!;
-      const vei = partida.vei;
-      // Primer el número, després les paraules: el canvi de cada perfil (sense l'ajust de la IA) ja es
-      // pot calcular, i la IA l'ha de seguir perquè l'opinió i la satisfacció diguin el mateix.
-      const perfilsPerId = new Map(basePartida.perfils.map((p) => [p.id, p]));
-      const previstos = new Map(previsio.resultat.satisfaccio.map((s) => [s.perfil, s.total]));
-      const efectes = previsio.resultat.satisfaccio.flatMap((s) => {
-        const perfil = perfilsPerId.get(s.perfil);
-        return perfil ? [{ perfil: s.perfil, canvi: s.total, motiu: motiuDelCanvi(perfil, s, previsio.impactes) }] : [];
-      });
-      const ai = await deps.reactions.request({
-        situacio: describeScenario(scenario),
-        resposta: opcioText,
-        context: {
-          impactes: previsio.impactes,
-          motius: [...previsio.regles.map((r) => r.per), ...motiusExtra],
-          efectes,
-        },
-        ...(vei ? { vei: {
-          perfil: vei,
-          satisfaccioAnterior: estat.satisfaccio[vei.id] ?? INITIAL_SATISFACTION,
-          historial: historialText(partida),
-        } } : {}),
-      });
-      // Una proposta sense cap actuació coneguda no canvia res: tampoc no compten els ajustos de la IA.
-      const senseEfecte = jugada.proposta !== undefined && jugada.proposta.etiquetes.length === 0;
-      // L'ajust de la IA és un matís: no pot fer passar un canvi clar a l'altre costat.
-      const ajustos =
-        ai.source === "ia" && !senseEfecte
-          ? Object.fromEntries(
-              ai.sortida.reaccions.map((r) => [r.perfil, ajustCoherent(previstos.get(r.perfil) ?? 0, r.ajust)]),
-            )
-          : {};
-
-      const nova: PartidaApi = { ...partida, historial: [...partida.historial, { ...jugada, ajustos }] };
+      // Tots els números es calculen abans de cridar la IA: l'ajust de la IA ja no en mou cap, així que
+      // la partida nova, el resultat del torn i la situació següent no depenen de la seva resposta.
+      const nova: PartidaApi = { ...partida, historial: [...partida.historial, jugada] };
       const sim = replay(toEngine(nova), basePartida);
       const torn = sim.torns.at(-1)!;
       const { resultat } = torn;
+      const vei = partida.vei;
+      // Un sol valor per a la targeta i per a la IA: el canvi de satisfacció que veu el jugador
+      // (`canvi`, oblit inclòs). La IA escriu l'opinió en aquest sentit.
+      const perfilsPerId = new Map(basePartida.perfils.map((p) => [p.id, p]));
+      const efectes = resultat.satisfaccio.flatMap((s) => {
+        const perfil = perfilsPerId.get(s.perfil);
+        return perfil ? [{ perfil: s.perfil, canvi: s.canvi, motiu: motiuDelCanvi(perfil, s, resultat.impactes) }] : [];
+      });
+      // Les crides que no depenen l'una de l'altra van en paral·lel: les reaccions d'aquesta decisió i,
+      // si la situació següent arriba per una decisió antiga, la seva introducció.
+      const [ai, introduccioSeguent] = await Promise.all([
+        deps.reactions.request({
+          situacio: describeScenario(scenario),
+          resposta: opcioText,
+          context: {
+            impactes: resultat.impactes,
+            motius: [...torn.regles.map((r) => r.per), ...motiusExtra],
+            efectes,
+          },
+          ...(vei ? { vei: {
+            perfil: vei,
+            satisfaccioAnterior: estat.satisfaccio[vei.id] ?? INITIAL_SATISFACTION,
+            historial: historialText(partida),
+          } } : {}),
+        }),
+        sim.seguent?.diferit ? demanaIntroduccio(sim.seguent) : Promise.resolve(undefined),
+      ]);
       // Sense IA, la reserva continua viva: la conseqüència escrita de la biblioteca i una opinió per
       // perfil calculada amb el que li ha passat de veritat (ai/reserva.ts).
       const deReserva = ai.source === "reserva";
@@ -461,6 +482,7 @@ export function createPartidaService(deps: {
         partida: nova,
         seguent: seguentApi(sim.seguent),
         ...(propostaApi ? { proposta: propostaApi } : {}),
+        ...(introduccioSeguent ? { introduccioSeguent } : {}),
       };
     },
 
@@ -469,14 +491,7 @@ export function createPartidaService(deps: {
       if (!seguent?.diferit) {
         throw new PartidaError(409, "La situació que toca no ve de cap decisió anterior.");
       }
-      const origen = scenarioFor(seguent.diferit.origen.situacio);
-      const scenario = scenarioFor(seguent.situacio);
-      const result = await deps.intro.request({
-        decisioAnterior: `${origen.titol}: ${optionText(origen, seguent.diferit.origen.opcio)}`,
-        per: seguent.diferit.per,
-        situacio: describeScenario(scenario),
-      });
-      return { ...result, situacioId: scenario.id };
+      return demanaIntroduccio(seguent);
     },
 
     async resum(partida) {

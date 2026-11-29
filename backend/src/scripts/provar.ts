@@ -21,6 +21,9 @@ const USAGE = [
   '  npm run provar -- --lliure 2 "<proposta>"   (analitza una proposta lliure amb la IA i la juga)',
   "  Pots indicar 2 o situacio-2. Afegeix --ia per veure les reaccions generades.",
   "",
+  "Simula una idea (💡 Prova la teva idea) amb la IA",
+  '  npm run provar -- --simular "<problema>" "<solució>"',
+  "",
   "Prova una resposta lliure al terminal",
   '  npm run provar -- "<situació o id>" "<resposta>"',
 ].join("\n");
@@ -137,11 +140,51 @@ async function provaLliure(situacio: number, text: string, width: number): Promi
   );
 }
 
+/** `--simular`: «💡 Prova la teva idea» amb un problema i una solució (sempre activat al terminal). */
+async function provaSimulador(problema: string, solucio: string, width: number): Promise<void> {
+  loadDotEnv();
+  const runtime = await createRuntime({ ...process.env, FEATURE_SIMULADOR: "1" });
+  const { content, simulador } = runtime;
+  const p = netejaTextLliure(problema);
+  const s = netejaTextLliure(solucio);
+  console.log(`SIMULADOR · «${p}»\n→ «${s}»\n`);
+  let result: Awaited<ReturnType<typeof simulador.simula>>;
+  try {
+    result = await simulador.simula({ problema: p, solucio: s });
+  } catch (error) {
+    console.log(`No s'ha simulat: ${error instanceof Error ? error.message : String(error)}`);
+    return;
+  }
+  if ("invalidacio" in result) {
+    console.log("IDEA INVALIDADA (el mateix pop-up que la proposta lliure):");
+    console.log(JSON.stringify(result.invalidacio, null, 2));
+    return;
+  }
+  console.log("SITUACIÓ I OPCIÓ GENERADES (JSON):");
+  console.log(JSON.stringify({ situacio: result.situacio, proposta: result.proposta }, null, 2));
+  console.log("");
+  console.log(
+    formatDecision(result, {
+      situacio: `${result.situacio.titol}. ${result.situacio.context}`,
+      resposta: result.proposta.text,
+      ai: runtime.ai,
+      indicadors: content.indicadors,
+      timeoutMs: runtime.config.ai.timeoutMs,
+      width,
+    }),
+  );
+}
+
 async function main(): Promise<void> {
   const [situacioArg = "", resposta = "", ...opcions] = process.argv.slice(2);
   const width = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, process.stdout.columns ?? DEFAULT_WIDTH));
   if (situacioArg === "--help") {
     console.log(USAGE);
+    return;
+  }
+  if (situacioArg === "--simular") {
+    if (!resposta.trim() || opcions.length !== 1 || !opcions[0]?.trim()) throw new Error(USAGE);
+    await provaSimulador(resposta, opcions[0], width);
     return;
   }
   if (situacioArg === "--lliure") {

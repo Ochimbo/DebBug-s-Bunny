@@ -13,6 +13,8 @@ import { MAX_AMPLADA_ORDINADOR, useDisseny } from "../disseny";
 interface Props {
   perfils: Profile[];
   onComencar: () => void;
+  /** «💡 Prova la teva idea». Sense aquesta funció (interruptor apagat), el botó no surt. */
+  onProvaIdea?: () => void;
   gestioVei?: {
     desat?: VeiPersonalitzat;
     inclos: boolean;
@@ -45,7 +47,7 @@ function Separador() {
 }
 
 /** Presentació dels perfils abans de començar a decidir. */
-export function PerfilsScreen({ perfils, gestioVei, onComencar }: Props) {
+export function PerfilsScreen({ perfils, gestioVei, onComencar, onProvaIdea }: Props) {
   const styles = useStyles();
   const { esAmple, amplada } = useDisseny();
   // Al mòbil, una columna; a l'ordinador, 2 columnes (o 3 si la pantalla és molt ampla).
@@ -142,6 +144,16 @@ export function PerfilsScreen({ perfils, gestioVei, onComencar }: Props) {
                 disabled={gestioVei?.carregant || eliminant}
               />
             </View>
+            {onProvaIdea && (
+              <View style={esAmple && styles.botoAmple}>
+                <Boto
+                  variant="secundari"
+                  label="💡 Prova la teva idea"
+                  onPress={onProvaIdea}
+                  accessibilityHint="Obre el laboratori d'idees: un problema, una solució i com afecta la gent"
+                />
+              </View>
+            )}
             <Horitzo />
           </View>
         }

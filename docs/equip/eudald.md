@@ -2,9 +2,12 @@
 
 ## En curso
 
-*Nada ahora mismo.*
+- **Barra de 7 indicadores a 360 px**: pendiente de comprobarla en pantalla (`frontend/src/components/BarraIndicadors.tsx`). En este ordenador no hay ningún navegador que se pueda controlar.
 
 ## Hecho
+
+- **Arreglos para la demo**: la IA recibe en `<efecte_per_perfil>` el mismo cambio que muestra la tarjeta (olvido incluido) y su `ajust` ya no mueve números; la introducción del diferido siguiente se pide en paralelo con las reacciones; segunda clave `AI_API_KEY_2` cuando la primera da 429; contadores en `GET /api/health`; aviso «La IA va saturada, fem servir la reserva». `DECISIONS.md`: acumulación con olvido (✅) y presupuesto descartado.
+- **«💡 Prova la teva idea»** (simulador aislado del mandato, `FEATURE_SIMULADOR`): `backend/src/simulador.ts`, `POST /api/simular`, `content/prompts/simulador.md`, `npm run provar -- --simular`, `frontend/src/screens/SimuladorScreen.tsx`. Reaprovecha el bucle de la propuesta libre (`analitzaAmbReintent`), las invalidaciones, el pop-up, las opiniones y la pantalla de reacciones. Tests en `backend/test/app.test.ts` y `frontend/src/game/simulador.test.ts`.
 
 - **Seguretat percebuda, perfils més diferenciats i reserva viva** (💡 pendiente de validar con el equipo; detalles en `docs/DECISIONS.md`, puntos 4, 5 y 6):
   - Indicador nuevo `seguretat` con su impacto en las 156 opciones de `content/arbre.json`, en los prompts y en la app (icona de fanal). Perspectiva de género en Núria (enfermera con turnos que vuelve a pie de noche, peso 3), sin añadir perfiles.

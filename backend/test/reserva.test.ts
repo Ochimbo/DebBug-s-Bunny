@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   INDICADOR_EN_FRASE,
   LLINDAR_NEUTRE,
+  MOTIU_OBLIT_BAIXA,
+  MOTIU_OBLIT_PUJA,
   MOTIU_RESERVA,
   indicadorDecisiu,
   motiuDelCanvi,
@@ -13,17 +15,18 @@ import { PESOS, PROFILES } from "./fixtures.js";
 
 const veina = PROFILES.find((p) => p.id === "veina")!;
 
-const outcome = (canvi: Partial<ProfileOutcome>): ProfileOutcome => ({
+/** Resultat d'un perfil; sense oblit, el canvi de la targeta és el de la decisió (`canvi` = `total`). */
+const outcome = (dades: Partial<ProfileOutcome>): ProfileOutcome => ({
   perfil: "veina",
   abans: 50,
   despres: 50,
-  canvi: 0,
   oblit: 0,
   perPesos: 0,
   perDirecte: 0,
   perAjust: 0,
   total: 0,
-  ...canvi,
+  ...dades,
+  canvi: dades.canvi ?? dades.total ?? 0,
 });
 
 describe("reserva viva: opinió sense IA", () => {
@@ -88,5 +91,25 @@ describe("motiuDelCanvi: per què canvia la satisfacció, perquè la IA parli en
       "la mesura el beneficia directament",
     );
     expect(motiuDelCanvi(veina, outcome({ total: 3, perPesos: 3 }), zeroImpacts())).toBe("gairebé no li canvia res");
+  });
+});
+
+describe("el canvi de la targeta (oblit inclòs) mana sobre el text", () => {
+  it("si la decisió no li fa res però l'oblit el baixa, ho atribueix a l'oblit, no a la decisió", () => {
+    const o = outcome({ total: 2, perPesos: 2, oblit: -8, canvi: -6 });
+
+    expect(motiuDelCanvi(veina, o, zeroImpacts())).toBe(MOTIU_OBLIT_BAIXA);
+    expect(opinioDeReserva(veina, o, zeroImpacts())).toMatch(/ja no es nota tant/);
+  });
+
+  it("si el canvi de la targeta és petit, és neutre encara que la decisió no ho fos", () => {
+    const o = outcome({ total: 8, perPesos: 8, oblit: -6, canvi: 2 });
+
+    expect(motiuDelCanvi(veina, o, { ...zeroImpacts(), descans: 1 })).toBe("gairebé no li canvia res");
+    expect(opinioDeReserva(veina, o, { ...zeroImpacts(), descans: 1 })).toMatch(/Ni fu ni fa/);
+  });
+
+  it("si l'oblit el puja, ho diu també", () => {
+    expect(motiuDelCanvi(veina, outcome({ total: 0, oblit: 7, canvi: 7 }), zeroImpacts())).toBe(MOTIU_OBLIT_PUJA);
   });
 });

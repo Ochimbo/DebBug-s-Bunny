@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildSystemPrompt, buildUserMessage } from "../src/ai/prompt.js";
 import {
+  ambClauSecundaria,
+  createAiStats,
   createAnthropicProvider,
   createOpenAiCompatibleProvider,
+  esSaturacio,
+  ProviderHttpError,
+  SATURACIO_MS,
   type LlmProvider,
   type LlmRequest,
 } from "../src/ai/providers.js";
@@ -326,5 +331,64 @@ describe("proveïdor compatible amb OpenAI", () => {
     const provider = createOpenAiCompatibleProvider({ ...options, fetch: fetch.fn });
 
     await expect(provider.complete(request())).rejects.toThrow(/401/);
+  });
+});
+
+describe("segona clau i comptadors (AI_API_KEY_2)", () => {
+  const saturada = () => new ProviderHttpError(429, "El proveïdor ha respost amb l'error 429: quota");
+
+  it("si la primera clau retorna 429, fa servir la segona i ho compta", async () => {
+    const stats = createAiStats();
+    const primera = fakeProvider(saturada());
+    const segona = fakeProvider(VALID_JSON);
+
+    await expect(ambClauSecundaria(primera, segona, stats).complete(request())).resolves.toBe(VALID_JSON);
+    expect(stats).toEqual({ crides: 2, errors429: 1, cridesClau2: 1 });
+  });
+
+  it("durant un minut després del 429 comença per la segona clau, i després torna a la primera", async () => {
+    const stats = createAiStats();
+    let ara = 1_000;
+    const primera = fakeProvider(saturada(), VALID_JSON);
+    const segona = fakeProvider(VALID_JSON, VALID_JSON);
+    const provider = ambClauSecundaria(primera, segona, stats, () => ara);
+
+    await provider.complete(request());
+    await provider.complete(request());
+    expect(primera.calls).toHaveLength(1);
+    expect(segona.calls).toHaveLength(2);
+
+    ara += SATURACIO_MS + 1;
+    await provider.complete(request());
+    expect(primera.calls).toHaveLength(2);
+    expect(stats).toEqual({ crides: 4, errors429: 1, cridesClau2: 2 });
+  });
+
+  it("si totes dues claus van saturades, les reaccions surten de la reserva amb «ia-saturada»", async () => {
+    const stats = createAiStats();
+    const provider = ambClauSecundaria(fakeProvider(saturada()), fakeProvider(saturada()), stats);
+
+    const result = await service(provider).request(INPUT);
+
+    expect(result).toMatchObject({ source: "reserva", motiu: "ia-saturada" });
+    expect(stats.errors429).toBe(2);
+  });
+
+  it("un error que no és 429 no passa a la segona clau", async () => {
+    const stats = createAiStats();
+    const segona = fakeProvider(VALID_JSON);
+    const provider = ambClauSecundaria(fakeProvider(new Error("caigut")), segona, stats);
+
+    await expect(provider.complete(request())).rejects.toThrow(/caigut/);
+    expect(segona.calls).toHaveLength(0);
+  });
+
+  it("l'API compatible amb OpenAI marca el 429 com a saturació", async () => {
+    const fetch = fakeFetch(429, { error: "quota" });
+    const provider = createOpenAiCompatibleProvider({ apiKey: "clau", model: "m", fetch: fetch.fn });
+
+    const error = await provider.complete(request()).catch((e: unknown) => e);
+    expect(esSaturacio(error)).toBe(true);
+    expect(esSaturacio(new Error("429"))).toBe(false);
   });
 });

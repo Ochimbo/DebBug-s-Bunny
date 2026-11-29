@@ -110,7 +110,15 @@ export function redueixPerViabilitat(impactes: Impacts): Impacts {
  */
 export function verificaProposta(
   ia: PropostaIa,
-  opts: { actuacions: ReadonlySet<string>; maxRef: number },
+  opts: {
+    actuacions: ReadonlySet<string>;
+    maxRef: number;
+    /**
+     * Sense cap etiqueta coneguda, impactes a 0 (per defecte, `true`): al mandat les etiquetes porten les
+     * regles i els diferits de l'arbre. El simulador no en té, i hi passa `false`.
+     */
+    requereixEtiquetes?: boolean;
+  },
 ): PropostaVerificada {
   const etiquetes = [...new Set(ia.etiquetes)].filter((e) => opts.actuacions.has(e));
   const etiquetesDescartades = [...new Set(ia.etiquetes)].filter((e) => !opts.actuacions.has(e));
@@ -127,7 +135,7 @@ export function verificaProposta(
       avisos: [`La proposta no és vàlida: ${invalidacio.motiu}`],
     };
   }
-  if (etiquetes.length === 0) {
+  if (etiquetes.length === 0 && opts.requereixEtiquetes !== false) {
     return {
       ...base,
       impactesBase: zero(),

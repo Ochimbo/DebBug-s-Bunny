@@ -5,7 +5,7 @@ import { createIntroService } from "./ai/introduccio.js";
 import { createMediadorService } from "./ai/mediador.js";
 import { buildPropostaSystemPrompt, createPropostaService } from "./ai/proposta.js";
 import { buildSystemPrompt } from "./ai/prompt.js";
-import { createProvider } from "./ai/providers.js";
+import { createAiStats, createProvider, type AiStats } from "./ai/providers.js";
 import { createOrtografia } from "./ai/ortografia.js";
 import { createReactionsService } from "./ai/reactions.js";
 import { createVeiService, type VeiService } from "./ai/veiPersonalitzat.js";
@@ -17,12 +17,20 @@ import {
   loadMediadorPrompt,
   loadPropostaPrompt,
   loadReactionsPrompt,
+  loadSimuladorPrompt,
   loadVeiPrompt,
 } from "./content/loadContent.js";
 import type { GameContent } from "./content/schemas.js";
 import { createDecider, type Decide } from "./decision.js";
 import type { Base } from "./engine/arbre.js";
 import { createPartidaService, type PartidaService } from "./partida.js";
+import {
+  buildSimuladorSystemPrompt,
+  categoriesDe,
+  createSimuladorService,
+  maxRefTipic,
+  type SimuladorService,
+} from "./simulador.js";
 
 const BACKEND_DIR = path.resolve(import.meta.dirname, "..");
 const ENV_FILE = path.join(BACKEND_DIR, ".env");
@@ -43,6 +51,10 @@ export interface AiStatus {
   mode: Config["ai"]["mode"];
   provider: string | null;
   model: string | null;
+  /** Crides al proveïdor i errors 429 des que ha arrencat el backend (per a `GET /api/health`). */
+  stats?: AiStats;
+  /** Hi ha segona clau (`AI_API_KEY_2`) per quan la primera va saturada. */
+  clauSecundaria?: boolean;
 }
 
 export interface Runtime {
@@ -53,6 +65,8 @@ export interface Runtime {
   /** Partida amb l'arbre de decisions (l'API del joc). */
   partida: PartidaService;
   vei: VeiService;
+  /** «💡 Prova la teva idea»: aïllat del mandat. */
+  simulador: SimuladorService;
   torns: number;
   /** Decisió aïllada, sense arbre: només per a `npm run provar`. */
   decide: Decide;
@@ -74,6 +88,7 @@ export async function createRuntime(
     mediadorPrompt,
     propostaPrompt,
     veiPrompt,
+    simuladorPrompt,
   ] =
     await Promise.all([
     loadGame(contentDir),
@@ -82,6 +97,7 @@ export async function createRuntime(
     loadMediadorPrompt(contentDir),
     loadPropostaPrompt(contentDir),
     loadVeiPrompt(DEFAULT_CONTENT_DIR),
+    loadSimuladorPrompt(contentDir),
   ]);
 
   // El terminal pot fixar el primer torn per comparar opcions des del mateix estat.
@@ -99,7 +115,8 @@ export async function createRuntime(
             situacions: [primeraSituacio, ...arbre.mandat.situacions.filter((id) => id !== primeraSituacio)],
           },
         };
-  const provider = createProvider(config.ai);
+  const stats = createAiStats();
+  const provider = createProvider(config.ai, stats);
   const reactions = createReactionsService({
     provider,
     mode: config.ai.mode,
@@ -148,9 +165,34 @@ export async function createRuntime(
     config,
     content,
     arbre: arbrePartida,
-    ai: { mode: config.ai.mode, provider: provider?.name ?? null, model: provider?.model ?? null },
+    ai: {
+      mode: config.ai.mode,
+      provider: provider?.name ?? null,
+      model: provider?.model ?? null,
+      stats,
+      clauSecundaria: provider !== null && Boolean(config.ai.apiKey2),
+    },
     partida: createPartidaService({ content, base, reactions, intro, mediador, propostes }),
     vei: createVeiService({ provider, systemPrompt: veiPrompt, timeoutMs: config.ai.timeoutMs }),
+    simulador: createSimuladorService({
+      activat: config.simulador,
+      provider,
+      mode: config.ai.mode,
+      systemPrompt: buildSimuladorSystemPrompt(
+        propostaPrompt,
+        simuladorPrompt,
+        content.perfils,
+        actuacions,
+        categoriesDe(content.situacions),
+      ),
+      actuacions,
+      categories: categoriesDe(content.situacions),
+      perfils: content.perfils,
+      indicadors: content.indicadors,
+      reactions,
+      timeoutMs: config.ai.timeoutMs,
+      maxRef: maxRefTipic(arbre),
+    }),
     torns: arbrePartida.mandat.torns + triggers.length + diferitsPossibles,
     decide: createDecider({ content, reactions }),
   };

@@ -14,6 +14,8 @@ import type {
   PropostaInvalidada,
   ResumApi,
   SeleccioVei,
+  SimulacioApi,
+  SimulacioInvalidada,
   VeiPersonalitzat,
 } from "./types";
 
@@ -22,6 +24,8 @@ const GAME_TIMEOUT_MS = 8000;
 const DECISION_TIMEOUT_MS = 35_000;
 /** Una sola crida a la IA (12 s) més marge. */
 const INTRO_TIMEOUT_MS = 15_000;
+/** El simulador fa dues crides seguides (la idea i les opinions), cadascuna amb un reintent possible. */
+const SIMULAR_TIMEOUT_MS = 60_000;
 
 const API_URL = resolveApiUrl({
   // Expo només injecta la variable si s'hi accedeix exactament així.
@@ -175,6 +179,26 @@ export async function fetchGame(): Promise<GameContent> {
 
 const isInvalidada = (data: unknown): data is PropostaInvalidada =>
   isObject(data) && isObject(data.invalidacio) && isObject(data.partida);
+
+const isSimulacio = (data: unknown): data is SimulacioApi =>
+  isObject(data) &&
+  data.source === "ia" &&
+  typeof data.consequencia === "string" &&
+  Array.isArray(data.reaccions) &&
+  isObject(data.indicadors) &&
+  isObject(data.convivencia) &&
+  isObject(data.situacio) &&
+  isObject(data.proposta);
+
+const isSimulacioInvalidada = (data: unknown): data is SimulacioInvalidada =>
+  isObject(data) && isObject(data.invalidacio) && !("partida" in data);
+
+/** «💡 Prova la teva idea»: el resultat d'un sol torn, o la invalidació si la idea no compta. */
+export async function postSimular(problema: string, solucio: string): Promise<SimulacioApi | SimulacioInvalidada> {
+  const data = await postJson("/api/simular", { problema, solucio }, SIMULAR_TIMEOUT_MS);
+  if (isSimulacioInvalidada(data)) return data;
+  return checked(data, isSimulacio);
+}
 
 /** Decideix: el resultat del torn, o la invalidació si la proposta lliure no compta. */
 export async function postDecision(request: DecisionRequest): Promise<DecisionResult | PropostaInvalidada> {

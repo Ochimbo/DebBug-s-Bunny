@@ -18,6 +18,8 @@ const missatge = (error: unknown): string => (error instanceof Error ? error.mes
 export function useJoc() {
   const [state, dispatch] = useReducer(flowReducer, initialFlow);
   const [introduccio, setIntroduccio] = useState<Introduccio | null>(null);
+  /** Introducció que ja ha arribat amb la decisió anterior (el backend la demana en paral·lel). */
+  const [introAvancada, setIntroAvancada] = useState<Introduccio | null>(null);
   const { pantalla, partida } = state;
 
   // Començar la partida: el backend en tria la llavor i la primera situació.
@@ -44,6 +46,11 @@ export function useJoc() {
   useEffect(() => {
     setIntroduccio(null);
     if (!diferitPendent || !partida) return;
+    // Si ja ha arribat amb la decisió, no cal tornar-la a demanar.
+    if (introAvancada?.situacioId === diferitPendent) {
+      setIntroduccio(introAvancada);
+      return;
+    }
     let cancelled = false;
     postIntroduccio(partida)
       .then((intro) => {
@@ -54,7 +61,7 @@ export function useJoc() {
     return () => {
       cancelled = true;
     };
-  }, [diferitPendent, partida]);
+  }, [diferitPendent, partida, introAvancada]);
 
   // Resum final: camí de la partida i contrafactuals.
   const esperantResum = pantalla.nom === "final" && !pantalla.resum && !pantalla.error;
@@ -87,6 +94,7 @@ export function useJoc() {
           return;
         }
         const resposta = "opcioId" in decisio ? decisio.resposta : (resultat.proposta?.text ?? decisio.freeText);
+        setIntroAvancada(resultat.introduccioSeguent ?? null);
         dispatch({ type: "resposta", resposta, resultat });
       } catch (error) {
         dispatch({ type: "error", message: missatge(error) });

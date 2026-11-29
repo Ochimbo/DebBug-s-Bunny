@@ -68,6 +68,7 @@ const FALLBACK_REASONS: Record<FallbackReason, (timeoutMs: number) => string> = 
   "sense-proveidor": () => "no hi ha cap proveïdor configurat (AI_PROVIDER és buit a backend/.env)",
   "temps-esgotat": (ms) => `la IA ha trigat més de ${ms / 1000} s`,
   "error-proveidor": () => "el proveïdor ha donat error (en tens el detall a dalt)",
+  "ia-saturada": () => "la IA va saturada (429), també amb la segona clau si n'hi ha",
   "json-invalid": () => "la IA ha tornat un JSON invàlid dues vegades",
 };
 

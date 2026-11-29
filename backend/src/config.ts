@@ -23,9 +23,13 @@ const envSchema = z
     CORS_ORIGINS: optional(z.string().default(DEFAULT_CORS_ORIGINS)),
     CONTENT_DIR: optional(z.string().optional()),
     AI_MODE: optional(z.enum(["ia", "reserva"]).default("ia")),
+    /** «💡 Prova la teva idea»: `1` o `true` l'activa. Per defecte, desactivat. */
+    FEATURE_SIMULADOR: optional(z.enum(["0", "1", "false", "true"]).default("0")),
     AI_PROVIDER: optional(z.enum(AI_PROVIDERS).optional()),
     AI_MODEL: optional(z.string().trim().optional()),
     AI_API_KEY: optional(z.string().trim().optional()),
+    /** Segona clau (d'un altre projecte): es fa servir si la primera retorna 429. Opcional. */
+    AI_API_KEY_2: optional(z.string().trim().optional()),
     AI_BASE_URL: optional(z.url().optional()),
     AI_TIMEOUT_MS: optional(
       z.coerce
@@ -58,6 +62,8 @@ export interface AiConfig {
   model: string | undefined;
   /** Secret: no s'ha d'escriure mai als registres. */
   apiKey: string | undefined;
+  /** Segona clau, també secreta: només s'usa quan la primera retorna 429 (quota esgotada). */
+  apiKey2: string | undefined;
   baseUrl: string | undefined;
   timeoutMs: number;
 }
@@ -68,6 +74,8 @@ export interface Config {
   corsOrigins: string[];
   contentDir: string | undefined;
   ai: AiConfig;
+  /** Interruptor del simulador «💡 Prova la teva idea» (`FEATURE_SIMULADOR`). */
+  simulador: boolean;
 }
 
 export function loadConfig(env: Record<string, string | undefined>): Config {
@@ -83,12 +91,14 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
       .map((origin) => origin.trim())
       .filter(Boolean),
     contentDir: data.CONTENT_DIR,
+    simulador: data.FEATURE_SIMULADOR === "1" || data.FEATURE_SIMULADOR === "true",
     ai: {
       mode: data.AI_MODE,
       provider: data.AI_PROVIDER,
       model:
         data.AI_MODEL ?? (data.AI_PROVIDER === "anthropic" ? DEFAULT_ANTHROPIC_MODEL : undefined),
       apiKey: data.AI_API_KEY,
+      apiKey2: data.AI_API_KEY_2,
       baseUrl: data.AI_BASE_URL,
       timeoutMs: data.AI_TIMEOUT_MS,
     },

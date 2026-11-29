@@ -28,7 +28,8 @@ Los números los pone el código, no la IA ([`backend/src/engine/`](../backend/s
 
 - cada punto de impacto mueve 5 puntos el indicador (0–100);
 - satisfacción de cada perfil (0–100) = Σ(peso × (impacto − ½ media de las opciones)) × 5
-  + impacto directo de la biblioteca relativo a los demás perfiles × 10 + ajuste × 5
+  + impacto directo de la biblioteca relativo a los demás perfiles × 10. El `ajust` de la IA ya no
+  mueve ningún número: la IA recibe el cambio ya calculado y escribe la opinión en ese sentido
   (detalle en [`DECISIONS.md`](DECISIONS.md), punto 6);
 - convivencia = media − ½ desviación típica − 10 por cada perfil por debajo de 25;
 - si `valida` es `false`, no se mueve ningún número.
@@ -173,3 +174,25 @@ Pendiente: probar el pop-up y la 4.ª tarjeta en el móvil; ajustar el prompt si
 - Se probó con la IA real (20 decisiones) y no se dejó el script en el repo: gasta la cuota gratuita de Gemini. Los tests (`backend/test/ortografia.test.ts`) usan un proveedor falso y no llaman a la IA.
 - Con `gemini-flash-lite-latest` salen palabras inventadas de vez en cuando («mandriran», «muntoin», «convertkun», «Ojalà»). Si se quiere menos reintentos, un modelo mayor (`gemini-flash-latest`) debería equivocarse menos.
 
+## 9. Segunda clave y saturación (429)
+
+- `AI_API_KEY_2` (opcional, en `backend/.env`): si la primera clave devuelve 429, la llamada se repite con la
+  segunda, y durante un minuto se empieza por ella (`ambClauSecundaria` en `backend/src/ai/providers.ts`).
+- `GET /api/health` añade `aiCrides`, `aiErrors429`, `aiCridesClau2` y `aiClauSecundaria`. Nunca muestra
+  ninguna clave.
+- Si las dos claves van saturadas, la reserva sale con el motivo `ia-saturada`, y la app dice «La IA va
+  saturada, fem servir la reserva».
+- Si la situación siguiente llega por una decisión antigua, su introducción se pide **en paralelo** con las
+  reacciones y viaja en la respuesta (`introduccioSeguent`): la app ya no hace otra llamada.
+
+## 10. Simulador «💡 Prova la teva idea»
+
+| Archivo | Qué hace |
+| --- | --- |
+| [`content/prompts/simulador.md`](../content/prompts/simulador.md) | Se añade al final de `proposta.md`: problema y solución, el campo `situacio` (título, contexto, categoría de la lista `{{CATEGORIES}}`) y las invalidaciones también para el problema. |
+| `backend/src/simulador.ts` | Servicio: prefiltro, caché, **una** llamada con `analitzaAmbReintent` (el mismo bucle que la propuesta libre, en `ai/proposta.ts`), un turno del motor desde 50 contra «no hacer nada» y las opiniones con el servicio de reacciones de siempre. |
+| `POST /api/simular` | `{ problema, solucio }` → el resultado con forma de decisión, o `{ invalidacio }`. 404 si `FEATURE_SIMULADOR` está apagado, 503 con «Ara no podem simular la idea, torna-ho a provar» si la IA falla. Límite: 6 por minuto e IP. |
+
+Para probarlo: `npm run provar -- --simular "<problema>" "<solució>"` (en el terminal está siempre activado).
+Probado con la IA real (`gemini-flash-lite-latest`): 2 llamadas para «La plaça està molt buida a l'hivern» /
+«Muntar-hi un arbre de Nadal amb activitats per a famílies».

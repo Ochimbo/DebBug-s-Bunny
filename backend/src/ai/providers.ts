@@ -113,7 +113,7 @@ export function createOpenAiCompatibleProvider(options: OpenAiCompatibleOptions)
       });
       if (!response.ok) {
         const detail = (await response.text()).slice(0, ERROR_BODY_PREVIEW);
-        throw new Error(`El proveïdor ha respost amb l'error ${response.status}: ${detail}`);
+        throw new ProviderHttpError(response.status, `El proveïdor ha respost amb l'error ${response.status}: ${detail}`);
       }
       const data = (await response.json()) as {
         choices?: Array<{ message?: { content?: unknown } }>;
@@ -127,13 +127,93 @@ export function createOpenAiCompatibleProvider(options: OpenAiCompatibleOptions)
   };
 }
 
-/** Crea el proveïdor configurat a `backend/.env`, o `null` si no n'hi ha (aleshores, reserva). */
-export function createProvider(config: AiConfig): LlmProvider | null {
+/** Error HTTP del proveïdor, amb el codi d'estat (429 = quota o límit de peticions esgotat). */
+export class ProviderHttpError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "ProviderHttpError";
+  }
+}
+
+const HTTP_TOO_MANY_REQUESTS = 429;
+
+/** El proveïdor diu que va saturat (429). També val per als errors del SDK d'Anthropic, que porten `status`. */
+export function esSaturacio(error: unknown): boolean {
+  return (
+    typeof error === "object" && error !== null && "status" in error &&
+    (error as { status: unknown }).status === HTTP_TOO_MANY_REQUESTS
+  );
+}
+
+/** Comptadors que mostra `GET /api/health`. */
+export interface AiStats {
+  /** Peticions enviades al proveïdor (amb qualsevol clau). */
+  crides: number;
+  /** Respostes 429 rebudes. */
+  errors429: number;
+  /** Peticions que han anat per la segona clau. */
+  cridesClau2: number;
+}
+
+export const createAiStats = (): AiStats => ({ crides: 0, errors429: 0, cridesClau2: 0 });
+
+/** Després d'un 429, durant aquest temps es comença per l'altra clau (la quota de Gemini és per minut). */
+export const SATURACIO_MS = 60_000;
+
+/**
+ * Compta les crides i, si hi ha segona clau, la fa servir quan la primera retorna 429. Una clau que ha
+ * donat 429 queda «saturada» durant `SATURACIO_MS` i, mentrestant, es comença per l'altra. Si totes dues
+ * retornen 429, es llança l'últim error (la capa de reaccions el converteix en reserva «ia-saturada»).
+ */
+export function ambClauSecundaria(
+  principal: LlmProvider,
+  secundaria: LlmProvider | null,
+  stats: AiStats,
+  ara: () => number = Date.now,
+): LlmProvider {
+  const claus = [principal, ...(secundaria ? [secundaria] : [])];
+  const saturadaFins = new Map<LlmProvider, number>();
+  return {
+    name: principal.name,
+    model: principal.model,
+    async complete(request) {
+      // Primer les claus que no estan saturades ara mateix, en l'ordre configurat (la principal primer).
+      const moment = ara();
+      const saturada = (clau: LlmProvider) => ((saturadaFins.get(clau) ?? 0) > moment ? saturadaFins.get(clau)! : 0);
+      const ordre = [...claus].sort((a, b) => saturada(a) - saturada(b));
+      let darrer: unknown;
+      for (const clau of ordre) {
+        stats.crides++;
+        if (clau !== principal) stats.cridesClau2++;
+        try {
+          return await clau.complete(request);
+        } catch (error) {
+          if (!esSaturacio(error)) throw error;
+          stats.errors429++;
+          saturadaFins.set(clau, ara() + SATURACIO_MS);
+          darrer = error;
+        }
+      }
+      throw darrer;
+    },
+  };
+}
+
+/**
+ * Crea el proveïdor configurat a `backend/.env`, o `null` si no n'hi ha (aleshores, reserva). Si hi ha
+ * `AI_API_KEY_2`, la fa servir quan la primera clau retorna 429. Compta les crides a `stats`.
+ */
+export function createProvider(config: AiConfig, stats: AiStats = createAiStats()): LlmProvider | null {
   if (config.mode === "reserva" || !config.provider || !config.model || !config.apiKey) {
     return null;
   }
-  const common = { apiKey: config.apiKey, model: config.model, baseUrl: config.baseUrl };
-  return config.provider === "anthropic"
-    ? createAnthropicProvider({ ...common, timeoutMs: config.timeoutMs })
-    : createOpenAiCompatibleProvider(common);
+  const { provider, model, baseUrl, timeoutMs } = config;
+  const amb = (apiKey: string): LlmProvider =>
+    provider === "anthropic"
+      ? createAnthropicProvider({ apiKey, model, baseUrl, timeoutMs })
+      : createOpenAiCompatibleProvider({ apiKey, model, baseUrl });
+  return ambClauSecundaria(amb(config.apiKey), config.apiKey2 ? amb(config.apiKey2) : null, stats);
 }

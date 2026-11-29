@@ -64,6 +64,7 @@ export const FALLBACK_REASONS: Record<FallbackReason, string> = {
   "sense-proveidor": "El servidor encara no té cap IA configurada.",
   "temps-esgotat": "La IA ha trigat massa a respondre.",
   "error-proveidor": "El servei d'IA ha donat un error.",
+  "ia-saturada": "La IA va saturada, fem servir la reserva.",
   "json-invalid": "La IA no ha respost en el format esperat.",
 };
 

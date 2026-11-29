@@ -83,7 +83,7 @@ Cada punto lleva su estado:
 | --- | --- |
 | Situaciones, opciones e impactos de referencia por perfil | Biblioteca (`content/`), escrita por el equipo |
 | Impacto en cada indicador (−2…+2) | Árbol: base + reglas de contexto (`content/arbre.json`) |
-| Ajuste por perfil (−1, 0, +1) | IA |
+| Ajuste por perfil (−1, 0, +1) | IA, pero ya no mueve ningún número (ver abajo) |
 | Satisfacción de cada perfil y convivencia | Código (punto 6) |
 | Qué pasa en la plaza y la opinión de cada personaje | IA, con la voz del perfil |
 | Introducción de una situación que llega por una decisión antigua | IA (reserva: la frase `per` del árbol) |
@@ -93,6 +93,8 @@ Cada punto lleva su estado:
 - 💡 **Se usan los impactos por perfil y las consecuencias escritas de la biblioteca** (propuesta de Eudald, implementada):
   - **Impacto directo relativo:** de los `impactes` por perfil de cada opción solo cuenta la diferencia con la media de los perfiles en esa opción (×10 puntos por unidad, `POINTS_PER_RELATIVE_IMPACT`). Dice a quién le toca más de cerca la medida sin que todo guste a todo el mundo (la biblioteca tiene 498 positivos y 61 negativos). El veí personalitzat y las propuestas libres no tienen dato: cuentan 0.
   - **Reserva viva:** si la IA falla, la partida aplica igualmente los números del árbol, muestra la `consequencia` escrita de la opción y cada perfil dice una frase calculada con su cambio de satisfacción y el indicador que más le ha pesado (`backend/src/ai/reserva.ts`). Ya no sale la frase fija `reaccioReserva` en la partida.
+- ✅ **El ajuste de la IA ya no mueve números** (decidido por Eudald). Todos los números se calculan antes de llamar a la IA, y la IA recibe en `<efecte_per_perfil>` el mismo cambio de satisfacción que muestra la tarjeta (olvido incluido). Así la opinión y el número no se contradicen nunca, y la introducción de un diferido se puede pedir en paralelo.
+- ✅ **Segunda clave (`AI_API_KEY_2`)**: si la primera devuelve 429, se usa la segunda (de otro proyecto de Google) durante un minuto. `GET /api/health` cuenta las llamadas y los 429. Si las dos van saturadas, la app dice «La IA va saturada, fem servir la reserva».
 - ⏳ **Proveedor y modelo que usaremos en la demo, y quién pone la clave.**
 
 ## 6. Números
@@ -106,7 +108,6 @@ Están implementados en [`backend/src/engine/`](../backend/src/engine/). Todas l
 ```text
 Δsatisfacció = Σ(pes × (impacte − ½ × mitjana de les opcions)) × 5
              + (impacte directe del perfil − mitjana dels perfils) × 10
-             + ajust de la IA × 5
 ```
 
   - **«Lo que se podía haber hecho»** (`SATISFACTION_REFERENCE_WEIGHT = 0,5`): cada perfil compara la opción elegida con la media de las opciones de la situación. Los indicadores se mueven con el impacto entero; solo cambia cómo lo vive cada perfil. Antes casi todas las opciones sumaban en positivo y, en 2.000 partidas al azar, todos los perfiles acababan entre 86 y 94, con convivencia 89. Ahora acaban entre 57 (comerciant) y 83 (mobilitat reduïda), con convivencia 62, y en un 15 % de partidas alguien queda por debajo de 25.
@@ -121,23 +122,18 @@ convivència = mitjana de les satisfaccions − ½ × desviació típica − 10 
 
 Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy descontento.
 
-- ⏳ **Acumulación.** El equipo decidió que la satisfacción se acumula "pero no de forma estricta". Ahora el código la acumula de forma estricta: cada decisión suma sobre la anterior. Hay que decidir si se deja así o si se añade un factor de olvido para que lo antiguo pese menos.
+- ✅ **Acumulación con olvido** (implementada). La satisfacción se acumula "pero no de forma estricta": antes de cada decisión, cada perfil vuelve una parte hacia el valor inicial (50) y conserva el 80 % de la diferencia (`SATISFACTION_RETENTION = 0,8` en `constants.ts`). Lo antiguo pesa menos que lo reciente.
 
 ## 7. Costes
 
-- ✅ **Habrá una variable de costes.** Todavía no está implementada ni existe en la biblioteca.
-- 💡 **Funcionará como un presupuesto municipal** limitado para toda la partida, que se muestra aparte de los indicadores, como un monedero.
-- 💡 **Cada opción tiene un coste fijo** en la biblioteca (campo `cost`: positivo si gasta, negativo si ingresa). Lo decide el equipo, no la IA. Es lo único que el jugador ve antes de elegir.
-- 💡 **Norma para el contenido:** las opciones baratas o que ingresan dinero (multas, tasas, prohibiciones) suelen perjudicar a alguien. Las caras suelen ser más equilibradas.
-- 💡 **Si no queda presupuesto,** las opciones que no se pueden pagar aparecen bloqueadas.
-- ⏳ **Unidades** (euros redondeados o puntos) y **presupuesto inicial** (`pressupostInicial`).
+- ✅ **Descartado para esta versión.** No hay presupuesto municipal ni coste por opción. La propuesta de abajo queda como idea para una versión futura.
+- *(Para más adelante)* Un presupuesto limitado para toda la partida, como un monedero; un coste fijo por opción en la biblioteca (campo `cost`), decidido por el equipo y visible antes de elegir; las opciones que no se pueden pagar, bloqueadas.
 
 ## 8. Pendiente de decidir
 
 - ⏳ Cómo se usan las categorías en la partida (punto 2).
 - 💡 Validar con el equipo: impactos por perfil y reserva viva (punto 5), indicador `seguretat` y Núria (puntos 4 y 6), y la referencia en la satisfacción (punto 6).
-- ⏳ Acumulación estricta o con olvido (punto 6).
-- ⏳ Unidades y presupuesto inicial de los costes (punto 7).
+- 💡 Validar con el equipo el simulador «💡 Prova la teva idea» (punto 10).
 - ⏳ Proveedor y modelo de IA para la demo, y quién pone la clave.
 - ⏳ Quién hace qué dentro del equipo.
 - ⏳ Si se trabaja con ramas y pull requests o directamente en `main`.
@@ -152,7 +148,15 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 | La IA decide los impactos sobre los indicadores | Los decide el árbol según el contexto; la IA escribe el texto y los ajustes por perfil |
 | Situaciones independientes | Árbol: reglas de contexto, consecuencias diferidas y contrafactuales |
 | Impactos de referencia por indicador | La biblioteca da impactos por perfil y el backend los convierte |
-| 4 indicadores | 5 indicadores más la convivencia |
+| 4 indicadores | 6 indicadores (con la seguridad percibida) más la convivencia |
 | La satisfacción va de −3 a +3 | La satisfacción va de 0 a 100 y empieza en 50 |
 | La convivencia solo se describe con palabras | Fórmula de Eudald (punto 6) |
-| No hay costes | Presupuesto y coste por opción (punto 6, pendiente de implementar) |
+| No hay costes | Siguen sin costes: el presupuesto queda descartado para esta versión (punto 7) |
+
+## 10. «💡 Prova la teva idea» (simulador)
+
+- 💡 **Propuesta de Eudald, implementada y aislada del mandato.** Desde la pantalla de personajes, el botón abre un «laboratorio de ideas»: se escribe un problema (máx. 200 caracteres) y una solución (máx. 280).
+- **Una sola llamada a la IA** genera la situación (título, contexto y una de las 10 categorías, con el formato de la biblioteca) y la solución como opción nueva, con el mismo proceso que la propuesta libre: mismo prompt (`proposta.md` + `simulador.md`), mismas invalidaciones (también si el problema es ofensivo), mismo pop-up, misma verificación de escala y viabilidad. Diferencia: no hace falta una etiqueta de `actuacions.json`, porque no hay reglas ni diferidos que heredar.
+- **Un solo turno desde el estado inicial** (todo a 50), sin diferidos ni triggers, comparado con no hacer nada. Después, las opiniones como siempre. Si la IA falla en cualquier paso: «Ara no podem simular la idea, torna-ho a provar», sin reserva inventada.
+- No se guarda en ningún historial. Hay caché por problema + solución normalizados y un límite propio de 6 peticiones por minuto e IP.
+- **Interruptores:** `FEATURE_SIMULADOR=1` en `backend/.env` (apagado por defecto) y, opcional, `EXPO_PUBLIC_FEATURE_SIMULADOR=0` en `frontend/.env` para esconder el botón.

@@ -18,6 +18,8 @@ interface Props {
   resposta: string;
   resultat: DecisionResult;
   onSeguent: () => void;
+  /** Text del botó final. Per defecte, el del mandat («Situació següent» o «Veure el camí de la partida»). */
+  textBoto?: string;
 }
 
 /**
@@ -111,7 +113,7 @@ function AvisNoValida({ resultat }: { resultat: DecisionResult }) {
 }
 
 /** Què passa a la plaça després de la decisió: conseqüència, reaccions i indicadors. */
-export function ReaccionsScreen({ content, situacio, resposta, resultat, onSeguent }: Props) {
+export function ReaccionsScreen({ content, situacio, resposta, resultat, onSeguent, textBoto }: Props) {
   const styles = useStyles();
   const { esAmple } = useDisseny();
   const esUltima = resultat.seguent === null;
@@ -183,7 +185,10 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
         )}
 
         <View style={esAmple && styles.botoAmple}>
-          <Boto label={esUltima ? "Veure el camí de la partida" : "Situació següent"} onPress={onSeguent} />
+          <Boto
+            label={textBoto ?? (esUltima ? "Veure el camí de la partida" : "Situació següent")}
+            onPress={onSeguent}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -91,6 +91,8 @@ export interface GameContent {
   /** Si el backend pot analitzar propostes lliures (cal la IA). */
   propostes?: { disponible: boolean; motiu?: string };
   creacioVei?: CreacioVei;
+  /** «💡 Prova la teva idea»: només hi és si el backend té `FEATURE_SIMULADOR` activat i IA. */
+  simulador?: { disponible: boolean; maxProblema?: number; maxSolucio?: number };
 }
 
 // --- POST /api/decision ---
@@ -188,6 +190,21 @@ export interface PropostaInvalidada {
   partida: PartidaApi;
 }
 
+// --- POST /api/simular («💡 Prova la teva idea») ---
+
+/** Un sol torn sense partida: té la forma d'una decisió perquè es pugui mostrar a la pantalla de reaccions. */
+export interface SimulacioApi extends Omit<DecisionResult, "partida" | "seguent"> {
+  /** La situació que ha escrit la IA a partir del problema, amb la solució com a única opció. */
+  situacio: Scenario;
+  problema: string;
+  proposta: PropostaApi;
+}
+
+/** Els textos del pop-up; els intents que queden els compta l'app, perquè no hi ha partida. */
+export interface SimulacioInvalidada {
+  invalidacio: Omit<InvalidacioApi, "bloquejada" | "intentsRestants">;
+}
+
 export interface Introduccio {
   situacioId: string;
   text: string;
@@ -267,6 +284,7 @@ export type FallbackReason =
   | "sense-proveidor"
   | "temps-esgotat"
   | "error-proveidor"
+  | "ia-saturada"
   | "json-invalid";
 
 export interface DecisionResult {
@@ -289,4 +307,6 @@ export interface DecisionResult {
   seguent: SeguentApi | null;
   /** Si la decisió era una proposta lliure. */
   proposta?: PropostaApi;
+  /** Introducció de la situació següent, si arriba per una decisió antiga (demanada en paral·lel). */
+  introduccioSeguent?: Introduccio;
 }

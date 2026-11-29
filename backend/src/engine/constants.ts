@@ -18,8 +18,7 @@ export const POINTS_PER_AJUST = 5;
 
 /**
  * Un canvi de satisfacció més petit que això (en valor absolut) el perfil el viu com «gairebé no em
- * canvia res». La IA i la reserva parlen d'acord amb aquest llindar, i l'ajust de la IA no pot fer
- * passar un canvi clar a l'altre costat.
+ * canvia res». La IA i la reserva parlen d'acord amb aquest llindar.
  */
 export const NEUTRAL_CHANGE = 5;
 

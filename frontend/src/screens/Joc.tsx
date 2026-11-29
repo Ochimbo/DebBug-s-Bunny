@@ -8,7 +8,15 @@ import { CamiScreen } from "./CamiScreen";
 import { PerfilsScreen } from "./PerfilsScreen";
 import { ReaccionsScreen } from "./ReaccionsScreen";
 import { type EstatPlaca, SituacioScreen } from "./SituacioScreen";
+import { SimuladorScreen } from "./SimuladorScreen";
 import { VeiPersonalitzatScreen } from "./VeiPersonalitzatScreen";
+
+/**
+ * Interruptor de l'app per a «💡 Prova la teva idea». Per defecte segueix el del backend; amb
+ * `EXPO_PUBLIC_FEATURE_SIMULADOR=0` a `frontend/.env`, el botó no surt encara que el backend l'ofereixi.
+ * (Expo només injecta la variable si s'hi accedeix exactament així.)
+ */
+const SIMULADOR_APP = process.env.EXPO_PUBLIC_FEATURE_SIMULADOR !== "0";
 
 /** Valors inicials de la plaça, per a la barra d'indicadors del primer torn. */
 function estatInicial(indicadors: Indicator[]): EstatPlaca {
@@ -29,6 +37,9 @@ export function Joc({ content }: { content: GameContent }) {
   const configVei = content.creacioVei;
   const veinat = useVeiPersonalitzat(configVei?.opcions);
   const [assistentObert, setAssistentObert] = useState(false);
+  const [simuladorObert, setSimuladorObert] = useState(false);
+  // Els dos interruptors: el del backend (FEATURE_SIMULADOR, que arriba a /api/game) i el de l'app.
+  const simuladorActiu = SIMULADOR_APP && content.simulador?.disponible === true;
   const [incloureVei, setIncloureVei] = useState(true);
   const veiSeleccionat = incloureVei ? veinat.vei : undefined;
   const vei = pantalla.nom === "perfils" ? veiSeleccionat
@@ -62,6 +73,10 @@ export function Joc({ content }: { content: GameContent }) {
   );
 
   if (pantalla.nom === "perfils") {
+    // «💡 Prova la teva idea»: apart del mandat, no toca la partida.
+    if (simuladorObert && simuladorActiu) {
+      return ambMenu(<SimuladorScreen content={content} onTanca={() => setSimuladorObert(false)} />);
+    }
     if (assistentObert && configVei) {
       const desaVei = async (fitxa: VeiPersonalitzat) => {
         await veinat.desa(fitxa);
@@ -81,6 +96,7 @@ export function Joc({ content }: { content: GameContent }) {
       <PerfilsScreen
         perfils={content.perfils}
         onComencar={() => comencar(configVei ? veiSeleccionat : undefined)}
+        {...(simuladorActiu ? { onProvaIdea: () => setSimuladorObert(true) } : {})}
         gestioVei={configVei && {
           desat: veinat.vei,
           inclos: incloureVei,

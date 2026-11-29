@@ -3,7 +3,7 @@ import type { Profile } from "../content/schemas.js";
 import { VEI_PERSONALITZAT_ID } from "../content/veiPersonalitzat.js";
 import { zeroImpacts } from "../engine/index.js";
 import { buildRetryMessage, buildUserMessage, type ContextVei, type DecidedContext } from "./prompt.js";
-import type { LlmMessage, LlmProvider } from "./providers.js";
+import { esSaturacio, type LlmMessage, type LlmProvider } from "./providers.js";
 import { createAiOutputSchema, parseAiOutput, type AiOutput } from "./schema.js";
 import { paraulesDe, type Ortografia } from "./ortografia.js";
 import { netejaApostrof } from "./textCatala.js";
@@ -18,6 +18,8 @@ export type FallbackReason =
   | "sense-proveidor"
   | "temps-esgotat"
   | "error-proveidor"
+  /** El proveïdor ha retornat 429 (quota o límit per minut), també amb la segona clau si n'hi ha. */
+  | "ia-saturada"
   | "json-invalid";
 
 export type ReactionsResult =
@@ -153,7 +155,8 @@ export function createReactionsService(deps: ReactionsDeps): ReactionsService {
     try {
       raw = await completeWithTimeout(provider, deps.systemPrompt, messages, deps.timeoutMs, TEMPERATURA_OPINIONS);
     } catch (error) {
-      const motiu = error instanceof AiTimeoutError ? "temps-esgotat" : "error-proveidor";
+      const motiu: FallbackReason =
+        error instanceof AiTimeoutError ? "temps-esgotat" : esSaturacio(error) ? "ia-saturada" : "error-proveidor";
       logger.warn(`[ia] ${motiu} (intent ${intent}): ${errorMessage(error)}`);
       return { ok: false, motiu };
     }

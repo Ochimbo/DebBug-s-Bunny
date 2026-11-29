@@ -47,15 +47,23 @@ export function indicadorDecisiu(
   return millor;
 }
 
+export const MOTIU_OBLIT_BAIXA = "el que havia guanyat abans es va oblidant";
+export const MOTIU_OBLIT_PUJA = "el que l'havia molestat abans es va oblidant";
+
 /**
  * Per què canvia la satisfacció d'un perfil, en poques paraules, perquè la IA (o la reserva) parli en
- * el mateix sentit que el número: l'indicador decisiu, l'impacte directe de la mesura o, si els
- * indicadors no el mouen en aquest sentit, que les altres opcions li anaven millor (o pitjor).
+ * el mateix sentit que el número de la targeta (`canvi`, oblit inclòs): l'indicador decisiu, l'impacte
+ * directe de la mesura, que les altres opcions li anaven millor (o pitjor) o, si la decisió gairebé no
+ * el mou, que el que va passar abans es va oblidant.
  */
 export function motiuDelCanvi(profile: Profile, outcome: ProfileOutcome, impactes: Impacts): string {
-  const { total, perPesos, perDirecte } = outcome;
-  if (Math.abs(total) < LLINDAR_NEUTRE) return "gairebé no li canvia res";
-  const signe = total > 0 ? 1 : -1;
+  const { canvi, total, perPesos, perDirecte } = outcome;
+  if (Math.abs(canvi) < LLINDAR_NEUTRE) return "gairebé no li canvia res";
+  const signe = canvi > 0 ? 1 : -1;
+  // El canvi ve de l'oblit, no de la decisió: la decisió és petita o va en sentit contrari.
+  if (Math.abs(total) < LLINDAR_NEUTRE || Math.sign(total) !== signe) {
+    return signe > 0 ? MOTIU_OBLIT_PUJA : MOTIU_OBLIT_BAIXA;
+  }
   if (Math.abs(perDirecte) > Math.abs(perPesos)) {
     return signe > 0 ? "la mesura el beneficia directament" : "la mesura el perjudica directament";
   }
@@ -70,12 +78,14 @@ export function motiuDelCanvi(profile: Profile, outcome: ProfileOutcome, impacte
 
 /** Frase de reserva d'un perfil: el sentit i la força surten del canvi; el motiu, de l'indicador. */
 export function opinioDeReserva(profile: Profile, outcome: ProfileOutcome, impactes: Impacts): string {
-  const { total, perPesos, perDirecte } = outcome;
-  if (Math.abs(total) < LLINDAR_NEUTRE) return "Ni fu ni fa: per a mi, això no canvia gaire res.";
+  const { canvi, perPesos, perDirecte } = outcome;
+  if (Math.abs(canvi) < LLINDAR_NEUTRE) return "Ni fu ni fa: per a mi, això no canvia gaire res.";
 
-  const signe = total > 0 ? 1 : -1;
+  const signe = canvi > 0 ? 1 : -1;
   // El mateix motiu que rep la IA (motiuDelCanvi), perquè la reserva i la IA expliquin igual el canvi.
   const motiu = motiuDelCanvi(profile, outcome, impactes);
+  if (motiu === MOTIU_OBLIT_BAIXA) return "Res de nou, però el que havíem guanyat abans ja no es nota tant.";
+  if (motiu === MOTIU_OBLIT_PUJA) return "Res de nou, però el que em va molestar abans ja no pesa tant.";
   if (Math.abs(perDirecte) > Math.abs(perPesos)) {
     return signe > 0
       ? "Aquesta mesura sí que pensa en gent com jo."
@@ -91,7 +101,7 @@ export function opinioDeReserva(profile: Profile, outcome: ProfileOutcome, impac
   if (!indicador) return "Aquesta mesura no pensa gaire en gent com jo.";
 
   const que = INDICADOR_EN_FRASE[indicador];
-  const fort = Math.abs(total) >= LLINDAR_FORT;
+  const fort = Math.abs(canvi) >= LLINDAR_FORT;
   if (signe > 0) {
     return fort ? `Això em va molt bé: hi guanya ${que}, que per a mi és clau.` : `M'agrada: hi surt guanyant ${que}.`;
   }
