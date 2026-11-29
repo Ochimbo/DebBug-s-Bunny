@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import type { DecisionReaction, Profile } from "../api/types";
 import { radius, spacing, tipus } from "../theme";
-import { canviLabel, estatAnim, tendencia } from "../game/format";
+import { estatAnim, tendencia } from "../game/format";
 import { creaEstils, useTema } from "../tema";
 import { Canvi } from "./Canvi";
 import { Retrat } from "./Retrat";
@@ -36,23 +36,23 @@ export function ReactionCard({ reaccio, perfil, omple = false, gran = false }: P
           />
         </View>
         <View style={styles.qui}>
-          <View style={styles.filaNom}>
-            <Text style={[styles.nom, gran && styles.nomGran]} accessibilityRole="header">
-              {reaccio.nom}
-            </Text>
-            {/* A l'ordinador, el canvi de satisfacció va al costat del nom, com al resum del mòbil. */}
-            {gran && (
-              <Text
-                style={[styles.canviGran, { color: colorCanvi }]}
-                accessibilityLabel={canviLabel(`Satisfacció de ${reaccio.nom}`, abans, despres)}
-              >
-                {diferencia > 0 ? `+${diferencia}` : diferencia < 0 ? `−${-diferencia}` : "0"}
-              </Text>
-            )}
-          </View>
+          <Text style={[styles.nom, gran && styles.nomGran]} accessibilityRole="header">
+            {reaccio.nom}
+          </Text>
           <Text style={[styles.rol, gran && styles.rolGran]}>{reaccio.rol}</Text>
         </View>
       </View>
+      {gran && (
+        <View style={styles.satisfaccioGran}>
+          <Text style={styles.etiqueta}>Satisfacció</Text>
+          <Text
+            style={[styles.valorSatisfaccioGran, { color: colorCanvi }]}
+            accessibilityLabel={`Satisfacció de ${reaccio.nom}: ${Math.round(despres)}%, d'abans ${Math.round(abans)}% a ara ${Math.round(despres)}%`}
+          >
+            {Math.round(despres)}% ({Math.round(abans)}% → {Math.round(despres)}%)
+          </Text>
+        </View>
+      )}
       <Text style={styles.opinio}>«{reaccio.opinio}»</Text>
       {!gran && (
         <View style={styles.satisfaccio}>
@@ -78,9 +78,17 @@ const useStyles = creaEstils((colors) => ({
   header: { flexDirection: "row", alignItems: "flex-end", gap: spacing.md },
   qui: { flexShrink: 1, paddingBottom: 2 },
   nom: { ...tipus.titol3, color: colors.text },
-  filaNom: { flexDirection: "row", alignItems: "baseline", gap: spacing.sm, flexWrap: "wrap" },
   nomGran: { ...tipus.titol1 },
-  canviGran: { ...tipus.titol2, fontVariant: ["tabular-nums"] },
+  satisfaccioGran: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    flexWrap: "wrap",
+    gap: spacing.sm,
+    paddingTop: spacing.xs,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  valorSatisfaccioGran: { ...tipus.cosNegreta, fontVariant: ["tabular-nums"] },
   rolGran: { ...tipus.cosMoltGran },
   rol: { ...tipus.petit, color: colors.textMuted },
   opinio: { ...tipus.cosCursiva, color: colors.text },
