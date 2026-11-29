@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { DecisionResult, GameContent, Scenario } from "../api/types";
+import type { DecisionResult, GameContent, Indicator, Scenario } from "../api/types";
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { BotoMenu } from "../components/Menu";
@@ -24,8 +24,10 @@ interface Props {
  * Plegable amb les regles de l'arbre que s'han activat i, si n'hi ha, la decisió antiga que ho ha portat.
  * Només surt si alguna cosa ha condicionat el resultat, i surt obert (es pot plegar).
  */
-function PerQue({ resultat }: { resultat: DecisionResult }) {
+function PerQue({ resultat, indicadors }: { resultat: DecisionResult; indicadors: Indicator[] }) {
   const styles = useStyles();
+  /** Nom de l'indicador tal com el veu la persona que juga («Vida social»), no l'id del codi. */
+  const nomIndicador = (id: string) => indicadors.find((i) => i.id === id)?.nom ?? id;
   const [obert, setObert] = useState(true);
   const { regles, diferit } = resultat;
   if (regles.length === 0 && !diferit && !resultat.proposta) return null;
@@ -57,7 +59,7 @@ function PerQue({ resultat }: { resultat: DecisionResult }) {
           {resultat.proposta &&
             Object.entries(resultat.proposta.justificacio).map(([indicador, frase]) => (
               <Text key={indicador} style={styles.perQueText}>
-                • {indicador}: {frase}
+                • <Text style={styles.perQueNom}>{nomIndicador(indicador)}:</Text> {frase}
               </Text>
             ))}
         </View>
@@ -164,7 +166,7 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
             <Text style={styles.consequenciaText}>{resultat.consequencia}</Text>
           </View>
           <AvisProposta resultat={resultat} />
-          <PerQue resultat={resultat} />
+          <PerQue resultat={resultat} indicadors={content.indicadors} />
         </View>
 
         {!esAmple && (
@@ -225,6 +227,8 @@ const useStyles = creaEstils((colors) => ({
   perQueTitol: { ...tipus.cosNegreta, color: colors.accent },
   perQueCos: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.xs },
   perQueText: { ...tipus.petit, color: colors.text },
+  /** Nom de l'indicador dins del text: mateixa família i mida, en negreta. */
+  perQueNom: { ...tipus.petitNegreta, color: colors.text },
   avis: {
     backgroundColor: colors.warningBackground,
     borderRadius: radius.md,
