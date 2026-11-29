@@ -1,5 +1,6 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { createIntroService } from "./ai/introduccio.js";
 import { createMediadorService } from "./ai/mediador.js";
 import { buildPropostaSystemPrompt, createPropostaService } from "./ai/proposta.js";
@@ -30,6 +31,10 @@ const DEFAULT_CONTENT_DIR = path.resolve(BACKEND_DIR, "../content");
 /** Carrega `backend/.env` si existeix. */
 export function loadDotEnv(): void {
   if (existsSync(ENV_FILE)) {
+    const envKeys = Object.keys(parseEnv(readFileSync(ENV_FILE, "utf8")));
+    for (const key of envKeys) {
+      if (process.env[key] === "") delete process.env[key];
+    }
     process.loadEnvFile(ENV_FILE);
   }
 }
