@@ -21,6 +21,14 @@
   - de dónde sale: `Joc` guarda la satisfacción de la última decisión en `EstatPlaca.satisfaccio`.
 - **Ficha del vecino creado** (`ProfileCard`): muestra lo mismo que la de los demás vecinos (descripción corta, hasta 4 necesidades y 4 molestias, y horario). El resto va en un desplegable «Més sobre…»: el final de la descripción, personalidad, intereses, prioridades, espacio público y conflictos.
 
+- **Frontend** (commits del 28/11, integrados en `main` con el PR #6):
+  - estilo visual de Lleida en la app e indicadores animados (`e402cf4`);
+  - versión básica de la pantalla de resultados (`047d21b`);
+  - intro con el logo, pantallas de carga y estilo de la pantalla final (`6143ca6`);
+  - paleta de colores y tipografía centralizadas en el tema (`b7b014a`);
+  - modo oscuro, menú y página de indicadores en la intro (`3e9572e`);
+  - modo claro por defecto, preferencia guardada y estilo de la propuesta libre (`a11ada0`);
+  - versión para ordenador de las pantallas (`b50ba84` y `442edaa`).
 - Estructura inicial de carpetas del repositorio (`frontend/`, `backend/`, `content/`, `docs/`).
 - `README.md` del proyecto, en catalán.
 - Carpeta `docs/equip/` para coordinar al equipo, y `AGENTS.md` / `CLAUDE.md` para que las IAs la lean antes de programar.

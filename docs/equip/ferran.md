@@ -2,9 +2,12 @@
 
 ## Hecho
 
+- Perfils amb els pesos reequilibrats i petits canvis a les necessitats i molèsties (`content/profiles.json`, commit `675dabc`).
+- Correcció de la càrrega de la IA: `backend/src/runtime.ts` ignora les variables de `backend/.env` que estan buides, perquè no tapin la configuració (commit `1946d37`).
 - Triggers de situacions: definicions a `content/situacions_triggers.json`, validació i càrrega al backend, activació de la situació següent amb l’estat posterior a cada decisió, i proves de no-repetició i dades invàlides. L’exemple planteja finançar una novetat quan baixa l’indicador d’economia, sense definir costos municipals.
-- Situació 52, «Una festa per celebrar la convivència»: s’activa quan la convivència supera 60 i ofereix tres formats amb efectes diferents sobre la convivència resultant, l’economia local i l’espai cuidat.
-- Correcció del trigger de la festa: ara les situacions activades que queden pendents al quart torn poden allargar el mandat, i l’API accepta l’historial ampliat incloent-hi les situacions ajornades possibles. Afegida una prova d’API que reprodueix l’activació real amb convivència superior a 60.
+- Situació 52, «Una festa per celebrar la convivència»: s’activa quan la convivència supera 75 i ofereix tres formats amb efectes diferents sobre la convivència resultant, l’economia local i l’espai cuidat.
+- Correcció del trigger de la festa: ara les situacions activades que queden pendents al quart torn poden allargar el mandat, i l’API accepta l’historial ampliat incloent-hi les situacions ajornades possibles. Afegida una prova d’API que reprodueix l’activació real amb convivència superior al llindar.
+- Recarregat el backend després de canviar el llindar del trigger a 75; actualitzades les proves i la documentació, incloent-hi la comprovació que la festa no s’activa entre 60 i 75.
 
 ## Archivos y carpetas que toco
 
