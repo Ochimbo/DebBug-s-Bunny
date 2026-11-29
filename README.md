@@ -114,10 +114,10 @@ Abans de programar, llegiu [`docs/DECISIONS.md`](docs/DECISIONS.md) (què s'ha d
 
 | Nom | Rol |
 | --- | --- |
-| Ferran | *Pendent* |
-| Eloi | *Pendent* |
-| Eudald | *Pendent* |
-| Kiara | *Pendent* |
+| Ferran | Backend |
+| Eloi | Disseny del joc |
+| Eudald | Backend i IA |
+| Kiara | Frontend i disseny visual |
 
 Què fa cadascú, a [`docs/equip/`](docs/equip/).
 
