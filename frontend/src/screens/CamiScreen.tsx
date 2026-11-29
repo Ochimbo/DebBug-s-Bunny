@@ -108,6 +108,13 @@ function Final({ content, resum }: { content: GameContent; resum: ResumApi }) {
   );
 }
 
+/** Text fix que relaciona la partida amb el marc del repte; no depèn de la IA. */
+const TEXT_PACTE =
+  "Aquest joc s'emmarca en el Pacte per la Convivència i el Civisme de Lleida. " +
+  "El que has viscut n'és el punt de partida: la plaça és un espai compartit, i cada decisió " +
+  "reparteix guanys i renúncies entre persones amb necessitats, interessos i percepcions diferents. " +
+  "Conviure no vol dir que tothom quedi content, sinó buscar equilibris i assumir-ne les conseqüències.";
+
 /** Lectura neutra del mediador final sobre la partida, els perfils i els contrafactuals. */
 function MediadorCard({ resum }: { resum: ResumApi }) {
   const styles = useStyles();
@@ -128,6 +135,9 @@ function MediadorCard({ resum }: { resum: ResumApi }) {
 
       <Text style={styles.etiqueta}>Què hauria canviat (contrafactuals)</Text>
       <Text style={styles.mediadorText}>{sortida.contrafactuals}</Text>
+
+      <Text style={styles.etiqueta}>Pacte per la Convivència i el Civisme</Text>
+      <Text style={styles.mediadorText}>{TEXT_PACTE}</Text>
     </View>
   );
 }

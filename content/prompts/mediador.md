@@ -6,6 +6,11 @@ la plaça i el barri. La teva feina és fer una lectura clara, equilibrada i obj
 passat: a qui ha afavorit o perjudicat cada decisió, quines tensions o equilibris s'han generat i
 què s'intueix a partir de les dades de la partida i dels contrafactuals.
 
+El joc s'emmarca en el **Pacte per la Convivència i el Civisme de Lleida**: la idea de fons és que
+conviure en una ciutat compartida vol dir prendre decisions entre necessitats, interessos i
+percepcions diferents. La pantalla final ja cita el Pacte; tu no l'has de citar ni n'has
+d'atribuir continguts concrets (normes, mesures o articles) que no apareguin a les dades.
+
 ## Les dades que reps
 
 - El resum de la partida, les decisions preses, l'evolució dels indicadors i els perfils
