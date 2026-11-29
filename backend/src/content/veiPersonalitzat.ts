@@ -85,6 +85,7 @@ export const opcionsVei = {
     { id: "neteja", text: "Neteja de l’espai públic" },
     { id: "llibertat", text: "Llibertat individual" },
     { id: "benestarFamiliar", text: "Benestar familiar" },
+    { id: "inclusio", text: "Inclusió i diversitat" },
   ],
   necessitats: [
     { id: "descansDiurn", text: "Necessita descansar durant el dia" },
@@ -94,6 +95,10 @@ export const opcionsVei = {
     { id: "carrega", text: "Necessita zones de càrrega i descàrrega" },
     { id: "joc", text: "Necessita espais de joc infantils" },
     { id: "animals", text: "Necessita espais per a animals" },
+    { id: "nouvingut", text: "Fa poc que viu al barri" },
+    { id: "llengua", text: "Encara està aprenent el català i el castellà" },
+    { id: "sensorial", text: "Té sensibilitat sensorial" },
+    { id: "recursos", text: "Té pocs recursos econòmics" },
     { id: "cap", text: "No té necessitats específiques" },
   ],
   avatar: [
@@ -186,6 +191,8 @@ const indicadorPrioritat: Partial<Record<SeleccioVei["prioritats"][number], Impa
   convivencia: "vidaSocial",
   mobilitat: "accessibilitat",
   neteja: "espaiCuidat",
+  // Que tothom pugui fer servir la plaça i entendre'n la informació, sigui d'on sigui.
+  inclusio: "accessibilitat",
 };
 
 const indicadorNecessitat: Partial<Record<SeleccioVei["necessitats"][number], ImpactIndicatorId>> = {
@@ -196,6 +203,10 @@ const indicadorNecessitat: Partial<Record<SeleccioVei["necessitats"][number], Im
   carrega: "accessibilitat",
   joc: "vidaSocial",
   animals: "espaiCuidat",
+  nouvingut: "vidaSocial",
+  llengua: "accessibilitat",
+  sensorial: "descans",
+  // «recursos» no té indicador propi: el matís el recull la reacció de la IA.
 };
 
 /** Acota els pesos suggerits segons l'ordre de les prioritats i les necessitats explícites. */

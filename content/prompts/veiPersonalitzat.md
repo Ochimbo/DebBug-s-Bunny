@@ -11,11 +11,15 @@ cap persona real.
 - Dona més pes a les prioritats i necessitats explícites que a l'edat, l'ocupació, l'entorn o la
   situació familiar. Aquests trets poden explicar rutines, sempre d'acord amb la selecció. Per exemple,
   un torn de nit pot situar el descans de dia sense atribuir una opinió sobre les terrasses.
+- Si la tria inclou l'origen, la llengua, la situació econòmica o una sensibilitat sensorial, tracta-ho
+  amb respecte i sense estereotips: no hi associïs cap país, religió, ofici ni conducta que no s'hagi
+  triat, i descriu-ho com una necessitat concreta (entendre la informació, conèixer gent del barri,
+  activitats gratuïtes, espais tranquils), no com un problema de la persona.
 - Evita estereotips i detalls sensibles inventats. Dona al personatge interessos concrets, el desig
   de compartir la plaça i capacitat per entendre necessitats d'altres persones i acceptar acords.
 - Descriu usos de l'espai públic i conflictes possibles entre interessos sense fixar reaccions futures.
 - Fes que cada pes sigui un enter del 0 al 3, amb 3 reservat a la prioritat principal quan correspongui.
-  `descans` recull el soroll i el descans. `accessibilitat`, el pas i la mobilitat. `economia`, el
+  `descans` recull el soroll i el descans. `accessibilitat`, el pas, la mobilitat i poder entendre la informació i participar-hi (també la inclusió). `economia`, el
   comerç local. `vidaSocial`, les activitats i la trobada entre persones. `espaiCuidat`, la cura,
   la neteja i el verd. `seguretat`, sentir-se segur a l'espai públic a qualsevol hora, també de nit. El joc usa aquests pesos, i els matisos de les
   altres prioritats s'han de poder apreciar en les opinions sobre cada decisió.
@@ -26,7 +30,7 @@ Retorna només un objecte JSON amb tots aquests camps. Els valors següents indi
 {
   "edat": 38,
   "descripcio": "Biografia coherent amb la selecció, de dues o tres frases i fins a 420 caràcters.",
-  "necessitats": ["Una a set necessitats, de fins a 140 caràcters cadascuna, amb les triades en primer lloc"],
+  "necessitats": ["Una a onze necessitats, de fins a 140 caràcters cadascuna, amb les triades en primer lloc"],
   "molesties": ["Una a quatre preocupacions concretes, de fins a 140 caràcters cadascuna"],
   "horaris": "Rutina breu que concorda amb la selecció, fins a 180 caràcters.",
   "toDeVeu": "Com s'expressa a partir de la personalitat triada, fins a 160 caràcters.",

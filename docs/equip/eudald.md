@@ -6,6 +6,7 @@
 
 ## Hecho
 
+- **Veí personalitzat inclusiu** (acordado con Eloi): «Crea el teu veí» ofrece la prioridad «Inclusió i diversitat» (pesa en `accessibilitat`) y cuatro necesidades nuevas: «Fa poc que viu al barri» (`vidaSocial`), «Encara està aprenent el català i el castellà» (`accessibilitat`), «Té sensibilitat sensorial» (`descans`) y «Té pocs recursos econòmics» (sin indicador; lo recoge la IA). El prompt pide tratarlo sin estereotipos. Así se puede crear el perfil al que se refieren las situaciones 31–35 (`backend/src/content/veiPersonalitzat.ts`, `content/prompts/veiPersonalitzat.md`, test nuevo `backend/test/veiPersonalitzat.test.ts`).
 - **Pacte per la Convivència i el Civisme en el resumen final**: la «Lectura del mediador» acaba con un apartado fijo que relaciona la partida con el Pacte (sale también con la reserva), y el prompt del mediador conoce el marco sin atribuirle contenidos (`frontend/src/screens/CamiScreen.tsx`, `content/prompts/mediador.md`).
 - **Barra de 7 indicadores a 360 px**: comprobada.
 - **Arreglos para la demo**: la IA recibe en `<efecte_per_perfil>` el mismo cambio que muestra la tarjeta (olvido incluido) y su `ajust` ya no mueve números; la introducción del diferido siguiente se pide en paralelo con las reacciones; segunda clave `AI_API_KEY_2` cuando la primera da 429; contadores en `GET /api/health`; aviso «La IA va saturada, fem servir la reserva». `DECISIONS.md`: acumulación con olvido (✅) y presupuesto descartado.
