@@ -6,6 +6,7 @@
 
 ## Hecho
 
+* Añadido a la Carme el pelo castaño de su retrato en la animación de la plaza (`frontend/src/components/FonsPlaca.tsx`).
 * Recalibrados 29 impactos base y varias reglas del árbol. Ajustado el peso de la economía de Núria y Arnau y revisado el alcance de los indicadores. Comprobadas las 150 opciones con el motor y superados `npm test` y `npm run typecheck`.
 * Entorno arrancado y probado: backend activo en el puerto 3001, app Expo activa en el puerto 8081 y salud de la API verificada.
 * Ampliado `content/arbre.json` de 5 a 50 situaciones con impactos para las 135 opciones añadidas, reglas de contexto y 27 consecuencias diferidas nuevas. Actualizadas las pruebas del catálogo y del mandato en `backend/test/`.

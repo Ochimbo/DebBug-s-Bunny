@@ -24,6 +24,40 @@ export function canviLabel(nom: string, abans: number, despres: number): string 
   return t === "igual" ? `${nom}: es queda a ${despres}` : `${nom}: ${t} de ${abans} a ${despres}`;
 }
 
+/** Com està un personatge segons la satisfacció: es veu a la boca del seu retrat. */
+export type EstatAnim = "trist" | "neutre" | "content";
+
+/** Satisfacció amb què comença cada perfil (la mateixa que el motor del backend). */
+export const SATISFACCIO_INICIAL = 50;
+
+/** Per sota de 40, descontent; de 60 amunt, content; entremig, ni una cosa ni l'altra. */
+export function estatAnim(satisfaccio: number): EstatAnim {
+  if (satisfaccio < 40) return "trist";
+  if (satisfaccio >= 60) return "content";
+  return "neutre";
+}
+
+/**
+ * Parteix una descripció llarga en el que es veu a la fitxa (com a molt `max` caràcters, acabant en una frase
+ * sencera si pot ser) i la resta, que va a «Més detalls». Les descripcions curtes no es parteixen.
+ */
+export function parteixDescripcio(text: string, max = 160): { visible: string; resta: string } {
+  const net = text.trim();
+  if (net.length <= max) return { visible: net, resta: "" };
+  const frases = net.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? [];
+  let visible = "";
+  for (const frase of frases) {
+    if ((visible + frase).trim().length > max) break;
+    visible += frase;
+  }
+  if (!visible.trim()) {
+    const tall = net.lastIndexOf(" ", max);
+    visible = `${net.slice(0, tall > 0 ? tall : max)}…`;
+    return { visible, resta: `…${net.slice(tall > 0 ? tall + 1 : max)}` };
+  }
+  return { visible: visible.trim(), resta: net.slice(visible.length).trim() };
+}
+
 /** Per què la resposta és de reserva, explicat a la persona que juga. */
 export const FALLBACK_REASONS: Record<FallbackReason, string> = {
   "mode-reserva": "La IA està desactivada (mode reserva).",

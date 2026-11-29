@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
+import type { EstatAnim } from "../game/format";
 import { colorPerfil, ilustracio, paleta } from "../theme";
 import { creaEstils, useTema } from "../tema";
 
@@ -29,7 +30,16 @@ const ulls = [c(70, 90, 3, TINTA), c(90, 90, 3, TINTA)];
 const I = ilustracio;
 const PELL = ilustracio.pell;
 
-const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
+/** On va la boca principal del retrat, de quin color i com és si no se sap com està el personatge. */
+interface Boca {
+  x: number;
+  y: number;
+  color: string;
+  /** `null`: sense boca (la barba d'en Jordi la tapa) quan no hi ha estat. */
+  perDefecte: EstatAnim | null;
+}
+
+const RETRATS: Record<string, { descripcio: string; formes: Forma[]; boca: Boca }> = {
   veina: {
     descripcio: "La Núria, infermera, amb els seus dos fills petits al costat",
     formes: [
@@ -47,7 +57,6 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       r(84, 89, 12, 3, TINTA, 1.5),
       e(70, 96, 6, 2, I.rostre.ulleres, 0.6),
       e(90, 96, 6, 2, I.rostre.ulleres, 0.6),
-      r(73, 105, 14, 3, I.rostre.boca, 1.5),
       p("M14 190 C14 168 22 160 34 160 C46 160 54 168 54 190 Z", paleta.ocre),
       c(34, 146, 14, PELL.veina),
       p("M20 146 C20 132 26 128 34 128 C42 128 48 132 48 146 C44 138 40 136 34 136 C28 136 24 138 20 146 Z", I.cabell.fosc),
@@ -63,6 +72,7 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       c(130, 156, 2, TINTA),
       p("M122 161 C124 163 128 163 130 161 L129 160 C127 161 125 161 123 160 Z", I.rostre.boca),
     ],
+    boca: { x: 80, y: 106.5, color: I.rostre.boca, perDefecte: "neutre" },
   },
   jove: {
     descripcio: "L'Arnau, amb cabells arrissats i auriculars",
@@ -89,8 +99,8 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       r(64, 80, 12, 3, TINTA, 1.5),
       r(84, 78, 12, 3, TINTA, 1.5),
       ...ulls,
-      p("M72 104 C76 108 84 108 88 104 L86 103 C82 106 78 106 74 103 Z", I.rostre.bocaJove),
     ],
+    boca: { x: 80, y: 105, color: I.rostre.bocaJove, perDefecte: "content" },
   },
   comerciant: {
     descripcio: "La Carme, amb davantal i un cafè a la mà",
@@ -111,7 +121,6 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       ...ulls,
       c(63, 100, 5, I.rostre.galtes, 0.5),
       c(97, 100, 5, I.rostre.galtes, 0.5),
-      r(73, 104, 14, 3, I.rostre.boca, 1.5),
       p("M112 158 C120 152 130 148 136 150 C144 154 146 172 142 190 L118 190 C122 180 122 172 112 170 Z", TINTA),
       p("M86 138 C82 132 90 128 86 122 C92 126 84 132 88 138 Z", PEDRA, 0.85),
       p("M96 138 C92 130 100 126 96 118 C102 124 94 130 98 138 Z", PEDRA, 0.85),
@@ -122,6 +131,7 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       e(108, 160, 11, 10, PELL.comerciant),
       e(101, 151, 4, 6, PELL.comerciant),
     ],
+    boca: { x: 80, y: 105.5, color: I.rostre.boca, perDefecte: "neutre" },
   },
   gran: {
     descripcio: "La Rosa, amb ulleres, xal i bastó",
@@ -145,12 +155,12 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       c(90, 90, 2.5, TINTA),
       c(62, 102, 5, I.rostre.galtesGran, 0.5),
       c(98, 102, 5, I.rostre.galtesGran, 0.5),
-      p("M72 106 C76 109 84 109 88 106 L86 105 C82 107 78 107 74 105 Z", I.rostre.boca),
       r(138, 162, 7, 28, I.objectes.basto),
       p("M138 166 C138 144 160 144 160 160 L153 160 C153 152 145 152 145 166 Z", I.objectes.basto),
       e(142, 164, 13, 10, PELL.gran),
       e(132, 158, 5, 7, PELL.gran),
     ],
+    boca: { x: 80, y: 107, color: I.rostre.boca, perDefecte: "content" },
   },
   mobilitatReduida: {
     descripcio: "En Jordi, amb barba, assegut a la seva cadira de rodes",
@@ -177,6 +187,8 @@ const RETRATS: Record<string, { descripcio: string; formes: Forma[] }> = {
       r(144, 150, 14, 50, TINTA, 7),
       r(139, 156, 5, 40, paleta.ocre, 2.5),
     ],
+    // Sota el bigoti, en un to clar perquè es vegi sobre la barba.
+    boca: { x: 80, y: 112, color: I.rostre.galtes, perDefecte: null },
   },
 };
 
@@ -196,9 +208,9 @@ function avatarVei(descripcio: string, fons: string, pell: string, roba: string,
       cap(pell),
       p(pentinat, cabell),
       ...ulls,
-      p("M73 104 C76 108 84 108 87 104 L85 103 C82 106 78 106 75 103 Z", I.rostre.boca),
       ...detall,
     ],
+    boca: { x: 80, y: 105, color: I.rostre.boca, perDefecte: "content" } as Boca,
   };
 }
 
@@ -237,6 +249,21 @@ function Dibuix({ forma }: { forma: Forma }) {
   }
 }
 
+/** La boca segons l'estat: somriure, boca recta o boca cap avall. */
+function formaBoca({ x, y, color }: Boca, estat: EstatAnim): Forma {
+  if (estat === "neutre") return r(x - 7, y - 1.5, 14, 3, color, 1.5);
+  if (estat === "content") {
+    return p(`M${x - 8} ${y - 1.5} C${x - 4} ${y + 4.5} ${x + 4} ${y + 4.5} ${x + 8} ${y - 1.5} L${x + 6} ${y - 2.5} C${x + 3} ${y + 1.5} ${x - 3} ${y + 1.5} ${x - 6} ${y - 2.5} Z`, color);
+  }
+  return p(`M${x - 8} ${y + 3} C${x - 4} ${y - 3} ${x + 4} ${y - 3} ${x + 8} ${y + 3} L${x + 6} ${y + 4} C${x + 3} ${y} ${x - 3} ${y} ${x - 6} ${y + 4} Z`, color);
+}
+
+const TEXT_ESTAT: Record<EstatAnim, string> = {
+  content: "està content",
+  neutre: "no està ni content ni descontent",
+  trist: "està descontent",
+};
+
 interface Props {
   perfilId: string;
   avatar?: string;
@@ -244,28 +271,32 @@ interface Props {
   mida?: number;
   /** Es fa servir si el perfil no té retrat dibuixat. */
   emoji?: string;
+  /** Com està el personatge (segons la satisfacció). Sense estat, la cara de sempre. */
+  estat?: EstatAnim;
 }
 
 /** Retrat del perfil dins d'un arc. És decoratiu si al costat ja hi ha el nom. */
-export function Retrat({ perfilId, avatar, mida = 120, emoji = "🙂" }: Props) {
+export function Retrat({ perfilId, avatar, mida = 120, emoji = "🙂", estat }: Props) {
   const styles = useStyles();
   const { colors } = useTema();
   const alcada = Math.round((mida * 190) / 160);
   const avatarTriat = avatar && Object.hasOwn(AVATARS, avatar) ? AVATARS[avatar] : undefined;
   const retrat = avatarTriat ?? RETRATS[perfilId];
   const vora = mida >= 80 ? 2 : 1.5;
+  const estatBoca = estat ?? retrat?.boca.perDefecte ?? null;
   return (
     <View
       style={[styles.arc, { width: mida, height: alcada, borderTopLeftRadius: mida / 2, borderTopRightRadius: mida / 2, borderWidth: vora, backgroundColor: avatarTriat?.fons ?? colorPerfil[perfilId] ?? colors.track }]}
       accessible={Boolean(retrat)}
       accessibilityRole="image"
-      accessibilityLabel={retrat ? `Retrat: ${retrat.descripcio}` : undefined}
+      accessibilityLabel={retrat ? `Retrat: ${retrat.descripcio}${estat ? `, ${TEXT_ESTAT[estat]}` : ""}` : undefined}
     >
       {retrat ? (
         <Svg width="100%" height="100%" viewBox="0 0 160 190">
           {retrat.formes.map((forma, i) => (
             <Dibuix key={i} forma={forma} />
           ))}
+          {estatBoca && <Dibuix forma={formaBoca(retrat.boca, estatBoca)} />}
         </Svg>
       ) : (
         <Text style={{ fontSize: mida / 2 }} accessibilityElementsHidden importantForAccessibility="no">

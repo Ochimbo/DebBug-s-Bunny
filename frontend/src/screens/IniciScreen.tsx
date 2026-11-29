@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, FlatList, Platform, Pressable, ScrollView,
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { IndicatorId } from "../api/types";
 import { Boto } from "../components/Boto";
-import { Horitzo } from "../components/Horitzo";
+import { AmbPlaca } from "../components/FonsPlaca";
 import { IconaIndicador } from "../components/IconaIndicador";
 import { LogoDebBug } from "../components/LogoDebBug";
 import { Retrat } from "../components/Retrat";
@@ -173,7 +173,6 @@ function Portada({ onSeguent }: { onSeguent: () => void }) {
         </Text>
         <Text style={estils.portadaSubtitol}>Convivència en joc</Text>
       </View>
-      <Horitzo alcada={110} />
     </PantallaTocable>
   );
 }
@@ -292,18 +291,20 @@ export function IniciScreen({ onAcabar }: { onAcabar: () => void }) {
   const estils = useEstils();
   const [fase, setFase] = useState<"portada" | "credits" | "intro">("portada");
   return (
-    <SafeAreaView style={estils.pantalla} edges={["top", "left", "right", "bottom"]}>
-      <Fosa clau={fase}>
-        {fase === "portada" && <Portada onSeguent={() => setFase("credits")} />}
-        {fase === "credits" && <Credits onSeguent={() => setFase("intro")} />}
-        {fase === "intro" && <Intro onAcabar={onAcabar} />}
-      </Fosa>
-    </SafeAreaView>
+    <AmbPlaca>
+      <SafeAreaView style={estils.pantalla} edges={["top", "left", "right", "bottom"]}>
+        <Fosa clau={fase}>
+          {fase === "portada" && <Portada onSeguent={() => setFase("credits")} />}
+          {fase === "credits" && <Credits onSeguent={() => setFase("intro")} />}
+          {fase === "intro" && <Intro onAcabar={onAcabar} />}
+        </Fosa>
+      </SafeAreaView>
+    </AmbPlaca>
   );
 }
 
 const useEstils = creaEstils((colors) => ({
-  pantalla: { flex: 1, backgroundColor: colors.background },
+  pantalla: { flex: 1 },
   tocable: { flex: 1, justifyContent: "space-between" },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.sm, padding: spacing.lg },
   portadaTitol: { ...tipus.portada, color: colors.text, marginTop: spacing.md },
