@@ -20,6 +20,7 @@
   - dónde se ve: en todos los retratos (fichas, menú «Els personatges», reacciones, resumen, carga del balance y pantalla final) y en los personajes que pasean por la plaza;
   - de dónde sale: `Joc` guarda la satisfacción de la última decisión en `EstatPlaca.satisfaccio`.
 - **Ficha del vecino creado** (`ProfileCard`): muestra lo mismo que la de los demás vecinos (descripción corta, hasta 4 necesidades y 4 molestias, y horario). El resto va en un desplegable «Més sobre…»: el final de la descripción, personalidad, intereses, prioridades, espacio público y conflictos.
+- **Laboratorio de ideas** (`frontend/src/screens/SimuladorScreen.tsx`): el título «Prova la teva idea» usa la misma bombeta que la tarjeta «La teva idea» (insignia redonda con el icono) en lugar del emoji 💡.
 
 - **Frontend** (commits del 28/11, integrados en `main` con el PR #6):
   - estilo visual de Lleida en la app e indicadores animados (`e402cf4`);

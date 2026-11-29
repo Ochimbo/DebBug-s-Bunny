@@ -135,6 +135,7 @@ interface Props {
 export function SimuladorScreen({ content, onTanca }: Props) {
   const styles = useStyles();
   const { esAmple } = useDisseny();
+  const { colors } = useTema();
   const accent = useAccentLab();
   const maxProblema = content.simulador?.maxProblema ?? MAX_PROBLEMA;
   const maxSolucio = content.simulador?.maxSolucio ?? MAX_SOLUCIO;
@@ -193,7 +194,13 @@ export function SimuladorScreen({ content, onTanca }: Props) {
         <Boto variant="secundari" label="Tanca" onPress={onTanca} disabled={enviant} />
       </View>
       <ScrollView contentContainerStyle={[styles.cos, esAmple && styles.amplaAmple]} keyboardShouldPersistTaps="handled">
-        <Text style={[styles.kicker, { color: accent }]}>💡 Prova la teva idea</Text>
+        {/* La mateixa bombeta que la targeta «La teva idea», en lloc d'un emoji. */}
+        <View style={styles.kickerFila}>
+          <View style={[styles.insignia, { backgroundColor: accent }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Bombeta color={colors.surInk} />
+          </View>
+          <Text style={[styles.kicker, { color: accent }]}>Prova la teva idea</Text>
+        </View>
         <Text style={styles.intro}>
           Escriu què passa a la plaça i què hi faries. Veuràs com ho viuria cada veí. És una prova: no compta
           per a cap partida.
@@ -283,6 +290,7 @@ const useStyles = creaEstils((colors) => ({
     maxWidth: MAX_CONTENT_WIDTH,
     alignSelf: "center",
   },
+  kickerFila: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   kicker: { ...tipus.etiquetaForta },
   intro: { ...tipus.cosGran, color: colors.text },
   parella: { gap: spacing.sm },
