@@ -126,7 +126,7 @@ describe("loadContent amb el contingut real", () => {
     });
     expect(triggers[1]).toMatchObject({
       id: "festa-amb-bona-convivencia",
-      si: { indicador: "convivencia", majorQue: 60 },
+      si: { indicador: "convivencia", majorQue: 75 },
       situacio: { id: 52 },
     });
   });

@@ -365,7 +365,8 @@ describe("arbre real (content/arbre.json)", () => {
       ...arbre,
       mandat: { ...arbre.mandat, torns: 2, aleatori: false, situacions: [2, 16] },
     };
-    fix.situacions.find((s) => s.situacio === 2)!.opcions.A!.impactesBase = {
+    const opcio = fix.situacions.find((s) => s.situacio === 2)!.opcions.A!;
+    opcio.impactesBase = {
       descans: 1,
       accessibilitat: 0,
       economia: 1,
@@ -379,9 +380,23 @@ describe("arbre real (content/arbre.json)", () => {
       indicadors: content.indicadors,
       triggers: triggers.map(({ si, per, situacio }) => ({ si, per, situacio: situacio.id })),
     };
+
+    const convivenciaModerada = reprodueix(b, { llavor: 1, historial: [jugada(2, "A")] });
+    expect(convivenciaModerada.convivencia).toBeGreaterThan(60);
+    expect(convivenciaModerada.convivencia).toBeLessThanOrEqual(75);
+    expect(convivenciaModerada.seguent).not.toMatchObject({ situacio: 52 });
+
+    opcio.impactesBase = {
+      descans: 1,
+      accessibilitat: 1,
+      economia: 1,
+      vidaSocial: 1,
+      espaiCuidat: 1,
+      seguretat: 1,
+    };
     const inici = reprodueix(b, { llavor: 1, historial: [jugada(2, "A")] });
 
-    expect(inici.convivencia).toBeGreaterThan(60);
+    expect(inici.convivencia).toBeGreaterThan(75);
     expect(inici.seguent).toMatchObject({ situacio: 52 });
 
     const resultats = ["A", "B", "C"].map((opcio) =>
