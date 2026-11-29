@@ -34,8 +34,14 @@ describe("tipografia", () => {
         readFileSync(f, "utf8")
           .split("\n")
           .map((linia, i) => ({ linia, num: i + 1 }))
-          // Una mida numèrica fixa (fontSize: 17) o una família triada a mà (fontFamily: …).
-          .filter(({ linia }) => /fontSize:\s*\d/.test(linia) || /fontFamily:/.test(linia))
+          // Una mida numèrica fixa o una família no provinent de l'escala `tipus`.
+          .filter(
+            ({ linia }) =>
+              /fontSize\s*:\s*\d/.test(linia) ||
+              /fontSize\s*=\s*\{\s*\d/.test(linia) ||
+              /fontFamily\s*:/.test(linia) ||
+              /fontFamily\s*=\s*\{\s*(?!tipus\.)/.test(linia),
+          )
           .map(({ num }) => `${path.relative(SRC, f)}:${num}`),
       );
     assert.deepEqual(infractors, [], "Fes servir un estil de `tipus` de theme.ts (p. ex. ...tipus.cos).");
