@@ -19,7 +19,7 @@
     ],
     "horaris": "Es lleva a les 6:30 per anar a l'hospital; intenta dormir a partir de les 23 h.",
     "toDeVeu": "Directa i cansada, però dialogant. Parla des de l'experiència de cada nit.",
-    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 2, "vidaSocial": 1, "espaiCuidat": 2 },
+    "pesos": { "descans": 3, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 2 },
     "reaccioReserva": "Ara mateix no sé com m'afectarà; ja us ho diré després d'unes quantes nits."
   },
   {
@@ -43,7 +43,7 @@
     ],
     "horaris": "Surt a la plaça cap a les 20 h i s'hi està fins tard, sobretot de dijous a dissabte.",
     "toDeVeu": "Informal i espontani, una mica irònic; defensa el dret a ser a l'espai públic.",
-    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 3, "vidaSocial": 3, "espaiCuidat": 1 },
+    "pesos": { "descans": 1, "accessibilitat": 1, "economia": 1, "vidaSocial": 3, "espaiCuidat": 1 },
     "reaccioReserva": "Doncs ja veurem què vol dir això per a nosaltres. De moment m'espero a veure-ho."
   },
   {

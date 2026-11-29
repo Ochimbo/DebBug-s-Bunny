@@ -339,17 +339,17 @@ describe("API", () => {
     });
 
     it("aplica els impactes de l'arbre i avança la partida, encara que la IA sigui de reserva", async () => {
-      const a = app();
+      const a = app({ ordreFix: [2, 16, 6, 21] });
       const inici = (await request(a).post("/api/partida").send({})).body;
 
-      const res = await decideix(a, inici.partida, "a");
+      const res = await decideix(a, inici.partida, "c");
 
       expect(res.status).toBe(200);
       expect(res.body).toMatchObject({ source: "reserva", motiuReserva: "sense-proveidor", valida: true });
       expect(res.body.reaccions).toHaveLength(5);
-      expect(Object.values(res.body.impactes).some((v) => v !== 0)).toBe(true);
+      expect(res.body.impactes).toEqual({ descans: -1, accessibilitat: 0, economia: 1, vidaSocial: 1, espaiCuidat: 0 });
       expect(res.body.partida.historial).toEqual([
-        { situacioId: inici.seguent.situacioId, opcioId: "a", ajustos: {} },
+        { situacioId: "situacio-2", opcioId: "c", ajustos: {} },
       ]);
       expect(res.body.seguent).toMatchObject({ torn: 2, torns: 4 });
       expect(res.body.regles).toEqual(expect.any(Array));

@@ -16,7 +16,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["horari-terrasses-mantingut"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "indicador": "economia", "menorQue": 40 },
@@ -30,14 +30,9 @@
           "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1 },
           "regles": [
             {
-              "si": { "indicador": "descans", "menorQue": 40 },
-              "aplica": { "descans": -1 },
-              "per": "El veïnat ja arrossegava nits dolentes: allargar les terrasses cada dia encara pesa més."
-            },
-            {
-              "si": { "alguna": [{ "historialInclou": "vorera-lliure" }, { "indicador": "accessibilitat", "majorQue": 60 }] },
+              "si": { "historialInclou": "vorera-lliure" },
               "aplica": { "accessibilitat": 1 },
-              "per": "Com que la vorera ja s'havia alliberat, les hores de més de terrassa no tallen el pas."
+              "per": "Les mesures anteriors per deixar pas a les voreres compensen l'impacte d'allargar l'horari de terrassa."
             }
           ],
           "diferits": [
@@ -54,7 +49,7 @@
           "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
-              "si": { "totes": [{ "situacioPrevia": 1 }, { "indicador": "convivencia", "majorQue": 55 }] },
+              "si": { "totes": [{ "historialInclou": "musica-pactada" }, { "indicador": "convivencia", "majorQue": 55 }] },
               "aplica": { "descans": 1 },
               "per": "Després de pactar la música a la plaça, el barri ja té costum d'acordar horaris i el cap de setmana es viu amb menys tensió."
             }
@@ -67,7 +62,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["vorera-lliure"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": 0, "espaiCuidat": 1 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -116,7 +111,7 @@
         },
         "B": {
           "etiquetes": ["musica-pactada"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 2, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1 },
           "regles": [
             {
               "si": { "totes": [{ "historialInclou": "terrasses-cada-dia" }, { "indicador": "descans", "menorQue": 45 }] },
@@ -203,7 +198,7 @@
         },
         "C": {
           "etiquetes": ["personal-proximitat"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
@@ -230,7 +225,7 @@
         },
         "B": {
           "etiquetes": ["concert-de-matinada"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 2, "vidaSocial": 2, "espaiCuidat": -1 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 1, "vidaSocial": 1, "espaiCuidat": -1 },
           "regles": [
             {
               "si": { "historialInclou": "terrasses-cada-dia" },
@@ -265,7 +260,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["obra-inici-endarrerit"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 2, "accessibilitat": -1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "indicador": "economia", "menorQue": 45 },
@@ -276,7 +271,7 @@
         },
         "B": {
           "etiquetes": ["obra-matinera-avisada"],
-          "impactesBase": { "descans": -2, "accessibilitat": -1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -2, "accessibilitat": 1, "economia": 1, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -303,7 +298,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["skate-diurn"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "espai-juvenil" },
@@ -314,7 +309,7 @@
         },
         "B": {
           "etiquetes": ["pista-de-skate"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": -1, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "rutes-sense-barreres" },
@@ -470,7 +465,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["gots-amb-diposit"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": -1, "espaiCuidat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "festa-cultural-conjunta" },
@@ -500,7 +495,7 @@
         },
         "C": {
           "etiquetes": ["recarrega-i-got-propi"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 1 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": -1, "vidaSocial": 0, "espaiCuidat": 1 },
           "regles": [
             {
               "si": { "indicador": "vidaSocial", "majorQue": 55 },
@@ -665,7 +660,7 @@
         },
         "B": {
           "etiquetes": ["repartiment-amb-carros"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "vorera-lliure" },
@@ -783,7 +778,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["mercat-amb-menys-parades"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -2, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "torns-culturals-rotatius" },
@@ -840,11 +835,11 @@
         },
         "B": {
           "etiquetes": ["biblioteca-amb-activitats-a-baix"],
-          "impactesBase": { "descans": -1, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "sales-de-silenci-i-conversa" },
-              "aplica": { "descans": 1 },
+              "aplica": { "vidaSocial": 1 },
               "per": "La separació d'espais ajuda a fer activitats a la planta baixa sense interrompre qui llegeix."
             }
           ]
@@ -924,11 +919,11 @@
         },
         "B": {
           "etiquetes": ["seguretat-formada-contra-lassetjament"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 1 },
           "regles": [
             {
               "si": { "indicador": "convivencia", "menorQue": 45 },
-              "aplica": { "vidaSocial": -2 },
+              "aplica": { "vidaSocial": -1 },
               "per": "Si ja hi ha poca confiança, algunes persones encara dubten a acostar-se al personal de seguretat per explicar què ha passat."
             }
           ]
@@ -1046,7 +1041,7 @@
         },
         "B": {
           "etiquetes": ["pas-segur-en-superficie"],
-          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 2, "economia": -1, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "carril-bus-fix" },
@@ -1247,7 +1242,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["hort-amb-acces-regulat"],
-          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 2 },
+          "impactesBase": { "descans": 0, "accessibilitat": -1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 2 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-amb-suport-presencial" },
@@ -1265,7 +1260,7 @@
         },
         "B": {
           "etiquetes": ["solar-com-a-parc-obert"],
-          "impactesBase": { "descans": -1, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "ombra-per-als-bancs" },
@@ -1349,7 +1344,7 @@
         },
         "B": {
           "etiquetes": ["instruccions-traduides"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "festa-cultural-conjunta" },
@@ -1509,11 +1504,11 @@
         },
         "B": {
           "etiquetes": ["local-per-a-joves-amb-alternativa"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 50 },
-              "aplica": { "accessibilitat": -1, "vidaSocial": -1 },
+              "aplica": { "accessibilitat": -1 },
               "per": "L'altre local és accessible per dins, però els obstacles del carrer fan que part del grup hi vagi menys."
             }
           ],
@@ -1521,7 +1516,7 @@
             {
               "despres": 2,
               "situacio": 19,
-              "si": { "indicador": "accessibilitat", "menorQue": 55 },
+              "si": { "indicador": "accessibilitat", "menorQue": 50 },
               "per": "La cerca d'espais accessibles per a les activitats ha fet visible que la biblioteca encara té programació al pis de dalt sense ascensor."
             }
           ]
@@ -1544,7 +1539,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["zona-de-cal-listenia"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "zones-de-joc-i-descans" },
@@ -1555,7 +1550,7 @@
         },
         "B": {
           "etiquetes": ["pistes-de-petanca"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "bancs-accessibles-nous" },
@@ -1666,18 +1661,11 @@
       "opcions": {
         "A": {
           "etiquetes": ["esport-al-mati"],
-          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
-          "regles": [
-            {
-              "si": { "historialInclou": "ombra-per-als-bancs" },
-              "aplica": { "vidaSocial": 1 },
-              "per": "Veure que es pot seure a l'ombra entre exercicis anima més gent a venir al matí."
-            }
-          ]
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 }
         },
         "B": {
           "etiquetes": ["esport-a-la-tarda"],
-          "impactesBase": { "descans": -1, "accessibilitat": 0, "economia": 0, "vidaSocial": 2, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "cami-il-luminat" },
@@ -1715,7 +1703,7 @@
         },
         "B": {
           "etiquetes": ["joc-separat-de-terrasses"],
-          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 1, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "terrassa-a-la-calcada" },
@@ -1825,7 +1813,7 @@
       "opcions": {
         "A": {
           "etiquetes": ["assaig-i-estudi-per-franges"],
-          "impactesBase": { "descans": 1, "accessibilitat": 0, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "reserva-digital-i-acces-lliure" },
@@ -1836,7 +1824,7 @@
         },
         "B": {
           "etiquetes": ["sala-dassaig-insonoritzada"],
-          "impactesBase": { "descans": 2, "accessibilitat": 0, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 0, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "obra-matinera-avisada" },
@@ -1893,7 +1881,7 @@
         },
         "C": {
           "etiquetes": ["torns-alterns-a-la-font"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": -1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 0, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "historialInclou": "informacio-amb-pictogrames" },
@@ -1947,7 +1935,7 @@
         },
         "C": {
           "etiquetes": ["xarxa-de-refugis-climatics"],
-          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 1, "vidaSocial": 1, "espaiCuidat": 0 },
+          "impactesBase": { "descans": 0, "accessibilitat": 1, "economia": 0, "vidaSocial": 1, "espaiCuidat": 0 },
           "regles": [
             {
               "si": { "indicador": "accessibilitat", "menorQue": 45 },

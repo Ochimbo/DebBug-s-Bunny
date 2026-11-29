@@ -97,13 +97,13 @@
         "id": "A",
         "accio": "Mantenir l'horari actual",
         "impactes": {
-          "veina": 1,
-          "jove": -1,
-          "comerciant": -1,
-          "gran": 1,
+          "veina": 0,
+          "jove": 0,
+          "comerciant": 0,
+          "gran": 0,
           "mobilitatReduida": 0
         },
-        "consequencia": "Es protegeix el descans, però es limita l'activitat nocturna. La Núria i la Rosa eviten més soroll; l'Arnau i la Carme no disposen de l'ampliació d'horari."
+        "consequencia": "Els horaris de la terrassa i l'activitat nocturna es mantenen. La Núria i la Rosa continuen amb el nivell de soroll habitual; l'Arnau i la Carme mantenen les hores de terrassa que ja tenien."
       },
       {
         "id": "B",
