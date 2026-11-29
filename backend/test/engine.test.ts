@@ -185,15 +185,16 @@ describe("resolveTurn", () => {
       seguretat: 50,
     });
     expect(result.satisfaccio.map((s) => [s.perfil, s.abans, s.despres, s.canvi])).toEqual([
+      // Sense límit, la comerciant baixaria 30 i la persona gran pujaria 45: cap decisió no mou més de 25 punts.
       ["veina", 50, 75, 25],
       ["jove", 50, 30, -20],
-      ["comerciant", 50, 20, -30],
-      ["gran", 50, 95, 45],
+      ["comerciant", 50, 25, -25],
+      ["gran", 50, 75, 25],
       ["mobilitatReduida", 50, 75, 25],
     ]);
     expect(result.satisfaccio[2]).toMatchObject({ perPesos: -25, perAjust: -5 });
     expect(result.convivencia.abans.valor).toBe(50);
-    expect(result.convivencia.despres.valor).toBe(35);
+    expect(result.convivencia.despres.valor).toBe(44);
   });
 
   it("oblida una part de la satisfacció abans de sumar la decisió nova", () => {
@@ -203,8 +204,8 @@ describe("resolveTurn", () => {
 
     // Veïna: 75 → 50 + (75 − 50) × 0,8 = 70, sense impactes ni ajust.
     expect(second.satisfaccio[0]).toMatchObject({ abans: 75, despres: 70, oblit: -5 });
-    // Persona gran: 95 → 86.
-    expect(second.satisfaccio[3]).toMatchObject({ abans: 95, despres: 86, oblit: -9 });
+    // Comerciant: 25 → 30.
+    expect(second.satisfaccio[2]).toMatchObject({ abans: 25, despres: 30, oblit: 5 });
   });
 
   it("no oblida res si la resposta no és vàlida", () => {
@@ -220,6 +221,7 @@ describe("resolveTurn", () => {
 
     expect(second.indicadors.abans).toEqual(first.indicadors.despres);
     expect(second.estat.indicadors.descans).toBe(70);
+    // Gran: 75 → oblit 70 → +45, limitat a 75 + 25 = 100. Comerciant: 25 → 30 → −30 = 0 (límit: 25 − 25).
     expect(second.estat.satisfaccio.gran).toBe(100);
     expect(second.estat.satisfaccio.comerciant).toBe(0);
   });
@@ -320,3 +322,39 @@ describe("referència: el que es podia haver fet", () => {
   });
 });
 
+
+describe("límit de canvi per decisió", () => {
+  const start = (): GameState => initialState(INDICATORS, PROFILES);
+  const exampleTurn = { valida: true, impactes: EXAMPLE_IMPACTS, ajustos: EXAMPLE_AJUSTOS };
+
+  it("cap perfil no es mou més de MAX_CANVI_PER_DECISIO punts en una decisió", () => {
+    const result = resolveTurn(start(), exampleTurn, PROFILES);
+
+    expect(result.satisfaccio.map((s) => [s.perfil, s.canvi])).toEqual([
+      ["veina", 25],
+      ["jove", -20],
+      ["comerciant", -25],
+      ["gran", 25],
+      ["mobilitatReduida", 25],
+    ]);
+    // Les parts del càlcul es conserven senceres: només se'n limita l'efecte.
+    expect(result.satisfaccio[3]).toMatchObject({ total: 45 });
+  });
+
+  it("també limita el canvi quan l'oblit i la decisió van en el mateix sentit", () => {
+    const alt: GameState = { ...start(), satisfaccio: { ...start().satisfaccio, comerciant: 90 } };
+    const result = resolveTurn(alt, exampleTurn, PROFILES);
+
+    expect(result.satisfaccio.find((s) => s.perfil === "comerciant")).toMatchObject({ abans: 90, despres: 65, canvi: -25 });
+  });
+
+  it("no toca els canvis petits", () => {
+    const result = resolveTurn(
+      start(),
+      { valida: true, impactes: zeroImpacts(), ajustos: {}, impactesPerfil: { veina: 1, jove: 0, comerciant: 0, gran: 0, mobilitatReduida: 0 } },
+      PROFILES,
+    );
+
+    expect(result.satisfaccio.find((s) => s.perfil === "veina")?.canvi).toBe(8);
+  });
+});

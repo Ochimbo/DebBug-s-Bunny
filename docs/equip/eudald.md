@@ -6,6 +6,7 @@
 
 ## Hecho
 
+- **Límite de 25 puntos por decisión** en la satisfacción de cada perfil (`MAX_CANVI_PER_DECISIO` en `backend/src/engine/constants.ts`, aplicado en `resolveTurn`). Tests nuevos en `backend/test/engine.test.ts`; actualizados los valores de calibración y el test de la fiesta (ahora necesita dos turnos buenos para pasar de 75: en uno nadie pasa de 75). Detalles en `docs/DECISIONS.md`, punto 6.
 - **Veí personalitzat inclusiu** (acordado con Eloi): «Crea el teu veí» ofrece la prioridad «Inclusió i diversitat» (pesa en `accessibilitat`) y cuatro necesidades nuevas: «Fa poc que viu al barri» (`vidaSocial`), «Encara està aprenent el català i el castellà» (`accessibilitat`), «Té sensibilitat sensorial» (`descans`) y «Té pocs recursos econòmics» (sin indicador; lo recoge la IA). El prompt pide tratarlo sin estereotipos. Así se puede crear el perfil al que se refieren las situaciones 31–35 (`backend/src/content/veiPersonalitzat.ts`, `content/prompts/veiPersonalitzat.md`, test nuevo `backend/test/veiPersonalitzat.test.ts`).
 - **Pacte per la Convivència i el Civisme en el resumen final**: la «Lectura del mediador» acaba con un apartado fijo que relaciona la partida con el Pacte (sale también con la reserva), y el prompt del mediador conoce el marco sin atribuirle contenidos (`frontend/src/screens/CamiScreen.tsx`, `content/prompts/mediador.md`).
 - **Barra de 7 indicadores a 360 px**: comprobada.

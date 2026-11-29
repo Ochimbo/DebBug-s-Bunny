@@ -32,14 +32,14 @@ describe("decide", () => {
     expect(result.reaccions.map((r) => [r.perfil, r.nom, r.ajust, r.satisfaccio.canvi])).toEqual([
       ["veina", "Nom veina", 0, 25],
       ["jove", "Nom jove", 0, -20],
-      ["comerciant", "Nom comerciant", -1, -30],
-      ["gran", "Nom gran", 1, 45],
+      ["comerciant", "Nom comerciant", -1, -25],
+      ["gran", "Nom gran", 1, 25],
       ["mobilitatReduida", "Nom mobilitatReduida", 0, 25],
     ]);
     expect(result.reaccions[0]?.opinio).toBe("Opinió de veina.");
     expect(result.indicadors.despres.descans).toBe(60);
-    expect(result.convivencia.despres.valor).toBe(35);
-    expect(result.estat.satisfaccio.gran).toBe(95);
+    expect(result.convivencia.despres.valor).toBe(44);
+    expect(result.estat.satisfaccio.gran).toBe(75);
   });
 
   it("parteix de l'estat que li passen", async () => {

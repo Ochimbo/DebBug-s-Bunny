@@ -11,6 +11,7 @@ import {
 } from "../content/schemas.js";
 import {
   INITIAL_SATISFACTION,
+  MAX_CANVI_PER_DECISIO,
   MAX_AJUST,
   MAX_IMPACT,
   MAX_VALUE,
@@ -234,7 +235,8 @@ export function resolveTurn(
     const relatiu = input.valida ? (relatius[profile.id] ?? 0) : 0;
     const base = input.valida ? forgetSatisfaction(abans) : abans;
     const delta = satisfactionDelta(profile.pesos, percebuts, ajust, relatiu);
-    const despres = applySatisfaction(base, delta.total);
+    // El número de la targeta (oblit inclòs) no passa de MAX_CANVI_PER_DECISIO; la IA rep aquest mateix.
+    const despres = clamp(applySatisfaction(base, delta.total), abans - MAX_CANVI_PER_DECISIO, abans + MAX_CANVI_PER_DECISIO);
     return {
       perfil: profile.id,
       abans,

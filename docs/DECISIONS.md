@@ -112,7 +112,7 @@ Están implementados en [`backend/src/engine/`](../backend/src/engine/). Todas l
 
   - **«Lo que se podía haber hecho»** (`SATISFACTION_REFERENCE_WEIGHT = 0,5`): cada perfil compara la opción elegida con la media de las opciones de la situación. Los indicadores se mueven con el impacto entero; solo cambia cómo lo vive cada perfil. Antes casi todas las opciones sumaban en positivo y, en 2.000 partidas al azar, todos los perfiles acababan entre 86 y 94, con convivencia 89. Ahora acaban entre 57 (comerciant) y 83 (mobilitat reduïda), con convivencia 62, y en un 15 % de partidas alguien queda por debajo de 25.
   - **Impacto directo relativo** de la biblioteca: punto 5.
-  - Una sola decisión puede mover mucho a un perfil (el concierto hasta tarde: Núria −40). Si se ve demasiado brusco, se baja `POINTS_PER_RELATIVE_IMPACT`.
+  - ✅ **Límite por decisión** (decidido por Eudald): una sola decisión no puede mover la satisfacción de un perfil más de **25 puntos**, olvido incluido (`MAX_CANVI_PER_DECISIO`). Antes llegaba a 49 (el concierto hasta tarde: Núria −40). El número de la tarjeta, la IA y los contrafactuales usan el valor limitado. En 2.000 partidas al azar: convivencia final 64 (antes 62), alguien por debajo de 25 en un 10,2 % (antes 12,3 %) y la fiesta de barrio sale en un 17,9 % (antes 20,4 %).
 
 - ✅ **Convivencia:** la fórmula de Eudald.
 

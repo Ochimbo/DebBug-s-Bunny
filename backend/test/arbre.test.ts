@@ -330,10 +330,10 @@ describe("arbre real (content/arbre.json)", () => {
   it.each([
     // Mantenir l'horari: la veïna hi guanya una mica; el jove i la comerciant, que esperaven més, hi perden.
     { situacio: 2, opcio: "A", canvis: [3, -7, -8, -1, -2] },
-    // Concert fins tard: guanyen el jove i la comerciant; perden la veïna i la gran.
-    { situacio: 3, opcio: "B", canvis: [-40, 27, 33, -28, -1] },
-    { situacio: 4, opcio: "B", canvis: [-32, -1, 19, -17, 19] },
-    { situacio: 18, opcio: "A", canvis: [4, -7, -22, 20, 26] },
+    // Concert fins tard: guanyen el jove i la comerciant; perden la veïna i la gran (tots al límit de ±25).
+    { situacio: 3, opcio: "B", canvis: [-25, 25, 25, -25, -1] },
+    { situacio: 4, opcio: "B", canvis: [-25, -1, 19, -17, 19] },
+    { situacio: 18, opcio: "A", canvis: [4, -7, -22, 20, 25] },
     { situacio: 30, opcio: "A", canvis: [4, -23, -1, 3, -12] },
     // Esport només al matí: hi guanya la gent gran.
     { situacio: 40, opcio: "A", canvis: [-10, -1, -10, 19, -12] },
@@ -386,21 +386,20 @@ describe("arbre real (content/arbre.json)", () => {
     expect(convivenciaModerada.convivencia).toBeLessThanOrEqual(75);
     expect(convivenciaModerada.seguent).not.toMatchObject({ situacio: 52 });
 
-    opcio.impactesBase = {
-      descans: 1,
-      accessibilitat: 1,
-      economia: 1,
-      vidaSocial: 1,
-      espaiCuidat: 1,
-      seguretat: 1,
-    };
-    const inici = reprodueix(b, { llavor: 1, historial: [jugada(2, "A")] });
+    // Amb el límit de canvi per decisió, cap perfil no passa de 75 en un torn: calen dos torns bons.
+    const totPositiu = { descans: 1, accessibilitat: 1, economia: 1, vidaSocial: 1, espaiCuidat: 1, seguretat: 1 };
+    opcio.impactesBase = { ...totPositiu };
+    fix.situacions.find((s) => s.situacio === 16)!.opcions.A!.impactesBase = { ...totPositiu };
+    const primerTorn = reprodueix(b, { llavor: 1, historial: [jugada(2, "A")] });
+    expect(primerTorn.convivencia).toBeLessThanOrEqual(75);
+
+    const inici = reprodueix(b, { llavor: 1, historial: [jugada(2, "A"), jugada(16, "A")] });
 
     expect(inici.convivencia).toBeGreaterThan(75);
     expect(inici.seguent).toMatchObject({ situacio: 52 });
 
     const resultats = ["A", "B", "C"].map((opcio) =>
-      reprodueix(b, { llavor: 1, historial: [jugada(2, "A"), jugada(52, opcio)] }).torns[1]!,
+      reprodueix(b, { llavor: 1, historial: [jugada(2, "A"), jugada(16, "A"), jugada(52, opcio)] }).torns[2]!,
     );
     expect(new Set(resultats.map((torn) => torn.resultat.convivencia.despres.valor)).size).toBeGreaterThan(1);
     expect(new Set(resultats.map((torn) => torn.resultat.indicadors.despres.economia)).size).toBeGreaterThan(1);

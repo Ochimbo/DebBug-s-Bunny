@@ -41,6 +41,14 @@ export const POINTS_PER_RELATIVE_IMPACT = 10;
  */
 export const SATISFACTION_REFERENCE_WEIGHT = 0.5;
 
+/**
+ * Màxim que una sola decisió pot moure la satisfacció d'un perfil (en valor absolut, oblit inclòs).
+ * Sense límit, una decisió arribava a moure 49 punts (de 50 a 99); a l'inici del mandat, la mediana
+ * de les 780 reaccions possibles és 12 i el 10 % més alt passa de 28. Amb 25, una decisió marca molt
+ * però no decideix sola la partida.
+ */
+export const MAX_CANVI_PER_DECISIO = 25;
+
 /** Satisfacció de cada perfil a l'inici de la partida. */
 export const INITIAL_SATISFACTION = 50;
 
