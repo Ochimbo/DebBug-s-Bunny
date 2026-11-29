@@ -137,23 +137,26 @@ export function PerfilsScreen({ perfils, gestioVei, onComencar, onProvaIdea }: P
         ItemSeparatorComponent={Separador}
         ListFooterComponent={
           <View style={styles.peu}>
-            <View style={esAmple && styles.botoAmple}>
-              <Boto
-                label="Comença a decidir"
-                onPress={onComencar}
-                disabled={gestioVei?.carregant || eliminant}
-              />
-            </View>
-            {onProvaIdea && (
-              <View style={esAmple && styles.botoAmple}>
+            {/* Amb el simulador, els dos botons en una fila: la idea a l'esquerra, començar a la dreta. */}
+            <View style={onProvaIdea ? [styles.botons, esAmple && styles.botonsAmple] : esAmple && styles.botoAmple}>
+              {onProvaIdea && (
+                <View style={styles.botoFila}>
+                  <Boto
+                    variant="secundari"
+                    label="Proposa la teva solució"
+                    onPress={onProvaIdea}
+                    accessibilityHint="Obre el laboratori d'idees: un problema, una solució i com afecta la gent"
+                  />
+                </View>
+              )}
+              <View style={onProvaIdea && styles.botoFila}>
                 <Boto
-                  variant="secundari"
-                  label="💡 Prova la teva idea"
-                  onPress={onProvaIdea}
-                  accessibilityHint="Obre el laboratori d'idees: un problema, una solució i com afecta la gent"
+                  label="Comença a decidir"
+                  onPress={onComencar}
+                  disabled={gestioVei?.carregant || eliminant}
                 />
               </View>
-            )}
+            </View>
             <Horitzo />
           </View>
         }
@@ -176,6 +179,10 @@ const useStyles = creaEstils((colors) => ({
   fila: { gap: spacing.md },
   cela: { flex: 1 },
   botoAmple: { alignSelf: "center", width: 420, maxWidth: "100%" },
+  // Dos botons de la mateixa amplada; al mòbil, el text pot passar a dues línies.
+  botons: { flexDirection: "row", alignItems: "stretch", gap: spacing.sm },
+  botonsAmple: { alignSelf: "center", width: 640, maxWidth: "100%" },
+  botoFila: { flex: 1 },
   separador: { height: spacing.md },
   filaTitol: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   capcalera: { marginBottom: spacing.md, gap: spacing.xs },

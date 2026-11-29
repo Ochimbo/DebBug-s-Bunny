@@ -116,7 +116,7 @@ export function SituacioScreen({
             <View style={[styles.columna, esAmple && styles.columnaAmple]}>
               <Text style={styles.pregunta}>Què hi fas?</Text>
 
-              <View style={styles.opcions} accessibilityRole="radiogroup">
+              <View style={[styles.opcions, esAmple && styles.opcionsAmple]} accessibilityRole="radiogroup">
                 {situacio.opcions.map((o, i) => {
                   const triada = o.id === opcioId;
                   return (
@@ -127,7 +127,12 @@ export function SituacioScreen({
                       accessibilityRole="radio"
                       accessibilityState={{ checked: triada, disabled: enviant }}
                       accessibilityLabel={`Opció ${LLETRES[i] ?? i + 1}: ${o.text}`}
-                      style={({ pressed }) => [styles.opcio, triada && styles.opcioTriada, pressed && styles.premut]}
+                      style={({ pressed }) => [
+                        styles.opcio,
+                        esAmple && styles.opcioAmple,
+                        triada && styles.opcioTriada,
+                        pressed && styles.premut,
+                      ]}
                     >
                       <View style={[styles.lletra, triada && styles.lletraTriada]}>
                         <Text style={[styles.lletraText, triada && styles.lletraTextTriada]}>{LLETRES[i] ?? i + 1}</Text>
@@ -220,6 +225,9 @@ const useStyles = creaEstils((colors) => ({
   contextText: { ...tipus.cosGran, color: colors.text },
   pregunta: { ...tipus.titol3, color: colors.text },
   opcions: { gap: spacing.sm },
+  // A l'ordinador, les opcions omplen la columna: la darrera acaba on acaba la carta de la situació.
+  opcionsAmple: { flex: 1 },
+  opcioAmple: { flex: 1 },
   opcio: {
     minHeight: 56,
     flexDirection: "row",

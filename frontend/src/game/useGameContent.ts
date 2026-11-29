@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchGame } from "../api/client";
 import type { GameContent } from "../api/types";
+import { ambReintents } from "./reintenta";
 
 export type GameContentState =
   | { status: "loading" }
@@ -15,7 +16,9 @@ export function useGameContent(): { state: GameContentState; reload: () => void 
   useEffect(() => {
     let cancelled = false;
     setState({ status: "loading" });
-    fetchGame()
+    // Es demana mentre es veu la intro. Si el backend encara no respon (p. ex. perquè encara arrenca),
+    // es torna a provar sol unes quantes vegades abans de mostrar l'error.
+    ambReintents(fetchGame, { cancelat: () => cancelled })
       .then((content) => {
         if (!cancelled) setState({ status: "ready", content });
       })

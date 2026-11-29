@@ -413,7 +413,8 @@ const useEstils = creaEstils((colors) => ({
   },
   targetaIndicadorCompacte: { paddingVertical: 0, paddingHorizontal: spacing.xs },
   textIndicador: { flex: 1, gap: 2 },
-  indicadorNom: { ...tipus.minimNegreta, color: colors.text },
+  // El nom de cada indicador, un graó per sobre de la descripció (15 en lloc de 13).
+  indicadorNom: { ...tipus.petitNegreta, color: colors.text },
   indicadorDescripcio: { ...tipus.minim, color: colors.textMuted },
   visual: { alignItems: "center", marginBottom: spacing.md },
   visualIndicadors: { marginBottom: spacing.xs },

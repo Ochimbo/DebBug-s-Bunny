@@ -133,7 +133,6 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 
 - ⏳ Cómo se usan las categorías en la partida (punto 2).
 - 💡 Validar con el equipo: impactos por perfil y reserva viva (punto 5), indicador `seguretat` y Núria (puntos 4 y 6), y la referencia en la satisfacción (punto 6).
-- 💡 Validar con el equipo el simulador «💡 Prova la teva idea» (punto 10).
 - ⏳ Proveedor y modelo de IA para la demo, y quién pone la clave.
 - ⏳ Quién hace qué dentro del equipo.
 - ⏳ Si se trabaja con ramas y pull requests o directamente en `main`.
@@ -155,7 +154,7 @@ Baja si los perfiles quedan muy desiguales y, sobre todo, si alguno queda muy de
 
 ## 10. «💡 Prova la teva idea» (simulador)
 
-- 💡 **Propuesta de Eudald, implementada y aislada del mandato.** Desde la pantalla de personajes, el botón abre un «laboratorio de ideas»: se escribe un problema (máx. 200 caracteres) y una solución (máx. 280).
+- ✅ **Acordado por todo el equipo; aislado del mandato.** En la pantalla de personajes, el botón «💡 Prova la teva idea» va a la izquierda de «Comença a decidir» y abre un «laboratorio de ideas»: se escribe un problema (máx. 200 caracteres) y una solución (máx. 280).
 - **Una sola llamada a la IA** genera la situación (título, contexto y una de las 10 categorías, con el formato de la biblioteca) y la solución como opción nueva, con el mismo proceso que la propuesta libre: mismo prompt (`proposta.md` + `simulador.md`), mismas invalidaciones (también si el problema es ofensivo), mismo pop-up, misma verificación de escala y viabilidad. Diferencia: no hace falta una etiqueta de `actuacions.json`, porque no hay reglas ni diferidos que heredar.
 - **Un solo turno desde el estado inicial** (todo a 50), sin diferidos ni triggers, comparado con no hacer nada. Después, las opiniones como siempre. Si la IA falla en cualquier paso: «Ara no podem simular la idea, torna-ho a provar», sin reserva inventada.
 - No se guarda en ningún historial. Hay caché por problema + solución normalizados y un límite propio de 6 peticiones por minuto e IP.
