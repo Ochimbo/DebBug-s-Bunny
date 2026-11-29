@@ -5,6 +5,7 @@ import type { DecisionResult, GameContent, Indicator, Scenario } from "../api/ty
 import { BarraIndicadors } from "../components/BarraIndicadors";
 import { Boto } from "../components/Boto";
 import { BotoMenu } from "../components/Menu";
+import { ConversaReaccions } from "../components/ConversaReaccions";
 import { ReactionCard } from "../components/ReactionCard";
 import { ResumPerfils } from "../components/ResumPerfils";
 import { FALLBACK_REASONS } from "../game/format";
@@ -176,11 +177,8 @@ export function ReaccionsScreen({ content, situacio, resposta, resultat, onSegue
             <Text style={styles.seccio} accessibilityRole="header">
               Què en diuen
             </Text>
-            <View style={styles.llista}>
-              {resultat.reaccions.map((r) => (
-                <ReactionCard key={r.perfil} reaccio={r} perfil={perfils.get(r.perfil)} />
-              ))}
-            </View>
+            {/* Al mòbil, com una conversa entre veïns. */}
+            <ConversaReaccions reaccions={resultat.reaccions} perfils={perfils} />
           </View>
         )}
 
@@ -226,7 +224,6 @@ const useStyles = creaEstils((colors) => ({
     padding: spacing.md,
   },
   consequenciaText: { ...tipus.cosGran, color: colors.text },
-  llista: { gap: spacing.md },
   perQue: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card },
   perQueBoto: { minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: spacing.md },
   perQueTitol: { ...tipus.cosNegreta, color: colors.accent },

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, Text, View } from "react-native";
+import { Animated, Easing, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Profile } from "../api/types";
 import { spacing, tipus } from "../theme";
@@ -9,28 +9,13 @@ import { estatAnim, SATISFACCIO_INICIAL } from "../game/format";
 import { AmbPlaca } from "./FonsPlaca";
 import { IconaIndicador } from "./IconaIndicador";
 import { Retrat } from "./Retrat";
+import { useSenseMoviment } from "../senseMoviment";
 
 /** Cada quant canvia la frase de sota el títol. */
 const CADA_FRASE = 2600;
 /** Temps entre l'aparició d'un personatge i el següent. */
 const CADA_PERSONATGE = 450;
 
-/** True si el sistema demana reduir el moviment. */
-function useSenseMoviment(): boolean {
-  const [reduir, setReduir] = useState(false);
-  useEffect(() => {
-    let viu = true;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((v) => viu && setReduir(v))
-      .catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduir);
-    return () => {
-      viu = false;
-      sub.remove();
-    };
-  }, []);
-  return reduir;
-}
 
 /** El rosetó de la Seu Vella girant a poc a poc. */
 function Roseto({ senseMoviment }: { senseMoviment: boolean }) {

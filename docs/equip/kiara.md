@@ -21,6 +21,8 @@
   - de dónde sale: `Joc` guarda la satisfacción de la última decisión en `EstatPlaca.satisfaccio`.
 - **Ficha del vecino creado** (`ProfileCard`): muestra lo mismo que la de los demás vecinos (descripción corta, hasta 4 necesidades y 4 molestias, y horario). El resto va en un desplegable «Més sobre…»: el final de la descripción, personalidad, intereses, prioridades, espacio público y conflictos.
 - **Laboratorio de ideas** (`frontend/src/screens/SimuladorScreen.tsx`): el título «Prova la teva idea» usa la misma bombeta que la tarjeta «La teva idea» (insignia redonda con el icono) en lugar del emoji 💡.
+- **Capturas de la app** en [`docs/captures/`](../captures/): las cuatro pantallas principales (intro, vecinos, situación y reacciones), cada una en una imagen horizontal con la versión de ordenador en una ventana de navegador y la de móvil en un teléfono.
+- **Conversación de los vecinos en el móvil** (`frontend/src/components/ConversaReaccions.tsx`): en el móvil, «Què en diuen» se ve como un diálogo con bocadillos. Cada vecino sale con su retrato pequeño y un bocadillo con cola, alternando izquierda y derecha y color. Lo que no es diálogo (el motivo) va como una nota: barra lateral y cursiva. Los bocadillos aparecen por turnos, salvo si el sistema pide reducir el movimiento. En ordenador no cambia. El gancho de «reducir el movimiento», que estaba copiado en tres componentes, ahora está en `frontend/src/senseMoviment.ts`.
 
 - **Frontend** (commits del 28/11, integrados en `main` con el PR #6):
   - estilo visual de Lleida en la app e indicadores animados (`e402cf4`);
