@@ -39,11 +39,6 @@ function Branca({ content, resum, opcio }: { content: GameContent; resum: ResumA
           <Canvi nom={`Satisfacció de ${p.nom}`} abans={p.real} despres={p.branca} />
         </View>
       ))}
-      {branca.aproximacions.length > 0 && (
-        <Text style={styles.aproximacio}>
-          Aproximat: {branca.aproximacions.join(" ")} La decisió canviada es compta sense el matís de la IA.
-        </Text>
-      )}
     </View>
   );
 }
@@ -391,5 +386,4 @@ const useStyles = creaEstils((colors) => ({
   etiqueta: { ...tipus.etiqueta, color: colors.accent, marginTop: spacing.xs },
   perfil: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   perfilNom: { ...tipus.cos, color: colors.text },
-  aproximacio: { ...tipus.minim, color: colors.textMuted, marginTop: spacing.xs },
 }));

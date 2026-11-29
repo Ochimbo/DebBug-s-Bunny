@@ -1,7 +1,12 @@
 # Ferran
 
+## En curso
+
+*Nada ahora mismo.*
+
 ## Hecho
 
+- Retirada del comentari d’aproximacions a la pantalla final del camí (`frontend/src/screens/CamiScreen.tsx`).
 - Perfils amb els pesos reequilibrats i petits canvis a les necessitats i molèsties (`content/profiles.json`, commit `675dabc`).
 - Correcció de la càrrega de la IA: `backend/src/runtime.ts` ignora les variables de `backend/.env` que estan buides, perquè no tapin la configuració (commit `1946d37`).
 - Triggers de situacions: definicions a `content/situacions_triggers.json`, validació i càrrega al backend, activació de la situació següent amb l’estat posterior a cada decisió, i proves de no-repetició i dades invàlides. L’exemple planteja finançar una novetat quan baixa l’indicador d’economia, sense definir costos municipals.
