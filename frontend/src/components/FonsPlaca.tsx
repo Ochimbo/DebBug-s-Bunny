@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { AccessibilityInfo, StyleSheet, View } from "react-native";
 import Svg, { Circle, Ellipse, G, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
-import { escenaPlaca, fonts, ilustracio, paleta, VEL_FONS, type ColorsEscena } from "../theme";
+import { escenaPlaca, ilustracio, paleta, tipus, VEL_FONS, type ColorsEscena } from "../theme";
 import { useTema } from "../tema";
 import { useDisseny } from "../disseny";
 import { type EstatAnim, estatAnim, SATISFACCIO_INICIAL } from "../game/format";
@@ -409,7 +409,14 @@ function construeixEscena(C: ColorsEscena): Peca[] {
           strokeWidth={1.6}
         />
         <G transform={`matrix(${matriu})`}>
-          <SvgText x={W / 2} y={H * 0.68} textAnchor="middle" fill={C.retolText} fontSize={24} fontFamily={fonts.titol}>
+          <SvgText
+            x={W / 2}
+            y={H * 0.68}
+            textAnchor="middle"
+            fill={C.retolText}
+            fontSize={tipus.titol2.fontSize}
+            fontFamily={tipus.titol2.fontFamily}
+          >
             Bar de la Carme
           </SvgText>
         </G>

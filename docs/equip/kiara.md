@@ -7,6 +7,7 @@
 ## Hecho
 
 - **Ajustes de interfaz**: en la pantalla 4 del tutorial, los siete indicadores se ven en una columna en el móvil, con iconos ampliados y sus descripciones en la misma vista; en ordenador se muestran en tres columnas y «Convivència» queda centrada en la última fila. En los resultados de ordenador se muestra la satisfacción actual y sus valores anterior y posterior; en el móvil se ocultan los nombres bajo los iconos de la barra de indicadores. Archivos: `frontend/src/screens/IniciScreen.tsx`, `frontend/src/components/ReactionCard.tsx` y `frontend/src/components/BarraIndicadors.tsx`.
+- **Tipografía y satisfacción web**: en las tarjetas de resultados web solo se muestra el cambio de satisfacción entre paréntesis. La etiqueta del bar en la ilustración usa `tipus.titol2`; la prueba de tema también detecta tamaños y familias tipográficas escritos directamente, incluidos atributos SVG. Archivos: `frontend/src/components/ReactionCard.tsx`, `frontend/src/components/FonsPlaca.tsx` y `frontend/src/theme.test.ts`.
 - **Fondo animado de la Plaça de Sant Joan** (`frontend/src/components/FonsPlaca.tsx`):
   - qué se ve: la plaza vista desde arriba con la perspectiva de la foto de referencia, el cartel del bar de la Carme bajo la escalera y los cinco personajes paseando;
   - dónde sale: solo en la intro (portada, créditos y carrusel), en el tutorial «Com es juga» del menú y en las pantallas de carga (`PantallaCarrega` y `Carregant`), con el envoltorio `AmbPlaca`. El resto de pantallas mantienen el fondo liso y la silueta `Horitzo`;

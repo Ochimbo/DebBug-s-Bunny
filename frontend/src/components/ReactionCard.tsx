@@ -49,7 +49,7 @@ export function ReactionCard({ reaccio, perfil, omple = false, gran = false }: P
             style={[styles.valorSatisfaccioGran, { color: colorCanvi }]}
             accessibilityLabel={`Satisfacció de ${reaccio.nom}: ${Math.round(despres)}%, d'abans ${Math.round(abans)}% a ara ${Math.round(despres)}%`}
           >
-            {Math.round(despres)}% ({Math.round(abans)}% → {Math.round(despres)}%)
+            ({Math.round(abans)}% → {Math.round(despres)}%)
           </Text>
         </View>
       )}
